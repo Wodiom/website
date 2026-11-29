@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-browser="safari">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net; upgrade-insecure-requests" />
-<script src="/viaduct/assets/browser.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Why your Safari extension stops working after 7 days · Viaduct</title>
 <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png" />
@@ -28,7 +27,7 @@
 <meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg" />
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=1" />
-<link rel="stylesheet" href="/viaduct/assets/nav.css?v=6" />
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7" />
 <link rel="stylesheet" href="/viaduct/assets/scrollcraft.css?v=2" />
 <style>
 /* The pages only ship dark. The canvas is a near-black with a trace of green in
@@ -82,14 +81,13 @@ code { font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospac
 .crumb a:hover { color:var(--ink); }
 .top h1 { font-size:clamp(2.5rem,5.4vw,4.25rem); line-height:1.02; max-width:17ch; margin-bottom:24px; }
 .lede { font-size:clamp(1.08rem,1.9vw,1.25rem); line-height:1.6; max-width:40rem; margin:0; }
-.aside { max-width:40rem; margin:0 0 20px; font-size:15px; }
 
 /* The ledger: each section is a row, its heading held in the left column while
    the body scrolls past on the right. */
 .row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:24px clamp(40px,5vw,72px); padding:64px 0; border-top:1px solid var(--hair); }
 .row > h2 { position:sticky; top:112px; align-self:start; font-size:clamp(1.55rem,2.5vw,2rem); max-width:13ch; }
 .row__body { min-width:0; }
-.row__body > :last-child, .row__body > [data-for] > :last-child { margin-bottom:0; }
+.row__body > :last-child { margin-bottom:0; }
 .row__body p { max-width:62ch; }
 
 /* Steps: bare numerals in the accent, hairlines between. In the
@@ -138,8 +136,8 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .more a:hover { color:var(--teal); text-decoration:none; }
 
 /* The padding sits on the summary, so the whole row takes the tap. */
-.qa { border-top:1px solid var(--hair); }
 details { border-bottom:1px solid var(--hair); }
+details:first-child { border-top:1px solid var(--hair); }
 details summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; cursor:pointer; font-weight:600; color:var(--ink); list-style:none; }
 details summary::-webkit-details-marker { display:none; }
 details p { margin:0 0 18px; max-width:62ch; }
@@ -302,7 +300,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 <div class="top">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/viaduct/">Viaduct</a> / The 7-day limit</nav>
   <h1>Why your Safari extension stops working after 7 days</h1>
-  <p class="aside" data-for="firefox">This guide is about Safari. <a href="/viaduct/?browser=firefox">Viaduct converts Chrome extensions for Firefox too.</a></p>
   <p class="lede">Two different limits turn off an extension that didn't come from the App Store. One resets every time Safari quits. The other runs on a 7-day clock.</p>
 </div>
 
@@ -317,7 +314,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     </ol>
     <figure class="frame demo__frame"><div class="demo__slot">
       <img class="sc-stage__poster" src="/viaduct/assets/viaduct-install-poster.webp" width="1440" height="810" alt="" />
-      <video data-sc-scrub data-sc-src="/viaduct/assets/viaduct-install.mp4" data-sc-src-mobile="/viaduct/assets/viaduct-install-phone.mp4" data-poster="/viaduct/assets/viaduct-install-poster.webp" data-phone-poster="/viaduct/assets/viaduct-install-phone-poster.webp" width="1440" height="810" muted playsinline aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar."></video>
+      <video data-sc-scrub data-sc-src="/viaduct/assets/viaduct-install.mp4" data-sc-src-mobile="/viaduct/assets/viaduct-install-phone.mp4" data-phone-poster="/viaduct/assets/viaduct-install-phone-poster.webp" width="1440" height="810" muted playsinline aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar."></video>
     </div></figure>
   </div>
 </section>
@@ -341,21 +338,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 <section class="row" aria-labelledby="questions-h">
   <h2 id="questions-h">Questions</h2>
   <div class="row__body">
-    <div class="qa">
     <details><summary>Xcode says I have no signing certificate<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Xcode makes one only when you ask. In Xcode → Settings → Accounts, select your Apple ID, click Manage Certificates, click + and choose Apple Development. Then convert again.</p></details>
     <details><summary>What if I convert without an Apple ID in Xcode?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Viaduct warns you first. If you convert anyway, the extension has no signature, and Safari turns it off every time it quits.</p></details>
     <details><summary>Is this the 7 days Viaduct's free plan mentions?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <p>No, that one is Viaduct's own: the free plan converts 2 extensions and removes them after 7 days, however they're signed. A Safari license is $19 once and keeps them.</p></details>
-    </div>
+      <p>No, that one is Viaduct's own: the free plan converts 2 extensions and removes them after 7 days, however they're signed. A license is $19 once and keeps them.</p></details>
   </div>
 </section>
 
 <nav class="more" aria-label="More guides">More guides: <a href="/viaduct/guides/chrome-extension-to-safari-converter/">Chrome to Safari converter</a>, <a href="/viaduct/guides/move-chrome-extensions-to-safari/">Move from Chrome</a>, <a href="/viaduct/guides/install-crx-file-mac/">Install a .crx file</a>, <a href="/viaduct/extensions/chrome-extensions-in-safari/">Chrome extensions in Safari</a> and <a href="/viaduct/extensions/">guides for each extension</a>.</nav>
 <div class="meta">
   <p>Updated <time datetime="2026-11-18">November 18, 2026</time></p>
-  <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple, Google or Mozilla. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>
+  <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple or Google. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>
 </div>
 </main>
 <div id="site-footer"></div>
@@ -374,10 +369,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     </div>
   </footer>
 </noscript>
-<script src="/viaduct/assets/nav.js?v=6"></script>
+<script src="/viaduct/assets/nav.js?v=7"></script>
 <script src="/assets/attribution.js"></script>
-<script src="/viaduct/assets/browser-swap.js?v=1"></script>
 <script src="/viaduct/assets/scrollcraft.js?v=2"></script>
-<script src="/viaduct/assets/guide.js?v=2"></script>
+<script src="/viaduct/assets/guide.js?v=3"></script>
 </body>
 </html>
