@@ -269,7 +269,10 @@ One stylesheet, `assets/studio.css`, and no script of their own.
 - **Home.** One sheet in two halves. Left: the mark as a line drawing with
   its axis and a cross on each pin. Right: the apps, one row each, the app's
   object, its name, one sentence; the row is the link. Under 900px the apps
-  come first and the drawing follows.
+  come first and the drawing follows. Above 900px the sheet is as tall as
+  the drawing until the apps outgrow it; from then on the drawing is
+  `position:sticky`, held in the middle of the window, and the apps scroll
+  past it. That is why `.sheet` clips with `overflow:clip`, not `hidden`.
 - **About and 404.** Rows of a label and its text (`.notes`), or one sentence
   and a Home cell (`.lost`).
 - **Contact row.** The last frame on each: the support address, then the

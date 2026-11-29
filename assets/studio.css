@@ -56,8 +56,20 @@ img,svg{display:block}
 .tb nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
 /* ── Home: the mark as a drawing, and the apps ──────────────────────── */
-.sheet{display:grid;grid-template-columns:700fr 552fr}
-.draw{width:100%;height:auto}
+/* The sheet is as tall as the drawing until the apps outgrow it. From then on
+   the drawing stays where it is, in the middle of the window, and the apps
+   scroll past it. overflow:clip keeps the rounded corners without making the
+   frame a scroll container, which would stop the drawing from sticking.
+   --draw-h is the drawing's height: its column is 700/1252 of the sheet and
+   its shape is 700 by 650, so 650/1252 of the sheet's inner width. */
+.sheet{
+  display:grid;grid-template-columns:700fr 552fr;overflow:clip;
+  --draw-h:calc((min(100vw - 28px,1252px) - 2.4px)*.5192)
+}
+.draw{
+  width:100%;height:auto;align-self:start;
+  position:sticky;top:max(14px,calc((100vh - var(--draw-h))/2))
+}
 .ol{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
 .cl{fill:none;stroke:var(--ink);stroke-width:.6;stroke-dasharray:13 3 2 3;opacity:.7}
 
@@ -119,6 +131,7 @@ img,svg{display:block}
   .tb nav a:first-child{border-left:0}
 
   .sheet{grid-template-columns:1fr}
+  .draw{position:static}
   .apps{order:-1;padding:8px 18px 18px;border-bottom:var(--rule)}
   .app{grid-template-columns:112px 1fr;gap:18px;padding:10px 0}
   .app .view{height:112px}
