@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-browser="safari">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net; upgrade-insecure-requests">
-  <script src="/viaduct/assets/browser.js?v=1"></script>
   <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — Viaduct</title>
@@ -28,7 +27,7 @@
   <meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg" />
   <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts.css?v=1" />
-  <link rel="stylesheet" href="/viaduct/assets/nav.css?v=6" />
+  <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7" />
   <style>
     /* Viaduct's tokens, as in assets/viaduct.css. footer.js styles itself with
        --hair/--mute/--ink and hovers in --accent. */
@@ -73,7 +72,7 @@
     pre { background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); border-radius: 10px; padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--body); white-space: pre-wrap; }
   </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Terms of Service — Viaduct","description":"Viaduct terms of service. The rules for using the Viaduct app, including license, purchases, and disclaimers.","url":"https://magicelklabs.com/viaduct/terms.html","inLanguage":"en","dateModified":"2026-11-09","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Magicelk Labs","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Magicelk Labs","url":"https://magicelklabs.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Terms of Service — Viaduct","description":"Viaduct terms of service. The rules for using the Viaduct app, including license, purchases, and disclaimers.","url":"https://magicelklabs.com/viaduct/terms.html","inLanguage":"en","dateModified":"2026-11-29","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Magicelk Labs","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Magicelk Labs","url":"https://magicelklabs.com/"}}
   </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -99,12 +98,12 @@
   <main class="wrap">
 
     <h1>Terms of Service</h1>
-    <p class="meta">Last updated: November 9, 2026</p>
+    <p class="meta">Last updated: November 29, 2026</p>
 
     <p>
       These Terms of Service ("Terms") govern your use of Viaduct (the "App"), a
       native macOS application that converts Google Chrome extensions into Safari
-      Web Extensions and Firefox add-ons, published by Magicelk Labs ("we", "us"). By downloading,
+      Web Extensions, published by Magicelk Labs ("we", "us"). By downloading,
       installing, or using the App, you agree to these Terms. If you do not
       agree, do not use the App.
     </p>
@@ -131,7 +130,7 @@
       <li>use the App to convert, distribute, or install extensions you do not have the right to use;</li>
       <li>use the App to build or distribute malware, or to violate the rights of any third party;</li>
       <li>circumvent, disable, or tamper with any licensing, signing, or update mechanism in the App; or</li>
-      <li>use the App in any way that breaks the law or the terms of the platforms it interacts with (Apple, Google, Mozilla, or the extension's own author).</li>
+      <li>use the App in any way that breaks the law or the terms of the platforms it interacts with (Apple, Google, or the extension's own author).</li>
     </ul>
     <p>
       You are responsible for the extensions you convert and for complying with
@@ -141,12 +140,12 @@
 
     <h2>4. Purchases and payments</h2>
     <p>
-      Viaduct is free for your first two conversions, in Safari or Firefox. On
-      the free plan, Viaduct removes converted extensions 7 days after
-      converting them. Three one-time licenses unlock unlimited use and keep
-      your extensions installed: Safari covers Safari, Firefox covers Firefox,
-      and Mixed covers both. A Viaduct Pro key bought on Gumroad counts as
-      Mixed. Licenses are sold through
+      Viaduct is free for your first two conversions. On the free plan, Viaduct
+      removes converted extensions 7 days after converting them. A one-time
+      Safari license unlocks unlimited use and keeps your extensions installed.
+      A Mixed license, or a Viaduct Pro key bought on Gumroad, does the same and
+      also unlocks Lavaduct. A Firefox license unlocks Lavaduct, not Viaduct.
+      Licenses are sold through
       <a href="https://polar.sh" rel="noopener">Polar</a>. Polar is the
       merchant of record: it processes your payment, and its
       <a href="https://polar.sh/legal/terms" rel="noopener">terms and refund policy</a>
@@ -158,14 +157,11 @@
     <h2>5. Third-party tools and services</h2>
     <p>
       The App relies on tools it does not control, including Apple's Xcode and
-      developer toolchain, Mozilla Firefox, a bundled Node.js runtime, the
+      developer toolchain, a bundled Node.js runtime, the
       <a href="https://www.npmjs.com/package/@magicelk235/viaduct" rel="noopener">@magicelk235/viaduct</a>
-      CLI package and its engines
-      <a href="https://www.npmjs.com/package/@magicelk235/aqueduct" rel="noopener">@magicelk235/aqueduct</a>
-      and <a href="https://www.npmjs.com/package/@magicelk235/lavaduct" rel="noopener">@magicelk235/lavaduct</a>,
-      and the Chrome Web Store. Your use of those tools is subject to their own
-      terms. Viaduct is not affiliated with, endorsed by, or sponsored by
-      Apple, Google, or Mozilla.
+      CLI package, and the Chrome Web Store. Your use of those tools is subject
+      to their own terms. Viaduct is not affiliated with, endorsed by, or
+      sponsored by Apple or Google.
     </p>
 
     <h2>6. Disclaimer of warranty</h2>
@@ -174,8 +170,8 @@
       kind, express or implied, including merchantability, fitness for a
       particular purpose, and non-infringement. We do not warrant that the App
       will be error-free, that conversions will succeed for every extension, or
-      that a converted extension will keep working as Apple, Google, Mozilla,
-      or the extension's author change their platforms.
+      that a converted extension will keep working as Apple, Google, or the
+      extension's author change their platforms.
     </p>
 
     <h2>7. Limitation of liability</h2>
@@ -233,7 +229,7 @@
   </footer>
 </noscript>
   </main>
-<script src="/viaduct/assets/nav.js?v=6"></script>
+<script src="/viaduct/assets/nav.js?v=7"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>
