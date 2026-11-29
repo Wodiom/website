@@ -1,9 +1,11 @@
 /* Global site footer.
  *
- * One footer for every page. Drop this near the end of <body>:
+ * One footer for the product and legal pages. The studio pages (/, /about/
+ * and 404) end in their own contact row instead. Drop this near the end of
+ * <body>:
  *   <script src="/assets/footer.js"></script>
  *
- * Renders: brand + copyright on the left, links on the right. Uses the site's
+ * Renders: brand on the left, links on the right. Uses the site's
  * existing CSS vars (--ink, --mute, --hair), and picks up whichever accent the
  * host page defines: --accent on the house pages, --brass on Spyglass,
  * --teal on Viaduct.
@@ -17,12 +19,12 @@
  *           data-links="Privacy|./privacy.html, Terms|./terms.html"></script>
  *
  * Override the defaults entirely with data-links-only="1", or point Contact /
- * GitHub elsewhere with data-contact / data-github. Change the brand or year
- * with data-brand / data-year. Set data-product to add a product name to the
- * brand line (e.g. "Magicelk Labs · Spyglass · © 2026"). The brand name
+ * GitHub elsewhere with data-contact / data-github. Change the brand with
+ * data-brand. Set data-product to add a product name to the brand line
+ * (e.g. "Wodiom · Spyglass"). Nothing here carries a year. The brand name
  * always links home to /.
  *
- * On a product page, add data-more="1" to render a "More from Magicelk Labs"
+ * On a product page, add data-more="1" to render a "More from Wodiom"
  * strip above the footer: every app in APPS except the one named by
  * data-product, shown as its shelf cover. A new app is one entry in APPS.
  */
@@ -54,11 +56,10 @@
   var script = document.currentScript;
   var d = script ? script.dataset : {};
 
-  var brand = d.brand || "Magicelk Labs";
+  var brand = d.brand || "Wodiom";
   var product = d.product || "";
-  var year = d.year || "2026";
-  var contact = d.contact || "mailto:support@magicelklabs.com";
-  var github = d.github || "https://github.com/magicelk235";
+  var contact = d.contact || "mailto:support@wodiom.com";
+  var github = d.github || "https://github.com/Wodiom";
 
   // Extra links from data-links: "Label|href, Label|href"
   var links = [];
@@ -87,7 +88,6 @@
       ".mel-footer .mel-mark{font-family:'Cabinet Grotesk','Inter',sans-serif;font-size:16px;color:var(--ink)}",
       ".mel-footer .mel-mark a{color:inherit;text-decoration:none;transition:color .15s}",
       ".mel-footer .mel-mark a:hover{color:" + accent + "}",
-      ".mel-footer .mel-mark .mel-year{color:var(--mute);font-family:Inter,sans-serif;font-size:13px}",
       ".mel-footer .mel-links{display:flex;gap:20px;flex-wrap:wrap}",
       ".mel-footer .mel-links a{color:var(--mute);font-weight:500;text-decoration:none;transition:color .15s}",
       ".mel-footer .mel-links a:hover{color:" + accent + "}",
@@ -118,7 +118,7 @@
   footer.innerHTML =
     '<div class="mel-wrap">' +
       '<span class="mel-mark"><a href="/">' + brand + "</a>" + productHtml +
-        ' <span class="mel-year">· © ' + year + "</span></span>" +
+        "</span>" +
       '<div class="mel-links">' + linksHtml + "</div>" +
     "</div>";
 
@@ -131,7 +131,7 @@
       more.setAttribute("aria-labelledby", "mel-more-title");
       more.innerHTML =
         '<div class="mel-wrap">' +
-          '<h2 id="mel-more-title">More from Magicelk Labs</h2>' +
+          '<h2 id="mel-more-title">More from Wodiom</h2>' +
           '<div class="mel-more-grid">' +
             others.map(function (app) {
               return '<a class="mel-app" href="' + app.href + '">' +
