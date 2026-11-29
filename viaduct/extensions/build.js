@@ -653,7 +653,7 @@ const OG_IMAGE_H = 630;
 
 // The homepage defines this node; the pages here point at it by @id and keep the
 // name and url so each block still stands on its own.
-const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Magicelk Labs', url: `${SITE}/` };
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wodiom', url: `${SITE}/` };
 
 // [name, url] pairs, root first. The last crumb is the page itself and has no url.
 const breadcrumbs = (trail) => ({
@@ -687,7 +687,7 @@ function head({ title, ffTitle, description, canonical, imageAlt, jsonld, css = 
 <meta name="theme-color" content="#070908" />
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${canonical}" />
-<meta property="og:site_name" content="Magicelk Labs" />
+<meta property="og:site_name" content="Wodiom" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(description)}" />
@@ -749,7 +749,7 @@ ${inner}
 <noscript>
   <footer style="border-top:1px solid var(--hair);padding:40px 0 56px;font-size:14px;color:var(--mute)">
     <div style="max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px">
-      <span style="font-family:'Cabinet Grotesk','Inter',sans-serif;font-size:16px;color:var(--ink)"><a href="/" style="color:inherit;text-decoration:none">Magicelk Labs</a> · Viaduct <span style="color:var(--mute);font-family:Inter,sans-serif;font-size:13px">· © 2026</span></span>
+      <span style="font-family:'Cabinet Grotesk','Inter',sans-serif;font-size:16px;color:var(--ink)"><a href="/" style="color:inherit;text-decoration:none">Wodiom</a> · Viaduct</span>
       <div style="display:flex;gap:20px;flex-wrap:wrap">
         <a href="/viaduct/" style="color:var(--mute);font-weight:500;text-decoration:none">Viaduct</a>
         <a href="/viaduct/extensions/" style="color:var(--mute);font-weight:500;text-decoration:none">All extensions</a>
