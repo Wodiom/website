@@ -23,16 +23,16 @@ they can't select or read (Lector).
 
 ## Conversion paths
 
-- Viaduct: free GitHub download, and three Polar checkout links, one product
-  each, that open Polar's own checkout page (no embed): Safari ($19), Firefox ($19)
-  and Mixed ($29, both browsers). Each carries `data-product="Viaduct Safari"`
-  (or `Viaduct Firefox`, `Viaduct Mixed`), which `analytics.js` reports as the
-  Buy event's product. Nav, hero and footer Buy links go to `/viaduct/#pricing`.
-  Viaduct Pro keys bought on Gumroad still activate and count as Mixed.
-  Every Viaduct page has a Safari and a Firefox version at the same URL
-  (DESIGN.md, "Viaduct: Safari or Firefox"). Link Firefox-aimed posts, ads and
-  the app itself to `/viaduct/?browser=firefox`; the choice sticks for the
-  visitor's later pages.
+- Viaduct: free GitHub download, and two Polar checkout links, one product
+  each, that open in Polar's embedded checkout (`data-polar-checkout`, set up
+  as for Lector below): Safari ($19, the offer) and Mixed ($29, the quieter
+  row under the cards, which also unlocks Lavaduct, the Firefox app at
+  `/lavaduct/`). Each carries `data-product="Viaduct Safari"` (or
+  `Viaduct Mixed`), which `analytics.js` reports as the Buy event's product.
+  Nav, hero and footer Buy links go to `/viaduct/#pricing`. Viaduct Pro keys
+  bought on Gumroad still activate and count as Mixed; Firefox keys unlock
+  Lavaduct, not Viaduct. The Firefox Polar checkout stays on Polar for
+  Lavaduct but isn't linked from the Viaduct pages.
 - Spyglass: free GitHub download (every format free for 7 days); Get Pro
   ($12 once) and Get Drive ($4/month, 7-day trial) each open their own Polar
   checkout link as Polar's embedded checkout, set up the same way as Lector's
