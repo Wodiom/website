@@ -1,4 +1,4 @@
-Contact: mailto:support@magicelklabs.com
+Contact: mailto:support@wodiom.com
 Expires: 2027-08-21T00:00:00Z
 Preferred-Languages: en
 Canonical: https://magicelklabs.com/.well-known/security.txt
