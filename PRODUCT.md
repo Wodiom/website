@@ -2,7 +2,7 @@
 
 ## What this is
 
-The public website of Magicelk Labs, a one-person studio selling focused,
+The public website of Wodiom, a studio selling focused,
 native Mac apps. Static HTML on GitHub Pages (custom domain magicelklabs.com),
 zero build step except `viaduct/extensions/build.js`.
 

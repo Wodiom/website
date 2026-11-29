@@ -1,6 +1,6 @@
-# Magicelk Labs
+# Wodiom
 
-The website for Magicelk Labs, a one-person studio building native Mac apps. It's live at [magicelklabs.com](https://magicelklabs.com).
+The website for Wodiom, a studio building native Mac apps. It's live at [magicelklabs.com](https://magicelklabs.com).
 
 The site is static: hand-written HTML, no framework and no bundler. GitHub Pages serves it straight from `main`. The Spyglass, Viaduct and Lector pages use plain CSS on the scroll-craft engine (see DESIGN.md, Motion).
 
@@ -16,7 +16,7 @@ The site is static: hand-written HTML, no framework and no bundler. GitHub Pages
 - `spyglass/` holds the Spyglass product page and its legal pages (privacy, terms, license, security).
 - `viaduct/` holds the Viaduct product page, its legal pages, `viaduct/extensions/`, a set of SEO guide pages with a hub index (one page per popular Chrome extension), and `viaduct/guides/`, the topic guides (the 7-day limit, .crx files, moving from Chrome or Arc and so on).
 - `lector/` holds the Lector product page and its legal pages.
-- `assets/` holds the shared scripts (`motion.js`, `footer.js`, `attribution.js`, which tags Gumroad buy links with where the visitor came from, and `analytics.js`, which loads Umami and counts Buy and Download clicks), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono and Cabinet Grotesk), the favicons and the web manifest.
+- `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags Gumroad buy links with where the visitor came from, and `analytics.js`, which loads Umami and counts Buy and Download clicks), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons and the web manifest.
 - `DESIGN.md` covers the brand and visual rules. Read it before editing any page.
 - `PRODUCT.md` explains what the site is for and how it converts.
 

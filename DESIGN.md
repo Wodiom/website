@@ -1,4 +1,4 @@
-# Magicelk Labs — Design System
+# Wodiom — Design System
 
 The brand and visual rules for magicelklabs.com. Follow this when editing any
 page under this site. The voice is **built, precise, structural** (the studio
@@ -6,8 +6,12 @@ sells small engineered tools; Viaduct is literally named after a bridge).
 
 ## Name
 
-Always **Magicelk Labs** — "Magicelk" is one word, capital M. Never "Magic Elk",
-"MagicElk", or "magicelk labs".
+Always **Wodiom**: one word, capital W. In the title block of the studio pages
+the name is a drawing in capitals (WODIOM); everywhere else, titles, alt text
+and structured data included, it is written Wodiom.
+
+The studio used to be Magicelk Labs. The product pages, their legal pages and
+the guides carry that name until their own rename pass.
 
 Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lector**.
 
@@ -17,7 +21,7 @@ Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lector**.
   500/700/800. Headings weight 800, `letter-spacing:-.02em` to
   `-.025em`. No italics anywhere (the family has none; synthesized italics are
   banned).
-- **Body / UI:** Inter on the root page, About, Viaduct, and the extensions
+- **Body / UI:** Inter on Viaduct and the extensions
   pages; system stack (SF Pro) on Spyglass and Lector. h3 and smaller stay in
   the body family unless explicitly `font-display`.
 - **Small caps / numerals / labels:** JetBrains Mono at 11–13px with
@@ -27,19 +31,26 @@ Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lector**.
   Inter and JetBrains Mono as variable fonts (Latin subset) and Cabinet
   Grotesk 500/700/800 (Fontshare's files), all `font-display: swap`. A page
   links it as `/assets/fonts.css?v=N` ahead of its own CSS and preloads
-  `cabinet-grotesk-800.woff2`, the headline face. The root page, About,
-  Spyglass, Viaduct with its legal pages, and the extension hub and guides
+  `cabinet-grotesk-800.woff2`, the headline face. Spyglass, Viaduct with
+  its legal pages, and the extension hub and guides
   do, and load nothing from Google Fonts or Fontshare; neither host is in
   their CSP.
   Lector keeps its own Cabinet Grotesk 700/800 in `lector/assets/fonts/`.
   The variable fonts draw any weight a rule asks for, so set weights on
   purpose: `code` on the Viaduct pages is JetBrains Mono 500.
+- **The studio pages** (`/`, `/about/`, 404) use none of the above. Their one
+  family is Switzer, Fontshare's variable file in
+  `assets/fonts/switzer-variable.woff2`. Its face is declared in
+  `assets/studio.css` rather than fonts.css, because no other page uses it
+  and those pages skip fonts.css altogether. Weight 300 in capitals for the
+  page heading, 400 for everything else. Labels, links and app names are
+  capitals tracked `.16em` to `.17em`; running text is sentence case.
 - Emphasis inside headings: color (brass or teal) + weight. Never a second
   family, never italic.
 
 ## Colors
 
-Every page shares one construction: a near-black canvas, a surface ladder
+The product pages share one construction: a near-black canvas, a surface ladder
 (`--canvas` / `--surface` / `--elevated`, plus `--card` on the product pages),
 hairlines at 7% white, and `--lip: inset 0 1px 0 rgba(255,255,255,.05)` on
 every raised edge instead of a cast shadow.
@@ -51,15 +62,14 @@ brass `#B8945F` with `#EDC371` for brass text, Lector
 `#0C0808` (maroon-black) under lectern red `#C0544F`, with `#E58A82` for red
 text (the accent itself is 4.4:1 on the canvas) and vellum `#F8EAD2` ink.
 
-The house page carries no accent at all, and that is the point. It is a shelf:
-every app already has cover art, the covers hold all the colour, and the room
-around them stays out of the way. Grey-black canvas `#0B0B0C`, surface
-`#131315`, ivory `#F5F5F4`, body grey `#9A9A98`, muted grey `#7E7E7C`,
-hairlines at 8% white, and nothing else. Links, buttons, and the mark are
-ivory. Adding an app adds a cover, so it adds colour without touching the
-theme. Muted is the darkest grey text may use: `#7E7E7C` is 4.8:1 on the
-canvas and 4.6:1 under the About page's top tint, and anything darker fails
-WCAG AA at the 11–14px sizes it is set in (the labels, the footer links).
+The studio pages (`/`, `/about/`, 404) are a drawing sheet and stand apart
+from that ladder. Warm charcoal paper `#2A2622`, on the walnut side of the
+mark. One line colour, ivory `#F1E8DA`, for every rule, name and heading.
+`#B5ACA0` for running text, 6.7:1 on the paper. No accent, no surface steps,
+no shadows, no grain. The app objects on the home page are the only colour,
+so adding an app adds colour without touching the theme. The mark's maple
+`#DCC086` and walnut `#352116` appear only in the favicon and the social
+avatars. The tokens live in `assets/studio.css`.
 
 **Committed color, not timid accents.** Viaduct's brand surfaces are drenched
 in deep teal (`linear-gradient(168deg,#0F4D48,#093732)`, the `--band-top` /
@@ -86,29 +96,29 @@ scheme is a bug.
 - **No closing band.** Product pages end on the FAQ, then the other apps, then
   the footer. The closing CTA band each page used to have (centered headline,
   Download and Buy) was cut: it repeated the hero's buttons, and the nav pill
-  keeps Buy in reach at every scroll position. Do not add one back. The house
-  page ends on the shelf.
+  keeps Buy in reach at every scroll position. Do not add one back. The home
+  page ends on its contact row.
 - **Ported ambients, not decoration.** WebGL backgrounds are lifted from React
   Bits onto plain WebGL (no React, no ogl): one fullscreen triangle and one
   fragment program, recoloured to the page's own palette, parked by an
   IntersectionObserver whenever the section is off screen or the tab is in the
-  background. Viaduct runs SideRays in the hero; the root page runs Threads in
-  ivory at half opacity; Lector runs LightRays. None of them follows the
+  background. Viaduct runs SideRays in the hero; Lector runs LightRays.
+  Neither follows the
   cursor. The hero is something you read past, so the field drifts on its
   own clock and ignores the pointer.
   A WebGL hero asks for its context with `failIfMajorPerformanceCaveat` and
   also gives up when the renderer is a software rasterizer (SwiftShader,
   llvmpipe), because headless Chrome, which Lighthouse runs in, still hands
   out SwiftShader, and a shader on the CPU stalls the page. Without a GPU the
-  hero keeps its static look, as under reduced motion. Viaduct's SideRays,
-  the root page's Threads and Lector's LightRays all do this. The rays
+  hero keeps its static look, as under reduced motion. Viaduct's SideRays
+  and Lector's LightRays both do this. The rays
   render at 0.75 canvas pixels per CSS pixel because a soft gradient scales up
-  cleanly. The threads stay at up to 1.5x: their strands are one to three
-  canvas pixels thick and break into dashes at any lower resolution.
-- **Glass nav pill.** Every page's nav is the same floating pill with the
+  cleanly.
+- **Glass nav pill.** Every product page's nav is the same floating pill with the
   GlassSurface displacement map (`#nav-glass`), Chromium-gated behind
   `html.glassy`, plain `backdrop-filter: blur()` everywhere else. The product
-  pages draw it as a 16px-cornered bar; the root page keeps the full capsule.
+  pages draw it as a 16px-cornered bar. The studio pages have no pill: their
+  nav is two cells of the title block.
   Every Viaduct page (product, extension guides, legal) loads the one copy in
   `viaduct/assets/nav.{css,js}`; `nav.js` injects the filter itself, so a page
   only needs the `<header id="nav" class="nav">` markup, the two files, and
@@ -146,7 +156,8 @@ scheme is a bug.
   on the `<details>`, so a tap anywhere in the row opens it. With the padding
   on `<details>`, only the 26px line of text took the tap.
 - **Film grain.** `body::after` at roughly 3% opacity over the whole page, so
-  large near-black areas do not band.
+  large near-black areas do not band. Product pages only; the studio pages
+  are flat.
 
 ## Banned (AI tells — do not reintroduce)
 
@@ -157,25 +168,22 @@ scheme is a bug.
 - Icon-in-rounded-tile bento grids; identical card grids.
 - Progress bars with filled tracks as marketing viz.
 - Traffic-light dots on fake windows/terminals.
-- Floating/looping decorative animation. Two exceptions, both ambient lighting
-  rather than moving objects: the `data-mm-ambient` band drift and the ported
-  WebGL hero fields.
+- Floating/looping decorative animation. One exception, ambient lighting
+  rather than a moving object: the ported WebGL hero fields.
 - Em dashes in visible copy (titles/og tags exempt).
 - Italic display type; serif display type.
 
 ## Layout
 
-- Content column: `max-width:1120px` (root), `680px` (the legal pages), or
-  `max-w-6xl` (product pages); 24px side padding.
+- Content column: `max-width:1252px` inside 14px of page padding (the studio
+  pages), `680px` (the legal pages), or `max-w-6xl` (product pages, 24px side
+  padding).
 - Legal pages (privacy, terms, security, license) wear their product's
   tokens, not a neutral grey: the same canvas, Inter body, Cabinet Grotesk
   headings, accent links and grain as the product page. Viaduct's carry the
   product nav; Lector's still use a back link with Download and Buy pills. No
   `<hr>` before the footer; footer.js draws its own rule.
-- Root: a headline, one line under it, and the shelf. Nothing else. Every
-  other block that has been tried here (stat ledger, fact rail, tenet list,
-  approach paragraph, closing CTA band) restated the pricing or the pitch a
-  second time and was cut. The whole page is 84 words.
+- Studio pages (`/`, `/about/`, 404): see "The studio pages" below.
 - Section headers: left-aligned h2, optional hairline `border-top` rule above.
 - Viaduct's guides (extension guides, topic guides, the general guide, the
   hub) share one page built by `viaduct/extensions/build.js` on the product
@@ -249,64 +257,57 @@ Safari version or a Firefox version of itself.
   Firefox footage is light: the Chrome Web Store ignores Firefox's dark mode.
   That is the one accepted exception to "Dark only".
 
-### The shelf
+### The studio pages
 
-Apps are shown as cover art, two across and one across under 820px. Each cover
-is a 1200x630 webp in `assets/<app>-cover.webp`, encoded from the media-kit PNG
-with `cwebp -q 86`. Under each cover sits the app name and one sentence, and
-nothing else. No index number, no price: the covers are the index, and the
-price belongs on the product page where you can act on it.
+`/`, `/about/` and 404 are drawing sheets: ruled frames (1.2px ivory line,
+16px corners, 0.8px rules between cells) stacked 12px apart on the paper.
+One stylesheet, `assets/studio.css`, and no script of their own.
 
-To add an app, copy one `<a class="book">` and change the cover, the name, the
-sentence, and the href. Nothing else. The grid reflows on its own.
+- **Title block.** Every studio page opens with the same frame: the name, the
+  page's `<h1>`, and two link cells, Apps and About. The name's cell is 270px
+  wide (`--label`), and the label column on About sits under it.
+- **Home.** One sheet in two halves. Left: the mark as a line drawing with
+  its axis and a cross on each pin. Right: the apps, one row each, the app's
+  object, its name, one sentence; the row is the link. Under 900px the apps
+  come first and the drawing follows.
+- **About and 404.** Rows of a label and its text (`.notes`), or one sentence
+  and a Home cell (`.lost`).
+- **Contact row.** The last frame on each: the support address, then the
+  social accounts as cells; three across under 900px.
 
-### More from Magicelk Labs
+What stays off these pages: dimensions, part codes, tables, captions, small
+muted print, a second colour, a closing band. And nothing that goes stale
+with a release: no app count, version, date or copyright year.
 
-Each product page ends with the other apps as shelf covers, between the FAQ
+To add an app, copy one `<li>` in `index.html`, change the object, the name,
+the sentence and the href, and add its row to About. The object is
+`assets/<app>-tool.webp` (see Assets).
+
+### More from Wodiom
+
+Each product page ends with the other apps as covers, between the FAQ
 and the footer, so a visitor on one app can find the rest.
 `assets/footer.js` renders it when the script tag carries `data-more="1"`,
-from its own `APPS` list minus the app named by `data-product`. Same cover,
-name and sentence as the shelf; hover is a 2px lift. Legal pages and the
-extension guides do not carry it. A new app is one entry in `APPS` plus one
-`<a class="book">` on the root shelf. The footer's "Magicelk Labs" links home.
+from its own `APPS` list minus the app named by `data-product`. Each cover is
+a 1200x630 webp in `assets/<app>-cover.webp`, two across and one across under
+820px, with the app name and one sentence under it; hover is a 2px lift.
+Legal pages and the extension guides do not carry it. A new app is one entry
+in `APPS` plus its row on the home page. The footer's "Wodiom" links home.
 
 ## Motion
 
-The root page runs Apple-grade scroll choreography via GSAP 3.13
-(+ ScrollTrigger + SplitText, jsDelivr CDN) driven by the shared runtime
-**`/assets/motion.js`**. Pages opt elements in with data attributes:
+The studio pages barely move. On the home page the mark's outline draws
+itself once on load: each contour is its own `<path pathLength="1">`, and a
+0.9s CSS animation in `assets/studio.css` runs its dash offset from 1 to 0.
+The dashes exist only inside the keyframes, so under reduced motion, or
+where the animation does not run, the lines are simply there. Hovering an
+app row lifts its object 5px and turns it 2°. No script, nothing loops.
 
-- `data-mm="lines"` masked line-by-line headline reveal (SplitText);
-  `data-mm="rise" / "fade" / "media"` for blocks and screenshots;
-  `data-mm-load` runs at load (above the fold), otherwise on scroll-enter.
-- `data-mm-stagger` staggers direct children; `data-mm-parallax` slow drift;
-  `data-mm-counter` count-up numerals.
-- `data-mm-replay` on a section: entrances inside re-run every time it
-  scrolls back into view; default is once.
-- `data-mm-pin` + `data-mm-pin-stage/-item/-panel`: pinned walkthroughs.
-  Pin engages only ≥1024px + fine pointer; below that the CSS fallback is a
-  static stack with per-panel captions.
+There is no shared motion runtime. `assets/motion.js` and its `data-mm-*`
+attributes (GSAP, ScrollTrigger, SplitText and Lenis from a CDN) belonged to
+the old root page and were removed with it; do not bring them back.
 
-Continuous "premium" layer (all fine-pointer-gated, all dead under reduced
-motion):
-
-- **Lenis inertial scroll** (CDN, wired into GSAP's ticker; anchors route
-  through `lenis.scrollTo`).
-- `data-mm-ambient="teal|brass"`: two soft light orbs drift slowly inside
-  brand bands. This is the ONE sanctioned looping animation; it is band
-  luminance, not floating decoration. Keep opacity ≤ .15.
-- `data-mm-scrub`: hero media settles smaller as it scrolls away (nest it
-  inside the entrance element, never on the same node).
-- `data-mm-tilt`: ±4.5° pointer tilt on framed media.
-- `data-mm-magnet`: cursor-magnetic primary CTAs.
-- `data-mm-spot="teal|brass"`: cursor spotlight wash on cards.
-- `.mm-progress`: scroll-progress hairline (accent color), sitting under the
-  nav on the product pages. The root page does not use it.
-
-The Threads hero field lives in the root page's own inline script rather than
-motion.js, because no other page uses it.
-
-Lector, Viaduct and Spyglass do not use motion.js. Their scroll acts run on the
+Lector, Viaduct and Spyglass run their scroll acts on the
 scroll-craft engine, copied into each app's `assets/scrollcraft.{css,js}` and
 never edited; each page's own choreography is in its own
 `assets/<app>.{css,js}`. The engine publishes each act's progress as `--sc-p`
@@ -457,21 +458,9 @@ switch list. One container-query crop drives all of these: `spyglass.js`
 copies each preview's `data-focus`, `data-zoom` and image size into `--fx`,
 `--fy`, `--z` and `--ar`, and frames set `--fa` (frame aspect) inline.
 
-Safety contract: an inline head script adds `html.mm` (skipped under
-`prefers-reduced-motion`) and CSS hides `[data-mm]` only under that class;
-motion.js reveals everything, and a 2s failsafe strips the class if GSAP never
-arrives. motion.js also neutralizes CSS `scroll-behavior:smooth` during
-ScrollTrigger refresh, pauses Lenis while ScrollTrigger measures, and calls
-`ScrollTrigger.sort()` before refresh (pins are created after entrance
-triggers; without the sort, everything below a pin fires ~2000px early).
-Re-refreshes on `load`. Only the load-time hero (`data-mm="lines"` and the
-other `data-mm-load` entrances) waits for the fonts (up to 900ms), because
-SplitText needs the final line breaks; scroll entrances such as the shelf
-start as soon as motion.js runs, so the first cover (the page's LCP image) isn't
-held back by the fonts. The GSAP scripts and motion.js load with `defer`.
 Videos pause off-screen and gain controls (no autoplay/loop) under reduced
-motion. Hover stays 1–2px lifts; no other decorative loops beyond the ambient
-band light.
+motion. Hover stays 1–2px lifts; no other decorative loops beyond the WebGL
+hero fields.
 
 ## App facts (source of truth: Google Drive media kits)
 
@@ -507,25 +496,27 @@ $15 one-time (unlimited, plus live translation in beta). Upgrade $6. macOS 15+.
   icon, manifest); `lector/assets/lector-mark.png` is the lectern alone, for
   the nav pill.
 - `assets/spyglass-cover.webp`, `assets/viaduct-cover.webp` and
-  `assets/lector-cover.webp` (1200×630) are the shelf covers on the root page, encoded from the media-kit social cards
+  `assets/lector-cover.webp` (1200×630) are the covers in the "More from Wodiom" strip, encoded from the media-kit social cards
   with `cwebp -q 86`. A new app needs one at the same size.
-- **The mark** is an elk rack rising from a single stem: two beams sweeping up
-  and outward, five prongs a side, joined at one point above a short stem. No
-  letterform, deliberately. An `M` sitting 9px from the word "Magicelk Labs"
-  says the same thing twice; a crest beside the wordmark is a lockup. It ships
-  as a 44-vertex polygon, mirror-symmetric to the coordinate, and carries no
-  rounded-tile container anywhere we draw one.
-  - `assets/mark.svg` — ivory, containerless. The nav pill and any in-page use.
-  - `assets/favicon.svg` — same path over the page canvas baked in as a field,
-    so the icon still reads on a light tab bar. For `<link rel="icon">`
-    **only**: in a page the field would sit as a square behind the nav pill.
-  - `assets/touch-icon.svg` → `assets/favicon.png` (512×512) for
-    `apple-touch-icon`. Full bleed with square corners and the rack inset to
-    76%: iOS applies its own rounded mask, so drawing one here double-rounds it,
-    and the field is baked in the same way.
-  - The rack needs roughly 28px to read. That is why the nav glyph is 28 and not
-    the 22 it was built at. At 16px it is a texture rather than a legible rack,
-    which is true of any mark at that size.
+- **The mark** is a folding rule opened into a W: four slotted sections on
+  three pins, with a square cap cut off each free end. The brand files (kept
+  outside this repo) are a trace of a bitmap. What ships here is the same W
+  constructed from its measurements, so its lines are clean at any size.
+  - On the home page it is inline SVG in outline, one `<path>` per contour.
+  - The name in the title block is inline SVG too: W O D I O M built from the
+    same sections, with a square O. It ships as paths, so there is no font to
+    load.
+  - `assets/favicon.svg` — the mark in maple `#DCC086` on a walnut `#352116`
+    field, full bleed with square corners. For `<link rel="icon">` **only**.
+    `assets/favicon.png` (512×512) and `assets/apple-touch-icon.png`
+    (180×180) are that file rendered; iOS applies its own rounded mask, so
+    drawing one here would double-round it. The icon links carry `?v=N`.
+- `assets/spyglass-tool.webp`, `assets/viaduct-tool.webp` and
+  `assets/lector-tool.webp` are the app rows on the home page: the object
+  layer of each app's icon, cropped to its edges, 280px tall and drawn at
+  140px, `cwebp -q 90`. A new app needs one.
+- `assets/og-home.jpg` (1200×630) is the studio pages' social card: the home
+  sheet without its links and sentences.
 - Media-kit screenshots (source: Google Drive → "My Drive/media kits", mounted
   locally) converted with `cwebp -q 82 -resize 1800 0`. Every shot is captured
   with the app in dark mode; the `-dark` suffix is history, there is no second
