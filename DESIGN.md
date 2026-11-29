@@ -10,8 +10,12 @@ Always **Wodiom**: one word, capital W. In the title block of the studio pages
 the name is a drawing in capitals (WODIOM); everywhere else, titles, alt text
 and structured data included, it is written Wodiom.
 
-The studio used to be Magicelk Labs. The product pages, their legal pages and
-the guides carry that name until their own rename pass.
+The studio used to be Magicelk Labs. That name survives in three places on
+purpose: "Wodiom, formerly Magicelk Labs" in each app's Terms, one line on
+About, and `alternateName` in the studio pages' structured data. Addresses
+that still carry it (the domain, the GitHub account, the Polar purchases
+page, the npm packages) are real addresses and change only when the thing
+they point at moves.
 
 Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lector**.
 
