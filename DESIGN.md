@@ -518,8 +518,9 @@ $15 one-time (unlimited, plus live translation in beta). Upgrade $6. macOS 15+.
   `assets/lector-tool.webp` are the app rows on the home page: the object
   layer of each app's icon, cropped to its edges, 280px tall and drawn at
   140px, `cwebp -q 90`. A new app needs one.
-- `assets/og-home.jpg` (1200×630) is the studio pages' social card: the home
-  sheet without its links and sentences.
+- `assets/og-home.jpg` (1200×630) is the studio pages' social card: the name,
+  the headline and the mark as a line drawing. It names no apps, so a new app
+  does not mean a new card.
 - Media-kit screenshots (source: Google Drive → "My Drive/media kits", mounted
   locally) converted with `cwebp -q 82 -resize 1800 0`. Every shot is captured
   with the app in dark mode; the `-dark` suffix is history, there is no second
