@@ -1,12 +1,12 @@
 {
-  "name": "Magicelk Labs",
-  "short_name": "Magicelk",
-  "description": "An independent Mac studio. Native single-purpose Mac apps.",
+  "name": "Wodiom",
+  "short_name": "Wodiom",
+  "description": "A software and technology studio. Native single-purpose Mac apps.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "theme_color": "#0B0B0C",
-  "background_color": "#0B0B0C",
+  "theme_color": "#2A2622",
+  "background_color": "#2A2622",
   "icons": [
     {
       "src": "/assets/favicon.png",

@@ -1,0 +1,143 @@
+/* The studio pages: /, /about/ and 404.
+
+   Each page is a drawing sheet: ruled frames on warm charcoal, one line
+   colour, no accent. The app objects on the home page are the only colour.
+   Dark is the only mode. Linked as /assets/studio.css?v=N; bump N when this
+   file changes. */
+
+/* Switzer comes from Fontshare, like Cabinet Grotesk, and is used only here,
+   so its face sits in this file and the studio pages skip fonts.css. */
+@font-face{
+  font-family:"Switzer";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(fonts/switzer-variable.woff2) format("woff2")
+}
+
+:root{
+  color-scheme:dark;
+  --paper:#2A2622;                  /* warm charcoal, on the mark's walnut side */
+  --ink:#F1E8DA;                    /* lines, names, headings */
+  --soft:#B5ACA0;                   /* running text */
+  --wash:rgba(245,239,228,.06);     /* hover tint on a link cell */
+  --rule:.8px solid var(--ink);     /* a line between two cells */
+  --label:270px;                    /* the name's cell, and the label column under it */
+}
+
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;padding:14px;background:var(--paper);color:var(--ink);
+  font-family:Switzer,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+::selection{background:var(--ink);color:var(--paper)}
+img,svg{display:block}
+
+.page{max-width:1252px;margin:0 auto}
+.frame{border:1.2px solid var(--ink);border-radius:16px;overflow:hidden}
+.frame + .frame{margin-top:12px}
+
+/* A link that fills a cell. The left padding makes up for the tracking that
+   trails the last letter, so the word sits in the middle. */
+.cell{
+  display:flex;align-items:center;justify-content:center;padding-left:.16em;
+  font-size:15px;letter-spacing:.16em;text-transform:uppercase
+}
+
+/* ── Title block: the name, the page's heading, two links ───────────── */
+.tb{display:grid;grid-template-columns:var(--label) 1fr auto}
+.tb .brand{display:flex;align-items:center;min-height:104px;padding-left:22px}
+.tb .brand svg{height:38px;width:auto}
+.tb .head{display:flex;align-items:center;padding:14px 20px;border-left:var(--rule)}
+.tb h1{margin:0;font-weight:300;font-size:28px;line-height:1.12;letter-spacing:.085em;text-transform:uppercase}
+.tb nav{display:grid;grid-template-columns:112px 112px}
+.tb nav a{border-left:var(--rule)}
+.tb nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* ── Home: the mark as a drawing, and the apps ──────────────────────── */
+.sheet{display:grid;grid-template-columns:700fr 552fr}
+.draw{width:100%;height:auto}
+.ol{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.cl{fill:none;stroke:var(--ink);stroke-width:.6;stroke-dasharray:13 3 2 3;opacity:.7}
+
+.apps{list-style:none;margin:0;padding:10px 34px 10px 8px;display:flex;flex-direction:column;justify-content:space-around}
+.app{display:grid;grid-template-columns:176px 1fr;align-items:center;gap:30px}
+.app .view{display:flex;align-items:center;justify-content:center;height:176px}
+.app img{height:140px;width:auto;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.app h2{margin:0;font-weight:400;font-size:23px;line-height:1.2;letter-spacing:.17em;text-transform:uppercase}
+.app p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--soft);max-width:31ch}
+
+/* ── About and 404: rows of a label and its text ────────────────────── */
+.notes > section{display:grid;grid-template-columns:var(--label) 1fr}
+.notes > section + section{border-top:var(--rule)}
+.notes h2{margin:0;padding:30px 22px;font-weight:400;font-size:15px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+.notes .body{padding:26px 26px 30px 20px;border-left:var(--rule);font-size:17px;line-height:1.6;color:var(--soft)}
+.notes .body > *{margin:0;max-width:60ch}
+.notes .body > * + *,.notes li + li{margin-top:14px}
+.notes ul{list-style:none;padding:0}
+.notes .body a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+.lost{display:grid;grid-template-columns:1fr 224px}
+.lost p{margin:0;padding:34px 22px;font-size:17px;line-height:1.6;color:var(--soft)}
+.lost a{border-left:var(--rule)}
+
+/* ── Contact row ────────────────────────────────────────────────────── */
+.cb{display:grid;grid-template-columns:1fr repeat(6,auto);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.cb a{display:flex;align-items:center;min-height:54px;padding:0 24px;border-left:var(--rule)}
+.cb a:first-child{border-left:0}
+
+@media (hover:hover){
+  .cell:hover,.cb a:hover{background:var(--wash)}
+  .app:hover img{transform:translateY(-5px) rotate(-2deg)}
+  .app:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+}
+
+/* The outline draws itself once. Without the animation the lines are simply
+   there, so this is the only place the dashes are set. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .ol path{animation:draw .9s cubic-bezier(.4,0,.2,1) .1s backwards}
+  @keyframes draw{
+    from{stroke-dasharray:1;stroke-dashoffset:1}
+    to{stroke-dasharray:1;stroke-dashoffset:0}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .app img{transition:none}
+}
+
+/* ── Phones and narrow windows: the frames stack ────────────────────── */
+@media (max-width:900px){
+  .tb{grid-template-columns:1fr}
+  .tb .brand{min-height:0;padding:18px 20px 14px}
+  .tb .brand svg{height:35px}
+  .tb .head{border-left:0;border-top:var(--rule);padding:16px 20px}
+  .tb h1{font-size:21px}
+  .tb nav{grid-template-columns:1fr 1fr;border-top:var(--rule)}
+  .tb nav a{min-height:50px}
+  .tb nav a:first-child{border-left:0}
+
+  .sheet{grid-template-columns:1fr}
+  .apps{order:-1;padding:8px 18px 18px;border-bottom:var(--rule)}
+  .app{grid-template-columns:112px 1fr;gap:18px;padding:10px 0}
+  .app .view{height:112px}
+  .app img{height:88px}
+  .app h2{font-size:18px}
+  .app p{font-size:14px}
+  .ol{stroke-width:2.6}
+  .cl{stroke-width:1.1}
+
+  .notes > section{grid-template-columns:1fr}
+  .notes h2{padding:20px 20px 0}
+  .notes .body{border-left:0;padding:10px 20px 24px;font-size:16px}
+
+  .lost{grid-template-columns:1fr}
+  .lost p{padding:22px 20px;font-size:16px}
+  .lost a{border-left:0;border-top:var(--rule);min-height:50px}
+
+  .cb{grid-template-columns:1fr 1fr 1fr}
+  .cb a{justify-content:center;padding:0 10px;border-top:var(--rule)}
+  .cb a:first-child{grid-column:1 / -1;border-top:0}
+  .cb a:nth-child(3n+2){border-left:0}
+}
