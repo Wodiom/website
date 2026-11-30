@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Policy — Lavaduct</title>
+<meta name="description" content="Lavaduct security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/security.html">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="manifest" href="/lavaduct/assets/lavaduct.webmanifest">
+<meta name="theme-color" content="#0F0907">
+<meta property="og:title" content="Security Policy — Lavaduct">
+<meta property="og:description" content="Lavaduct security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/security.html">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct&#x27;s window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security Policy — Lavaduct">
+<meta name="twitter:description" content="Lavaduct security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<style>
+/* Lavaduct tokens, as in assets/lavaduct.css. footer.js styles itself with --hair/--mute/--ink and hovers in --accent. */
+:root{color-scheme:dark;--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--hair:rgba(255,255,255,.075);--lava:#EF7A3B;--lava-press:#FF9154;--on-lava:#1F0A05;--lip:inset 0 1px 0 rgba(255,255,255,.055);--accent:var(--lava)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--canvas);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lava);color:var(--on-lava)}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(48px,8vh,96px) 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.back{display:inline-block;color:var(--lava);text-decoration:none;font-size:15px;font-weight:600}
+.back:hover{text-decoration:underline}
+.actions{display:flex;align-items:center;gap:8px}
+.btn,.btn-ghost{display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;line-height:1.4;padding:7px 14px;border-radius:999px;text-decoration:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
+.btn{background:var(--lava);color:var(--on-lava);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:hover{background:var(--lava-press);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.12);box-shadow:var(--lip)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.btn:active,.btn-ghost:active{transform:translateY(0) scale(.99)}
+a:focus-visible{outline:2px solid var(--lava);outline-offset:3px;border-radius:6px}
+h1{font-family:"Cabinet Grotesk",sans-serif;font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.updated{color:var(--mute);font-size:15px;margin:0 0 36px}
+h2{font-family:"Cabinet Grotesk",sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:36px 0 10px}
+p,li{color:var(--body)}
+strong{color:var(--ink);font-weight:600}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:8px}
+code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--hair);color:var(--lava);padding:1px 6px;border-radius:4px;font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--hair);box-shadow:var(--lip);border-radius:10px;padding:20px;overflow-x:auto;font-size:13px;line-height:1.6;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--lava)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Security Policy — Lavaduct","description":"Lavaduct security policy. How to report a vulnerability privately, what to expect, and what is in scope.","url":"https://magicelklabs.com/lavaduct/security.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://magicelklabs.com/"}}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="./">← Lavaduct</a>
+    <nav class="actions" aria-label="Get Lavaduct">
+      <a class="btn-ghost" href="https://github.com/Wodiom/Lavaduct-app/releases/latest">Download</a>
+      <a class="btn" href="/lavaduct/#pricing">Buy</a>
+    </nav>
+  </header>
+
+  <h1>Security Policy</h1>
+  <p class="updated">Last updated: November 30, 2026</p>
+
+  <h2>Supported versions</h2>
+  <p>
+    Lavaduct is a rolling release. Only the latest published version gets
+    security fixes. Lavaduct offers each new version when it opens; if you're
+    on an older one, update before reporting.
+  </p>
+
+  <h2>Reporting a vulnerability</h2>
+  <p><strong>Please don't open a public GitHub issue for a security vulnerability.</strong> Report it privately by email to <a href="mailto:support@wodiom.com?subject=SECURITY%3A%20lavaduct">support@wodiom.com</a> with the subject line <code>SECURITY: lavaduct</code>.</p>
+  <p>Please include:</p>
+  <ul>
+    <li>What the vulnerability is and what an attacker could do with it.</li>
+    <li>Steps to reproduce, with a proof of concept if you have one.</li>
+    <li>Your Lavaduct version, your operating system and its version, and your Firefox version.</li>
+  </ul>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li>An acknowledgement within 5 business days, then an assessment.</li>
+    <li>If the issue is confirmed, a timeline for the fix. Most fixes ship in the next release.</li>
+    <li>Credit in the release notes, unless you'd rather stay anonymous.</li>
+  </ul>
+  <p>Please allow a reasonable window for a fix to ship before you disclose anything publicly.</p>
+
+  <h2>Scope</h2>
+  <p>
+    Lavaduct is a desktop app for Windows, Linux and macOS, built with Tauri,
+    that carries its own copy of Node.js. It converts with its engine, lavaduct,
+    which it installs from npm into its own folder and keeps up to date. It
+    downloads extensions from the Chrome Web Store, and updates itself from
+    GitHub Releases with updates signed by Lavaduct's update key, installing
+    one only when you say so. The Mac app is signed with a Developer ID and
+    notarized. Your license key is kept in the system's keychain.
+  </p>
+  <p>
+    To keep add-ons in Firefox, Lavaduct installs a background agent that starts
+    at login: a LaunchAgent on macOS, a systemd user service or an XDG autostart
+    entry on Linux, and a value under
+    <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> on Windows.
+    Whenever Firefox opens a profile that keeps add-ons, the agent has it start
+    its devtools server, loads the add-ons through it, and closes the server
+    again a second or two later. On macOS and Linux the server listens on a
+    socket in a folder only you can open. On Windows Firefox can only listen on
+    a loopback TCP port, which other programs on the computer can reach for
+    those seconds.
+  </p>
+  <p>
+    For this, Lavaduct sets <code>devtools.debugger.remote-enabled</code>,
+    <code>devtools.chrome.enabled</code>,
+    <code>devtools.debugger.prompt-connection</code> and
+    <code>devtools.debugger.force-local</code> in the profile's
+    <code>user.js</code>, with
+    <code>extensions.webextensions.keepStorageOnUninstall</code> and
+    <code>extensions.webextensions.keepUuidOnUninstall</code> so add-ons keep
+    their data. They stay set until you remove the profile's last kept add-on.
+    While <code>devtools.debugger.prompt-connection</code> is off, any program
+    running as you could start that Firefox's devtools server and control it
+    without a prompt. Such a program could already edit <code>user.js</code>,
+    so the setting adds little, but you should know it's there.
+  </p>
+  <p>
+    When an extension talks to a program on your computer, Lavaduct writes a
+    Firefox native messaging manifest for that program, taken from its Chrome
+    manifest.
+  </p>
+  <p>
+    The Add to Firefox button is an add-on of Lavaduct's own, kept by the
+    agent like the others. It reaches Lavaduct through a native messaging
+    manifest named <code>com.wodiom.lavaduct</code> that only that add-on may
+    use, and Firefox starts the Lavaduct app to answer each message. From the
+    button, Lavaduct accepts only a Chrome Web Store ID: 32 letters from a to p.
+  </p>
+  <p>These are in scope:</p>
+  <ul>
+    <li>The agent, its service files, and anything that lets another process use it to load code into Firefox.</li>
+    <li>The devtools connection and the settings Lavaduct writes, including a server left listening after the add-ons load.</li>
+    <li>The engine download and update path from npm, and the app update path from GitHub.</li>
+    <li>Extensions downloaded from the Chrome Web Store, and the copies of converted add-ons Lavaduct keeps.</li>
+    <li>Native messaging manifests Lavaduct writes, including the Add to Firefox button's.</li>
+    <li>The Add to Firefox button and the messages Lavaduct accepts from it.</li>
+    <li>Where the license key is stored, and how it's sent to Polar.</li>
+  </ul>
+  <p>
+    This covers the lavaduct engine too. Bugs in Firefox, Node.js or Tauri
+    themselves belong upstream; tell us as well if Lavaduct ships an affected
+    version.
+  </p>
+
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct" data-links-only="1" data-links="Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app"></script>
+<noscript>
+  <footer style="border-top:1px solid var(--hair);padding:40px 0 56px;font-size:14px;color:var(--mute)">
+    <div style="max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px">
+      <span style="font-family:'Cabinet Grotesk','Inter',sans-serif;font-size:16px;color:var(--ink)"><a href="/" style="color:inherit;text-decoration:none">Wodiom</a> · Lavaduct</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./privacy.html" style="color:var(--mute);font-weight:500;text-decoration:none">Privacy</a>
+        <a href="./terms.html" style="color:var(--mute);font-weight:500;text-decoration:none">Terms</a>
+        <a href="./security.html" style="color:var(--mute);font-weight:500;text-decoration:none">Security</a>
+        <a href="./license.html" style="color:var(--mute);font-weight:500;text-decoration:none">License</a>
+        <a href="mailto:support@wodiom.com" style="color:var(--mute);font-weight:500;text-decoration:none">Contact</a>
+        <a href="https://github.com/Wodiom/Lavaduct-app" style="color:var(--mute);font-weight:500;text-decoration:none">Source</a>
+      </div>
+    </div>
+  </footer>
+</noscript>
+
+</div>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

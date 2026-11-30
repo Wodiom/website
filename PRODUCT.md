@@ -11,7 +11,7 @@ zero build step except `viaduct/extensions/build.js`.
 Brand / marketing. Design IS the product here: the site must sell $9–$29
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
-three product pages (`/spyglass/`, `/viaduct/`, `/lector/`), 29 SEO extension guides
+four product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`), 29 SEO extension guides
 + hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages.
 
 ## Audience
@@ -19,7 +19,8 @@ three product pages (`/spyglass/`, `/viaduct/`, `/lector/`), 29 SEO extension gu
 Mac users who care how software looks and feels; developers and power users
 (Viaduct, and Spyglass's format previews), Google Drive users on macOS
 (Spyglass's Drive plan), people who keep hitting text on their Mac's screen
-they can't select or read (Lector).
+they can't select or read (Lector), and Firefox users on Windows, Linux or
+macOS who need a Chrome-only extension (Lavaduct).
 
 ## Conversion paths
 
@@ -33,6 +34,13 @@ they can't select or read (Lector).
   (DESIGN.md, "Viaduct: Safari or Firefox"). Link Firefox-aimed posts, ads and
   the app itself to `/viaduct/?browser=firefox`; the choice sticks for the
   visitor's later pages.
+- Lavaduct: free download from the GitHub releases page of Wodiom/Lavaduct-app
+  (the asset names carry the version, so links go to `/releases/latest`), and
+  two Polar checkout links as Polar's embedded checkout, set up as Lector's:
+  Firefox ($19, `data-product="Lavaduct Firefox"`) on the lava band card, and
+  Mixed ($29, `Lavaduct Mixed`, also unlocks Viaduct) as the quieter row under
+  it. Nav and hero Buy links go to `/lavaduct/#pricing`. Viaduct's Firefox and
+  Mixed keys and Gumroad Viaduct Pro keys unlock Lavaduct.
 - Spyglass: free GitHub download (every format free for 7 days); Get Pro
   ($12 once) and Get Drive ($4/month, 7-day trial) each open their own Polar
   checkout link as Polar's embedded checkout, set up the same way as Lector's

@@ -1,0 +1,475 @@
+/* Lavaduct, in the Wodiom house style: a near-black canvas tinted toward the
+   icon's ember tile, a surface ladder, hairlines and a lip on every raised
+   edge, Cabinet Grotesk over Inter, and one accent, the lava of the icon's
+   arch. The scroll engine owns every [data-sc-*] selector; everything here is
+   the page's own markup.
+
+   --heat is the page's temperature, 1 by default. lavaduct.js lowers it to 0
+   while Firefox is "closed" in the restart act and raises it again as the
+   add-ons come back, and the canvas, the surfaces and every accent on the
+   page mix between their lava and basalt values with it. */
+
+:root {
+  color-scheme: dark;
+  --heat: 1;
+
+  --canvas-hot: #0F0907;   --canvas-cold: #0A0B0C;
+  --surface-hot: #170F0C;  --surface-cold: #111214;
+  --lava-hot: #EF7A3B;     --lava-cold: #8C8681;
+  --canvas: var(--canvas-hot);
+  --surface: var(--surface-hot);
+  --lava: var(--lava-hot);
+  --elevated: #1E1612; --card: #251B16;
+  --ink: #F7EEE8; --body: #B7A79E; --mute: #94857C;
+  --lava-press: #FF9154; --on-lava: #1F0A05;
+  /* The licence card is drenched in the arch's own gradient, top to foot. */
+  --band-top: #AE3D1A; --band-bot: #7C1F1A;
+  --band-ink: #FFF4EE; --band-body: #FFE4D8;
+  --app: #1A1A1C;  /* Lavaduct's own window ground, behind its captures */
+  --hair: rgba(255, 255, 255, .075); --hair-soft: rgba(255, 255, 255, .045);
+  --lip: inset 0 1px 0 rgba(255, 255, 255, .055);
+  --r-card: 14px; --r-inner: 10px; --r-pill: 999px;
+  --accent: var(--lava);
+  --nav-h: 86px;
+
+  --sc-canvas: var(--canvas); --sc-surface: var(--surface);
+  --sc-ink: var(--ink); --sc-ink-soft: var(--body);
+  --sc-accent: var(--lava); --sc-accent-ink: var(--on-lava);
+  --sc-hairline: var(--hair);
+  --sc-font-display: "Cabinet Grotesk", "Inter", system-ui, sans-serif;
+  --sc-font-text: "Inter", system-ui, sans-serif;
+  --sc-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --sc-track-tight: -0.025em;
+  --sc-shadow-color: 18 50% 2%;
+  --sc-r-md: var(--r-card);
+  --sc-z-chrome: 60;
+}
+@supports (color: color-mix(in oklab, red 50%, blue)) {
+  :root {
+    --canvas: color-mix(in oklab, var(--canvas-hot) calc(var(--heat) * 100%), var(--canvas-cold));
+    --surface: color-mix(in oklab, var(--surface-hot) calc(var(--heat) * 100%), var(--surface-cold));
+    --lava: color-mix(in oklab, var(--lava-hot) calc(var(--heat) * 100%), var(--lava-cold));
+  }
+}
+
+html { scroll-padding-top: var(--nav-h); background: var(--canvas); }
+body { background: var(--canvas); color: var(--body); font-family: var(--sc-font-text); }
+h1, h2, h3 { color: var(--ink); margin: 0; }
+h1, h2 {
+  font-family: var(--sc-font-display); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance;
+}
+h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+h3 { font-size: 17px; font-weight: 650; }
+p, li, dd { text-wrap: pretty; }
+code { font-family: var(--sc-font-mono); font-size: .9em; font-weight: 500; color: var(--ink); }
+.lava { color: var(--lava); }
+.nowrap { white-space: nowrap; }
+/* Headline phrases that stay together once there's room for them. */
+@media (min-width: 721px) { .grp { white-space: nowrap; } }
+.sc-grain { opacity: 0.035; }
+
+/* Without the engine, everything it would reveal is simply there. */
+.no-js [data-sc-in], .no-js [data-sc-stagger] > * { opacity: 1; transform: none; }
+.no-js video[data-sc-scrub] { display: none; }
+
+.skip {
+  position: fixed; top: 12px; left: 12px; z-index: 70;
+  padding: 8px 16px; background: var(--ink); color: var(--canvas-hot);
+  border-radius: 999px; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--lava); outline-offset: 3px; border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- layout -- */
+.wrap { max-width: 1152px; margin-inline: auto; padding-inline: 24px; }
+.wrap--2 { max-width: 672px; }
+.section { padding-block: clamp(80px, 9vw, 120px); }
+.section--surface { background: var(--surface); border-block: 1px solid var(--hair); }
+.intro { max-width: 40rem; margin-bottom: 44px; }
+.intro p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; }
+
+/* -------------------------------------------------------------- buttons -- */
+.btn-lava, .btn-ghost, .btn-band {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 600; text-decoration: none; white-space: nowrap; border: 0; cursor: pointer;
+  font-family: inherit; line-height: 1.2; border-radius: var(--r-pill);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), background-color .2s, border-color .2s;
+}
+.btn-sm { font-size: 13.5px; padding: 8px 15px; }
+.btn-lg { font-size: 15px; padding: 13px 26px; }
+.btn-block { width: 100%; font-size: 16px; padding: 14px; margin-top: auto; }
+.btn-lava { background: var(--lava); color: var(--on-lava); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn-ghost { background: rgba(255, 255, 255, .05); color: var(--ink); border: 1px solid rgba(255, 255, 255, .12); box-shadow: var(--lip); }
+.btn-band { background: #FFF6F1; color: #6E1B15; box-shadow: inset 0 -1px 0 rgba(110, 27, 21, .12); }
+/* Touch screens keep :hover after a tap, which would leave a button lifted. */
+@media (hover: hover) {
+  .btn-lava:hover { background: var(--lava-press); transform: translateY(-1px); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .2); transform: translateY(-1px); }
+  .btn-band:hover { background: #FFFFFF; transform: translateY(-1px); }
+}
+.btn-lava:active, .btn-ghost:active, .btn-band:active { transform: scale(.98); }
+
+/* ------------------------------------------------------------------- nav -- */
+.nav { position: fixed; top: 12px; inset-inline: 0; z-index: var(--sc-z-chrome); padding-inline: 12px; }
+.nav-pill {
+  position: relative; max-width: 1024px; margin-inline: auto; height: 54px;
+  padding: 0 10px 0 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(23, 15, 12, .55); border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 16px; box-shadow: var(--lip);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  transition: background-color .3s, border-color .3s;
+}
+.nav.scrolled .nav-pill { background: rgba(23, 15, 12, .82); border-color: rgba(255, 255, 255, .12); }
+.glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+html.glassy .nav-pill {
+  background: rgba(23, 15, 12, .30);
+  backdrop-filter: url(#nav-glass) blur(9px) saturate(1.25);
+  box-shadow: inset 0 0 1px 0 rgba(255, 255, 255, .20), inset 0 0 7px 2px rgba(255, 255, 255, .06), var(--lip);
+}
+html.glassy .nav.scrolled .nav-pill { background: rgba(23, 15, 12, .58); }
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex: none; }
+.brand img { width: 25px; height: 24px; }
+.brand span { font-family: var(--sc-font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.nav-links { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+.nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 6px; }
+
+/* ------------------------------------------------------------------ hero --
+   Without the engine, or with reduced motion, the hero is a plain stack: the
+   headline, then the steps beside the window at its finished state. With
+   the engine (html.hero-live) it is one pinned stage: the lava field at the
+   back, the headline over it, and the window rising from the foot of the
+   screen over the headline, then converting while the steps light up. */
+.hero { position: relative; }
+.hero__stage { padding: 132px 24px 96px; }
+.field {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  background: var(--canvas-hot) url(lavaduct-field.webp) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 96%);
+}
+.field canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease .1s; }
+.field canvas.lit { opacity: 1; }
+.hero__copy { position: relative; z-index: 1; max-width: 960px; margin-inline: auto; text-align: center; }
+.hero h1 { font-size: clamp(2.4rem, 6.4vw, 5rem); margin-bottom: 22px; }
+.hero__lede { max-width: 34rem; margin: 0 auto 34px; font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.6; color: var(--body); text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.win { margin: 0; }
+.win__slot {
+  position: relative; aspect-ratio: 1080 / 1360; overflow: hidden;
+  background: var(--app); border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 1px 0 0 rgba(255, 255, 255, .08) inset,
+    0 40px 90px -30px rgba(0, 0, 0, .75), 0 18px 40px -20px rgba(40, 8, 2, .7);
+}
+.win__slot > picture > img, .win__slot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 18px 0 18px 46px; border-top: 1px solid var(--hair); font-size: 16px; line-height: 1.55; color: var(--ink); }
+.steps li:first-child { border-top: 0; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 12px;
+  font: 800 30px/1 var(--sc-font-display); letter-spacing: -0.03em; color: var(--lava);
+}
+
+/* The static hero: the headline, then the steps beside the finished window. */
+html:not(.hero-live) .hero__stage {
+  position: relative; display: grid; grid-template-areas: "copy copy" "steps win";
+  grid-template-columns: minmax(0, 340px) minmax(0, 440px);
+  justify-content: center; align-items: center; gap: 64px;
+}
+html:not(.hero-live) .hero__copy { grid-area: copy; }
+html:not(.hero-live) .field { bottom: auto; height: min(100%, 720px); opacity: .5; }
+html:not(.hero-live) .win { grid-area: win; width: 100%; }
+html:not(.hero-live) .steps { grid-area: steps; }
+
+/* The live hero. --e is the window's rise (0 at the top of the page, 1 once
+   it has settled, eased), --hide fades the headline as the window comes over
+   it, and each step is lit while the clip is on its stretch (--a to --b). */
+html.hero-live .hero__stage {
+  --p: var(--sc-p, 0);
+  --r: clamp(0, calc(var(--p) / .24), 1);
+  --e: calc(var(--r) * var(--r) * (3 - 2 * var(--r)));
+  --hide: clamp(0, calc((var(--p) - .03) / .15), 1);
+  /* Window size and resting place, side by side with the steps. */
+  --ww: min(36vw, (100svh - 150px) * 1080 / 1360, 560px);
+  --wh: calc(var(--ww) * 1360 / 1080);
+  --wtop: calc((100svh - var(--wh)) / 2 + 22px);
+  --shift: min(14vw, 210px);
+  --start: 72svh;
+  height: 100svh; padding: 0;
+}
+html.hero-live .field { opacity: calc(1 - .7 * var(--e)); transform: translate3d(0, calc(var(--e) * -7vh), 0); }
+html.hero-live .hero__copy {
+  position: absolute; inset-inline: 24px; top: calc(46svh - 12rem); margin: 0 auto;
+  opacity: calc(1 - var(--hide));
+  transform: translate3d(0, calc(var(--e) * -6vh), 0);
+}
+html.hero-live .win {
+  position: absolute; z-index: 2; width: var(--ww); top: var(--wtop);
+  left: calc(50% - var(--ww) / 2 + var(--shift));
+  transform:
+    translate3d(calc(var(--shift) * -1 * (1 - var(--e))), calc((var(--start) - var(--wtop)) * (1 - var(--e))), 0)
+    scale(calc(.94 + .06 * var(--e)));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+html.hero-live .steps {
+  position: absolute; z-index: 1;
+  right: calc(50% + var(--ww) / 2 - var(--shift) + 56px);
+  width: min(330px, 50vw - var(--ww) / 2 + var(--shift) - 80px);
+  top: 50%; transform: translateY(-50%);
+  opacity: clamp(0, calc((var(--p) - .19) / .06), 1);
+}
+html.hero-live .steps li {
+  --on: min(clamp(0, calc((var(--p) - var(--a)) / .025), 1), clamp(0, calc((var(--b) - var(--p)) / .025), 1));
+  color: color-mix(in oklab, var(--ink) calc(var(--on) * 100%), var(--mute));
+}
+html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(var(--on) * 100%), #5E514A); }
+
+/* Stacked on an upright phone or tablet: the window rests under the nav and
+   the lit step takes the room under it, one at a time. */
+@media (max-width: 860px) and (orientation: portrait) {
+  html.hero-live .hero__stage {
+    --ww: min(88vw, (100svh - 76px - 136px) * 1080 / 1360);
+    --wtop: 76px;
+    --shift: 0px;
+    --start: 70svh;
+  }
+  html.hero-live .hero__copy { top: calc(40svh - 9rem); }
+  html.hero-live .steps {
+    left: 50%; right: auto; width: var(--ww); transform: translateX(-50%);
+    top: calc(var(--wtop) + var(--wh) + 14px);
+    display: grid;
+  }
+  html.hero-live .steps li { grid-area: 1 / 1; border: 0; padding-top: 6px; opacity: var(--on); color: var(--ink); font-size: 15px; }
+  html.hero-live .steps li::before { top: 2px; font-size: 26px; color: var(--lava); }
+}
+
+/* A short upright phone: the headline starts under the nav and the window
+   waits lower, so the buttons stay clear of it. */
+@media (max-height: 640px) and (orientation: portrait) {
+  html.hero-live .hero__stage { --start: 82svh; }
+  html.hero-live .hero__copy { top: 84px; }
+}
+
+/* --------------------------------------------------------------- restart --
+   The peak. One line at a time in the same place, the list under it, and the
+   note once everything is back. --off is Firefox closing (the same for every
+   row), --on is each row loading again, staggered down the list. */
+.restart { position: relative; }
+.restart__stage {
+  --p: var(--sc-p, 1);
+  display: grid; align-content: center; justify-items: center; gap: clamp(28px, 5vh, 52px);
+  padding: 96px 24px 40px; text-align: center;
+}
+/* The lava under the stage while the add-ons are loaded: the hero's field,
+   kept off the middle where the list sits. It goes out with the page's heat. */
+.restart__stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(lavaduct-field.webp) 30% 70% / max(1600px, 120vw) auto no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(0, 0, 0, .18), #000 92%);
+  mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(0, 0, 0, .18), #000 92%);
+  opacity: calc(var(--heat) * .7);
+}
+.restart__say {
+  display: grid; max-width: 17ch;
+  font-family: var(--sc-font-display); font-weight: 800;
+  font-size: clamp(2rem, 4.6vw, 3.7rem); letter-spacing: -0.03em; line-height: 1.04;
+}
+.say {
+  grid-area: 1 / 1; margin: 0; align-self: end;
+  font: inherit; letter-spacing: inherit; text-wrap: balance;
+  color: color-mix(in oklab, var(--ink) calc(var(--heat) * 100%), #9AA0A6);
+  --v: min(clamp(0, calc((var(--p) - var(--a)) / .04), 1), clamp(0, calc((var(--b) - var(--p)) / .04), 1));
+  opacity: var(--v);
+  transform: translate3d(0, calc((1 - var(--v)) * 12px), 0);
+}
+.say--lava { color: var(--lava); }
+.list {
+  width: min(680px, 100%); padding: 10px 0; background: var(--app);
+  border-radius: var(--r-card); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), var(--lip), 0 30px 70px -30px rgba(0, 0, 0, .8);
+}
+.list__row {
+  --off: clamp(0, calc((var(--p) - .16) / .14), 1);
+  --on: clamp(0, calc((var(--p) - .44 - var(--i) * .07) / .08), 1);
+  --warm: calc(1 - var(--off) * (1 - var(--on)));
+  position: relative;
+  opacity: calc(.38 + .62 * var(--warm));
+  transform: translate3d(0, calc((1 - var(--warm)) * 5px), 0);
+}
+.list__row img { display: block; width: 100%; height: auto; }
+.list__row .warm { position: absolute; inset: 0; opacity: var(--warm); }
+.restart__note {
+  max-width: 34rem; margin: 0; font-size: 17px; line-height: 1.6; color: var(--body);
+  opacity: clamp(0, calc((var(--p) - .72) / .05), 1);
+}
+/* Without the engine there is no scroll progress: the list is lit and every
+   line is there, in order. */
+.no-js .restart__say { gap: 14px; }
+.no-js .say { grid-area: auto; opacity: 1; transform: none; }
+
+/* --------------------------------------------------------------- changes --
+   Three columns split by vertical rules, two rows deep. Mono and lava mean
+   an API name, nothing else. */
+.ledger { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 48px; margin: 0; }
+.lg { padding: 2px 32px 0; border-left: 1px solid var(--hair); }
+.lg:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+.lg dt { font-family: var(--sc-font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.lg dt code { font-size: .8em; color: var(--lava); }
+.lg dd { margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; }
+
+/* --------------------------------------------------------------- firefox -- */
+.fx { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.fx__lede { margin: 16px 0 32px; font-size: 17px; line-height: 1.6; max-width: 30rem; }
+.fx__fact { padding: 18px 0; border-top: 1px solid var(--hair); }
+.fx__fact h3 { margin-bottom: 6px; }
+.fx__fact p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+/* The window arrives the way a window opens: a little small, settling. */
+.fx__shot[data-sc-in] { transform: translate3d(0, 18px, 0) scale(.965); transform-origin: 50% 60%; transition-duration: 800ms; }
+.fx__shot[data-sc-in].sc-in { transform: none; }
+.frame { margin: 0; padding: 6px; background: var(--canvas); border: 1px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip); }
+.frame img { display: block; width: 100%; height: auto; border-radius: var(--r-inner); }
+
+/* The store page in a frame, and the card the button becomes, laid over the
+   frame's lower edge on the side where the button is. */
+.store { position: relative; margin: 0; padding-bottom: 44px; }
+.store__card { position: absolute; right: 5%; bottom: 0; width: min(42%, 424px); height: auto; border-radius: 14px; box-shadow: 0 22px 54px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .07); }
+.store__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 36px; }
+
+/* --------------------------------------------------------------- pricing -- */
+.plans, .mixed { max-width: 880px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+/* The cards are set down: they come from a little higher, the band card last. */
+.plans[data-sc-stagger] > * { transform: translate3d(0, -12px, 0); }
+.plans[data-sc-stagger] > .sc-in { transform: none; }
+.plan { display: flex; flex-direction: column; padding: 30px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); }
+.plan h3 { font-size: 19px; font-weight: 700; margin-bottom: 18px; }
+.price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 22px; }
+.price-num { font-family: var(--sc-font-display); font-weight: 800; font-size: 48px; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
+.price-note { font-size: 14px; color: var(--mute); }
+.plan__rows { list-style: none; margin: 0 0 28px; padding: 0; flex: 1; }
+.p-row { display: flex; gap: 11px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hair-soft); font-size: 15px; line-height: 1.5; color: var(--body); }
+.p-row:first-child { border-top: 0; }
+.p-row::before { content: "✓"; flex: none; font-size: 13px; color: var(--lava); }
+.p-row--no { color: var(--mute); }
+.p-row--no::before { content: "×"; color: var(--mute); }
+.p-row b { color: var(--ink); font-weight: 600; }
+.plan--pro {
+  padding-block: 42px; border: 0;
+  background: linear-gradient(170deg, var(--band-top), var(--band-bot));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.plan--pro h3, .plan--pro .price-num, .plan--pro .p-row b { color: var(--band-ink); }
+.plan--pro .price-note, .plan--pro .p-row { color: var(--band-body); }
+.plan--pro .p-row { border-top-color: rgba(255, 255, 255, .14); }
+.plan--pro .p-row:first-child { border-top: 0; }
+.plan--pro .p-row::before { color: var(--band-ink); }
+.mixed {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 28px;
+  margin-top: 20px; padding: 24px 28px; border: 1px solid var(--hair); border-radius: var(--r-card);
+}
+.mixed h3 { margin-bottom: 4px; }
+.mixed p { margin: 0; font-size: 15px; line-height: 1.55; }
+.mixed a:not([class]) { color: var(--lava); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mixed__price { display: flex; align-items: baseline; gap: 8px; }
+.mixed__price .price-num { font-size: 32px; }
+
+/* ------------------------------------------------------------------- faq -- */
+.section--faq { padding-block: 80px; }
+.faq__title { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 44px; }
+.faq details + details { border-top: 1px solid var(--hair); }
+/* The padding sits on the summary, not the details around it, so the whole
+   row takes the tap and not only the line of text. */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; list-style: none; cursor: pointer; font-weight: 600; font-size: 16px; color: var(--ink); }
+.faq details[open] summary { padding-bottom: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.chev { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.faq details[open] .chev { transform: rotate(180deg); }
+.faq details p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.65; }
+
+/* ---------------------------------------------------------------- footer -- */
+.foot { border-top: 1px solid var(--hair); padding: 40px 24px 56px; font-size: 14px; color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; max-width: 1080px; margin-inline: auto; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.foot a { color: var(--mute); text-decoration: none; font-weight: 500; }
+.foot p { margin: 0; }
+
+/* -------------------------------------------------------------- responsive -- */
+@media (max-width: 1023px) {
+  .nav-links { display: none; }
+}
+@media (max-width: 1000px) {
+  .ledger { grid-template-columns: 1fr 1fr; }
+  .lg:nth-child(3n + 1) { padding-left: 32px; border-left: 1px solid var(--hair); }
+  .lg:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 900px) {
+  .fx { grid-template-columns: 1fr; gap: 40px; }
+  .store__facts { grid-template-columns: 1fr; margin-top: 28px; }
+}
+@media (max-width: 760px) {
+  .ledger { grid-template-columns: 1fr; row-gap: 0; }
+  .lg, .lg:nth-child(n) { padding: 22px 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .plans { grid-template-columns: 1fr; }
+  .plan--pro { padding-block: 30px; }
+  .mixed { grid-template-columns: 1fr auto; gap: 16px 20px; }
+  .mixed__text { grid-column: 1 / -1; }
+  html:not(.hero-live) .hero__stage { grid-template-areas: "copy" "win" "steps"; grid-template-columns: minmax(0, 440px); row-gap: 40px; }
+}
+@media (max-width: 720px) {
+  /* The card would cover the button on the narrow crop, so it sits under it. */
+  .store { padding-bottom: 0; }
+  .store__card { position: relative; right: auto; display: block; width: 88%; margin: -22px auto 0; }
+  /* The rows would shrink their names to a caption here; they're drawn
+     larger and cropped on the right, where the row is empty but for the
+     chevron. */
+  .list { overflow: hidden; }
+  .list__row { overflow: hidden; }
+  .list__row img { width: 128%; max-width: none; }
+  .nav { top: 10px; }
+  .nav-pill { height: 50px; }
+  .nav-download { display: none; }
+  .hero h1 { font-size: clamp(2.2rem, 10.4vw, 3rem); }
+  .foot { justify-content: center; text-align: center; }
+}
+/* A phone on its side: the window comes up from below the screen and sits
+   beside the steps at the height that's left, one step at a time. */
+@media (max-height: 520px) and (orientation: landscape) {
+  html.hero-live .hero__stage { --ww: calc((100svh - 96px) * 1080 / 1360); --wtop: 80px; --shift: 16vw; --start: 104svh; }
+  html.hero-live .hero__copy { top: 80px; }
+  html.hero-live .steps { display: grid; width: min(300px, 50vw - var(--ww) / 2 + var(--shift) - 70px); }
+  html.hero-live .steps li { grid-area: 1 / 1; border: 0; opacity: var(--on); color: var(--ink); font-size: 15px; }
+  html.hero-live .steps li::before { color: var(--lava); }
+  .hero h1 { font-size: 2.2rem; }
+  .hero__lede { margin-bottom: 20px; }
+  /* The peak goes side by side: the line and the note on the left, the
+     list on the right, so all of it fits under the nav. */
+  .restart__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; align-items: center;
+    gap: 14px 32px; padding: 64px max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left)); text-align: left;
+  }
+  .restart__say { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; font-size: 1.6rem; max-width: 16ch; }
+  .list { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+  .restart__note { grid-column: 1; grid-row: 2; align-self: start; font-size: 14.5px; line-height: 1.5; }
+}
+
+/* The nav's logo and Buy button are smaller than a fingertip; widen what
+   catches the tap without changing how they look. */
+@media (pointer: coarse) {
+  .brand, .nav-actions a { position: relative; }
+  .brand::after, .nav-actions a::after { content: ""; position: absolute; inset: -8px; }
+}
+
+/* ------------------------------------------------------- reduced motion -- */
+@media (prefers-reduced-motion: reduce) {
+  .field canvas { display: none; }
+  .say, .list__row { transform: none; }
+  .fx__shot[data-sc-in], .plans[data-sc-stagger] > * { transform: none; }
+  .btn-lava, .btn-ghost, .btn-band, .chev { transition: none; }
+}

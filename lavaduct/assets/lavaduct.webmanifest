@@ -1,0 +1,17 @@
+{
+  "name": "Lavaduct",
+  "short_name": "Lavaduct",
+  "description": "Run Chrome extensions in Firefox, on Windows, Linux and macOS.",
+  "start_url": "/lavaduct/",
+  "scope": "/lavaduct/",
+  "display": "browser",
+  "theme_color": "#0F0907",
+  "background_color": "#0F0907",
+  "icons": [
+    {
+      "src": "/lavaduct/assets/lavaduct-appicon-dark-320.png",
+      "type": "image/png",
+      "sizes": "320x320"
+    }
+  ]
+}

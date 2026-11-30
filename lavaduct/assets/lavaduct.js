@@ -1,0 +1,245 @@
+/* Lavaduct page behaviour on top of the scrollcraft engine. The engine owns
+   scroll. This file decides the hero's mode before the engine mounts, and
+   owns when the clip may load, the nav, the glass nav, the page's heat in
+   the restart act, and the lava field behind the hero. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- The hero's mode ----------------------------------------------------------
+     The head script adds html.hero-live unless motion is reduced. Without it
+     the hero is a plain stack and must not be pinned, so it stops being an
+     act before the engine reads the page. */
+  var hero = document.getElementById('top');
+  if (hero && !root.classList.contains('hero-live')) {
+    hero.removeAttribute('data-sc-act');
+    hero.removeAttribute('data-sc-span');
+  }
+
+  var sc = ScrollCraft.mount(document.body);
+
+  /* ---- The clip waits for the page ----------------------------------------------
+     The engine fetches every clip within three screens, and this one is in
+     the hero, so it would download alongside the page. Its sources wait in
+     data-src and data-src-mobile, which the engine doesn't read, until the
+     page has loaded or the reader scrolls, taps or presses a key. With
+     Save-Data on, only the reader starts it; with reduced motion, nothing does. */
+  (function () {
+    var held = document.querySelectorAll('video[data-src]');
+    if (!held.length || reduce) return;
+    var GESTURES = ['scroll', 'pointerdown', 'keydown'];
+    var released = false;
+    function release() {
+      if (released) return;
+      released = true;
+      removeEventListener('load', release);
+      GESTURES.forEach(function (t) { removeEventListener(t, release); });
+      for (var i = 0; i < held.length; i++) {
+        var v = held[i];
+        v.setAttribute('data-sc-src', v.getAttribute('data-src'));
+        var m = v.getAttribute('data-src-mobile');
+        if (m) v.setAttribute('data-sc-src-mobile', m);
+      }
+      sc.read();
+    }
+    GESTURES.forEach(function (t) { addEventListener(t, release, { passive: true }); });
+    if (!(navigator.connection && navigator.connection.saveData)) addEventListener('load', release);
+  })();
+
+  /* ---- Nav weight on scroll ------------------------------------------------ */
+  var nav = document.getElementById('nav');
+  if (nav && 'IntersectionObserver' in window) {
+    var top = document.createElement('div');
+    top.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:12px;pointer-events:none';
+    document.body.prepend(top);
+    new IntersectionObserver(function (es) { nav.classList.toggle('scrolled', !es[0].isIntersecting); }).observe(top);
+  }
+
+  /* ---- Glass nav --------------------------------------------------------------
+     React Bits' GlassSurface, ported the same way as the other product pages.
+     Only Chromium resolves url() inside backdrop-filter, so everyone else
+     keeps the plain blur. */
+  (function () {
+    var pill = document.querySelector('.nav-pill');
+    var map = document.getElementById('nav-glass-map');
+    if (!pill || !map) return;
+    var ua = navigator.userAgent;
+    var probe = document.createElement('div');
+    probe.style.backdropFilter = 'url(#nav-glass)';
+    var supported = probe.style.backdropFilter !== '' &&
+      !(/Safari/.test(ua) && !/Chrome/.test(ua)) && !/Firefox/.test(ua);
+    if (!supported) return;
+    function buildMap() {
+      var r = pill.getBoundingClientRect();
+      var w = Math.round(r.width), h = Math.round(r.height);
+      if (!w || !h) return;
+      var radius = 16;
+      var edge = Math.min(w, h) * 0.035;
+      var svg =
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="r" x1="100%" y1="0%" x2="0%" y2="0%">' +
+              '<stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="red"/></linearGradient>' +
+            '<linearGradient id="b" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="blue"/></linearGradient>' +
+          '</defs>' +
+          '<rect width="' + w + '" height="' + h + '" fill="black"/>' +
+          '<rect width="' + w + '" height="' + h + '" rx="' + radius + '" fill="url(#r)"/>' +
+          '<rect width="' + w + '" height="' + h + '" rx="' + radius + '" fill="url(#b)" style="mix-blend-mode:difference"/>' +
+          '<rect x="' + edge + '" y="' + edge + '" width="' + (w - edge * 2) + '" height="' + (h - edge * 2) + '"' +
+            ' rx="' + radius + '" fill="hsl(0 0% 50% / 0.93)" style="filter:blur(11px)"/>' +
+        '</svg>';
+      map.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+    }
+    buildMap();
+    root.classList.add('glassy');
+    if (window.ResizeObserver) new ResizeObserver(buildMap).observe(pill);
+    else addEventListener('resize', buildMap);
+  })();
+
+  /* ---- Heat -------------------------------------------------------------------
+     The restart act's progress sets the page's temperature: lit while Firefox
+     is open, cooling to basalt as it quits (p .16 to .30), cold while it's
+     closed, and heating again as Lavaduct loads the add-ons (p .40 to .68).
+     Outside the act the page is always lit. lavaduct.css mixes the canvas,
+     the surfaces and the accent with --heat. Reduced motion keeps it: it's a
+     change of colour, nothing travels. */
+  (function () {
+    var act = document.getElementById('how');
+    if (!act || !('IntersectionObserver' in window)) return;
+    function smooth(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+    function heatAt(p) {
+      if (!(p > 0 && p < 1)) return 1;
+      if (p < 0.16) return 1;
+      if (p < 0.30) return 1 - smooth((p - 0.16) / 0.14);
+      if (p < 0.40) return 0;
+      return smooth((p - 0.40) / 0.28);
+    }
+    var last = -1, raf = 0, near = false;
+    function set(h) {
+      h = Math.round(h * 1000) / 1000;
+      if (h === last) return;
+      last = h;
+      root.style.setProperty('--heat', h);
+    }
+    function frame() {
+      set(heatAt(parseFloat(act.style.getPropertyValue('--sc-p'))));
+      raf = near ? requestAnimationFrame(frame) : 0;
+    }
+    new IntersectionObserver(function (es) {
+      near = es[0].isIntersecting;
+      if (near && !raf) raf = requestAnimationFrame(frame);
+      if (!near) set(1);
+    }, { rootMargin: '25% 0px' }).observe(act);
+  })();
+
+  /* ---- Lava field ----------------------------------------------------------------
+     A crust of cooled basalt plates with thin seams of lava between them,
+     drifting on its own clock: cellular noise warped by fractal noise, the
+     seams glowing only where a slower noise says the crust is hot, and darker
+     behind the headline. One fullscreen triangle, one fragment program, at
+     0.75 canvas pixels per CSS pixel because the field is soft. It ignores the
+     pointer, parks when the hero is off screen or the tab is hidden, and
+     isn't drawn at all under reduced motion or on a software renderer, where
+     lavaduct-field.webp (a still of it) stays as the hero's ground. */
+  var FIELD_FRAG = [
+    'precision highp float;',
+    'uniform float t;',
+    'uniform vec2 res;',
+    'float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'vec2 h2(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }',
+    'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+    '  return mix(mix(h1(i), h1(i + vec2(1.0, 0.0)), f.x), mix(h1(i + vec2(0.0, 1.0)), h1(i + vec2(1.0, 1.0)), f.x), f.y); }',
+    'float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vn(p); p = p * 2.03 + 17.0; a *= 0.5; } return s; }',
+    'vec2 cells(vec2 p){ vec2 i = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;',
+    '  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {',
+    '    vec2 g = vec2(float(x), float(y)); vec2 o = h2(i + g);',
+    '    o = 0.5 + 0.38 * sin(t * 0.06 + 6.2831 * o);',
+    '    vec2 r = g + o - f; float d = dot(r, r);',
+    '    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; } }',
+    '  return vec2(sqrt(d1), sqrt(d2)); }',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy / res.y;',
+    '  vec2 p = uv * 4.4 + vec2(t * 0.010, t * 0.004);',
+    '  p += (vec2(fbm(p * 0.8 + t * 0.015), fbm(p * 0.8 + 4.7 - t * 0.015)) - 0.5) * 0.9;',
+    '  vec2 c = cells(p);',
+    '  float edge = c.y - c.x;',
+    '  float hot = smoothstep(0.36, 0.74, fbm(p * 0.38 + vec2(0.0, t * 0.02)));',
+    '  float seam = 1.0 - smoothstep(0.0, 0.06, edge);',
+    '  float core = 1.0 - smoothstep(0.0, 0.016, edge);',
+    '  vec3 crust = vec3(0.060, 0.036, 0.028) * (0.75 + 0.5 * fbm(p * 2.6));',
+    '  vec3 col = crust;',
+    '  col += mix(vec3(0.34, 0.06, 0.03), vec3(0.92, 0.40, 0.15), seam * seam) * seam * hot * 1.05;',
+    '  col += vec3(1.0, 0.72, 0.42) * core * hot * 0.7;',
+    '  vec2 q = gl_FragCoord.xy / res - vec2(0.5, 0.56);',
+    '  float quiet = smoothstep(0.05, 0.55, length(q * vec2(1.25, 1.7)));',
+    '  col = mix(crust * 0.8, col, 0.3 + 0.7 * quiet);',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  (function () {
+    var cv = document.getElementById('field');
+    if (!cv || reduce) return;
+    var gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    if (!gl) return;
+    var renderer = gl.getParameter(gl.RENDERER);
+    if (renderer === 'WebKit WebGL') {
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      if (info) renderer = gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+    }
+    if (/swiftshader|llvmpipe|softpipe|lavapipe|software|basic render/i.test(renderer)) return;
+
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+    var vs = shader(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+    var fs = shader(gl.FRAGMENT_SHADER, FIELD_FRAG);
+    if (!vs || !fs) return;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(prog, 't'), uRes = gl.getUniformLocation(prog, 'res');
+
+    var DPR = 0.75;
+    function resize() {
+      var w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight);
+      cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform2f(uRes, cv.width, cv.height);
+    }
+    resize();
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+    else addEventListener('resize', resize);
+
+    // Start where the still was rendered, so the canvas fades in over a field
+    // that already matches it.
+    var T0 = 40, start = performance.now();
+    var raf = 0, running = false;
+    function frame(now) {
+      gl.uniform1f(uT, T0 + (now - start) * 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      raf = requestAnimationFrame(frame);
+    }
+    function run() { if (!running) { running = true; raf = requestAnimationFrame(frame); } }
+    function park() { if (running) { running = false; cancelAnimationFrame(raf); } }
+    var onScreen = true;
+    function sync() { (onScreen && !document.hidden) ? run() : park(); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(cv);
+    }
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    requestAnimationFrame(function () { cv.classList.add('lit'); });
+  })();
+})();

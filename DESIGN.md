@@ -17,7 +17,7 @@ that still carry it (the domain, the GitHub account, the Polar purchases
 page, the npm packages) are real addresses and change only when the thing
 they point at moves.
 
-Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lector**.
+Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lavaduct**, **Lector**.
 
 ## Typography
 
@@ -65,6 +65,16 @@ lit rather than stuck on: Viaduct `#070908` (green-black) under teal
 brass `#B8945F` with `#EDC371` for brass text, Lector
 `#0C0808` (maroon-black) under lectern red `#C0544F`, with `#E58A82` for red
 text (the accent itself is 4.4:1 on the canvas) and vellum `#F8EAD2` ink.
+Lavaduct `#0F0907` (brown-black, toward the icon's ember tile) under lava
+`#EF7A3B`, the app's own dark-mode primary, with `#1F0A05` text on it.
+
+Lavaduct's page has a temperature. `--heat` on the root is 1 except in the
+restart act, where `lavaduct.js` lowers it to 0 while Firefox is closed and
+raises it as the add-ons come back. `--canvas`, `--surface` and `--lava` are
+`color-mix()`es between their hot values and basalt (`#0A0B0C`, `#111214`,
+`#8C8681`), so the canvas, every accent and the nav's Buy button cool and heat
+together. Its pricing band is the arch's gradient, `#AE3D1A` to `#7C1F1A`,
+with a white button in dark lava.
 
 The studio pages (`/`, `/about/`, 404) are a drawing sheet and stand apart
 from that ladder. Warm charcoal paper `#2A2622`, on the walnut side of the
@@ -465,6 +475,30 @@ switch list. One container-query crop drives all of these: `spyglass.js`
 copies each preview's `data-focus`, `data-zoom` and image size into `--fx`,
 `--fy`, `--z` and `--ar`, and frames set `--fa` (frame aspect) inline.
 
+Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
+
+- **Hero (`#top`, pinned scrub, span 3.4):** a lava field behind the headline
+  (cellular noise with glowing seams, plain WebGL in `lavaduct.js`, drifting
+  on its own clock; `lavaduct-field.webp` is a still of it for reduced motion
+  and software renderers). Lavaduct's window rises from the foot of the
+  screen over the headline, then converts Google Translate from a pasted
+  store link, scrubbed by the wheel, while three numbered steps light beside
+  it. The clip holds its first frame 2.66s and its last 1.05s, which puts the
+  paste at p 0.30, Convert & Install at 0.43 and "Installed in Firefox" at
+  0.82; the steps' `--a`/`--b` are keyed to those. Upright phones stack the
+  window under the nav with one step at a time under it. The head script adds
+  `html.hero-live` unless motion is reduced; without it the hero is a plain
+  stack (headline, steps beside the finished window) and isn't an act.
+- **The restart (`#how`, pinned, span 4, the peak):** one line at a time in
+  the same place over Lavaduct's own Recently converted list, cut into three
+  row planes with a basalt copy under each. Firefox quits at p 0.16 to 0.30
+  (page and rows cool), stays closed to 0.40, then each row relights 0.07
+  apart from 0.44 while the heat returns (to 0.68); the note arrives at
+  0.72. The hero's field sits under the stage, masked off the middle, and
+  goes out with the heat. Phones on their side lay the act out in two
+  columns, the line and the note beside the list.
+- Compatibility, Your Firefox, pricing and the FAQ enter with `data-sc-in`.
+
 Videos pause off-screen and gain controls (no autoplay/loop) under reduced
 motion. Hover stays 1–2px lifts; no other decorative loops beyond the WebGL
 hero fields.
@@ -487,6 +521,19 @@ conversions, which Viaduct removes after 7 days; then one-time licenses:
 Safari $19, Firefox $19, Mixed $29 for both (unlimited, keeps extensions
 installed, opt-in weekly Web Store updates). macOS 13+.
 
+**Lavaduct** — Run Chrome extensions in Firefox, and keep them after Firefox
+quits, release Firefox included. Paste a Chrome Web Store link anywhere in
+the window or choose a `.crx`, `.zip` or folder, then Convert & Install. Or
+turn on the Add to Firefox button (Settings › Extensions, free): it goes on
+every Chrome Web Store page in Firefox, shows progress in place and becomes
+Remove from Firefox once added; each install counts as a conversion. It may
+not reach Lavaduct from the Snap or Flatpak Firefox. An agent that starts at
+login loads the kept add-ons a second or two after any Firefox start. Free
+for 2 conversions, removed after 7 days; Firefox $19 and Mixed $29 (also
+Viaduct) one-time, unlimited, weekly Web Store updates, 3 computers. Windows
+10+, Linux (AppImage, .deb), macOS 13+. No media kit yet: facts come from
+the app repo (Wodiom/Lavaduct-app).
+
 **Lector** — Copy or translate any text on your Mac's screen. ⌘⇧2 copies the
 text under a crosshair; ⌘⇧1 paints the translation over the original, in
 place. Reads Latin, CJK, Cyrillic plus Hebrew, Arabic, the Indic scripts and
@@ -502,8 +549,29 @@ $15 one-time (unlimited, plus live translation in beta). Upgrade $6. macOS 15+.
 - `lector/assets/lector-appicon-dark-320.png` — Lector icon (favicon, touch
   icon, manifest); `lector/assets/lector-mark.png` is the lectern alone, for
   the nav pill.
-- `assets/spyglass-cover.webp`, `assets/viaduct-cover.webp` and
-  `assets/lector-cover.webp` (1200×630) are the covers in the "More from Wodiom" strip, encoded from the media-kit social cards
+- `lavaduct/assets/lavaduct-appicon-dark-320.png` — Lavaduct icon (the
+  824px body of the app's `app-icon.png`); `lavaduct-mark.png` is the arch
+  alone (the `AppIcon.icon` glyph), for the nav pill, and
+  `assets/lavaduct-tool.webp` the same glyph at 280px for the studio sheet.
+- Lavaduct's captures are its own React interface rendered headless from the
+  app repo's Vite dev server with the mock API (`?mock=licensed`), the mock's
+  new add-on renamed Google Translate 2.0.18, its Firefox 160.0 and the work profile selected:
+  `lavaduct-convert.mp4` (1080×1360, 20 fps, `-g 10 -crf 24`, scrub encode) and
+  `-m.mp4` (540×680), recorded by CDP screencast at 2x while a store link is
+  pasted and Convert & Install pressed; `-poster` and `-end` are its first and
+  last frames. `lavaduct-row-{1,2,3}.webp` (and `-cold`, the same rows in
+  grey on the window's `#1A1A1C`) are the Recently converted rows from a 3x
+  still; `lavaduct-settings.webp` (1440×960) is Settings › Extensions with the
+  Add to Firefox button on, and `-m` its right 1152px. `lavaduct-og.jpg` and
+  `assets/lavaduct-cover.webp` are one 1200×630 card.
+- `lavaduct-store.webp` (2560×712) is Dark Reader's real store page in
+  Firefox with Lavaduct's button, from a throwaway profile, stitched from two
+  native-resolution halves of the window; `-m` (1220×500) is its right end for
+  phones. `lavaduct-store-card.webp` (848×166, rounded alpha) is the card the
+  button became during a real install of the same page, cut from a frame of
+  that run.
+- `assets/spyglass-cover.webp`, `assets/viaduct-cover.webp`,
+  `assets/lavaduct-cover.webp` and `assets/lector-cover.webp` (1200×630) are the covers in the "More from Wodiom" strip, encoded from the media-kit social cards
   with `cwebp -q 86`. A new app needs one at the same size.
 - **The mark** is a folding rule opened into a W: four slotted sections on
   three pins, with a square cap cut off each free end. The brand files (kept

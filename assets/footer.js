@@ -45,6 +45,13 @@
       line: "Get Chrome extensions into Safari straight from the Chrome Web Store, or drop one in, without opening a terminal."
     },
     {
+      name: "Lavaduct",
+      href: "/lavaduct/",
+      cover: "/assets/lavaduct-cover.webp",
+      alt: "The Lavaduct cover: Chrome extensions, kept in Firefox, beside Lavaduct's window with Google Translate installed",
+      line: "Turn Chrome extensions into Firefox add-ons that stay after Firefox quits, on Windows, Linux and macOS."
+    },
+    {
       name: "Lector",
       href: "/lector/",
       cover: "/assets/lector-cover.webp",
