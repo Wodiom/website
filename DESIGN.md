@@ -154,10 +154,11 @@ scheme is a bug.
   below from 721px up. It has no coloured glow under it; a coloured shadow on
   a dark page reads as generated. Free stays on the plain surface. Both cards
   list the same things in the same order, one line each, so the rows line up:
-  conversions, whether extensions are kept, Web Store updates. What Free
-  leaves out is a crossed row in that slot ("Removed after 7 days", "No Web
-  Store updates"). The Mixed row has no card fill, only a hairline frame, a
-  smaller price and a ghost button, so it reads as the second choice; its one
+  conversions, whether extensions are kept, Web Store updates, iPhone and iPad
+  installs. What Free leaves out is a crossed row in that slot ("Removed
+  after 7 days", "No Web Store updates", "No iPhone or iPad"). The Mixed row
+  has no card fill, only a hairline frame, a smaller price and a ghost
+  button, so it reads as the second choice; its one
   line is also the page's only pointer for Firefox users. Phones get one
   column, with Mixed's price and button side by side under its line.
 - **FAQ rows.** Spyglass, Lector, Viaduct and the extension guides end their
@@ -333,6 +334,11 @@ Viaduct follows one real extension, Dark Reader, through the page:
   it shows controls and never starts on its own. Each icon is a link to its
   guide in the markup; `viaduct.js` turns it into a button, and a click with
   a modifier key still opens the guide.
+- **iPhone and iPad (`#iphone`):** after the reel, the compat two-column
+  grid again: the copy (license, sent from the Mac, kept current and
+  re-signed, pairing and Developer Mode) centred beside a framed still of
+  Viaduct's "Install on iPhone or iPad" sheet, with a link to the iPhone and
+  iPad guide. Under 960px the shot drops below the copy, capped at 460px.
 - **Features:** the heading sticks while the numbered rows scroll past it.
   The grid must stretch its items (no `align-items: start`), or the sticky
   heading's container is no taller than the heading and it never moves.

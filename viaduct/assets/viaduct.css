@@ -299,6 +299,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .reel__icons { grid-template-columns: repeat(22, 44px); width: max-content; }
 }
 
+/* -------------------------------------------------------------- devices --
+   iPhone and iPad: the compat two-column grid, copy on the lead side and
+   Viaduct's install sheet on the trail side. The shot is about one screen
+   tall, so the copy sits centred beside it instead of sticking. */
+.devices__grid { display: grid; grid-template-columns: minmax(0, 1fr) min(480px, 45%); align-items: center; gap: clamp(40px, 5vw, 72px); }
+.devices__copy p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; max-width: 48ch; }
+.devices__link { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(45, 212, 191, .55); }
+@media (hover: hover) { .devices__link:hover { text-decoration-color: var(--teal); } }
+.devices__slot img { display: block; width: 100%; height: auto; }
+
 /* ------------------------------------------------------------- features -- */
 .feat__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 5vw, 72px); }
 .feat__sticky { position: sticky; top: 112px; }
@@ -384,11 +394,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* ------------------------------------------------------------ responsive -- */
 @media (max-width: 960px) {
-  .compat__grid, .feat__grid { grid-template-columns: 1fr; }
+  .compat__grid, .feat__grid, .devices__grid { grid-template-columns: 1fr; }
   .install__stage { grid-template-columns: 1fr; align-content: center; gap: 24px; padding-top: 88px; }
   .install__frame { width: min(100%, (100svh - 330px) * (var(--ar)) + 14px); justify-self: center; order: -1; }
   .install__copy h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 14px; }
   .compat__sticky, .feat__sticky { position: static; }
+  .devices__frame { width: min(100%, 460px); justify-self: center; }
 }
 /* On a phone the store act uses a tighter crop of the same capture (the
    title block, which has no banner), with the nag card above it and the

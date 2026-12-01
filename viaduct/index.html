@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://buy.polar.sh https://polar.sh https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viaduct: run Chrome extensions in Safari on your Mac</title>
-<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension. One click, and you never open a terminal.">
+<title>Viaduct: Chrome extensions in Safari on Mac, iPhone and iPad</title>
+<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension in one click, and can install it in Safari on your iPhone and iPad too.">
 <link rel="canonical" href="https://magicelklabs.com/viaduct/">
 <meta property="og:title" content="Viaduct: run Chrome extensions in Safari">
-<meta property="og:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari for you.">
+<meta property="og:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari on your Mac, and on your iPhone or iPad.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://magicelklabs.com/viaduct/">
 <meta property="og:site_name" content="Wodiom">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="The words Leave Chrome. Keep your extensions. under a wall of Chrome extension icons.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Viaduct: run Chrome extensions in Safari">
-<meta name="twitter:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari for you.">
+<meta name="twitter:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari on your Mac, and on your iPhone or iPad.">
 <meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
 <meta name="theme-color" content="#070908">
 <meta name="color-scheme" content="dark">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=27">
+<link rel="stylesheet" href="./assets/viaduct.css?v=28">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
@@ -97,7 +97,7 @@
   <canvas class="rays" id="hero-rays" aria-hidden="true"></canvas>
   <div class="hero__inner">
     <h1 class="rise">Run Chrome extensions<br class="br-wide"> <span class="nowrap">in <span class="teal">Safari.</span></span></h1>
-    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension. You never have to open a terminal.</p>
+    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension on your Mac, and can put it on your iPhone and iPad too. You never have to open a terminal.</p>
     <div class="hero__actions rise" style="--rise-delay:.2s">
       <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-lg">Download</a>
       <a href="#pricing" class="btn-teal btn-lg">Buy</a>
@@ -249,6 +249,24 @@
   </div>
 </section>
 
+<!-- IPHONE AND IPAD: the same converted extensions, sent from the Mac to
+     Safari on a paired device. The shot is Viaduct's install sheet. -->
+<section id="iphone" class="devices section" aria-labelledby="devices-h">
+  <div class="wrap devices__grid">
+    <div class="devices__copy" data-sc-in data-sc-stagger="70">
+      <h2 id="devices-h">And in Safari on your iPhone and iPad.</h2>
+      <p>With a license, Viaduct sends your converted extensions from the Mac to an iPhone or iPad. Send one at a time, or pick a device and every conversion goes there as well.</p>
+      <p>When an extension updates on the Mac, the device gets the new version, and Viaduct re-signs it before a free Apple account's 7-day limit runs out. The device has to be paired with the Mac and have Developer Mode on.</p>
+      <p><a class="devices__link" href="/viaduct/guides/chrome-extensions-on-iphone-ipad/">How to get Chrome extensions on iPhone and iPad</a></p>
+    </div>
+    <figure class="frame devices__frame" data-sc-in>
+      <div class="slot devices__slot">
+        <img src="./assets/viaduct-device-install-dark.webp" width="1120" height="1520" loading="lazy" alt="Viaduct's sheet titled Install Raindrop.io on iPhone or iPad, listing iPhone 15 Pro (Connected), Work iPhone (Connected over Wi-Fi) and a locked iPad Air, with Cancel and Install buttons.">
+      </div>
+    </figure>
+  </div>
+</section>
+
 <!-- FEATURES -->
 <section id="features" class="section" aria-labelledby="features-h">
   <div class="wrap feat__grid">
@@ -329,6 +347,7 @@
           <li class="p-row"><span>Convert <b>2 extensions</b></span></li>
           <li class="p-row p-row--no">Removed after 7 days</li>
           <li class="p-row p-row--no">No Web Store updates</li>
+          <li class="p-row p-row--no">No iPhone or iPad</li>
         </ul>
         <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-block">Download</a>
       </div>
@@ -339,6 +358,7 @@
           <li class="p-row"><span><b>Unlimited</b> conversions</span></li>
           <li class="p-row">Extensions stay installed</li>
           <li class="p-row">Weekly Web Store updates</li>
+          <li class="p-row">Installs on iPhone and iPad</li>
           <li class="p-row">Works on 3 Macs</li>
         </ul>
         <a href="https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" data-product="Viaduct Safari" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Viaduct</a>
@@ -371,6 +391,10 @@
       <details>
         <summary>Do I need to know how to code to use Viaduct?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>No. Drop an extension in and get it in Safari. Viaduct does the building and the signing.</p>
+      </details>
+      <details>
+        <summary>Does it work on iPhone and iPad?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Yes, with a Safari or Mixed license. Viaduct converts the extension on your Mac and installs it in Safari on an iPhone or iPad that is paired with the Mac and has Developer Mode on (Settings › Privacy &amp; Security). The device needs to be unlocked and in reach, by cable or on the same Wi-Fi; if it isn't, Viaduct tries again later. A free Apple account allows 3 of these apps per device, and they stop opening after 7 days, so Viaduct re-signs them whenever it can reach the device. A paid developer account has no 7-day limit. On the device, turn the extension on in Settings › Apps › Safari › Extensions, and if it works on web pages, set its website access to Allow.</p>
       </details>
       <details>
         <summary>Does Viaduct run on an Intel Mac?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
