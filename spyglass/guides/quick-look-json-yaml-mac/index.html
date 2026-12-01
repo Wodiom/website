@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Format JSON and YAML in Quick Look without an app</title>
+<meta name="description" content="Quick Look shows minified JSON as one long line. Read JSON, YAML, TOML and JSON Lines on a Mac with built-in Terminal tools or a formatted Space preview.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/quick-look-json-yaml-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Format JSON and YAML in Quick Look without an app">
+<meta property="og:description" content="Quick Look shows minified JSON as one long line. Read JSON, YAML, TOML and JSON Lines on a Mac with built-in Terminal tools or a formatted Space preview.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/quick-look-json-yaml-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Format JSON and YAML in Quick Look without an app">
+<meta name="twitter:description" content="Quick Look shows minified JSON as one long line. Read JSON, YAML, TOML and JSON Lines on a Mac with built-in Terminal tools or a formatted Space preview.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Readable JSON, YAML and TOML in Quick Look",
+ "description": "Quick Look shows minified JSON as one long line. Read JSON, YAML, TOML and JSON Lines on a Mac with built-in Terminal tools or a formatted Space preview.",
+ "url": "https://magicelklabs.com/spyglass/guides/quick-look-json-yaml-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/quick-look-json-yaml-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "JSON and YAML in Quick Look",
+   "item": "https://magicelklabs.com/spyglass/guides/quick-look-json-yaml-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Spyglass change the JSON file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only formats the preview. The file on disk stays exactly as it was."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does plutil show my keys in a different order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "plutil -p sorts dictionary keys. Use jq . or Spyglass to see them in the file's own order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Quick Look show a CSV file as a table?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with a third-party extension: macOS reserves CSV. Save the data as TSV and Spyglass shows it as a sortable table."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Readable JSON, YAML and TOML in Quick Look</h1>
+<div class="answer"><p>Quick Look shows JSON as plain text, so a minified API response is a single line that runs off the window. For free, Terminal can pretty-print it: <code>jq . response.json</code> works on recent macOS versions with no install. Spyglass formats minified JSON in Quick Look with its keys in their original order, highlights YAML, TOML and XML, and opens JSON Lines and TSV files as sortable tables.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/json-2000.webp" width="2000" height="1250" alt="A minified API response for an order, laid out as indented, highlighted JSON with line numbers in Quick Look" loading="lazy" decoding="async"></figure>
+<section>
+<h2>Free: format JSON in Terminal</h2>
+<p>Recent macOS versions include <code>jq</code> at <code>/usr/bin/jq</code>. It indents, colors and filters:</p>
+<pre><code>jq . response.json
+jq '.items[0]' response.json
+jq 'keys' response.json</code></pre>
+<p>If you have the Command Line Tools installed, Python's formatter works too: <code>python3 -m json.tool response.json</code>.</p>
+<p><code>plutil -p response.json</code> also reads JSON, but watch out: it prints dictionaries with their keys sorted alphabetically, not in the order the file has them. That's fine for a quick look and confusing when you're comparing against an API's documentation.</p>
+</section>
+<section>
+<h2>JSON in Quick Look with Spyglass</h2>
+<p>Press Space on a <code>.json</code> file and minified JSON comes out indented, highlighted and line-numbered, with keys in the order the file stores them. Because the preview redraws when the file is saved, you can leave it open while a script rewrites the file and watch the result change.</p>
+</section>
+<section>
+<h2>YAML, TOML and XML</h2>
+<p>Spyglass highlights <code>.yaml</code>, <code>.toml</code> and <code>.xml</code> files with line numbers, which makes indentation mistakes in a Kubernetes manifest or a <code>docker-compose.yml</code> easier to spot. A <code>Cargo.toml</code> or <code>pyproject.toml</code> reads like code instead of a wall of text.</p>
+<p>To query YAML in Terminal the way <code>jq</code> queries JSON, most people install <code>yq</code> from Homebrew.</p>
+</section>
+<section>
+<h2>JSON Lines, NDJSON and TSV as tables</h2>
+<p>Log exports and data dumps often use one JSON object per line. Spyglass opens <code>.jsonl</code> and <code>.ndjson</code> files as a table with one column per key, and <code>.tsv</code> files the same way. Click a column header to sort. It reads up to the first 10,000 rows, which is plenty for checking the shape of a file before loading it somewhere.</p>
+<p>The Terminal version for a quick count and a peek at one record:</p>
+<pre><code>wc -l events.jsonl
+head -1 events.jsonl | jq .</code></pre>
+<p><code>.csv</code> is the exception. macOS keeps CSV for its own preview, so no extension can turn it into a sortable table.</p>
+<figure class="shot"><img src="/spyglass/assets/formats/jsonl-2000.webp" width="2000" height="1250" alt="A JSON Lines event log shown in Quick Look as a table with one column per key" loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>Old JSON plugins</h2>
+<p>If you used QuickLookJSON or a similar <code>.qlgenerator</code>, it stopped working on macOS 15 Sequoia, and Homebrew disabled the <code>quicklook-json</code> cask on December 23, 2025. Spyglass is a modern extension, so it runs on Sonoma, Sequoia, Tahoe and later. It's free for 7 days, then $12 once.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Spyglass change the JSON file?</summary><div><p>No. It only formats the preview. The file on disk stays exactly as it was.</p></div></details>
+<details><summary>Why does plutil show my keys in a different order?</summary><div><p><code>plutil -p</code> sorts dictionary keys. Use <code>jq .</code> or Spyglass to see them in the file's own order.</p></div></details>
+<details><summary>Can Quick Look show a CSV file as a table?</summary><div><p>Not with a third-party extension: macOS reserves CSV. Save the data as TSV and Spyglass shows it as a sortable table.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/view-plist-file-mac/"><span>Read a plist file</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-syntax-highlighting-mac/"><span>Code highlighting in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-sqlite-database-mac/"><span>Preview a SQLite file</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

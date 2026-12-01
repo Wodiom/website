@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peek inside a SQLite database on a Mac, no app needed</title>
+<meta name="description" content="See the tables, columns and rows in a .sqlite or .db file on a Mac with the built-in sqlite3 tool, or a read-only Quick Look preview that never writes to it.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/preview-sqlite-database-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Peek inside a SQLite database on a Mac, no app needed">
+<meta property="og:description" content="See the tables, columns and rows in a .sqlite or .db file on a Mac with the built-in sqlite3 tool, or a read-only Quick Look preview that never writes to it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/preview-sqlite-database-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peek inside a SQLite database on a Mac, no app needed">
+<meta name="twitter:description" content="See the tables, columns and rows in a .sqlite or .db file on a Mac with the built-in sqlite3 tool, or a read-only Quick Look preview that never writes to it.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Preview a SQLite database on a Mac",
+ "description": "See the tables, columns and rows in a .sqlite or .db file on a Mac with the built-in sqlite3 tool, or a read-only Quick Look preview that never writes to it.",
+ "url": "https://magicelklabs.com/spyglass/guides/preview-sqlite-database-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/preview-sqlite-database-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Preview a SQLite file",
+   "item": "https://magicelklabs.com/spyglass/guides/preview-sqlite-database-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can previewing a SQLite file corrupt it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with Spyglass. It opens the file read-only and immutable, takes no locks and writes nothing next to it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why doesn't the preview show rows the app just wrote?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They're probably still in the write-ahead log. The preview shows the database as of its last checkpoint."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is sqlite3 really built into macOS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It's at /usr/bin/sqlite3, no install needed."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Preview a SQLite database on a Mac</h1>
+<div class="answer"><p>macOS includes the <code>sqlite3</code> command, so <code>sqlite3 -readonly app.db .tables</code> lists the tables in any SQLite file for free. For a look without typing queries, Spyglass shows every table and view in Quick Look, with column types and the first 500 rows of each. It opens the file read-only and never writes beside it, so it's safe on a database an app is using.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/sqlite-2000.webp" width="2000" height="1250" alt="A SQLite database in Quick Look with its tables and a view listed in a sidebar and the customers table shown as a grid" loading="lazy" decoding="async"></figure>
+<section>
+<h2>Is it SQLite at all?</h2>
+<p>Lots of formats use <code>.db</code>. Check the file before anything else:</p>
+<pre><code>file cache.db</code></pre>
+<p>A SQLite file prints <code>SQLite 3.x database</code>. Every SQLite file starts with the bytes "SQLite format 3", and that's also how Spyglass decides whether to show a <code>.db</code> file as a database. Encrypted databases (SQLCipher, for example) don't start with that header, so neither <code>sqlite3</code> nor a preview can read them without the key.</p>
+</section>
+<section>
+<h2>Free: sqlite3 in Terminal</h2>
+<pre><code>sqlite3 -readonly app.db .tables
+sqlite3 -readonly app.db '.schema users'
+sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
+<p><code>-readonly</code> makes sure you can't change anything by accident. <code>-box</code> draws results as a neat table. Inside the interactive shell, <code>.tables</code>, <code>.schema</code> and <code>.mode box</code> do the same, and <code>.quit</code> leaves.</p>
+</section>
+<section>
+<h2>In Quick Look with Spyglass</h2>
+<p>Press Space on a <code>.sqlite</code> or <code>.db</code> file. A sidebar lists every table and view, and the selected one appears as a grid with its column names and types. Each table shows its first 500 rows, and very long text values are shortened for display. That answers most "what's in here" questions: is this the right export, did the migration add the column, does this cache hold anything useful.</p>
+</section>
+<section>
+<h2>Safe on live databases</h2>
+<p>Spyglass opens the database in SQLite's immutable read-only mode. It takes no locks and never creates the <code>-wal</code> or <code>-shm</code> files SQLite normally adds, so previewing a database an app has open won't block or disturb it.</p>
+<p>One consequence: in a database using write-ahead logging, changes the app hasn't checkpointed yet live in the <code>-wal</code> file, and the preview shows the database as of its last checkpoint. If very recent rows are missing, that's why.</p>
+</section>
+<section>
+<h2>When you need a real database browser</h2>
+<p>To run queries, edit rows, or export to CSV, use a full app. <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> is free and open source. Quick Look is for looking; Spyglass is free for 7 days, then $12 once, and the same install covers JSON Lines and TSV exports as sortable tables.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can previewing a SQLite file corrupt it?</summary><div><p>Not with Spyglass. It opens the file read-only and immutable, takes no locks and writes nothing next to it.</p></div></details>
+<details><summary>Why doesn't the preview show rows the app just wrote?</summary><div><p>They're probably still in the write-ahead log. The preview shows the database as of its last checkpoint.</p></div></details>
+<details><summary>Is sqlite3 really built into macOS?</summary><div><p>Yes. It's at <code>/usr/bin/sqlite3</code>, no install needed.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/quick-look-json-yaml-mac/"><span>JSON and YAML in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-folder-contents-mac/"><span>Folder contents in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/view-zip-contents-without-extracting-mac/"><span>Look inside a zip</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

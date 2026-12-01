@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quick Look a folder to see the files inside</title>
+<meta name="description" content="Pressing Space on a folder shows only its icon, item count and size. How to list what is inside on a Mac with Finder views, Terminal or a Quick Look preview.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/quick-look-folder-contents-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Quick Look a folder to see the files inside">
+<meta property="og:description" content="Pressing Space on a folder shows only its icon, item count and size. How to list what is inside on a Mac with Finder views, Terminal or a Quick Look preview.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/quick-look-folder-contents-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quick Look a folder to see the files inside">
+<meta name="twitter:description" content="Pressing Space on a folder shows only its icon, item count and size. How to list what is inside on a Mac with Finder views, Terminal or a Quick Look preview.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "See a folder's contents in Quick Look",
+ "description": "Pressing Space on a folder shows only its icon, item count and size. How to list what is inside on a Mac with Finder views, Terminal or a Quick Look preview.",
+ "url": "https://magicelklabs.com/spyglass/guides/quick-look-folder-contents-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/quick-look-folder-contents-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Folder contents in Quick Look",
+   "item": "https://magicelklabs.com/spyglass/guides/quick-look-folder-contents-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Quick Look show hidden files in a folder?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spyglass lists visible items, like Finder. For dotfiles use ls -A in Terminal, or press ⇧⌘. in Finder to show hidden files."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on network drives?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Reading is time-limited on slow volumes, so you see what was read in that time and a size marked as a minimum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I preview several folders at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Select them all and press Space, then use the arrow keys to move between them in the Quick Look window."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>See a folder's contents in Quick Look</h1>
+<div class="answer"><p>By default, pressing Space on a folder shows its icon with the item count and size, not the files inside. Finder's column view and Terminal's <code>ls</code> show contents for free. Spyglass makes Quick Look show a Finder-style list of what's in the folder, with icons, the number of items and the total size, so you can step through folders with the arrow keys without opening each one.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/folder-2000.webp" width="2000" height="1250" alt="A project folder in Quick Look as a Finder-style list with icons, its item count and total size" loading="lazy" decoding="async"></figure>
+<section>
+<h2>Free ways to peek into a folder</h2>
+<ul>
+<li><strong>Column view</strong> (<kbd>⌘3</kbd>): selecting a folder shows its contents in the next column. Closest to a preview without opening anything.</li>
+<li><strong>Preview pane</strong> (View, Show Preview, <kbd>⇧⌘P</kbd>): shows the selected folder's size and item count.</li>
+<li><strong>Get Info</strong> (<kbd>⌘I</kbd>): size, item count and dates in a separate window.</li>
+<li><strong>Status bar</strong> (View, Show Status Bar): item count for the current folder.</li>
+</ul>
+<p>In Terminal:</p>
+<pre><code>ls -lhA ~/Downloads/project
+du -sh ~/Downloads/project
+find ~/Downloads/project -type f | wc -l</code></pre>
+<p>The first lists everything directly inside, hidden files included. The second gives the total size, the third counts every file at any depth.</p>
+</section>
+<section>
+<h2>What Spyglass shows</h2>
+<p>Press Space on a folder and Spyglass shows its icon, name, item count and total size above a list of what's directly inside. The list looks like Finder's: folders first, then files by name with numbers in natural order (so "File 2" comes before "File 10"), and columns for size, kind and date that you can click to sort. Subfolders show how many items they hold.</p>
+<p>The total size is added up in the background and fills in when it's ready. On a huge folder or a slow network volume, Spyglass stops counting after about a second, or when it meets a folder it can't read, and says the size is at least the number shown. Lists are capped at 5,000 items, enough for any folder you'd browse by eye.</p>
+</section>
+<section>
+<h2>Where this is handy</h2>
+<ul>
+<li>Sorting through Downloads: step down a list of folders with the arrow keys while Quick Look stays open, and see which unzipped download is which.</li>
+<li>Checking a project or a photo import before you move it: how many files, how big.</li>
+<li>Comparing two backup folders by item count and size without opening either.</li>
+</ul>
+<p>Archives get the same kind of listing without extracting them; see <a href="/spyglass/guides/view-zip-contents-without-extracting-mac/">looking inside a zip</a>.</p>
+</section>
+<section>
+<h2>Privacy and limits</h2>
+<p>Spyglass reads the folder listing on your Mac and sends nothing anywhere. It shows visible items only, the same ones Finder shows by default, so dotfiles are left out; use <code>ls -A</code> when you need them. Packages that Finder treats as single files, such as apps, appear as one item with their size.</p>
+<p>Folder previews are part of Pro: free for 7 days, then $12 once. If you don't need more than the count and size, the built-in preview already gives you those.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Quick Look show hidden files in a folder?</summary><div><p>Spyglass lists visible items, like Finder. For dotfiles use <code>ls -A</code> in Terminal, or press <kbd>⇧⌘.</kbd> in Finder to show hidden files.</p></div></details>
+<details><summary>Does it work on network drives?</summary><div><p>Yes. Reading is time-limited on slow volumes, so you see what was read in that time and a size marked as a minimum.</p></div></details>
+<details><summary>Can I preview several folders at once?</summary><div><p>Select them all and press Space, then use the arrow keys to move between them in the Quick Look window.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/view-zip-contents-without-extracting-mac/"><span>Look inside a zip</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-sqlite-database-mac/"><span>Preview a SQLite file</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/google-docs-quick-look-mac/"><span>Google Docs in Quick Look</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

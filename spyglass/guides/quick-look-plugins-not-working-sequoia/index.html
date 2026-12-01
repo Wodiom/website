@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why your Quick Look plugins stopped working on Sequoia</title>
+<meta name="description" content="macOS 15 Sequoia dropped .qlgenerator plugins like QLStephen and QLColorCode. How to find the dead ones, clean them up and what to install in their place.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/quick-look-plugins-not-working-sequoia/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Why your Quick Look plugins stopped working on Sequoia">
+<meta property="og:description" content="macOS 15 Sequoia dropped .qlgenerator plugins like QLStephen and QLColorCode. How to find the dead ones, clean them up and what to install in their place.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/quick-look-plugins-not-working-sequoia/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why your Quick Look plugins stopped working on Sequoia">
+<meta name="twitter:description" content="macOS 15 Sequoia dropped .qlgenerator plugins like QLStephen and QLColorCode. How to find the dead ones, clean them up and what to install in their place.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Quick Look plugins stopped working on macOS Sequoia",
+ "description": "macOS 15 Sequoia dropped .qlgenerator plugins like QLStephen and QLColorCode. How to find the dead ones, clean them up and what to install in their place.",
+ "url": "https://magicelklabs.com/spyglass/guides/quick-look-plugins-not-working-sequoia/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/quick-look-plugins-not-working-sequoia/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Plugins broken on Sequoia",
+   "item": "https://magicelklabs.com/spyglass/guides/quick-look-plugins-not-working-sequoia/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I turn .qlgenerator support back on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. There is no setting or Terminal command that brings third-party generators back on Sequoia or later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this also affect macOS Tahoe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Tahoe kept the Sequoia behavior, so the same replacements apply."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does qlmanage still list .qlgenerator files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Those are Apple's own previewers in /System/Library/QuickLook. They keep the old file name, but third-party generators no longer load."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Quick Look plugins stopped working on macOS Sequoia</h1>
+<div class="answer"><p>macOS 15 Sequoia removed support for third-party Quick Look generators, the <code>.qlgenerator</code> bundles that plugins like QLStephen, QLColorCode and QuickLookJSON used. They can still sit in <code>~/Library/QuickLook</code>, but macOS ignores them, and Tahoe and later releases kept the change. The fix is to replace each one with an app that ships a modern Quick Look extension, an <code>.appex</code> inside the app bundle.</p></div>
+</header>
+
+<section>
+<h2>What changed</h2>
+<p>Apple had been asking developers to move from generators to app extensions since macOS 10.15 Catalina. Sequoia is the first release that won't load third-party generators at all. Howard Oakley's <a href="https://eclecticlight.co/2024/10/31/how-sequoia-has-changed-quicklook-and-its-thumbnails/">write-up on Eclectic Light</a> explains the change in detail. The system's own previewers in <code>/System/Library/QuickLook</code> still carry the old <code>.qlgenerator</code> name, which is why you'll see them listed, but that format is closed to everyone else.</p>
+<p>Homebrew followed. The <code>qlstephen</code> cask was disabled on September 27, 2026 and <code>quicklook-json</code> on December 23, 2025, both with the reason "no longer meets criteria" (<a href="https://formulae.brew.sh/api/cask/qlstephen.json">qlstephen</a>, <a href="https://formulae.brew.sh/api/cask/quicklook-json.json">quicklook-json</a>).</p>
+</section>
+<section>
+<h2>Find the dead plugins on your Mac</h2>
+<p>Look in the two folders where generators were installed:</p>
+<pre><code>ls ~/Library/QuickLook /Library/QuickLook</code></pre>
+<p>Anything ending in <code>.qlgenerator</code> there is doing nothing. Apps can also carry generators inside their bundle, in <code>Contents/Library/QuickLook</code>. To see what macOS actually uses, list the modern preview extensions it has registered:</p>
+<pre><code>pluginkit -m -p com.apple.quicklook.preview</code></pre>
+<p>Each line is an <code>.appex</code> with the app it lives in. If a tool you rely on doesn't appear, it isn't previewing anything.</p>
+</section>
+<section>
+<h2>Clean up</h2>
+<ol>
+<li>Uninstall casks you installed with Homebrew, for example <code>brew uninstall --cask qlstephen</code>. Homebrew still lets you uninstall a disabled cask.</li>
+<li>Drag any leftover <code>.qlgenerator</code> bundles from the two folders above to the Trash.</li>
+<li>Reset Quick Look so it forgets them: <code>qlmanage -r</code> reloads the plugin list and <code>qlmanage -r cache</code> clears the thumbnail cache.</li>
+</ol>
+<p>Removing them won't fix anything by itself, but it stops old entries from confusing you later when you check what's installed.</p>
+</section>
+<section>
+<h2>What to install instead</h2>
+<p>Most popular plugins have a modern replacement. Some are free and do one thing, some cover many formats.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">Old plugin</th><th scope="col">It previewed</th><th scope="col">Modern replacement</th></tr></thead><tbody>
+<tr><th scope="row">QLStephen</th><td>Plain text files with no extension (README, LICENSE)</td><td><a href="https://github.com/MyCometG3/QLStephenSwift">QLStephenSwift</a>, free</td></tr>
+<tr><th scope="row">QLColorCode</th><td>Source code with highlighting</td><td><a href="https://github.com/sbarex/SourceCodeSyntaxHighlight">Syntax Highlight</a>, free; or Spyglass</td></tr>
+<tr><th scope="row">QuickLookJSON</th><td>Formatted JSON</td><td>Spyglass, which indents minified JSON in its original key order</td></tr>
+<tr><th scope="row">Old BetterZip generator</th><td>Archive contents</td><td>BetterZip's current Quick Look extension, free without a license</td></tr>
+</tbody></table></div><p class="note">Homebrew cask status checked December 1, 2026 on <a href="https://formulae.brew.sh/">formulae.brew.sh</a>.</p>
+</section>
+<section>
+<h2>Where Spyglass helps, and where it doesn't</h2>
+<p>Spyglass is an extension, so it works on Sequoia, Tahoe and later, and on macOS 14 Sonoma. One install covers Markdown, about 190 programming languages, JSON, YAML, plists, notebooks, diffs, archives, packages, SQLite, apps, folders and Google Drive files.</p>
+<p>It is not a QLStephen replacement. macOS labels a plain text file without an extension as generic data, and Spyglass doesn't claim that type. It does recognize scripts without an extension by their shebang line (<code>#!/usr/bin/env python3</code>, for example), but only when the file is marked executable, because that's when macOS hands it over as a Unix executable. Makefiles work too. For README and LICENSE files with no extension, use QLStephenSwift alongside Spyglass, since Spyglass leaves generic data files alone.</p>
+</section>
+<section>
+<h2>After installing a replacement</h2>
+<p>Move the app into Applications and open it once. That registers its extension. Then press Space on a file it supports. If you still see the old plain preview, the extension may be switched off, or another app may claim the same type. On macOS 15 and later, check System Settings, General, Login Items &amp; Extensions, Quick Look. The <a href="/spyglass/guides/quick-look-wrong-preview-fix/">troubleshooting guide</a> walks through the rest.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I turn .qlgenerator support back on?</summary><div><p>No. There is no setting or Terminal command that brings third-party generators back on Sequoia or later.</p></div></details>
+<details><summary>Does this also affect macOS Tahoe?</summary><div><p>Yes. Tahoe kept the Sequoia behavior, so the same replacements apply.</p></div></details>
+<details><summary>Why does qlmanage still list .qlgenerator files?</summary><div><p>Those are Apple's own previewers in /System/Library/QuickLook. They keep the old file name, but third-party generators no longer load.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-wrong-preview-fix/"><span>Fix the wrong preview</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-syntax-highlighting-mac/"><span>Code highlighting in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/vs/glance/"><span>Spyglass vs Glance</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

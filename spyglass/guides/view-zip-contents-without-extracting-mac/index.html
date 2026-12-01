@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>See what is inside a zip on a Mac without unzipping</title>
+<meta name="description" content="List the files in a zip, tar.gz or ISO on a Mac without extracting it, with built-in Terminal commands or a file tree in Quick Look. Covers .jar and .whl too.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/view-zip-contents-without-extracting-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="See what is inside a zip on a Mac without unzipping">
+<meta property="og:description" content="List the files in a zip, tar.gz or ISO on a Mac without extracting it, with built-in Terminal commands or a file tree in Quick Look. Covers .jar and .whl too.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/view-zip-contents-without-extracting-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See what is inside a zip on a Mac without unzipping">
+<meta name="twitter:description" content="List the files in a zip, tar.gz or ISO on a Mac without extracting it, with built-in Terminal commands or a file tree in Quick Look. Covers .jar and .whl too.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "View zip, tar and ISO contents without extracting on a Mac",
+ "description": "List the files in a zip, tar.gz or ISO on a Mac without extracting it, with built-in Terminal commands or a file tree in Quick Look. Covers .jar and .whl too.",
+ "url": "https://magicelklabs.com/spyglass/guides/view-zip-contents-without-extracting-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/view-zip-contents-without-extracting-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Look inside a zip",
+   "item": "https://magicelklabs.com/spyglass/guides/view-zip-contents-without-extracting-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does previewing a zip extract it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Spyglass reads the archive's table of contents and shows it. Nothing is written to disk, and nothing inside runs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I see inside a password-protected zip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually you can see the file names, since standard zip encryption only covers file contents. Spyglass marks encrypted entries with a lock."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I list a .7z file on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "macOS has no built-in 7z tool. Install sevenzip with Homebrew and run 7zz l file.7z, or use BetterZip's Quick Look extension."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>View zip, tar and ISO contents without extracting on a Mac</h1>
+<div class="answer"><p>Without an extension, Quick Look shows a zip as an icon with its name and size. Terminal can list the contents for free: <code>unzip -l file.zip</code> for zips and <code>tar -tvf file.tar.gz</code> for tarballs, and the macOS <code>tar</code> lists ISO images too. Spyglass shows the file tree in Quick Look, with sizes and dates, for zip, tar, gz, bz2, xz and ISO files and packages like <code>.jar</code> and <code>.whl</code>. It doesn't open RAR or 7z; BetterZip's free extension does.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/archive-2000.webp" width="2000" height="1250" alt="The file tree inside a zip archive in Quick Look, with sizes and dates, listed without extracting it" loading="lazy" decoding="async"></figure>
+<section>
+<h2>Built-in Terminal commands</h2>
+<pre><code>unzip -l download.zip
+zipinfo download.zip
+tar -tvf release.tar.gz
+tar -tvf installer.iso
+gzip -l backup.sql.gz</code></pre>
+<p><code>unzip -l</code> prints each file with its size and date. <code>zipinfo</code> adds permissions and compression. The macOS <code>tar</code> is bsdtar, which reads gzip, bzip2 and xz tarballs and ISO 9660 images, so the same command covers all of them. A single <code>.gz</code> file that isn't a tarball holds just one file; <code>gzip -l</code> shows its name and uncompressed size.</p>
+</section>
+<section>
+<h2>Disk images</h2>
+<p>For an <code>.iso</code> or <code>.dmg</code>, you can also mount it read-only and browse it in Finder:</p>
+<pre><code>hdiutil attach -readonly installer.iso</code></pre>
+<p>Eject it from the Finder sidebar when you're done. Mounting is heavier than listing, and more than you need when you only want to see what's inside.</p>
+</section>
+<section>
+<h2>A file tree in Quick Look</h2>
+<p>With Spyglass, press Space on an archive and you get the folders and files inside it as a tree, with each file's size and date. Nothing is extracted to disk. It reads <code>.zip</code>, <code>.tar</code>, <code>.gz</code>, <code>.bz2</code>, <code>.xz</code> and <code>.iso</code>, and marks encrypted zip entries with a lock (zip encryption hides the contents, not the file names).</p>
+<p>That's the fast way to answer the usual questions: did the download include the README, is this a folder or a pile of loose files, how big will it be once unpacked, is there an <code>.app</code> or a script inside that I didn't expect.</p>
+</section>
+<section>
+<h2>Packages are archives too</h2>
+<p>Many package formats are zips with a manifest. Spyglass lists the files inside Java <code>.jar</code>, Android <code>.apk</code>, Python <code>.whl</code>, NuGet <code>.nupkg</code>, VS Code <code>.vsix</code> and Firefox <code>.xpi</code> files, and puts the package name and version on top. That tells you which version of a wheel you downloaded without installing it or reading its file name closely.</p>
+<figure class="shot"><img src="/spyglass/assets/formats/package-2000.webp" width="2000" height="1250" alt="A Java .jar in Quick Look with its manifest details, including title and version, above the folders inside it" loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>RAR, 7z and other formats</h2>
+<p>Spyglass 2.1.0 doesn't read RAR, 7z or CAB. <a href="https://macitbetter.com/library/betterzip/docs/quick-look-extension/">BetterZip's Quick Look extension</a> does, along with many older formats, and works without a BetterZip license. If most of your archives are RAR or 7z, that's the better tool for them. For apps and installers, see what Spyglass shows for <code>.app</code>, <code>.pkg</code> and <code>.dmg</code> on the <a href="/spyglass/">Spyglass page</a>. Folders get a similar list, covered in the <a href="/spyglass/guides/quick-look-folder-contents-mac/">folder guide</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does previewing a zip extract it?</summary><div><p>No. Spyglass reads the archive's table of contents and shows it. Nothing is written to disk, and nothing inside runs.</p></div></details>
+<details><summary>Can I see inside a password-protected zip?</summary><div><p>Usually you can see the file names, since standard zip encryption only covers file contents. Spyglass marks encrypted entries with a lock.</p></div></details>
+<details><summary>How do I list a .7z file on a Mac?</summary><div><p>macOS has no built-in 7z tool. Install <code>sevenzip</code> with Homebrew and run <code>7zz l file.7z</code>, or use BetterZip's Quick Look extension.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/quick-look-folder-contents-mac/"><span>Folder contents in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-sqlite-database-mac/"><span>Preview a SQLite file</span><small>Guide</small></a></li>
+<li><a href="/spyglass/vs/glance/"><span>Spyglass vs Glance</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

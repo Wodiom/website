@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preview Markdown files in Finder with Quick Look</title>
+<meta name="description" content="macOS shows .md files as raw text when you press Space. How to get rendered Markdown with tables, Mermaid, math and local images in Quick Look, free or paid.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/quick-look-markdown-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Preview Markdown files in Finder with Quick Look">
+<meta property="og:description" content="macOS shows .md files as raw text when you press Space. How to get rendered Markdown with tables, Mermaid, math and local images in Quick Look, free or paid.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/quick-look-markdown-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preview Markdown files in Finder with Quick Look">
+<meta name="twitter:description" content="macOS shows .md files as raw text when you press Space. How to get rendered Markdown with tables, Mermaid, math and local images in Quick Look, free or paid.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to see rendered Markdown in Quick Look on a Mac",
+ "description": "macOS shows .md files as raw text when you press Space. How to get rendered Markdown with tables, Mermaid, math and local images in Quick Look, free or paid.",
+ "url": "https://magicelklabs.com/spyglass/guides/quick-look-markdown-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/quick-look-markdown-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Markdown in Quick Look",
+   "item": "https://magicelklabs.com/spyglass/guides/quick-look-markdown-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Quick Look render Markdown without installing anything?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. macOS shows Markdown as plain text. You need an app that ships a Quick Look extension."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Spyglass render Mermaid diagrams?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Fenced code blocks marked mermaid are drawn as diagrams, offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why are my README badges missing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Badges are usually remote images. Spyglass previews don't load anything from the internet, so they stay blank. Local images next to the file do show."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to see rendered Markdown in Quick Look on a Mac</h1>
+<div class="answer"><p>Out of the box, Quick Look shows a <code>.md</code> file as raw text with the pound signs and asterisks still in it. To see headings, tables and images you need a Quick Look extension. QLMarkdown is free, notarized and well maintained. Spyglass renders Markdown the way GitHub does, including alerts, math, Mermaid diagrams and images stored next to the file, and also covers code, JSON, notebooks and archives.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/markdown-2000.webp" width="2000" height="1250" alt="A project README rendered in Quick Look, with a note callout, a formats table, a Mermaid flowchart, a formula and a contents sidebar" loading="lazy" decoding="async"><figcaption>A README in Spyglass: an alert, a table, a Mermaid chart and a formula.</figcaption></figure>
+<section>
+<h2>The free option: QLMarkdown</h2>
+<p><a href="https://github.com/sbarex/QLMarkdown">QLMarkdown</a> is open source (GPL-3.0), notarized and runs on macOS 12 and later. Install it with Homebrew, then open the app once:</p>
+<pre><code>brew install --cask qlmarkdown</code></pre>
+<p>It uses GitHub's <code>cmark-gfm</code> library with extras: GitHub alerts, MathJax, Mermaid, emoji shortcodes, wikilinks, themes and custom CSS. It also previews R Markdown, Quarto and TextBundle. If Markdown is the only format you care about, start here. The <a href="/spyglass/vs/qlmarkdown/">QLMarkdown comparison</a> lists where it does more than Spyglass.</p>
+</section>
+<section>
+<h2>What Spyglass renders</h2>
+<p>Spyglass handles <code>.md</code>, <code>.markdown</code> and <code>.mdx</code>. A file like this:</p>
+<pre><code>&gt; [!WARNING]
+&gt; Run the migration before deploying.
+
+- [x] Write the schema
+- [ ] Backfill old rows
+
+The distance is $d = r\theta$.
+
+```mermaid
+graph LR
+  App --&gt; API --&gt; DB
+```</code></pre>
+<p>comes out as a yellow warning callout, a checklist with real checkboxes, typeset math and a drawn flowchart. Tables, footnotes and syntax-highlighted code blocks work too, and the preview follows your Mac's light or dark appearance unless you pin one in Settings.</p>
+</section>
+<section>
+<h2>Images that don't show up</h2>
+<p>Quick Look extensions run in a sandbox, so many can't read the image files a README points to. Glance's README says plainly that local images aren't loaded, and QLMarkdown works around it by embedding each image into the page. Spyglass reads images that sit next to the Markdown file, such as <code>![](docs/screenshot.png)</code>, and shows them.</p>
+<p>Images linked from the web are a different case. Spyglass's format previews never go online, so an <code>https://</code> image or a remote badge won't load. That's the trade for previews that can't leak what you're reading.</p>
+</section>
+<section>
+<h2>Keep the preview open while you write</h2>
+<p>A Spyglass preview redraws every time the file is saved. Open the Quick Look window, pin it beside your editor (Vim, VS Code, BBEdit, anything) and you have a live rendered view without a Markdown app. This is handy for checking a Mermaid diagram or a table that's easy to break with one missing pipe.</p>
+</section>
+<section>
+<h2>Which one to choose</h2>
+<ul>
+<li>Only Markdown, and you want themes or custom CSS: QLMarkdown.</li>
+<li>Obsidian-style <code>[[wikilinks]]</code> or emoji shortcodes: QLMarkdown supports both; Spyglass doesn't.</li>
+<li>Markdown plus code, JSON, notebooks, zips or Google Drive files from one extension: Spyglass. It's free for 7 days, then $12 once.</li>
+</ul>
+<p>Don't run both for Markdown. macOS uses one extension per file type, so one of them would silently lose. If <code>.md</code> files still look like raw text after installing either, see <a href="/spyglass/guides/quick-look-wrong-preview-fix/">fixing the wrong preview</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can Quick Look render Markdown without installing anything?</summary><div><p>No. macOS shows Markdown as plain text. You need an app that ships a Quick Look extension.</p></div></details>
+<details><summary>Does Spyglass render Mermaid diagrams?</summary><div><p>Yes. Fenced code blocks marked <code>mermaid</code> are drawn as diagrams, offline.</p></div></details>
+<details><summary>Why are my README badges missing?</summary><div><p>Badges are usually remote images. Spyglass previews don't load anything from the internet, so they stay blank. Local images next to the file do show.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/vs/qlmarkdown/"><span>Spyglass vs QLMarkdown</span><small>Comparison</small></a></li>
+<li><a href="/spyglass/guides/quick-look-syntax-highlighting-mac/"><span>Code highlighting in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-wrong-preview-fix/"><span>Fix the wrong preview</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

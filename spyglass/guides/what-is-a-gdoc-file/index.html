@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is a .gdoc file, and what is inside it?</title>
+<meta name="description" content="A .gdoc file is a pointer Google Drive for desktop makes for each Google Doc. What its JSON means, why it is no backup, and how to export the real document.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/what-is-a-gdoc-file/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="What is a .gdoc file, and what is inside it?">
+<meta property="og:description" content="A .gdoc file is a pointer Google Drive for desktop makes for each Google Doc. What its JSON means, why it is no backup, and how to export the real document.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/what-is-a-gdoc-file/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is a .gdoc file, and what is inside it?">
+<meta name="twitter:description" content="A .gdoc file is a pointer Google Drive for desktop makes for each Google Doc. What its JSON means, why it is no backup, and how to export the real document.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "What is a .gdoc file?",
+ "description": "A .gdoc file is a pointer Google Drive for desktop makes for each Google Doc. What its JSON means, why it is no backup, and how to export the real document.",
+ "url": "https://magicelklabs.com/spyglass/guides/what-is-a-gdoc-file/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/what-is-a-gdoc-file/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "What is a .gdoc file",
+   "item": "https://magicelklabs.com/spyglass/guides/what-is-a-gdoc-file/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I delete .gdoc files to free up space?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There's no space to gain: each one is a few hundred bytes. The documents themselves take up no room on your Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my .gdoc show JSON when I press Space?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quick Look shows the file's contents, and the contents are JSON. An extension such as Spyglass shows a card or the document instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a .gdoc file safe to open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It's plain text with an ID and an email address, and opening it just opens the document in your browser."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>What is a .gdoc file?</h1>
+<div class="answer"><p>A <code>.gdoc</code> file is a small shortcut that Google Drive for desktop creates for each Google Doc in your Drive. It contains a few lines of JSON with the document's ID and the account's email address, not the text of the document. The document itself lives on Google's servers, and opening the <code>.gdoc</code> opens it in your browser.</p></div>
+</header>
+
+<section>
+<h2>What is inside one</h2>
+<p>Open a <code>.gdoc</code> in a text editor (or press Space on a Mac without an extension) and you'll see something like this:</p>
+<pre><code>{"":"WARNING! DO NOT EDIT THIS FILE! ANY CHANGES MADE WILL BE LOST!",
+ "doc_id":"1Ypz5VJ4eL_G2T5CJsXjYOU_4HBuF4J0gn0r-dACtmcc",
+ "resource_key":"",
+ "email":"you@example.com"}</code></pre>
+<ul>
+<li><code>doc_id</code> is the document's ID, the same string you see in its <code>docs.google.com/document/d/…</code> address.</li>
+<li><code>resource_key</code> is used for some shared files and is often empty.</li>
+<li><code>email</code> is the address of the Google account the file came from.</li>
+</ul>
+<p>The warning is literal. Drive for desktop manages these files and can rewrite them, so editing the JSON gains you nothing.</p>
+</section>
+<section>
+<h2>The other Google file types</h2>
+<p>Each Google app has its own pointer extension. They all work the same way.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Extension</th><th scope="col">Google app</th></tr></thead><tbody>
+<tr><th scope="row"><code>.gdoc</code></th><td>Google Docs</td></tr>
+<tr><th scope="row"><code>.gsheet</code></th><td>Google Sheets</td></tr>
+<tr><th scope="row"><code>.gslides</code></th><td>Google Slides</td></tr>
+<tr><th scope="row"><code>.gdraw</code></th><td>Google Drawings</td></tr>
+<tr><th scope="row"><code>.gform</code></th><td>Google Forms</td></tr>
+<tr><th scope="row"><code>.gsite</code></th><td>Google Sites</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>A .gdoc file is not a backup</h2>
+<p>Because the file holds only an ID, copying it to a USB drive, emailing it or keeping it in Time Machine saves a link, not the document. If the document is deleted in Drive, or you lose access to the account, the <code>.gdoc</code> points at nothing.</p>
+<p>To keep a real copy:</p>
+<ul>
+<li>For one document, open it and choose File, Download, then a format such as Microsoft Word (.docx), OpenDocument or PDF.</li>
+<li>For everything, use <a href="https://takeout.google.com/">Google Takeout</a>, which exports your Drive as regular files.</li>
+</ul>
+</section>
+<section>
+<h2>Opening one without internet</h2>
+<p>You can't read the document offline from the <code>.gdoc</code> alone, since the text isn't on your Mac. What you can see offline is what the file names: its title (the file name), the account email and the document ID.</p>
+<p>On a Mac, Spyglass turns that into a readable card in Quick Look: title, Google app, owner and an Open button. The card is free and works offline. With the Drive plan, Spyglass fetches the document itself when you're online and draws it in Quick Look. More on that in <a href="/spyglass/guides/google-docs-quick-look-mac/">previewing Google Docs in Finder</a>.</p>
+<figure class="shot"><img src="/spyglass/assets/drive/card.webp" width="1200" height="953" alt="The free Spyglass card for a .gdoc file: the title, Google Docs, the owner and an Open in Google Docs button" loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>Converting a .gdoc to Word or PDF</h2>
+<p>There's no converter that works on the <code>.gdoc</code> file itself, because there's no content in it to convert. Every route goes through Google: open the document, then File, Download. Word, Pages and LibreOffice can't open a <code>.gdoc</code> directly; to them it's a short text file of JSON.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I delete .gdoc files to free up space?</summary><div><p>There's no space to gain: each one is a few hundred bytes. The documents themselves take up no room on your Mac.</p></div></details>
+<details><summary>Why does my .gdoc show JSON when I press Space?</summary><div><p>Quick Look shows the file's contents, and the contents are JSON. An extension such as Spyglass shows a card or the document instead.</p></div></details>
+<details><summary>Is a .gdoc file safe to open?</summary><div><p>Yes. It's plain text with an ID and an email address, and opening it just opens the document in your browser.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/google-docs-quick-look-mac/"><span>Google Docs in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-json-yaml-mac/"><span>JSON and YAML in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-wrong-preview-fix/"><span>Fix the wrong preview</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syntax highlighting in Quick Look for source code</title>
+<meta name="description" content="Make Quick Look show Python, Swift, Go or shell scripts with syntax highlighting and line numbers on a Mac, plus colored previews of .diff and .patch files.">
+<link rel="canonical" href="https://magicelklabs.com/spyglass/guides/quick-look-syntax-highlighting-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Syntax highlighting in Quick Look for source code">
+<meta property="og:description" content="Make Quick Look show Python, Swift, Go or shell scripts with syntax highlighting and line numbers on a Mac, plus colored previews of .diff and .patch files.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/spyglass/guides/quick-look-syntax-highlighting-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Spyglass headline beside a Quick Look window showing a Jupyter notebook with a temperature chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Syntax highlighting in Quick Look for source code">
+<meta name="twitter:description" content="Make Quick Look show Python, Swift, Go or shell scripts with syntax highlighting and line numbers on a Mac, plus colored previews of .diff and .patch files.">
+<meta name="twitter:image" content="https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Add syntax highlighting to Quick Look on your Mac",
+ "description": "Make Quick Look show Python, Swift, Go or shell scripts with syntax highlighting and line numbers on a Mac, plus colored previews of .diff and .patch files.",
+ "url": "https://magicelklabs.com/spyglass/guides/quick-look-syntax-highlighting-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/spyglass/guides/quick-look-syntax-highlighting-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/spyglass/assets/spyglass-og-2.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://magicelklabs.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Code highlighting in Quick Look",
+   "item": "https://magicelklabs.com/spyglass/guides/quick-look-syntax-highlighting-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How many languages does Spyglass highlight?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "About 190, the set highlight.js supports, with the language picked from the file name, extension or shebang line."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my shell script show an icon instead of code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If it has no extension and isn't executable, macOS treats it as generic data and won't pass it to a code previewer. Make it executable with chmod +x, or give it a .sh extension."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I change the font size of code previews?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Spyglass, yes: Settings, Appearance has a code font size slider."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Add syntax highlighting to Quick Look on your Mac</h1>
+<div class="answer"><p>Quick Look shows source files that macOS recognizes as text in plain monospaced type, and some, like scripts without an extension, as just an icon. For colors and line numbers, install an extension. Syntax Highlight is free, notarized and covers most languages. Spyglass highlights about 190 languages, recognizes executable scripts by their shebang line, and also shows diffs, JSON, notebooks and archives.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/code-2000.webp" width="2000" height="1250" alt="A Swift source file with syntax highlighting and line numbers in Quick Look" loading="lazy" decoding="async"></figure>
+<section>
+<h2>The free option: Syntax Highlight</h2>
+<p><a href="https://github.com/sbarex/SourceCodeSyntaxHighlight">Syntax Highlight</a> (by the author of QLMarkdown) wraps the long-running Highlight library in a Quick Look extension. It runs on macOS 12 and later and the download is signed and notarized.</p>
+<pre><code>brew install --cask syntax-highlight</code></pre>
+<p>Open the app once to register the extension and pick a theme. If highlighted code is the only thing you're missing, it's a solid choice.</p>
+</section>
+<section>
+<h2>What Spyglass does with code</h2>
+<p>Spyglass uses highlight.js for about 190 languages, from Swift, Python, TypeScript, Go and Rust to SQL, Lua and AppleScript, with line numbers down the side. Settings has a code font size slider and a theme setting (light, dark or match the system), which is useful on a big external display where the default size feels small.</p>
+<p>Two cases most previewers miss:</p>
+<ul>
+<li><strong>Scripts without an extension.</strong> A file named <code>deploy</code> that starts with <code>#!/usr/bin/env python3</code> is highlighted as Python, and one starting with <code>#!/bin/bash</code> as shell. macOS only hands these to an extension when the file is executable, so run <code>chmod +x deploy</code> if it shows an icon instead.</li>
+<li><strong>Makefiles.</strong> Files named <code>Makefile</code> or <code>GNUmakefile</code>, and <code>.mk</code> files, are highlighted as Make.</li>
+</ul>
+</section>
+<section>
+<h2>Diffs and patches</h2>
+<p>A <code>.diff</code> or <code>.patch</code> file is code too, and reading one as plain text is slow. In Terminal, git can summarize a patch without applying it:</p>
+<pre><code>git apply --stat change.patch</code></pre>
+<p>That lists the files it touches and the line counts. Spyglass shows the patch itself: colored hunks, a tab for each changed file, and badges for files that were renamed, added or deleted. It's a quick way to check what a patch from an email or a bug report does before you apply it.</p>
+<figure class="shot"><img src="/spyglass/assets/formats/diff-2000.webp" width="2000" height="1250" alt="A git patch in Quick Look with a tab for each changed file, a Renamed badge, and removed and added lines in red and green" loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>Config files count as code</h2>
+<p>JSON, YAML, TOML, XML and property lists get their own handling in Spyglass: minified JSON is reformatted, binary plists are shown as XML. The <a href="/spyglass/guides/quick-look-json-yaml-mac/">JSON and YAML guide</a> and the <a href="/spyglass/guides/view-plist-file-mac/">plist guide</a> cover those.</p>
+</section>
+<section>
+<h2>Cost and overlap</h2>
+<p>Spyglass is free for 7 days, then $12 once for all your Macs. Both Spyglass and Syntax Highlight claim source code types, and macOS uses one extension per type, so keep one of them switched on for code. Plain text files with no extension at all (a <code>LICENSE</code>, say) are a separate problem that neither solves; QLStephenSwift is the free fix, as the <a href="/spyglass/guides/quick-look-plugins-not-working-sequoia/">Sequoia guide</a> explains.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>How many languages does Spyglass highlight?</summary><div><p>About 190, the set highlight.js supports, with the language picked from the file name, extension or shebang line.</p></div></details>
+<details><summary>Why does my shell script show an icon instead of code?</summary><div><p>If it has no extension and isn't executable, macOS treats it as generic data and won't pass it to a code previewer. Make it executable with <code>chmod +x</code>, or give it a <code>.sh</code> extension.</p></div></details>
+<details><summary>Can I change the font size of code previews?</summary><div><p>In Spyglass, yes: Settings, Appearance has a code font size slider.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/quick-look-json-yaml-mac/"><span>JSON and YAML in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-markdown-mac/"><span>Markdown in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/vs/peek/"><span>Spyglass vs Peek</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
