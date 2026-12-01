@@ -58,8 +58,7 @@
   ],
   "offers": [
     { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "url": "https://github.com/Wodiom/Lavaduct-app/releases/latest" },
-    { "@type": "Offer", "name": "Lavaduct (Firefox)", "price": "19", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_kYYElpaU4pmRWDwI5KJAtcbd6epjDwG5HcHZE08b7gp" },
-    { "@type": "Offer", "name": "Lavaduct and Viaduct (Mixed)", "price": "29", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" }
+    { "@type": "Offer", "name": "Lavaduct (Firefox)", "price": "19", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_kYYElpaU4pmRWDwI5KJAtcbd6epjDwG5HcHZE08b7gp" }
   ]
 }
 </script>
@@ -101,6 +100,7 @@
       <a href="#changes">Compatibility</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="/lavaduct-cli/">CLI</a>
     </div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn-ghost btn-sm nav-download">Download</a>
@@ -124,7 +124,7 @@
     <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
     <div class="hero__copy">
       <h1 id="hero-h1"><span class="grp">Run Chrome extensions</span> <span class="grp">in <span class="lava">Firefox.</span></span></h1>
-      <p class="hero__lede">Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits. On Windows, Linux and macOS.</p>
+      <p class="hero__lede">Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits. On Windows and Linux, and as a native app on the Mac.</p>
       <div class="hero__actions">
         <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn-ghost btn-lg">Download</a>
         <a href="#pricing" class="btn-lava btn-lg">Buy</a>
@@ -166,29 +166,29 @@
     </div>
     <div class="list" role="img" aria-label="Lavaduct's list of converted add-ons: Google Translate, Dark Reader and uBlock Origin Lite.">
       <div class="list__row" style="--i: 0">
-        <img src="./assets/lavaduct-row-1-cold.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
-        <img class="warm" src="./assets/lavaduct-row-1.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
+        <img src="./assets/lavaduct-row-1-cold.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
+        <img class="warm" src="./assets/lavaduct-row-1.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
       </div>
       <div class="list__row" style="--i: 1">
-        <img src="./assets/lavaduct-row-2-cold.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
-        <img class="warm" src="./assets/lavaduct-row-2.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
+        <img src="./assets/lavaduct-row-2-cold.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
+        <img class="warm" src="./assets/lavaduct-row-2.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
       </div>
       <div class="list__row" style="--i: 2">
-        <img src="./assets/lavaduct-row-3-cold.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
-        <img class="warm" src="./assets/lavaduct-row-3.webp" width="1320" height="147" alt="" loading="lazy" decoding="async">
+        <img src="./assets/lavaduct-row-3-cold.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
+        <img class="warm" src="./assets/lavaduct-row-3.webp" width="880" height="92" alt="" loading="lazy" decoding="async">
       </div>
     </div>
     <p class="restart__note">A small agent starts with your computer. A second or two after Firefox opens, your add&#8209;ons are back with their settings and data.</p>
   </div>
 </section>
 
-<!-- THE BUTTON: Lavaduct's Add to Firefox on a real store page, and the card
-     it turns into once clicked -->
+<!-- THE BUTTON: Lavaduct's Add to Firefox on a real store page, then the
+     button's four states, each cut from the real UI -->
 <section id="store" class="section section--surface" data-sc-act="flow" aria-labelledby="store-h">
   <div class="wrap">
     <div class="intro" data-sc-in>
       <h2 id="store-h">Add to Firefox, right on the store.</h2>
-      <p>Turn on the Add to Firefox button in Lavaduct's Settings, and every extension's page in the Chrome Web Store gets one. Click it, and Lavaduct converts and installs the extension while you stay on the page.</p>
+      <p>Lavaduct puts its own button on every extension's page in the Chrome Web Store. One click converts the extension and installs it in Firefox.</p>
     </div>
     <figure class="store" data-sc-in>
       <div class="frame store__page">
@@ -197,62 +197,79 @@
           <img src="./assets/lavaduct-store.webp" width="2560" height="712" alt="Dark Reader's page in the Chrome Web Store, open in Firefox, with Lavaduct's orange Add to Firefox button where Chrome's button would be." loading="lazy" decoding="async">
         </picture>
       </div>
-      <img class="store__card" src="./assets/lavaduct-store-card.webp" width="848" height="166" alt="After a click, the button turns into a progress card that reads Adding to Firefox, Firefox keeps it from now on." loading="lazy" decoding="async">
     </figure>
-    <div class="store__facts" data-sc-in data-sc-stagger="70">
-      <div class="fx__fact">
-        <h3>Progress on the page</h3>
+    <ol class="flow" data-sc-in data-sc-stagger="70">
+      <li class="flow__step">
+        <picture class="flow__shot"><source media="(max-width: 640px)" srcset="./assets/lavaduct-step-settings-m.webp" width="680" height="300"><img src="./assets/lavaduct-step-settings.webp" width="1040" height="320" alt="Lavaduct's Settings with the Add to Firefox button switched on." loading="lazy" decoding="async"></picture>
+        <h3>Turn it on</h3>
+        <p>One switch in Lavaduct's Settings. The button is free.</p>
+      </li>
+      <li class="flow__step">
+        <picture class="flow__shot"><source media="(max-width: 640px)" srcset="./assets/lavaduct-step-add-m.webp" width="680" height="300"><img src="./assets/lavaduct-step-add.webp" width="1040" height="320" alt="The orange Add to Firefox button." loading="lazy" decoding="async"></picture>
+        <h3>Click Add to Firefox</h3>
+        <p>Each install from the button counts as a conversion, like one from Lavaduct's window.</p>
+      </li>
+      <li class="flow__step">
+        <picture class="flow__shot"><source media="(max-width: 640px)" srcset="./assets/lavaduct-step-progress-m.webp" width="680" height="300"><img src="./assets/lavaduct-step-progress.webp" width="1040" height="320" alt="The button turned into a progress card: Adding to Firefox, Firefox keeps it from now on." loading="lazy" decoding="async"></picture>
+        <h3>Stay on the page</h3>
         <p>The button becomes a progress bar while Lavaduct works. If Lavaduct isn't open, it opens.</p>
-      </div>
-      <div class="fx__fact">
+      </li>
+      <li class="flow__step">
+        <picture class="flow__shot"><source media="(max-width: 640px)" srcset="./assets/lavaduct-step-remove-m.webp" width="680" height="300"><img src="./assets/lavaduct-step-remove.webp" width="1040" height="320" alt="The red Remove from Firefox button." loading="lazy" decoding="async"></picture>
         <h3>Remove from Firefox</h3>
-        <p>On an extension you've added, the button reads Remove from Firefox and takes it out again.</p>
-      </div>
-      <div class="fx__fact">
-        <h3>Free to turn on</h3>
-        <p>The button costs nothing. Each install from it counts as a conversion, like one from Lavaduct's window.</p>
-      </div>
-    </div>
+        <p>On an extension you've added, the same button takes it out again.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- WHAT CHANGES: a ruled ledger, Chrome's side on the left of each entry -->
+<!-- WHAT CHANGES: each Chrome piece over the Firefox piece it becomes -->
 <section id="changes" class="section" data-sc-act="flow" aria-labelledby="changes-h">
   <div class="wrap">
     <div class="intro" data-sc-in>
       <h2 id="changes-h">What Chrome has and Firefox doesn't.</h2>
       <p>Lavaduct rewrites each extension's manifest for Firefox and adds a small layer for the Chrome APIs Firefox lacks.</p>
     </div>
-    <dl class="ledger" data-sc-in data-sc-stagger="60">
-      <div class="lg">
-        <dt><code>chrome.sidePanel</code></dt>
-        <dd>Firefox has no side panel, so the extension opens in Firefox's sidebar.</dd>
+    <div class="maps" data-sc-in data-sc-stagger="60">
+      <div class="map">
+        <p class="pair"><code class="pair__from">chrome.sidePanel</code><span class="pair__to"><span class="sr">becomes </span><code>sidebar_action</code></span></p>
+        <h3>Side panels</h3>
+        <p>Firefox has no side panel, so the extension opens in Firefox's sidebar.</p>
       </div>
-      <div class="lg">
-        <dt>A service worker background</dt>
-        <dd>Firefox runs backgrounds as event pages. The worker becomes one, and its pages still reach it the way they reached the worker.</dd>
+      <div class="map">
+        <p class="pair"><span class="pair__from">service worker</span><span class="pair__to"><span class="sr">becomes </span>event page</span></p>
+        <h3>Backgrounds</h3>
+        <p>Firefox runs backgrounds as event pages. The extension's pages still reach it the way they reached the worker.</p>
       </div>
-      <div class="lg">
-        <dt>Large blocklists</dt>
-        <dd>Firefox lets an add-on turn on 30,000 blocking rules and ad blockers need more, so Lavaduct raises the profile's limit to 330,000.</dd>
+      <div class="map">
+        <p class="pair pair--num"><span class="pair__from">30,000</span><span class="pair__to"><span class="sr">becomes </span>330,000</span></p>
+        <h3>Blocking rules</h3>
+        <p>Ad blockers need more rules than Firefox lets an add-on turn on, so Lavaduct raises the profile's limit.</p>
       </div>
-      <div class="lg">
-        <dt><code>chrome.offscreen</code> and <code>identity.getAuthToken</code></dt>
-        <dd>Built on what Firefox has: a hidden frame in the background page, and Firefox's own sign-in window.</dd>
+      <div class="map">
+        <div class="pairs">
+          <p class="pair"><code class="pair__from">chrome.offscreen</code><span class="pair__to"><span class="sr">becomes </span>hidden frame</span></p>
+          <p class="pair"><code class="pair__from">getAuthToken</code><span class="pair__to"><span class="sr">becomes </span>sign-in window</span></p>
+        </div>
+        <h3>Offscreen pages and sign-in</h3>
+        <p>Built on what Firefox has: a frame in the background page, and Firefox's own sign-in window.</p>
       </div>
-      <div class="lg">
-        <dt>Websites that talk to the extension</dt>
-        <dd>Firefox has no <code>externally_connectable</code>, so a small bridge carries their messages.</dd>
+      <div class="map">
+        <p class="pair"><code class="pair__from">externally_connectable</code><span class="pair__to"><span class="sr">becomes </span>page bridge</span></p>
+        <h3>Websites that talk to it</h3>
+        <p>Firefox has no <code>externally_connectable</code>, so a small bridge carries the messages.</p>
       </div>
-      <div class="lg">
-        <dt>Apps that talk to the extension</dt>
-        <dd>When a desktop app's Chrome connection allows the extension, Lavaduct sets up the Firefox one too.</dd>
+      <div class="map">
+        <p class="pair"><span class="pair__from">Chrome native host</span><span class="pair__to"><span class="sr">becomes </span>Firefox native host</span></p>
+        <h3>Apps that talk to it</h3>
+        <p>When a desktop app's Chrome connection allows the extension, Lavaduct sets up the Firefox one too.</p>
       </div>
-    </dl>
+    </div>
   </div>
 </section>
 
-<!-- YOUR FIREFOX: the real Settings window beside three facts -->
+<!-- YOUR FIREFOX: the real Settings window beside three facts, each with
+     the thing it's about -->
 <section id="firefox" class="section section--surface" data-sc-act="flow" aria-labelledby="firefox-h">
   <div class="wrap fx">
     <div class="fx__copy" data-sc-in data-sc-stagger="70">
@@ -260,33 +277,37 @@
       <p class="fx__lede">No Nightly, no second profile, no settings to find. Lavaduct uses the Firefox you browse in.</p>
       <div class="fx__fact">
         <h3>Any Firefox</h3>
-        <p>Release, Beta, Developer Edition, Nightly and ESR, and the Snap and Flatpak builds on Linux.</p>
+        <ul class="chips" aria-label="Firefox builds">
+          <li>Release</li><li>Beta</li><li>Developer Edition</li><li>Nightly</li><li>ESR</li><li class="chip--os">Snap <span>Linux</span></li><li class="chip--os">Flatpak <span>Linux</span></li>
+        </ul>
       </div>
       <div class="fx__fact">
         <h3>Your profile</h3>
+        <ul class="chips chips--profile" aria-label="Firefox profiles">
+          <li>default-release <span>default</span></li><li class="is-on" aria-current="true">work</li>
+        </ul>
         <p>Add-ons go into Firefox's default profile, or any other you pick in Settings.</p>
       </div>
       <div class="fx__fact">
         <h3>Store updates</h3>
+        <p class="upd"><img src="./assets/lavaduct-icon-darkreader.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span class="upd__name">Dark Reader</span><span class="upd__ver"><span class="upd__old">4.9.134</span><span class="sr"> to </span>4.9.135</span></p>
         <p>With a license, extensions from the Chrome Web Store update every week.</p>
       </div>
     </div>
     <figure class="frame fx__shot" data-sc-in>
       <picture>
-        <source media="(max-width: 640px)" srcset="./assets/lavaduct-settings-m.webp" width="1152" height="960">
-        <img src="./assets/lavaduct-settings.webp" width="1440" height="960" alt="Lavaduct's Settings, Extensions page: the Add to Firefox button on, weekly Chrome Web Store updates switched on, Firefox 160.0 as the install, and the work profile." loading="lazy" decoding="async">
+        <source media="(max-width: 640px)" srcset="./assets/lavaduct-settings-m.webp" width="1152" height="1400">
+        <img src="./assets/lavaduct-settings.webp" width="1440" height="1400" alt="Lavaduct's Settings, Extensions page: the Add to Firefox button on, weekly Chrome Web Store updates switched on, Firefox 160.0.1 as the install, the work profile, and Google Translate, Dark Reader and uBlock Origin Lite converted." loading="lazy" decoding="async">
       </picture>
     </figure>
   </div>
 </section>
 
-<!-- PRICING: Free on the plain surface, the Firefox license on the lava band,
-     and Mixed as one quieter row under them. -->
+<!-- PRICING: Free on the plain surface, the Firefox license on the lava band -->
 <section id="pricing" class="section" data-sc-act="flow" aria-labelledby="pricing-h">
   <div class="wrap">
-    <div class="intro" data-sc-in>
+    <div class="intro intro--center" data-sc-in>
       <h2 id="pricing-h">Two for free, then pay once.</h2>
-      <p>Try Lavaduct with two extensions. A license is a one-time purchase, with updates included.</p>
     </div>
     <div class="plans" data-sc-in data-sc-stagger="80">
       <div class="plan">
@@ -311,14 +332,6 @@
         <a href="https://buy.polar.sh/polar_cl_kYYElpaU4pmRWDwI5KJAtcbd6epjDwG5HcHZE08b7gp" data-product="Lavaduct Firefox" class="btn-band btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Lavaduct</a>
       </div>
     </div>
-    <div class="mixed" data-sc-in>
-      <div class="mixed__text">
-        <h3>Lavaduct and Viaduct</h3>
-        <p>A Mixed license also unlocks <a href="/viaduct/">Viaduct</a>, which brings Chrome extensions to Safari on the Mac.</p>
-      </div>
-      <p class="mixed__price"><span class="price-num">$29</span><span class="price-note">one time</span></p>
-      <a href="https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" data-product="Lavaduct Mixed" class="btn-ghost btn-lg" data-polar-checkout data-polar-checkout-theme="dark">Buy both</a>
-    </div>
   </div>
 </section>
 
@@ -338,6 +351,7 @@
       <details>
         <summary>What does it need?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>Windows 10 or later, Linux (an AppImage or a .deb), or macOS 13 or later on Apple Silicon or Intel, with Firefox 153 or later.</p>
+        <p>On a Mac, Lavaduct asks for Full Disk Access the first time it opens, because macOS keeps Firefox's profiles out of reach without it. The same permission covers its agent.</p>
       </details>
       <details>
         <summary>What does it change in Firefox?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -380,6 +394,7 @@
       <a href="./license.html">License</a>
       <a href="mailto:support@wodiom.com">Contact</a>
       <a href="https://github.com/Wodiom/Lavaduct-app">Source</a>
+      <a href="/lavaduct-cli/">CLI</a>
       <a href="/spyglass/">Spyglass</a>
       <a href="/viaduct/">Viaduct</a>
       <a href="/lector/">Lector</a>
@@ -390,7 +405,7 @@
 
 <script src="./assets/scrollcraft.js?v=1"></script>
 <script src="./assets/lavaduct.js?v=1"></script>
-<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app"></script>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>
