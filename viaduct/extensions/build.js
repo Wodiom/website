@@ -324,10 +324,14 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .frame { margin:24px 0 0; padding:6px; background:var(--surface); border:1px solid var(--hair); border-radius:16px; box-shadow:var(--lip), 0 24px 60px -30px rgba(0,0,0,.7); }
 .frame img { display:block; width:100%; height:auto; border-radius:11px; }
 
-/* Other guides, as one line. */
-.more { border-top:1px solid var(--hair); padding:32px 0; margin:0; color:var(--mute); }
-.more a { color:var(--ink); }
-.more a:hover { color:var(--teal); text-decoration:none; }
+/* Other guides, as icon tiles. */
+.more { border-top:1px solid var(--hair); padding:40px 0; margin:0; }
+.more h2 { margin:0 0 16px; font-size:15px; font-weight:500; color:var(--mute); letter-spacing:0; }
+.more ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; }
+.more a { display:flex; align-items:center; gap:14px; height:100%; padding:14px 16px; background:var(--surface); border:1px solid var(--hair); border-radius:14px; box-shadow:var(--lip); color:var(--ink); font-weight:500; line-height:1.3; transition:border-color .2s var(--ease), transform .2s var(--ease); }
+.more a:hover { border-color:var(--teal); text-decoration:none; transform:translateY(-2px); }
+.more img { flex:none; width:40px; height:40px; border-radius:9px; }
+@media (prefers-reduced-motion: reduce) { .more a:hover { transform:none; } }
 
 /* The padding sits on the summary, so the whole row takes the tap. */
 details { border-bottom:1px solid var(--hair); }
@@ -445,9 +449,19 @@ const namesRow = (h2, links) => ledger(h2, `    <ul class="names">
       ${links.map(([name, href]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('\n      ')}
     </ul>`);
 
-// Other guides, as one line rather than a section of their own.
+// Other guides, as a row of tiles: the extension's own icon when the link is
+// an extension guide, Viaduct's icon for the general guides.
 const moreLine = (links) => `
-<nav class="more" aria-label="More guides">More guides: ${andList(links.map(([name, href]) => `<a href="${href}">${esc(name)}</a>`))}.</nav>`;
+<nav class="more" aria-label="More guides">
+  <h2>More guides</h2>
+  <ul>
+    ${links.map(([name, href]) => {
+    const m = href.match(/^\/viaduct\/extensions\/([^/]+)\/$/);
+    const src = (m && icon(m[1])) || '/viaduct/assets/viaduct-appicon.png';
+    return `<li><a href="${href}"><img src="${src}" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>${esc(cap(name))}</span></a></li>`;
+  }).join('\n    ')}
+  </ul>
+</nav>`;
 
 // A side-by-side table: each row's name, then one cell per column. Cells are
 // HTML; on phones each one is labelled with its column.
@@ -796,7 +810,7 @@ ${faqRow([
 ${moreLine([
     ...related(x).map((y) => [y.name, `/viaduct/extensions/${y.slug}/`]),
     [GENERAL.crumb, `/viaduct/extensions/${GENERAL.slug}/`],
-    ['every extension', '/viaduct/extensions/'],
+    ['Every extension', '/viaduct/extensions/'],
   ])}`, updated);
 }
 
@@ -1177,7 +1191,7 @@ ${faqRow(g.faqs)}
 ${moreLine([
     ...guideLinks(others),
     [GENERAL.crumb, `/viaduct/extensions/${GENERAL.slug}/`],
-    ['guides for each extension', '/viaduct/extensions/'],
+    ['Guides for each extension', '/viaduct/extensions/'],
   ])}`, updated);
 }
 

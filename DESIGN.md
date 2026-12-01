@@ -213,7 +213,8 @@ scheme is a bug.
   steps beside a framed screenshot of Viaduct, sized like the recording and
   never pinned, with plain numerals; that page loads neither scroll-craft nor
   guide.js. After it, at most two 4/8 ledger rows, the FAQ (the price is one
-  answer in it), and the other guides as one line. Every extension guide also
+  answer in it), and the other guides as a row of icon tiles (the extension's
+  own icon, or Viaduct's for a general guide). Every extension guide also
   has an "On iPhone and iPad" row before its FAQ: the same short paragraph on
   each (with a license Viaduct installs it on the device and keeps it current),
   plus what its known limit or an `ios` note says differs there, and a link to

@@ -133,10 +133,14 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .frame { margin:24px 0 0; padding:6px; background:var(--surface); border:1px solid var(--hair); border-radius:16px; box-shadow:var(--lip), 0 24px 60px -30px rgba(0,0,0,.7); }
 .frame img { display:block; width:100%; height:auto; border-radius:11px; }
 
-/* Other guides, as one line. */
-.more { border-top:1px solid var(--hair); padding:32px 0; margin:0; color:var(--mute); }
-.more a { color:var(--ink); }
-.more a:hover { color:var(--teal); text-decoration:none; }
+/* Other guides, as icon tiles. */
+.more { border-top:1px solid var(--hair); padding:40px 0; margin:0; }
+.more h2 { margin:0 0 16px; font-size:15px; font-weight:500; color:var(--mute); letter-spacing:0; }
+.more ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; }
+.more a { display:flex; align-items:center; gap:14px; height:100%; padding:14px 16px; background:var(--surface); border:1px solid var(--hair); border-radius:14px; box-shadow:var(--lip); color:var(--ink); font-weight:500; line-height:1.3; transition:border-color .2s var(--ease), transform .2s var(--ease); }
+.more a:hover { border-color:var(--teal); text-decoration:none; transform:translateY(-2px); }
+.more img { flex:none; width:40px; height:40px; border-radius:9px; }
+@media (prefers-reduced-motion: reduce) { .more a:hover { transform:none; } }
 
 /* The padding sits on the summary, so the whole row takes the tap. */
 details { border-bottom:1px solid var(--hair); }
@@ -347,7 +351,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   </div>
 </section>
 
-<nav class="more" aria-label="More guides">More guides: <a href="/viaduct/extensions/user-agent-switcher/">User-Agent Switcher and Manager</a>, <a href="/viaduct/extensions/react-developer-tools/">React Developer Tools</a>, <a href="/viaduct/extensions/zotero-connector/">Zotero Connector</a>, <a href="/viaduct/extensions/chrome-extensions-in-safari/">Chrome extensions in Safari</a> and <a href="/viaduct/extensions/">every extension</a>.</nav>
+<nav class="more" aria-label="More guides">
+  <h2>More guides</h2>
+  <ul>
+    <li><a href="/viaduct/extensions/user-agent-switcher/"><img src="/viaduct/assets/icons/user-agent-switcher.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>User-Agent Switcher and Manager</span></a></li>
+    <li><a href="/viaduct/extensions/react-developer-tools/"><img src="/viaduct/assets/icons/react-developer-tools.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>React Developer Tools</span></a></li>
+    <li><a href="/viaduct/extensions/zotero-connector/"><img src="/viaduct/assets/icons/zotero-connector.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>Zotero Connector</span></a></li>
+    <li><a href="/viaduct/extensions/chrome-extensions-in-safari/"><img src="/viaduct/assets/viaduct-appicon.png" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>Chrome extensions in Safari</span></a></li>
+    <li><a href="/viaduct/extensions/"><img src="/viaduct/assets/viaduct-appicon.png" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>Every extension</span></a></li>
+  </ul>
+</nav>
 <div class="meta">
   <p>Updated <time datetime="2026-12-01">December 1, 2026</time></p>
   <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple or Google. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>
