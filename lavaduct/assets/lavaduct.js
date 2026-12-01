@@ -135,6 +135,68 @@
     }, { rootMargin: '25% 0px' }).observe(act);
   })();
 
+  /* ---- The store button -------------------------------------------------------
+     --sp on .store is how far the store frame has crossed the screen: 0 as
+     its top enters at the bottom, 1 as its bottom leaves at the top, 0.5 when
+     it's centred. lavaduct.css fills the progress bar from it; data-state
+     picks which of the button's states shows. */
+  (function () {
+    var fig = document.querySelector('.store');
+    if (!fig || !('IntersectionObserver' in window)) return;
+    var page = fig.querySelector('.store__page');
+    var raf = 0, near = false, lastP = -1, lastS = '';
+    function frame() {
+      var r = page.getBoundingClientRect(), vh = innerHeight;
+      var p = (vh - r.top) / (vh + r.height);
+      p = Math.round((p < 0 ? 0 : p > 1 ? 1 : p) * 1000) / 1000;
+      if (p !== lastP) { lastP = p; fig.style.setProperty('--sp', p); }
+      var s = p < 0.38 ? 'add' : p < 0.58 ? 'busy' : 'done';
+      if (s !== lastS) { lastS = s; fig.setAttribute('data-state', s); }
+      raf = near ? requestAnimationFrame(frame) : 0;
+    }
+    frame();
+    new IntersectionObserver(function (es) {
+      near = es[0].isIntersecting;
+      if (near && !raf) raf = requestAnimationFrame(frame);
+    }, { rootMargin: '10% 0px' }).observe(fig);
+  })();
+
+  /* ---- Leader lines --------------------------------------------------------------
+     In Your Firefox, a line from each dot on the Settings window to its note:
+     across to the middle of the gap, then up or down to the note's title, then
+     in. Drawn from layout offsets rather than on-screen boxes, so the window's
+     entrance transform doesn't bend them; redrawn when the layout changes. The
+     CSS hides the svg under 900px, where the notes stack. */
+  (function () {
+    var anno = document.querySelector('.anno');
+    if (!anno) return;
+    var svg = anno.querySelector('.anno__lines');
+    var shot = anno.querySelector('.anno__shot');
+    var notes = anno.querySelector('.anno__notes');
+    var NS = 'http://www.w3.org/2000/svg';
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (getComputedStyle(svg).display === 'none') return;
+      svg.setAttribute('viewBox', '0 0 ' + anno.clientWidth + ' ' + anno.clientHeight);
+      var mid = (shot.offsetLeft + shot.offsetWidth + notes.offsetLeft) / 2;
+      Array.prototype.forEach.call(anno.querySelectorAll('.anno__dot'), function (dot) {
+        var note = document.getElementById('note-' + dot.getAttribute('data-note'));
+        if (!note) return;
+        var title = note.querySelector('h3');
+        var x1 = shot.offsetLeft + dot.offsetLeft + dot.offsetWidth / 2;
+        var y1 = shot.offsetTop + dot.offsetTop + dot.offsetHeight / 2;
+        var x2 = notes.offsetLeft - 14;
+        var y2 = notes.offsetTop + note.offsetTop + title.offsetTop + title.offsetHeight / 2;
+        var path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', 'M' + x1 + ' ' + y1 + 'H' + mid + 'V' + y2 + 'H' + x2);
+        svg.appendChild(path);
+      });
+    }
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(anno);
+    else addEventListener('resize', draw);
+  })();
+
   /* ---- Lava field ----------------------------------------------------------------
      A crust of cooled basalt plates with thin seams of lava between them,
      drifting on its own clock: cellular noise warped by fractal noise, the
