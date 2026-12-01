@@ -500,7 +500,18 @@ Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
   0.72. The hero's field sits under the stage, masked off the middle, and
   goes out with the heat. Phones on their side lay the act out in two
   columns, the line and the note beside the list.
-- Compatibility, Your Firefox, pricing and the FAQ enter with `data-sc-in`.
+- **The button (`#store`):** the real store page in a frame, then the
+  button's four states in a numbered 2×2 grid (one column on phones), each a
+  cut of the real UI with its line under it.
+- **Compatibility (`#changes`):** one card per Chrome piece, the Chrome name
+  over an arrow over what it becomes in Firefox in lava; the cards share row
+  tracks so titles line up. Three columns, two at 1000px, one at 760px.
+- **Your Firefox (`#firefox`):** the Settings shot beside three facts, each
+  showing its subject: the Firefox builds as chips, the profiles as chips with
+  the picked one in lava, and one store update as a row with the icon and the
+  version change.
+- **Pricing:** Free and the Firefox band card, centred under a centred head.
+- Those sections and the FAQ enter with `data-sc-in`.
 
 Lampblack: the page's own behaviour is in `lampblack/assets/lampblack.{css,js}`.
 
@@ -553,15 +564,20 @@ installed, opt-in weekly Web Store updates). macOS 13+.
 **Lavaduct** — Run Chrome extensions in Firefox, and keep them after Firefox
 quits, release Firefox included. Paste a Chrome Web Store link anywhere in
 the window or choose a `.crx`, `.zip` or folder, then Convert & Install. Or
-turn on the Add to Firefox button (Settings › Extensions, free): it goes on
-every Chrome Web Store page in Firefox, shows progress in place and becomes
-Remove from Firefox once added; each install counts as a conversion. It may
-not reach Lavaduct from the Snap or Flatpak Firefox. An agent that starts at
-login loads the kept add-ons a second or two after any Firefox start. Free
-for 2 conversions, removed after 7 days; Firefox $19 and Mixed $29 (also
-Viaduct) one-time, unlimited, weekly Web Store updates, 3 computers. Windows
-10+, Linux (AppImage, .deb), macOS 13+. No media kit yet: facts come from
-the app repo (Wodiom/Lavaduct-app).
+turn on the Add to Firefox button (Settings › Extensions, free; the Mac's
+first-run setup offers it too): it goes on every Chrome Web Store page in
+Firefox, shows progress in place and becomes Remove from Firefox once added;
+each install counts as a conversion. It may not reach Lavaduct from the Snap
+or Flatpak Firefox. Converted extensions show their own icons. An agent that
+starts at login loads the kept add-ons a second or two after any Firefox
+start. Free for 2 conversions, removed after 7 days; Firefox $19 one-time
+(the page sells only this; a Viaduct Mixed key unlocks it too), unlimited, weekly Web Store updates, 3
+computers. Windows 10+ and Linux (AppImage, .deb) run the Tauri app; the Mac
+app (macOS 13+, universal) is native SwiftUI with Sparkle updates, a
+first-run setup and a Full Disk Access request (macOS keeps Firefox's
+profiles from apps without it; the agent is a login item covered by the same
+grant). No media kit yet: facts come from the app repo (Wodiom/Lavaduct-app,
+Mac app in `macos/` on `native-mac`).
 
 **Lector** — Copy or translate any text on your Mac's screen. ⌘⇧2 copies the
 text under a crosshair; ⌘⇧1 paints the translation over the original, in
@@ -595,23 +611,34 @@ scripts that make its images.
   824px body of the app's `app-icon.png`); `lavaduct-mark.png` is the arch
   alone (the `AppIcon.icon` glyph), for the nav pill, and
   `assets/lavaduct-tool.webp` the same glyph at 280px for the studio sheet.
-- Lavaduct's captures are its own React interface rendered headless from the
-  app repo's Vite dev server with the mock API (`?mock=licensed`), the mock's
-  new add-on renamed Google Translate 2.0.18, its Firefox 160.0 and the work profile selected:
+- Lavaduct's captures are its own interface. The hero clip, its poster and
+  end frames, the restart rows and the Settings shots come from the native Mac
+  app's Debug build, driven by a local variant of its `LAVADUCT_UI_TOUR`
+  screenshot tour (dark appearance, a licensed state, Dark Reader and uBlock
+  Origin Lite already converted, Google Translate 2.0.18 pasted as a store link,
+  every add-on with its real store icon; `capture/` has the recorder):
   `lavaduct-convert.mp4` (1080×1360, 20 fps, `-g 10 -crf 24`, scrub encode) and
-  `-m.mp4` (540×680), recorded by CDP screencast at 2x while a store link is
-  pasted and Convert & Install pressed; `-poster` and `-end` are its first and
-  last frames. `lavaduct-row-{1,2,3}.webp` (and `-cold`, the same rows in
-  grey on the window's `#1A1A1C`) are the Recently converted rows from a 3x
-  still; `lavaduct-settings.webp` (1440×960) is Settings › Extensions with the
-  Add to Firefox button on, and `-m` its right 1152px. `lavaduct-og.jpg` and
-  `assets/lavaduct-cover.webp` are one 1200×630 card.
+  `-m.mp4` (540×680, `-g 8 -crf 26`) are the window below its title bar,
+  recorded with ScreenCaptureKit and retimed by frame time so the paste lands
+  at 0.30, Convert & Install at 0.43 and Installed in Firefox at 0.82 of the
+  13.15 s clip; `-poster` and `-end` are its first and last frames at 2x.
+  `lavaduct-row-{1,2,3}.webp` (880×92, and `-cold`, the same rows in grey on
+  the window's `#1A1A1C`) are the Recently converted rows from the end frame;
+  `lavaduct-settings.webp` (1440×1400) is Settings › Extensions with the Add
+  to Firefox button on, Firefox 160.0.1 and the work profile, and `-m` its
+  right 1152px. `lavaduct-og.jpg` and `assets/lavaduct-cover.webp` are one
+  1200×630 card around the end frame.
 - `lavaduct-store.webp` (2560×712) is Dark Reader's real store page in
   Firefox with Lavaduct's button, from a throwaway profile, stitched from two
   native-resolution halves of the window; `-m` (1220×500) is its right end for
   phones. `lavaduct-store-card.webp` (848×166, rounded alpha) is the card the
   button became during a real install of the same page, cut from a frame of
-  that run.
+  that run. `lavaduct-step-{settings,add,progress,remove}.webp` (1040×320,
+  and `-m` at 680×300) are the button's four states under the store page: the
+  switch cut from the Settings capture, the Add to Firefox button from the
+  store capture, the progress card, and Remove from Firefox from the same
+  throwaway profile once Dark Reader was added. `lavaduct-icon-darkreader.webp`
+  (96px) is Dark Reader's store icon for the weekly update row.
 - `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, as
   macOS draws it in the Dark style; `lampblack-mark.png` is the lamp and its
   smoke alone (the logo layer the app's own generator lifts), for the nav

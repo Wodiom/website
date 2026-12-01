@@ -37,10 +37,9 @@ Dark icon style and have a few icons in the Dock that stay bright (Lampblack).
   visitor's later pages.
 - Lavaduct: free download from the GitHub releases page of Wodiom/Lavaduct-app
   (the asset names carry the version, so links go to `/releases/latest`), and
-  two Polar checkout links as Polar's embedded checkout, set up as Lector's:
-  Firefox ($19, `data-product="Lavaduct Firefox"`) on the lava band card, and
-  Mixed ($29, `Lavaduct Mixed`, also unlocks Viaduct) as the quieter row under
-  it. Nav and hero Buy links go to `/lavaduct/#pricing`. Viaduct's Firefox and
+  one Polar checkout link as Polar's embedded checkout, set up as Lector's:
+  Firefox ($19, `data-product="Lavaduct Firefox"`) on the lava band card,
+  centred beside Free. The page sells no Mixed license. Nav and hero Buy links go to `/lavaduct/#pricing`. Viaduct's Firefox and
   Mixed keys and Gumroad Viaduct Pro keys unlock Lavaduct.
 - Lampblack: free download from GitHub (`Wodiom/Lampblack`, the DMG at
   `/releases/latest/download/Lampblack.dmg`) and one Polar checkout link as
