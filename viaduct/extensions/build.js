@@ -1179,7 +1179,14 @@ const urls = [
   // The command-line tools' pages; their docs come from assets/cli/build.mjs,
   // so list whatever it wrote last.
   ...['viaduct-cli', 'lavaduct-cli'].flatMap((dir) => [`${SITE}/${dir}/`, ...cliDocs(dir)]),
+  // The other products' guides; assets/guides/build.mjs lists what it wrote.
+  ...guideUrls(),
 ];
+
+function guideUrls() {
+  const file = path.join(ROOT, 'assets', 'guides', 'urls.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+}
 
 function cliDocs(dir) {
   const docs = path.join(ROOT, dir, 'docs');
