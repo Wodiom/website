@@ -316,75 +316,87 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
 .no-js .say { grid-area: auto; opacity: 1; transform: none; }
 
 /* --------------------------------------------------------------- changes --
-   One card per Chrome piece: the piece, an arrow down, what it becomes in
-   Firefox in lava. The cards share row tracks (subgrid), so the titles of a
-   row line up whatever sits above them. */
-.maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.map {
-  display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0;
-  padding: 24px 24px 26px; border: 1px solid var(--hair); border-radius: var(--r-card);
-  background: var(--surface); box-shadow: var(--lip);
+   A wiring diagram on the page's hairline rules: the Chrome piece, a wire
+   that draws in as its row arrives, the Firefox piece in lava, and one line
+   on why. Mono means an API name, nothing else. */
+.wires { --wcols: minmax(0, 15rem) minmax(56px, 1fr) minmax(0, 14rem) minmax(0, 26rem); }
+.wires__head, .wire { display: grid; grid-template-columns: var(--wcols); column-gap: 24px; }
+.wires__head { padding-bottom: 14px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.wires__head span:last-child { grid-column: 3; }
+.wire { align-items: center; padding: 24px 0; border-top: 1px solid var(--hair); }
+.wire p { margin: 0; }
+.wire__from, .wire__to { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.wire__from { color: var(--body); }
+.wire__to { color: var(--lava); }
+.wire code { font-size: 15px; font-weight: 500; color: inherit; }
+.wire--num .wire__from, .wire--num .wire__to { font: 800 25px/1.1 var(--sc-font-display); letter-spacing: -.02em; }
+.wire__why { padding-left: 12px; font-size: 15px; line-height: 1.55; }
+.wire__line {
+  position: relative; height: 1px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--mute) 60%, transparent), var(--lava));
+  clip-path: inset(-6px 0 -6px 0); transition: clip-path 800ms cubic-bezier(.22, 1, .36, 1) 150ms;
 }
-.map h3 { margin: 24px 0 8px; font-size: 18px; line-height: 1.3; }
-.map > p:last-child { margin: 0; font-size: 15px; line-height: 1.6; }
-.pairs { display: flex; flex-wrap: wrap; gap: 14px 16px; }
-.pair { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.pair__from, .pair__to {
-  display: inline-block; padding: 6px 10px; border-radius: 8px;
-  font-size: 14px; font-weight: 500; line-height: 1.35;
+.wire__line::before { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--mute); }
+.wire__line::after {
+  content: ""; position: absolute; right: 1px; top: -4px; width: 8px; height: 8px;
+  border-top: 1.5px solid var(--lava); border-right: 1.5px solid var(--lava); transform: rotate(45deg);
 }
-.pair code { font-size: 13px; color: inherit; }
-.pair__from { color: var(--body); background: rgba(255, 255, 255, .04); border: 1px solid var(--hair); }
-.pair__to {
-  position: relative; margin-top: 30px; color: var(--lava);
-  background: color-mix(in oklab, var(--lava) 11%, transparent); border: 1px solid color-mix(in oklab, var(--lava) 34%, transparent);
-}
-.pair__to::before { content: "↓"; position: absolute; left: 11px; top: -26px; font: 500 16px/1 var(--sc-font-text); color: var(--mute); }
-.pair--num .pair__from, .pair--num .pair__to { font: 800 26px/1 var(--sc-font-display); letter-spacing: -.02em; padding: 8px 12px; }
-.pair--num .pair__from { color: var(--mute); text-decoration: line-through; text-decoration-thickness: 2px; }
+.wires[data-sc-stagger] > .wire .wire__line { clip-path: inset(-6px 100% -6px 0); }
+.wires[data-sc-stagger] > .wire.sc-in .wire__line { clip-path: inset(-6px 0 -6px 0); }
+.no-js .wires .wire .wire__line { clip-path: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* --------------------------------------------------------------- firefox -- */
-.fx { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-.fx__lede { margin: 16px 0 32px; font-size: 17px; line-height: 1.6; max-width: 30rem; }
-.fx__fact { padding: 18px 0; border-top: 1px solid var(--hair); }
-.fx__fact h3 { margin-bottom: 6px; }
-.fx__fact p { margin: 0; font-size: 15.5px; line-height: 1.6; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0 0; padding: 0; }
-.chips li {
-  padding: 6px 12px; border-radius: var(--r-pill); border: 1px solid var(--hair); background: rgba(255, 255, 255, .04);
-  font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink);
+/* --------------------------------------------------------------- firefox --
+   The Settings window large, a lava dot on the edge of each control a fact
+   is about, and a leader line from the dot to the fact (drawn by lavaduct.js
+   from the laid-out positions, so the window's entrance doesn't bend it). */
+.anno { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 88px; }
+.anno__shot { position: relative; }
+.anno__dot {
+  position: absolute; z-index: 1; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+  left: calc(6px + (100% - 12px) * var(--x) / 100); top: calc(6px + (100% - 12px) * var(--y) / 100);
+  background: var(--lava); box-shadow: 0 0 0 4px color-mix(in oklab, var(--lava) 24%, transparent);
 }
-.chips li span { margin-left: 4px; font-size: 12.5px; font-weight: 400; color: var(--mute); }
-.chips .is-on { color: var(--lava); border-color: color-mix(in oklab, var(--lava) 40%, transparent); background: color-mix(in oklab, var(--lava) 11%, transparent); }
-.chips--profile li:first-child { font-family: var(--sc-font-mono); font-size: 13px; }
-.fx__fact .chips + p { margin-top: 12px; }
-/* One extension the weekly check moved up a version, as Lavaduct lists it. */
-.fx__fact .upd {
-  display: flex; align-items: center; gap: 12px; margin: 12px 0;
-  padding: 10px 14px; border: 1px solid var(--hair); border-radius: 12px; background: var(--app);
+.anno__notes { position: relative; }
+.note { position: absolute; left: 0; right: 0; top: calc(var(--top) * 1%); }
+.note h3 { margin-bottom: 6px; }
+.note p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.anno__lines {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+  fill: none; stroke: var(--lava); stroke-width: 1; opacity: 0; transition: opacity 600ms ease 350ms;
 }
-.upd img { width: 32px; height: 32px; flex: none; }
-.upd__name { font-weight: 600; font-size: 15px; color: var(--ink); }
-.upd__ver { margin-left: auto; font-family: var(--sc-font-mono); font-size: 13px; color: var(--lava); white-space: nowrap; }
-.upd__old { color: var(--mute); text-decoration: line-through; }
-.upd__old::after { content: "→"; display: inline-block; margin: 0 8px; color: var(--mute); }
+.anno__notes.sc-in ~ .anno__lines, .no-js .anno__lines { opacity: .6; }
 /* The window arrives the way a window opens: a little small, settling. */
 .fx__shot[data-sc-in] { transform: translate3d(0, 18px, 0) scale(.965); transform-origin: 50% 60%; transition-duration: 800ms; }
 .fx__shot[data-sc-in].sc-in { transform: none; }
-.frame, .flow__shot { margin: 0; padding: 6px; background: var(--canvas); border: 1px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip); }
-.frame img, .flow__shot img { display: block; width: 100%; height: auto; border-radius: var(--r-inner); }
+.frame { margin: 0; padding: 6px; background: var(--canvas); border: 1px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip); }
+.frame img { display: block; width: 100%; height: auto; border-radius: var(--r-inner); }
 
-/* The store page in a frame, then the button's four states in order, each
-   cut from the real UI: the switch in Lavaduct's Settings, then the button on
-   the store page as it looks before, during and after an install. */
-.store { margin: 0; }
-.flow { list-style: none; counter-reset: flow; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin: 40px 0 0; padding: 0; }
-.flow__step { counter-increment: flow; }
-.flow__shot { display: block; margin-bottom: 18px; }
-.flow__step h3 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-.flow__step h3::before { content: counter(flow); font: 800 22px/1 var(--sc-font-display); letter-spacing: -.02em; color: var(--lava); }
-.flow__step p { margin: 0; font-size: 15.5px; line-height: 1.6; max-width: 34rem; }
+/* ----------------------------------------------------------------- store --
+   One store page. As the frame crosses the screen (--sp, 0 as it enters at
+   the bottom, 1 as it leaves at the top) the button goes through its real
+   states (data-state): Add to Firefox, the progress card it turns into, whose
+   bar fills with the scroll, then Remove from Firefox. Overlay boxes are in the capture's pixels (--iw/--ih, --ox for
+   the phone crop, which is the capture's right end). */
+.store { margin: 0; --iw: 2560; --ih: 712; --ox: 0; --sp: 0; }
+.store__cam { position: relative; }
+.store__cam .store__busy img, .store__cam .store__done { border-radius: 0; }
+.store__busy, .store__done { position: absolute; opacity: 0; transition: opacity 220ms ease, transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.store__busy {
+  left: calc((1502 - var(--ox)) / var(--iw) * 100%); top: calc(306 / var(--ih) * 100%); width: calc(848 / var(--iw) * 100%);
+  transform: scale(.94); transform-origin: 100% 50%;
+}
+.store__cam .store__done { left: calc((1950 - var(--ox)) / var(--iw) * 100%); top: calc(330 / var(--ih) * 100%); width: calc(410 / var(--iw) * 100%); }
+.store__bar { position: absolute; left: 9.906%; top: 75.9%; width: 80.07%; height: 7.23%; border-radius: 99px; background: #402F29; overflow: hidden; }
+.store__bar > span { display: block; height: 100%; border-radius: inherit; background: #F07A3B; width: calc(clamp(.05, (var(--sp) - .38) / .17, 1) * 100%); }
+.store[data-state="busy"] .store__busy { opacity: 1; transform: none; }
+.store[data-state="done"] .store__done { opacity: 1; }
+.states { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 32px 0 0; padding: 0; }
+.state { padding-top: 18px; border-top: 2px solid var(--hair); transition: opacity 300ms ease, border-color 300ms ease; }
+.state h3 { margin-bottom: 6px; }
+.state p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+.store[data-state] .state { opacity: .4; }
+.store[data-state="add"] [data-for="add"], .store[data-state="busy"] [data-for="busy"], .store[data-state="done"] [data-for="done"] { opacity: 1; border-top-color: var(--lava); }
 
 /* --------------------------------------------------------------- pricing -- */
 .intro--center { margin-inline: auto; text-align: center; }
@@ -439,17 +451,47 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
   .nav-links { display: none; }
 }
 @media (max-width: 1000px) {
-  .maps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The why drops under its pair. */
+  .wires { --wcols: minmax(0, 1fr) minmax(48px, 9rem) minmax(0, 1fr); }
+  .wire { row-gap: 10px; }
+  .wire__why { grid-column: 1 / -1; padding-left: 0; }
 }
 @media (max-width: 900px) {
-  .fx { grid-template-columns: 1fr; gap: 40px; }
+  /* The notes stack under the window; with no room beside it for the
+     leaders, the dots and lines go. */
+  .anno { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .anno__dot, .anno__lines { display: none; }
+  .note { position: static; padding: 18px 0; border-top: 1px solid var(--hair); }
+  .note:first-child { border-top: 0; }
 }
 @media (max-width: 760px) {
-  .maps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .flow { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
   .plans { grid-template-columns: 1fr; }
   .plan--pro { padding-block: 30px; }
+  /* One state line at a time, in one slot right under the frame. */
+  .states { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .store[data-state] .state { grid-area: 1 / 1; opacity: 0; }
+  .store[data-state="add"] .state[data-for="add"], .store[data-state="busy"] .state[data-for="busy"], .store[data-state="done"] .state[data-for="done"] { opacity: 1; }
+  .state p { max-width: 34rem; }
   html:not(.hero-live) .hero__stage { grid-template-areas: "copy" "win" "steps"; grid-template-columns: minmax(0, 440px); row-gap: 40px; }
+}
+@media (max-width: 640px) {
+  .store { --iw: 1220; --ih: 500; --ox: 1340; }
+}
+@media (max-width: 560px) {
+  /* The wire turns a corner: down from the Chrome piece, then across into
+     the Firefox one. */
+  .wires__head { display: none; }
+  .wire { grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 8px; padding: 20px 0; }
+  .wire__from { grid-column: 1 / -1; }
+  .wire__line {
+    grid-column: 1; align-self: start; height: 20px; margin: -6px 0 0 3px;
+    background: none; border-left: 1px solid var(--mute); border-bottom: 1px solid var(--lava); border-bottom-left-radius: 6px;
+  }
+  .wire__line::before { display: none; }
+  .wire__line::after { right: -2px; top: auto; bottom: -4.5px; }
+  .wire__to { grid-column: 2; }
+  .wire__why { grid-column: 2; }
+  .wire--num .wire__from, .wire--num .wire__to { font-size: 22px; }
 }
 @media (max-width: 720px) {
   /* The rows would shrink their names to a caption here; they're drawn
@@ -498,4 +540,5 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
   .say, .list__row { transform: none; }
   .fx__shot[data-sc-in], .plans[data-sc-stagger] > * { transform: none; }
   .btn-lava, .btn-ghost, .btn-band, .chev { transition: none; }
+  .store__busy, .store__done, .state, .wire__line { transition: none; }
 }

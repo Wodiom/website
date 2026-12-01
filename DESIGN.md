@@ -463,16 +463,20 @@ Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
   0.72. The hero's field sits under the stage, masked off the middle, and
   goes out with the heat. Phones on their side lay the act out in two
   columns, the line and the note beside the list.
-- **The button (`#store`):** the real store page in a frame, then the
-  button's four states in a numbered 2×2 grid (one column on phones), each a
-  cut of the real UI with its line under it.
-- **Compatibility (`#changes`):** one card per Chrome piece, the Chrome name
-  over an arrow over what it becomes in Firefox in lava; the cards share row
-  tracks so titles line up. Three columns, two at 1000px, one at 760px.
-- **Your Firefox (`#firefox`):** the Settings shot beside three facts, each
-  showing its subject: the Firefox builds as chips, the profiles as chips with
-  the picked one in lava, and one store update as a row with the icon and the
-  version change.
+- **The button (`#store`):** the real store page in one frame. As the frame
+  crosses the screen (`--sp` from `lavaduct.js`) the button goes through its
+  real states, set as `data-state`: Add to Firefox, the progress card it turns
+  into in place (its bar fills with the scroll), Remove from Firefox. The three
+  lines under the frame light with the state; phones show one at a time.
+  Without the script the page shows Add to Firefox and all three lines.
+- **Compatibility (`#changes`):** a wiring diagram on hairline rules: the
+  Chrome piece, a wire that draws in as its row arrives, the Firefox piece in
+  lava, one line on why. The why drops under its pair at 1000px; under 560px
+  the wire turns a corner from the Chrome piece into the Firefox one.
+- **Your Firefox (`#firefox`):** the Settings window large, a lava dot on the
+  edge of each control a fact is about, and a leader line to the fact, drawn
+  by `lavaduct.js` from layout offsets. Under 900px the facts stack under the
+  window without dots or lines.
 - **Pricing:** Free and the Firefox band card, centred under a centred head.
 - Those sections and the FAQ enter with `data-sc-in`.
 
@@ -597,12 +601,13 @@ scripts that make its images.
   native-resolution halves of the window; `-m` (1220×500) is its right end for
   phones. `lavaduct-store-card.webp` (848×166, rounded alpha) is the card the
   button became during a real install of the same page, cut from a frame of
-  that run. `lavaduct-step-{settings,add,progress,remove}.webp` (1040×320,
-  and `-m` at 680×300) are the button's four states under the store page: the
-  switch cut from the Settings capture, the Add to Firefox button from the
-  store capture, the progress card, and Remove from Firefox from the same
-  throwaway profile once Dark Reader was added. `lavaduct-icon-darkreader.webp`
-  (96px) is Dark Reader's store icon for the weekly update row.
+  that run. The card ships with its bar cleared; the page draws the bar.
+  `lavaduct-store-remove.webp` (410×120) is the Remove from Firefox button
+  on the same page, from the same throwaway profile once Dark Reader was
+  added, cut to lay over the Add button (the overlay boxes are in
+  `lavaduct.css`, in the capture's pixels). `lavaduct-step-add.webp` and `lavaduct-step-progress.webp`
+  (1040×320) are the Add to Firefox button and its progress card, kept for
+  the Lavaduct guides.
 - `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, as
   macOS draws it in the Dark style; `lampblack-mark.png` is the lamp and its
   smoke alone (the logo layer the app's own generator lifts), for the nav
