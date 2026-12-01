@@ -142,8 +142,8 @@
 
     <h2>Data we collect</h2>
     <p>
-      Viaduct has no analytics, no telemetry, no accounts, and no servers that
-      receive your data. When you click Buy inside the app, the Polar checkout
+      Viaduct has no analytics, no telemetry, and no accounts, and it sends
+      nothing to our servers except a problem report you choose to send. When you click Buy inside the app, the Polar checkout
       link it opens carries the values below in its <code>utm_source=app</code>,
       <code>utm_medium</code>, <code>utm_content</code> and <code>utm_term</code>
       tags. Polar keeps them with the order, so we see them if you complete the
@@ -172,16 +172,33 @@
       <li>check the store once a week for new versions of the extensions you installed from it, if you turn on weekly updates with a license;</li>
       <li>send a license key to Polar with this Mac's computer name when you add it, so you can see and free your devices; check each key with Polar, using the key and its activation ID, each time Viaduct starts; and free the activation when you remove a key;</li>
       <li>check a key bought on Gumroad with Gumroad when you add it and each time Viaduct starts;</li>
-      <li>open a GitHub issue form in your browser when you click Report this issue, Report a Problem, or Report a Bug; and</li>
+      <li>send a problem report to report.wodiom.com when you click Send in the Report a Problem sheet, or open a GitHub issue form in your browser if the report service can't be reached; and</li>
       <li>open external links (such as this page or the store) in your browser when you click them.</li>
     </ul>
     <p>
-      The issue form opens filled in with the extension's name and version, the
-      versions of Viaduct, macOS, Xcode and Safari, and, for a failed
-      conversion, the error and the end of the log, which can include file
-      paths on your Mac. Nothing is posted unless you submit it. Apart from that
-      form and the license keys and computer name sent to Polar or Gumroad,
-      these requests contain no personal information about you.
+      Apart from a problem report you send and the license keys and computer
+      name sent to Polar or Gumroad, these requests contain no personal
+      information about you.
+    </p>
+
+    <h2>Problem reports</h2>
+    <p>
+      A problem report is sent only when you click Send. It goes to
+      report.wodiom.com, a small service we run on Cloudflare, which files it
+      in a private GitHub repository that only Wodiom can read. It never
+      becomes a public issue.
+    </p>
+    <p>
+      A report contains what you wrote, your email address if you left one,
+      your Viaduct and macOS versions, the details the sheet shows you before
+      sending (such as the extension's name and version and a summary of the
+      error), and the conversion log, which can include file paths on your
+      Mac. It never includes your license key or your Mac's name.
+    </p>
+    <p>
+      If the report service can't be reached, Viaduct can open a GitHub issue
+      form in your browser, filled in with the same details. That form is
+      public, and nothing is posted unless you submit it yourself.
     </p>
 
     <h2>Payments</h2>
@@ -198,9 +215,9 @@
 
     <h2>Third parties</h2>
     <p>
-      Aside from Polar for payment and licenses, Gumroad for older keys, and
-      GitHub when you open a problem report, Viaduct shares no data with third
-      parties.
+      Aside from Polar for payment and licenses, Gumroad for older keys,
+      Cloudflare and GitHub, which carry and store a problem report you send,
+      Viaduct shares no data with third parties.
     </p>
 
     <h2>This website</h2>

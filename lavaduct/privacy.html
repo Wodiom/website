@@ -82,7 +82,7 @@ a{color:var(--lava)}
   <p>Lavaduct is an app for Windows, Linux and macOS that converts Chrome extensions into Firefox add-ons and keeps them installed after Firefox quits. This policy explains what it does on your computer, what it keeps, and what it sends.</p>
 
   <h2>The short version</h2>
-  <p>Lavaduct has no analytics, no telemetry and no accounts. Converting runs on your computer, and nothing about the extensions you convert is sent to us. Three things do leave it: your license key and computer name go to Polar when you add a key, a few usage counts travel with the checkout link when you click Buy, and a problem report goes to GitHub if you choose to file one.</p>
+  <p>Lavaduct has no analytics, no telemetry and no accounts. Converting runs on your computer, and nothing about the extensions you convert is sent to us unless you send a problem report. Three things do leave it: your license key and computer name go to Polar when you add a key, a few usage counts travel with the checkout link when you click Buy, and a problem report goes to our private report inbox if you choose to send one.</p>
 
   <h2>What runs on your computer</h2>
   <p>Lavaduct converts with its engine, lavaduct, which runs on a copy of Node.js that comes with the app. The engine reads the extension you give it (a Chrome Web Store link, or a <code>.crx</code>, <code>.zip</code> or folder) and rewrites it for Firefox. If the extension talks to a program on your computer, Lavaduct reads that program's Chrome registration and registers the same program with Firefox for the add-on.</p>
@@ -111,9 +111,10 @@ a{color:var(--lava)}
     <li><strong>GitHub, for app updates.</strong> Lavaduct asks GitHub whether there's a new version when it opens. Nothing installs until you say so.</li>
     <li><strong>Polar, for your license.</strong> When you add a key, Lavaduct sends it to Polar with this computer's name, so you can see and free your activations. It checks the key with Polar, using the key and its activation ID, each time it opens, and frees the activation when you remove the key. Manage Activations opens Polar's customer portal in your browser.</li>
     <li><strong>Polar, when you click Buy.</strong> The Buy buttons open Polar's checkout in your browser. The link carries how many free conversions you've used, how many converted add-ons you have, how many days ago Lavaduct was first set up, whether you clicked from the paywall or from the License page, and your Lavaduct version and operating system (Windows, Linux or macOS). If you buy, Polar keeps these with the order, so we see them. Nothing is sent unless you click Buy.</li>
-    <li><strong>GitHub, when you report a problem.</strong> Report this issue, Report a Problem and Report a Bug open a GitHub issue form in your browser. It opens filled in with the extension's name and version, your versions of Lavaduct, its engine, Firefox and your operating system, and the error Lavaduct showed, if there was one. Nothing is posted unless you submit it.</li>
+    <li><strong>Our report service, when you report a problem.</strong> On a Mac, Report a Problem opens a sheet in Lavaduct, and clicking Send posts the report to report.wodiom.com, a small service we run on Cloudflare. It files the report in a private GitHub repository that only Wodiom can read, so it never becomes a public issue. The report contains what you wrote, your email address if you left one, your Lavaduct, Firefox and macOS versions, the details the sheet shows you (such as the extension's name and version and a summary of the error), and the conversion log, with your home folder shortened to <code>~</code>. It never includes your license key or your computer's name.</li>
+    <li><strong>GitHub, if the report service can't be reached.</strong> Lavaduct can instead open a GitHub issue form in your browser, filled in with the same kind of details. That form is public, and nothing is posted unless you submit it yourself. On Windows and Linux, reporting a problem opens this form.</li>
   </ul>
-  <p>Apart from the license key and computer name sent to Polar and a report you choose to submit, these requests carry nothing about you.</p>
+  <p>Apart from the license key and computer name sent to Polar and a report you choose to send, these requests carry nothing about you.</p>
 
   <h2>Payments</h2>
   <p>Licenses are sold through <a href="https://polar.sh" rel="noopener">Polar</a>, the merchant of record, which processes your purchase and payment. We never see or store your card details. Polar's handling of your data is governed by <a href="https://polar.sh/legal/privacy-policy" rel="noopener">Polar's privacy policy</a>.</p>
@@ -125,7 +126,7 @@ a{color:var(--lava)}
   </ul>
 
   <h2>Third parties</h2>
-  <p>Aside from Polar for payment and licenses, and GitHub when you file a report, Lavaduct shares no data with third parties.</p>
+  <p>Aside from Polar for payment and licenses, and Cloudflare and GitHub, which carry and store a problem report you send, Lavaduct shares no data with third parties.</p>
 
   <h2>This website</h2>
   <p>magicelklabs.com counts its visitors with <a href="https://umami.is" rel="noopener">Umami</a>. For each visit it records the page, the site or link that sent you there, your country, language, browser and device type, and whether you clicked a Buy or Download button. Umami doesn't set cookies or store anything in your browser, and it doesn't keep your IP address. The site also loads a Google tag. It tells Google Ads which pages you open and when you click a Buy button, so we can see whether an ad led to that click. Google sets cookies for this and receives your IP address, under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. If you arrive from another site or a tagged link, the site keeps that source in your browser until you close the tab and adds it to its Polar and Gumroad links, so the store can show where a sale came from. The Lavaduct app itself sends none of this.</p>
