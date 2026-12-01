@@ -32,7 +32,7 @@ Then open http://localhost:8000.
 
 ## Generated files
 
-Two things in the repo are generated, and each gets committed alongside the change that caused it.
+Three things in the repo are generated, and each gets committed alongside the change that caused it.
 
 ### Extension guides, topic guides and the sitemap
 
@@ -44,6 +44,17 @@ node build.js
 ```
 
 That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml` for the whole site. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
+
+### Viaduct CLI and Lavaduct CLI docs
+
+`viaduct-cli/docs/` and `lavaduct-cli/docs/` are rendered from the Viaduct-CLI and Lavaduct GitHub wikis. Edit the wiki, then rebuild the docs and the sitemap:
+
+```
+node assets/cli/build.mjs
+node viaduct/extensions/build.js
+```
+
+The script clones both wikis into the system temp folder (or reads local checkouts named by `WIKI_VIADUCT_CLI` and `WIKI_LAVADUCT`). A new or changed Mermaid diagram needs `mermaid-isomorphic` with Playwright's Chromium (`npm i -g mermaid-isomorphic playwright && npx playwright install chromium`); unchanged ones are reused from each tool's `docs/_diagrams/`.
 
 ## Analytics
 

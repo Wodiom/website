@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Release History · Lavaduct CLI docs</title>
+<meta name="description" content="lavaduct ships to npm as @wodiom/lavaduct from git tags on magicelk235/Lavaduct. Releases up to v0.1.6 were published as @magicelk235/lavaduct. This page…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/release-history/">
+<meta property="og:title" content="Release History · Lavaduct CLI docs">
+<meta property="og:description" content="lavaduct ships to npm as @wodiom/lavaduct from git tags on magicelk235/Lavaduct. Releases up to v0.1.6 were published as @magicelk235/lavaduct. This page…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/release-history/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Release History · Lavaduct CLI docs","description":"lavaduct ships to npm as @wodiom/lavaduct from git tags on magicelk235/Lavaduct. Releases up to v0.1.6 were published as @magicelk235/lavaduct. This page…","url":"https://magicelklabs.com/lavaduct-cli/docs/release-history/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Release History","item":"https://magicelklabs.com/lavaduct-cli/docs/release-history/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/" aria-current="page">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Release History</p>
+    <article class="prose">
+      <h1>Release History</h1>
+<p>lavaduct ships to npm as <a rel="noopener" href="https://www.npmjs.com/package/@wodiom/lavaduct"><code>@wodiom/lavaduct</code></a> from git tags on <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">magicelk235/Lavaduct</a>. Releases up to v0.1.6 were published as <a rel="noopener" href="https://www.npmjs.com/package/@magicelk235/lavaduct"><code>@magicelk235/lavaduct</code></a>. This page maps each release to the commits that went into it, newest release first, with the short hash after each line.</p>
+<p>See also: <a href="/lavaduct-cli/docs/architecture/">Architecture</a> · <a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> · <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> · <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></p>
+<hr>
+<h2 id="unreleased"><a class="anchor" href="#unreleased" aria-hidden="true" tabindex="-1">#</a>Unreleased</h2>
+<p>The npm package moves from <code>@magicelk235/lavaduct</code> to <code>@wodiom/lavaduct</code>, and the README presents lavaduct on its own and as the Lavaduct app&#39;s engine rather than as viaduct&#39;s Firefox engine (<code>4f8cd5c</code>). The code is unchanged. <code>@magicelk235/lavaduct</code> stays at 0.1.6 for Viaduct for Mac up to 1.5, whose <code>@magicelk235/viaduct</code> 2.x installs the newest <code>@magicelk235/lavaduct</code> 0.1.x.</p>
+<h2 id="v016-2026-11-20"><a class="anchor" href="#v016-2026-11-20" aria-hidden="true" tabindex="-1">#</a>v0.1.6, 2026-11-20</h2>
+<p>A fix for the snap Firefox on Linux. <code>/snap/bin/firefox</code> links to <code>/usr/bin/snap</code>, so following the link mapped the <code>--firefox /snap/bin/firefox</code> that Viaduct for Linux (now the Lavaduct app) passed to no install, and conversion on Ubuntu failed with <code>No Firefox matches</code>.</p>
+<ul>
+<li>Match <code>--firefox</code> against each found install&#39;s launcher path, unresolved, before following symlinks (<code>3c5edb7</code>). See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</li>
+</ul>
+<hr>
+<h2 id="v015-2026-11-19"><a class="anchor" href="#v015-2026-11-19" aria-hidden="true" tabindex="-1">#</a>v0.1.5, 2026-11-19</h2>
+<p>A fix for lavaduct-persist&#39;s bundle. In 0.1.4, <code>input/stage.ts</code> imported the JS scanner from <code>runtime/shim.ts</code>, so <code>firefox/native-hosts.js → input/stage.js → runtime/shim.js → paths.js</code> brought <code>import.meta</code> into the modules persist bundles, and persist&#39;s build failed against it.</p>
+<ul>
+<li>Move the JS scanner into the import-free <code>src/runtime/js-scan.ts</code>, which also ends the stage↔shim import cycle, and test that no module persist imports reaches <code>paths.js</code> (<code>147ccf8</code>). See <a href="/lavaduct-cli/docs/architecture/">Architecture</a>.</li>
+</ul>
+<hr>
+<h2 id="v014-2026-11-18"><a class="anchor" href="#v014-2026-11-18" aria-hidden="true" tabindex="-1">#</a>v0.1.4, 2026-11-18</h2>
+<p>The hunt of 2026-11-14, merged into <code>main</code> the same day from <code>hunt3/*</code> branches (<code>main</code> at <code>204f624</code>, from v0.1.3 at <code>324ac86</code>). Four slices took on gaps the earlier hunts had left open: self URLs built from the add-on&#39;s ID, indirect <code>importScripts</code>, ad blockers&#39; counts of blocked requests, and the user-script world. Three more converted 50 Web Store extensions no round had run, in headless Firefox 160.0 (<a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a>). Each fix has a regression test. One finding needed no code: Google refuses every redirect Firefox can intercept for a Chrome extension&#39;s OAuth client, so Google sign-in through <code>getAuthToken</code> doesn&#39;t work, and the wiki said it did (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F2).</p>
+<h3 id="converting"><a class="anchor" href="#converting" aria-hidden="true" tabindex="-1">#</a>Converting</h3>
+<ul>
+<li>Hoist the scripts a worker loads through <code>importScripts.call</code>, <code>.apply</code> or a function forwarding to it, such as Closure&#39;s safe importScripts, which loads Google Dictionary&#39;s mustache.js (<code>10f7338</code>). See <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> A2.</li>
+<li>List a worker&#39;s webpack chunks that start with Sentry&#39;s debug-ID snippet (<code>e574bca</code>), and only the chunks the worker can reach when its pages&#39; build shares the chunk global and file names (<code>1986b1d</code>). Bardeen&#39;s engine loads. See A3.</li>
+<li>Guard a worker&#39;s <code>window</code> assignment through a bundler&#39;s name for the global, in its hoisted scripts too (<code>b396dba</code>). BlockSite&#39;s and NaturalReader&#39;s backgrounds start. See A5.</li>
+<li>Accept the event page&#39;s path where a bundle compares a location&#39;s pathname with its worker script&#39;s (<code>c42d4e4</code>), and answer yes to the worker test an MV3 branch picks, in a module worker&#39;s imports too (<code>ca799b8</code>). Magical&#39;s background runs, and StayFocusd&#39;s stops messaging itself. See A9.</li>
+<li>Resolve <code>chrome-extension://${…}</code> URLs whose host turns out at runtime to be the add-on&#39;s own ID, wherever they sit in a template (<code>9c4dd64</code>), and URLs built from its own Chrome ID that name a packaged file (<code>7bc5062</code>). Loom&#39;s fonts and Monica&#39;s and Compose AI&#39;s images load. See D3.</li>
+<li>Stage the manifest the extension shipped with as <code>lavaduct-chrome-manifest.json</code>, for code that reads it back (<code>3570e02</code>). See D10.</li>
+</ul>
+<h3 id="analysis"><a class="anchor" href="#analysis" aria-hidden="true" tabindex="-1">#</a>Analysis</h3>
+<ul>
+<li>Classify <code>importScripts</code> calls with the converter&#39;s own classifier, so calls through <code>call</code>, <code>apply</code> and forwarders count as hoisted when their URLs are literals (<code>10f7338</code>).</li>
+<li>Report <code>declarativeNetRequest.setExtensionActionOptions</code> as shimmed (<code>c5272d0</code>).</li>
+</ul>
+<h3 id="the-shim-and-the-bridges"><a class="anchor" href="#the-shim-and-the-bridges" aria-hidden="true" tabindex="-1">#</a>The shim and the bridges</h3>
+<ul>
+<li>Name a blocked request&#39;s error <code>net::ERR_BLOCKED_BY_CLIENT</code> and an aborted one <code>net::ERR_ABORTED</code> in <code>webRequest.onErrorOccurred</code>, as Chrome does, for bundles that check for them (<code>f04756a</code>), and keep Firefox&#39;s name for a sign-in flow&#39;s stopped redirect (<code>82f0329</code>). Ghostery&#39;s &quot;Trackers blocked&quot; count and AdGuard&#39;s statistics count Firefox&#39;s blocks. See F24.</li>
+<li>Send messages addressed to the add-on&#39;s own Chrome ID to itself (<code>d2bf45a</code>), and serve its own files at its Chrome origin and its manifest as shipped (<code>3570e02</code>). Compose AI&#39;s popup and McAfee WebAdvisor&#39;s background start. See E12, D10.</li>
+<li>Answer <code>tabs.query</code>&#39;s <code>frozen</code> condition (<code>e9426e0</code>), give events <code>hasListeners()</code> (<code>70ab179</code>), give downloads an <code>onDeterminingFilename</code> that never fires (<code>6f4a845</code>), give a Web Store add-on its store page as <code>management</code>&#39;s <code>homepageUrl</code> (<code>4e4a005</code>), and settle <code>declarativeNetRequest.setExtensionActionOptions</code> (<code>c5272d0</code>). See F26, F28 to F30, I13.</li>
+<li>Inject files and stylesheets from the add-on&#39;s root, where Firefox resolves them against the calling page (<code>d5cc3b4</code>). See F27.</li>
+<li>Content scripts: keep console methods assignable (<code>ddd4019</code>; StayFocusd&#39;s parallel fix <code>afacb5d</code> gave way to it in the merge), and DOM prototype and window methods too (<code>ad78774</code>), make the script&#39;s own globals readable off <code>window</code> (<code>36b195b</code>), give <code>window</code> the script&#39;s own built-ins where code writes onto one, never in Firefox-aware code (<code>4628565</code>, <code>8a23ee6</code>), and run window methods called without the window (<code>c5a65ce</code>). Liner, Avast Online Security, StayFocusd, Brisk Teaching and Magical&#39;s content scripts run. See J11 to J15.</li>
+<li>User scripts: clone CustomEvent details across the USER_SCRIPT world and hide its <code>cloneInto</code> (<code>b1520e4</code>), and deliver <code>tabs.sendMessage</code> to the world&#39;s <code>onMessage</code> (<code>adb3adf</code>). Violentmonkey&#39;s <code>GM_xmlhttpRequest</code> answers. See F31, F32.</li>
+</ul>
+<h3 id="tests"><a class="anchor" href="#tests" aria-hidden="true" tabindex="-1">#</a>Tests</h3>
+<ul>
+<li>Run <code>getAuthToken</code>&#39;s loopback flow end to end in Firefox against a stand-in provider (<code>59baf42</code>), and say in its comment that Google refuses both redirects for a Chrome extension client (<code>c866e4f</code>).</li>
+<li>Wait for the injected-paths test&#39;s site tab to load instead of assuming it exists (<code>e16cb5d</code>), and for both probes&#39; reports in the console and prototype tests, which a retried tab can send twice (<code>301fdf8</code>, <code>204f624</code>).</li>
+</ul>
+<hr>
+<h2 id="v013-2026-11-12"><a class="anchor" href="#v013-2026-11-12" aria-hidden="true" tabindex="-1">#</a>v0.1.3, 2026-11-12</h2>
+<p>The overnight half of the 2026-11-11 hunt, merged on 2026-11-12 from <code>hunt2/*</code> branches. Its slices converted about a hundred Chrome Web Store and corpus extensions in headless Firefox 160, drove Claude in Chrome&#39;s browser tools, ran every install route on Nightly, Developer Edition, Beta and ESR, and fuzzed the manifest transform with 664 manifests (<a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a>). Each fix has a regression test. CI then caught a Windows-only hang: <code>taskkill</code> can&#39;t close the headless Firefox the first-window test starts, so the test now kills the profile&#39;s lock holder instead (<code>3521f0b</code>).</p>
+<h3 id="converting-1"><a class="anchor" href="#converting-1" aria-hidden="true" tabindex="-1">#</a>Converting</h3>
+<ul>
+<li>Write the default port after a CSP wildcard host that a path follows (<code>0ef0348</code>), Chrome&#39;s MV3 <code>extension_pages</code> default when a manifest has none (<code>84661ba</code>), and remove localhost script sources an installed Firefox drops the whole policy over (<code>3a32c9e</code>). See <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> K5, B12, B13.</li>
+<li>Rewrite an omnibox keyword with whitespace or a colon (<code>d66251f</code>), remove reserved commands Chrome ignores (<code>850e636</code>), and drop a <code>strict_max_version</code> below the minimum (<code>8fbfd2e</code>). See B14 to B16.</li>
+<li>Rewrite locale catalogs Firefox can&#39;t parse as plain JSON (<code>2b15e7c</code>), leave out locale folders without a catalog (<code>eb3cb66</code>), and spell manifest paths the way the files are named (<code>31559d6</code>). See B17, B18, B20.</li>
+<li>Give the page action and the sidebar the add-on&#39;s icons (<code>91fc132</code>), and claim placeholder icons only when they are written (<code>b1e5190</code>). See B19.</li>
+<li>Leave out static DNR domains that are no host name (<code>0ab7cf8</code>). See I12.</li>
+<li>Leave keys, <code>.env</code> files, npm credentials and editor folders out of the staged add-on (<code>7246548</code>), and a signed <code>.xpi</code>&#39;s <code>META-INF</code> and <code>mozilla-recommendation.json</code> (<code>8ded232</code>).</li>
+<li>Refuse archives that declare more than 2 GiB, more than 65,535 entries, or entries sharing their data (<code>9e57b04</code>).</li>
+<li>Correct a worker&#39;s background checks in its hoisted scripts and chunks (<code>b945d78</code>), also inside function bodies with blocks of their own (<code>5474479</code>); drop <code>self.window = self</code> from a module worker&#39;s imports (<code>5a74ca5</code>); list only the webpack chunks the worker&#39;s filename function names (<code>805c18f</code>). See A3, A5, A9.</li>
+<li>Send a <code>runtime.id</code> referer header as the Chrome origin (<code>f7b0a2b</code>). See D8.</li>
+<li>Name the reasons when every address of a download host refuses the connection (<code>d825fff</code>).</li>
+</ul>
+<h3 id="analysis-1"><a class="anchor" href="#analysis-1" aria-hidden="true" tabindex="-1">#</a>Analysis</h3>
+<ul>
+<li>Put the DNR rules Firefox won&#39;t take and the files staging missed into the analysis and the report (<code>a550013</code>), and flag text files of 5 MiB or more (<code>acc9489</code>).</li>
+<li>Stop reporting features as shimmed in a build without the shim or the page bridge (<code>27702cd</code>), warning about timers in an MV2 persistent background (<code>f0d3fc8</code>), and following symlinks out of the input (<code>a431c47</code>).</li>
+<li>Warn about <code>importScripts</code> called through <code>apply</code>, <code>call</code> or an alias (<code>3f95131</code>).</li>
+<li>Stop warning that any add-on may message one whose <code>externally_connectable</code> lists IDs, which the shim now enforces; the old warning stays for <code>--no-shim</code> (<code>1c577a3</code>).</li>
+</ul>
+<h3 id="the-shim-and-the-bridges-1"><a class="anchor" href="#the-shim-and-the-bridges-1" aria-hidden="true" tabindex="-1">#</a>The shim and the bridges</h3>
+<ul>
+<li>Service worker emulation: fire <code>install</code> and <code>activate</code> and give the worker <code>skipWaiting</code> (<code>e88cb75</code>); give pages the worker as their <code>controller</code> (<code>197b19b</code>); give a minified worker its activated state even with web push code (<code>e19fe9c</code>); give <code>getManifest()</code> the worker&#39;s <code>service_worker</code> (<code>63b1c54</code>); let the worker assign its own <code>localStorage</code> (<code>78b1480</code>). See A7, A8, A12 to A14.</li>
+<li>Emulate Chrome&#39;s <code>proxy.settings</code> on <code>proxy.onRequest</code> (<code>d41cded</code>), refuse a PAC config a Firefox before 154 can&#39;t run (<code>e55925e</code>), and resolve a page&#39;s <code>set()</code> only once the background routes with it (<code>6d28b49</code>). See F13.</li>
+<li>Emulate <code>chrome.declarativeContent</code> (<code>e3ea558</code>), and define <code>chrome.sidePanel</code> only for add-ons that asked for a side panel (<code>2e552c1</code>). See F20, G2.</li>
+<li>Give content scripts and framed pages the session area once the add-on opens it (<code>28fdbcd</code>). See F5.</li>
+<li>Store functions and URLs the way Chrome&#39;s <code>storage.set</code> does (<code>b058e85</code>), and values held in getters (<code>6639665</code>). See F12, F22.</li>
+<li>Answer Chrome&#39;s callback on promise-only methods (<code>45d8ff5</code>), resolve a relative <code>import()</code> in registered user-script code against the add-on (<code>6b80f0b</code>), leave out a listener filter passed as <code>false</code> (<code>6cb88a9</code>), give an MV3 add-on&#39;s Firefox branch <code>browserAction</code> (<code>c87e1db</code>), map the <code>browser_action</code> menu context to <code>action</code> (<code>8dc99c2</code>), and open tabs in the default cookie store without the <code>cookies</code> permission (<code>37529a8</code>). See F14 to F18, F21.</li>
+<li>Put the shim first in content scripts injected or registered at runtime (<code>839aea3</code>). See F19.</li>
+<li>Parse <code>json()</code> bodies in a content script&#39;s own realm (<code>e92b14c</code>), and clone a content script&#39;s <code>CustomEvent</code> detail for the page (<code>d0515d8</code>). See J6, J7.</li>
+<li>Retry selectors that hold <code>runtime.id</code> unquoted, which Firefox&#39;s add-on ID breaks (<code>aaea09f</code>). <code>839aea3</code> exposed it: the shim in Hypothesis&#39;s injected <code>boot.js</code> sent it down the path that builds such a selector, and its sidebar stopped injecting on every page until a sweep against v0.1.2 and a bisect found it. See D9.</li>
+<li>Open Firefox&#39;s shortcuts page for <code>chrome://extensions/shortcuts</code> and the add-on&#39;s own new tab page for <code>chrome://newtab</code> (<code>3bc0921</code>); add <code>CHROME_UPDATE</code> to <code>runtime.OnInstalledReason</code> (<code>d483d9f</code>). See D6, F4.</li>
+<li>DNR at runtime: give rules that name the add-on&#39;s own ID its pages&#39; host (<code>fadaefb</code>), leave out domains that are no host name (<code>50da451</code>), and keep lavaduct&#39;s own session rules out of <code>getSessionRules</code> and <code>removeRuleIds</code> (<code>d6817fb</code>). See I11, I12.</li>
+<li>Give every request the add-on makes where it has host access its Chrome origin, not just its CSP hosts (<code>a2ec0f7</code>). See D4.</li>
+<li>Page bridge: keep extensions <code>externally_connectable</code> doesn&#39;t list away from <code>onMessageExternal</code> (<code>b6b4b0c</code>), and wait for a page&#39;s answer as long as the listener holds it (<code>a6f7155</code>). See E10, E11.</li>
+<li><code>chrome.debugger</code>: hold an attached tab&#39;s documents until the hooks are in, so dialogs and console calls during load are reported (<code>fc77f0c</code>). See H5.</li>
+<li>Debug log: keep the console tee working after LavaMoat scuttles <code>console</code> (<code>c805fe6</code>).</li>
+</ul>
+<h3 id="signing-and-installing"><a class="anchor" href="#signing-and-installing" aria-hidden="true" tabindex="-1">#</a>Signing and installing</h3>
+<ul>
+<li>Stop the amo route before uploading a text file AMO refuses (<code>acc9489</code>).</li>
+<li>Restart a Firefox that started before signature checks were turned off (<code>ce7a304</code>), refuse a profile a newer Firefox ran last before starting Firefox on it (<code>a8fefad</code>), start the Firefox <code>--firefox</code> picks instead of joining another install&#39;s (<code>f565322</code>), and wait for Firefox&#39;s first window before installing temporarily (<code>81b1ae3</code>). See L12, L15, M5, M8.</li>
+</ul>
+<h3 id="tests-1"><a class="anchor" href="#tests-1" aria-hidden="true" tabindex="-1">#</a>Tests</h3>
+<ul>
+<li>Select the sidebar test&#39;s tabs by ID (<code>dabda14</code>), and wait for the proxy and CustomEvent tests&#39; pages to load instead of sleeping or polling a fixed number of times (<code>583975e</code>, <code>f29cef2</code>).</li>
+<li>Stop the first-window test&#39;s headless Firefox on Windows by its lock holder (<code>3521f0b</code>).</li>
+</ul>
+<hr>
+<h2 id="v012-2026-11-11"><a class="anchor" href="#v012-2026-11-11" aria-hidden="true" tabindex="-1">#</a>v0.1.2, 2026-11-11</h2>
+<p>A bug hunt on 2026-11-11 split the source into nine slices, each searched on its own <code>hunt/*</code> branch in a git worktree and merged back with <code>--no-ff</code>, plus a round converting 18 Chrome Web Store extensions in headless Firefox 159.0.1 whose findings were fixed on the same branches. Every fix has its own regression test, checked to fail without it. CI then caught a Windows-only crash: concurrent runs renaming onto the same state file got <code>EPERM</code>, now retried (<code>da089b4</code>); and a test that relies on <code>HOME</code> was skipped on Windows (<code>279a6c2</code>).</p>
+<h3 id="converting-2"><a class="anchor" href="#converting-2" aria-hidden="true" tabindex="-1">#</a>Converting</h3>
+<ul>
+<li>Remove manifest values Firefox refuses the whole add-on over: <code>chrome_url_overrides</code> other than <code>newtab</code> (<code>053f6e1</code>), a <code>web_accessible_resources</code> entry left with only <code>use_dynamic_url</code> (<code>55bb262</code>) and Chrome IDs in <code>extension_ids</code> (<code>405f4d2</code>), an empty <code>exclude_matches</code> (<code>dbf93b5</code>) and an empty <code>rule_resources</code> (<code>1caf389</code>). Block on an <code>http</code> search engine URL (<code>6046f96</code>). See <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> B1, B8 to B10.</li>
+<li>Drop Chrome&#39;s port wildcard from match patterns instead of blocking on them or losing the host access (<code>1d3fc44</code>, and for the page bridge <code>4eac6af</code>, <code>320218b</code>). See C4.</li>
+<li>Move an optional <code>declarativeNetRequest</code> to <code>permissions</code> (<code>e719c3b</code>), lower-case DNR domains in static and runtime rules (<code>f5e012f</code>, <code>d873092</code>), and sort Nightly and Beta versions before their release (<code>d99ce9a</code>).</li>
+<li>Give sandbox pages Chrome&#39;s default sandbox CSP, so <code>eval</code> runs in them (<code>4ab5141</code>). See B11.</li>
+<li>Give MV3 scripts with a non-JavaScript file name a <code>.js</code> name (<code>7bc4f18</code>). See J5.</li>
+<li>Stage files the extension&#39;s pages and scripts load even when their names match an exclusion (<code>4272f98</code>); find the extension inside a GitHub repo zip (<code>4b6bf8e</code>); stage a symlinked extension folder (<code>a75f720</code>); keep valid remote and root-relative source map references (<code>a655a31</code>); stop placeholder icons overwriting the extension&#39;s files (<code>731da1a</code>); stop the <code>ancestorOrigins</code> guard producing a syntax error (<code>bd349f7</code>).</li>
+<li>Read zip64 archives with bytes prepended (<code>7e71dc2</code>) and CP437 names (<code>6edea6d</code>), and refuse an archive that uses one path as a file and a folder before writing anything (<code>67aef37</code>).</li>
+<li>Report getContexts for offscreen documents as shimmed (<code>bcd1f15</code>, <code>831c314</code>), and name a missing version in the report (<code>c68fc82</code>).</li>
+</ul>
+<h3 id="the-shim-and-the-bridges-2"><a class="anchor" href="#the-shim-and-the-bridges-2" aria-hidden="true" tabindex="-1">#</a>The shim and the bridges</h3>
+<ul>
+<li>Answer <code>permissions.contains</code>, <code>request</code>, <code>remove</code> and <code>getAll</code> for permissions the transform removed instead of letting Firefox throw (<code>d809d50</code>). See F8.</li>
+<li>Drop <code>&quot;extraHeaders&quot;</code> from webRequest listeners and leave out a spec <code>onErrorOccurred</code> refuses (<code>2156217</code>, <code>82860d9</code>). See F9.</li>
+<li>Send messages Firefox can&#39;t structured-clone as JSON, as Chrome does (<code>39a4079</code>). See F10.</li>
+<li>Give <code>runtime.ContextType</code> its <code>OFFSCREEN_DOCUMENT</code> member (<code>13ab7b0</code>), answer getContexts in add-ons without the <code>storage</code> permission (<code>6b34341</code>) and match a boolean filter exactly (<code>90cb8dd</code>). See F6.</li>
+<li>Define an empty <code>chrome</code> in sandbox pages (<code>07b88a6</code>). See F11.</li>
+<li>Start an interactive <code>getAuthToken</code> flow instead of joining a silent one (<code>81463d2</code>).</li>
+<li>Keep non-UTF-8 extension pages&#39; bytes (<code>23b7d31</code>) and a leading byte order mark (<code>101f9bb</code>) when the shim&#39;s tag goes in, and leave HTML fragments alone (<code>e6b2a9e</code>).</li>
+<li>Never read or write a background worker, <code>importScripts</code> target or bridge receiver path outside the staged add-on (<code>71a7015</code>, <code>e5f3c9b</code>).</li>
+<li>Page bridge: answer the page as JSON (<code>3c66dfd</code>), keep the relay&#39;s ports from the extension&#39;s <code>onConnect</code> listeners (<code>449b3aa</code>), keep a worker strict when a comment follows its <code>&quot;use strict&quot;</code> (<code>319a6ea</code>). See E8, E9.</li>
+<li>Debug log: cap an entry at 4,000 characters (<code>ea67172</code>), and stop recording a web page&#39;s errors as a content script&#39;s (<code>9c9dcdf</code>). See J4.</li>
+<li><code>chrome.debugger</code>: await through a native promise on pages that replace <code>window.Promise</code> (<code>2025f66</code>), answer <code>Page.navigate</code> to a fragment (<code>d96466f</code>), see past Firefox&#39;s aborted-and-reloaded navigation (<code>eb55221</code>), unhook every frame on detach (<code>25e8f32</code>) without wiping the page&#39;s own wrappers (<code>2ba7c78</code>), remove Network listeners when a closed tab ends the last session (<code>a4e735a</code>), refuse <code>Fetch.enable</code> (<code>4784c3e</code>), let Enter click a focused input button (<code>0363123</code>), report exception positions 0-based (<code>adda4fd</code>) and describe a node&#39;s children by default (<code>0d79572</code>). Test harness: <code>d77521c</code>. See H2, H3, H5, H8.</li>
+</ul>
+<h3 id="signing-and-installing-1"><a class="anchor" href="#signing-and-installing-1" aria-hidden="true" tabindex="-1">#</a>Signing and installing</h3>
+<ul>
+<li>Linux: keep the XDG profile root when <code>~/.mozilla</code> holds only native messaging hosts (<code>4f5d178</code>), ignore a relative <code>XDG_CONFIG_HOME</code> when listing profile roots (<code>4e91cc4</code>), and see a profile locked by the symlink alone (<code>2fb75dc</code>). See L5, L6.</li>
+<li>Set prefs that <code>user.js</code> only mentions inside a block comment (<code>1a21bc5</code>).</li>
+<li>Native hosts: keep a machine-wide manifest&#39;s relative program path working in its per-user copy (<code>74096eb</code>), and remove a shared manifest when the last add-on using it goes (<code>1c4993b</code>).</li>
+<li>AMO: stop concurrent first runs reading the salt half-written (<code>f3ad732</code>) and concurrent runs overwriting each other&#39;s records (<code>8c5b600</code>); name AMO when it drops a connection mid-response (<code>3a9c10d</code>); say when Mozilla disabled the add-on (<code>8f31d17</code>).</li>
+</ul>
+<h3 id="debug-logs"><a class="anchor" href="#debug-logs" aria-hidden="true" tabindex="-1">#</a>Debug logs</h3>
+<ul>
+<li>Stop <code>--logs</code> hanging when SQLite truncates the <code>-wal</code> during the copy (<code>047e5da</code>). See O2.</li>
+</ul>
+<h3 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Command line</h3>
+<ul>
+<li>Refuse output that would overwrite or <code>--clean</code> away the input archive (<code>4385a22</code>), catch an output inside the input through a symlink or another case (<code>40c5b0d</code>), and give batch inputs that share a name their own folders (<code>1dddeff</code>).</li>
+<li>Let a typed host or shim flag override the opposite config key (<code>461702d</code>), answer <code>--version</code> and <code>--help</code> despite a broken config (<code>96d2c4d</code>), answer <code>--analyze --json</code> in JSON for a missing input (<code>a2faf5b</code>), and fail <code>--analyze</code> when <code>--report</code> can&#39;t be written (<code>983eadd</code>).</li>
+<li>Keep combining marks in output names (<code>62c5f30</code>) and keep them off Windows device names (<code>9385bda</code>).</li>
+<li>Point the corpus extraction tests at aqueduct&#39;s current location (<code>2e8fc53</code>).</li>
+</ul>
+<hr>
+<h2 id="v011-2026-11-09"><a class="anchor" href="#v011-2026-11-09" aria-hidden="true" tabindex="-1">#</a>v0.1.1, 2026-11-09</h2>
+<p>A fix for <code>--logs</code> with Firefox 162 and later, plus the fixes that got CI passing on Windows and Linux.</p>
+<ul>
+<li>Read structured clones whose header carries the format version, so <code>--logs</code> works with Firefox 162 and later (<code>c48ff2e</code>). See <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> O4.</li>
+<li>Check out every file with LF line endings, so the shim&#39;s splices work in a Windows checkout (<code>c772cab</code>).</li>
+<li>Fixed the tests that failed or hung on the Windows and Linux CI runners (<code>126bd63</code>, <code>a4dfb3b</code>, <code>bc8064b</code>, <code>3482e01</code>), and stopped a stuck CI job after 30 minutes (<code>d7a8966</code>). See <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</li>
+<li>Bumped the version (<code>5fb6d96</code>).</li>
+</ul>
+<p>This was the first release published by <code>publish.yml</code>. Its first attempt failed with <code>E404</code> because the package had no trusted publisher on npm yet. After one was added (GitHub Actions, <code>magicelk235/Lavaduct</code>, <code>publish.yml</code>, no environment, <code>npm publish</code> allowed), the failed job was rerun and published 0.1.1 with a provenance attestation.</p>
+<hr>
+<h2 id="v010-2026-11-06"><a class="anchor" href="#v010-2026-11-06" aria-hidden="true" tabindex="-1">#</a>v0.1.0, 2026-11-06</h2>
+<p>The first public release. lavaduct converts a Chrome extension into a Firefox add-on and installs it signed through addons.mozilla.org, unsigned, or as a temporary add-on, on macOS, Windows and Linux.</p>
+<p>The tag points at <code>7b8cd0c</code>, committed 2026-11-05. The GitHub release and the npm package both went out on 2026-11-06. History starts on 2026-10-27, so every commit in the repository is part of this release. The first day&#39;s work was built on parallel <code>slice/*</code> branches, merged in <code>f9d0004</code>, <code>96cc7da</code>, <code>e087391</code>, <code>ca2dfbe</code>, <code>46bbb3d</code> and <code>dd7e1de</code>.</p>
+<h3 id="converting-3"><a class="anchor" href="#converting-3" aria-hidden="true" tabindex="-1">#</a>Converting</h3>
+<ul>
+<li>Set up the package and copied viaduct-cli&#39;s input, manifest, analyze and runtime modules, which still targeted Safari at that point (<code>18321aa</code>).</li>
+<li>Dropped the analyzer&#39;s iOS checks (<code>e4aad3e</code>) and adapted the analyzer and report for Firefox (<code>27a71a2</code>).</li>
+<li>Added a zip reader and a deterministic zip writer in place of macOS&#39;s <code>ditto</code> and <code>unzip</code>, and ported input handling (<code>bf53fd0</code>). See <a href="/lavaduct-cli/docs/input-handling/">Input Handling</a>.</li>
+<li>Generated the Firefox compatibility table from <code>@mdn/browser-compat-data</code> (<code>fda9450</code>).</li>
+<li>Analyze and transform manifests for Firefox (<code>5ef7a71</code>). See <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</li>
+<li>Adapt DNR rulesets to Firefox&#39;s rule format and limits (<code>df9b28b</code>).</li>
+<li>Report a permission the transform moves between lists as moved, not removed (<code>04ae2d4</code>).</li>
+<li>Stop reporting API version gates the minimum Firefox already meets (<code>64632d6</code>). See <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a>.</li>
+<li>Load a service worker as Firefox background scripts, with <code>importScripts</code> targets hoisted ahead of it (<code>80cda35</code>).</li>
+<li>Wire the conversion pipeline and the command line (<code>7420683</code>). See <a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> and <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>.</li>
+</ul>
+<h3 id="the-shim-and-the-bridges-3"><a class="anchor" href="#the-shim-and-the-bridges-3" aria-hidden="true" tabindex="-1">#</a>The shim and the bridges</h3>
+<ul>
+<li>Add the compat shim for <code>chrome.sidePanel</code>, <code>chrome.offscreen</code>, <code>identity.getAuthToken</code> and favicon URLs (<code>d8947c5</code>). See <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</li>
+<li>Bridge <code>externally_connectable</code> pages to <code>runtime.onMessageExternal</code> (<code>4964200</code>). See <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</li>
+<li>Emulate <code>chrome.debugger</code>, and send the add-on&#39;s Chrome origin to its own backends (<code>c372485</code>).</li>
+<li>Declare a sidebar for a panel set only through <code>chrome.sidePanel.setOptions</code>, and answer <code>ServiceWorkerGlobalScope</code> in the background (<code>3207f90</code>).</li>
+<li>Let the add-on&#39;s own pages frame sites that allow its Chrome origin (<code>c9265c8</code>).</li>
+<li>Define the declarativeNetRequest enum objects Chrome has and Firefox lacks (<code>5fa69a9</code>).</li>
+<li>Keep a tab&#39;s side panel in Firefox&#39;s sidebar, and give a tab without one its panel (<code>332d83b</code>).</li>
+<li>Stop temporary loads from reporting a fresh install on every load (<code>2c96733</code>).</li>
+</ul>
+<h3 id="fixes-from-the-46-extension-round"><a class="anchor" href="#fixes-from-the-46-extension-round" aria-hidden="true" tabindex="-1">#</a>Fixes from the 46-extension round</h3>
+<p>These came out of converting 46 Chrome Web Store extensions and running each one in Firefox 159. The round is written up in <a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a>.</p>
+<ul>
+<li>Rewrite a worker&#39;s <code>self.window = self</code> and <code>Function(&quot;return this&quot;)()</code>, which break outside a service worker (<code>eeb2c63</code>).</li>
+<li>Fix manifest values that make Firefox refuse the whole add-on, and give MV3 add-ons that ask for <code>webRequest</code> the <code>webRequestBlocking</code> permission (<code>a9d5aeb</code>).</li>
+<li>Serve DNR <code>data:</code> redirects from files in the add-on, bracket IPv6 domains, and raise the profile&#39;s static rule limit when an add-on needs more than 30,000 rules (<code>09b12c0</code>).</li>
+<li>Emulate service worker messaging, and fill gaps in runtime DNR rules, <code>getContexts</code>, <code>storage.session</code>, <code>storage.managed</code>, enum objects, <code>window.chrome</code> and user scripts (<code>4473416</code>).</li>
+</ul>
+<h3 id="signing-and-installing-2"><a class="anchor" href="#signing-and-installing-2" aria-hidden="true" tabindex="-1">#</a>Signing and installing</h3>
+<ul>
+<li>Add AMO&#39;s JWT, derived add-on IDs and credential lookup (<code>1167358</code>).</li>
+<li>Sign through AMO with a signed-file cache, fourth-component version bumps and resume (<code>5c345ab</code>). See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</li>
+<li>Find Firefox installs, their build constants and profiles on each OS (<code>9cb841b</code>).</li>
+<li>Launch, quit and drive Firefox, and keep install records (<code>872b4b4</code>). Install records can be removed (<code>6ac1c4f</code>).</li>
+<li>Keep the dedicated profile where snap and Flatpak Firefox can reach it (<code>cfeb7e4</code>).</li>
+<li>Let a WebDriver BiDi session attach to a Firefox an earlier run left running (<code>8c38a89</code>).</li>
+<li>Let <code>--headless</code> pick the temporary route on its own (<code>47bb614</code>).</li>
+<li>Register converted add-ons in the Firefox host manifests of the native apps they talk to (<code>b57f22f</code>).</li>
+<li>Add a client for Firefox&#39;s devtools protocol (<code>e070759</code>) and load temporary add-ons through the devtools server instead of WebDriver BiDi, so pages no longer see <code>navigator.webdriver</code> as true (<code>2f42a38</code>). See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</li>
+<li>Wait until a just-started Firefox is five seconds old before asking it to quit (<code>4dae03b</code>).</li>
+<li>Let the devtools client wait for events, start Firefox headless or in the background, and emit type declarations from the build (<code>e40b4fd</code>).</li>
+</ul>
+<h3 id="debug-logs-1"><a class="anchor" href="#debug-logs-1" aria-hidden="true" tabindex="-1">#</a>Debug logs</h3>
+<ul>
+<li>Decode Firefox&#39;s IndexedDB keys, Snappy data and structured clones (<code>02452dd</code>).</li>
+<li>Read the <code>--debug</code> log straight from a Firefox profile, with Firefox still running (<code>f4af135</code>). See <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</li>
+</ul>
+<h3 id="packaging-docs-and-ci"><a class="anchor" href="#packaging-docs-and-ci" aria-hidden="true" tabindex="-1">#</a>Packaging, docs and CI</h3>
+<ul>
+<li>Design document (<code>34b1991</code>), with every name-carrying identifier from one module (<code>78ae9b9</code>), corrected against current Firefox and AMO behaviour (<code>4174af7</code>). Later design updates: <code>aaf9de3</code>, <code>e8cf512</code>, <code>8f3334a</code>, <code>ad28064</code>, <code>e6539d7</code>, <code>7b8cd0c</code>.</li>
+<li>License (<code>e261805</code>), README (<code>c812a98</code>), privacy policy (<code>6f2a5b9</code>).</li>
+<li>Test on macOS, Windows and Linux with Firefox Nightly, and publish GitHub releases to npm (<code>f9b5a22</code>). A test that a temporary install joins the Firefox an earlier one started (<code>0e99e3a</code>).</li>
+<li>Point the package metadata at the GitHub repository (<code>b51ce39</code>).</li>
+<li>Make the package publishable and document what the Viaduct app relies on (<code>abfb944</code>).</li>
+</ul>
+<h3 id="known-at-release"><a class="anchor" href="#known-at-release" aria-hidden="true" tabindex="-1">#</a>Known at release</h3>
+<ul>
+<li>npm received 0.1.0 at 17:32 UTC on 2026-11-06, about five minutes before the GitHub release was published. The release&#39;s <em>Publish to npm</em> run was cancelled, and the tarball on npm carries no provenance attestation. The registry also lists a <code>0.0.0-stage</code> placeholder version.</li>
+<li>The <em>Test</em> workflow run for the tagged commit passed on macOS. It failed two Firefox tests on Linux, failed four tests on Windows and then hung until GitHub&#39;s six-hour job limit. Details are in <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</li>
+<li>AMO answers 404 when a client polls an unlisted version for its signing status (<a rel="noopener" href="https://github.com/mozilla/web-ext/issues/3913">web-ext#3913</a>), so the amo route can fail to fetch a file AMO did sign. See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> and <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/testing-and-debugging/"><small>Previous</small>Testing and Debugging</a>
+      <span></span>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Release-History" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#unreleased">Unreleased</a></li><li><a href="#v016-2026-11-20">v0.1.6, 2026-11-20</a></li><li><a href="#v015-2026-11-19">v0.1.5, 2026-11-19</a></li><li><a href="#v014-2026-11-18">v0.1.4, 2026-11-18</a></li><li><a href="#v013-2026-11-12">v0.1.3, 2026-11-12</a></li><li><a href="#v012-2026-11-11">v0.1.2, 2026-11-11</a></li><li><a href="#v011-2026-11-09">v0.1.1, 2026-11-09</a></li><li><a href="#v010-2026-11-06">v0.1.0, 2026-11-06</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

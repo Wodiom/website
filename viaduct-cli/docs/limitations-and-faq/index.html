@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limitations and FAQ · Viaduct CLI docs</title>
+<meta name="description" content="An honest catalog of what conversion cannot fix. Almost everything on this page is a Safari / WebKit / Apple platform constraint, not a viaduct bug.…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/limitations-and-faq/">
+<meta property="og:title" content="Limitations and FAQ · Viaduct CLI docs">
+<meta property="og:description" content="An honest catalog of what conversion cannot fix. Almost everything on this page is a Safari / WebKit / Apple platform constraint, not a viaduct bug.…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/limitations-and-faq/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Limitations and FAQ · Viaduct CLI docs","description":"An honest catalog of what conversion cannot fix. Almost everything on this page is a Safari / WebKit / Apple platform constraint, not a viaduct bug.…","url":"https://magicelklabs.com/viaduct-cli/docs/limitations-and-faq/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Limitations and FAQ","item":"https://magicelklabs.com/viaduct-cli/docs/limitations-and-faq/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/" aria-current="page">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Limitations and FAQ</p>
+    <article class="prose">
+      <h1>Limitations and FAQ</h1>
+<p>An honest catalog of what conversion <strong>cannot</strong> fix. Almost everything on this page is a Safari / WebKit / Apple platform constraint, not a viaduct bug. viaduct&#39;s job is to document these clearly, stub what it can so the extension still loads, and point you at the real remediation, so you don&#39;t file a bug for something no shim can change.</p>
+<p>If something here bites you, please <strong>don&#39;t</strong> open a conversion bug. Read the remediation, and if you still think it&#39;s wrong, use the <a href="#issue-taxonomy-which-template-to-file">issue taxonomy</a> at the bottom to pick the right template.</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true" tabindex="-1">#</a>Contents</h2>
+<ul>
+<li><a href="#limitations-what-conversion-cant-fix">Limitations, what conversion can&#39;t fix</a><ul>
+<li><a href="#1-blocking-webrequest-cant-block-in-safari">Blocking <code>webRequest</code> can&#39;t block in Safari</a></li>
+<li><a href="#2-chromeidentity--hardcoded-oauth-redirect-cant-complete-login"><code>chrome.identity</code> / hardcoded OAuth redirect can&#39;t complete login</a></li>
+<li><a href="#2b-a-sites-frame-ancestors-allowlist-cannot-name-a-safari-extension">A site&#39;s <code>frame-ancestors</code> allowlist cannot name a Safari extension</a></li>
+<li><a href="#3-storagesync-doesnt-sync-across-devices"><code>storage.sync</code> doesn&#39;t sync across devices</a></li>
+<li><a href="#4-native-messaging-has-no-host-manifest--host-binary">Native messaging has no host manifest / host binary</a></li>
+<li><a href="#5-declarativenetrequest-header-rules-do-nothing-in-safari"><code>declarativeNetRequest</code> header rules do nothing in Safari</a></li>
+<li><a href="#6-apis-with-no-safari-equivalent-are-stubbed">APIs with no Safari equivalent are stubbed</a></li>
+<li><a href="#7-platform-internal-issues-that-are-not-converter-bugs">Platform-internal issues that are NOT converter bugs</a></li>
+<li><a href="#8-code-evaluated-in-a-sandbox-page-cant-run">Code evaluated in a <code>sandbox</code> page can&#39;t run</a></li>
+<li><a href="#9-runtimeid-is-a-bundle-id-not-a-url-host"><code>runtime.id</code> is a bundle id, not a URL host</a></li>
+<li><a href="#10-no-bookmarks-api">No bookmarks API</a></li>
+</ul>
+</li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#issue-taxonomy-which-template-to-file">Issue taxonomy, which template to file</a></li>
+</ul>
+<hr>
+<h2 id="limitations-what-conversion-cant-fix"><a class="anchor" href="#limitations-what-conversion-cant-fix" aria-hidden="true" tabindex="-1">#</a>Limitations, what conversion can&#39;t fix</h2>
+<p>Each entry below follows the same shape: <strong>What breaks</strong>, <strong>Why</strong> (the platform reason), <strong>Real fix</strong>.</p>
+<h3 id="1-blocking-webrequest-cant-block-in-safari"><a class="anchor" href="#1-blocking-webrequest-cant-block-in-safari" aria-hidden="true" tabindex="-1">#</a>1. Blocking <code>webRequest</code> can&#39;t block in Safari</h3>
+<p><strong>What breaks.</strong> Ad/content blockers built on the blocking form of <code>webRequest</code>, full <strong>uBlock Origin</strong>, AdGuard&#39;s blocking engine, and similar, do not block network requests in Safari. The extension still installs, and its <strong>cosmetic / element-hiding</strong> features (CSS injection that hides ad slots) still run. viaduct reports this class of extension with an <code>error</code>.</p>
+<p><strong>Why.</strong> WebKit decides whether to allow, redirect, or cancel each request <strong>before</strong> any extension JavaScript runs, and it ignores the blocking return value your listener produces. The decision happens <em>below</em> the JS layer, so there is nothing for a shim to intercept, no polyfill can change an outcome that is already decided by the time your code executes.</p>
+<p><strong>Real fix.</strong> Convert the extension&#39;s <strong><code>declarativeNetRequest</code> build</strong> instead. Safari honors DNR rulesets, so a DNR-based blocker blocks for real once converted. For uBlock Origin specifically, that means <strong>uBlock Origin Lite (uBOL)</strong>, which ships as a pure-DNR extension. Convert uBOL, not full uBO. <em>(<code>dbe3442</code> added the analyzer flag for this class; <code>644e97e</code> documents the uBO → uBOL guidance.)</em></p>
+<h3 id="2-chromeidentity--hardcoded-oauth-redirect-cant-complete-login"><a class="anchor" href="#2-chromeidentity--hardcoded-oauth-redirect-cant-complete-login" aria-hidden="true" tabindex="-1">#</a>2. <code>chrome.identity</code> / hardcoded OAuth redirect can&#39;t complete login</h3>
+<p><strong>What breaks.</strong> Extensions that authenticate with <code>chrome.identity</code> (<code>launchWebAuthFlow</code> / <code>getAuthToken</code>) or a <strong>hardcoded <code>chrome-extension://</code> OAuth redirect URI</strong> cannot complete login after conversion. The shim stubs the call so it rejects cleanly instead of throwing, but the sign-in still fails.</p>
+<p><strong>Why.</strong> The OAuth client is registered <strong>on the identity provider&#39;s server</strong> against the <em>original</em> Chrome extension&#39;s identity and <code>chrome-extension://</code> scheme. Safari can&#39;t reproduce that origin, every install gets its own per-install origin, so the redirect the provider expects never matches. This is registered state on someone else&#39;s server, not anything in your bundle.</p>
+<p><strong>Real fix.</strong> The <strong>provider</strong> has to register a Safari-compatible redirect or a <strong>hosted HTTPS callback</strong> flow. This cannot be fixed by conversion alone. See <strong><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></strong> for the redirect patterns viaduct supports and how to wire a hosted callback.</p>
+<h3 id="2b-a-sites-frame-ancestors-allowlist-cannot-name-a-safari-extension"><a class="anchor" href="#2b-a-sites-frame-ancestors-allowlist-cannot-name-a-safari-extension" aria-hidden="true" tabindex="-1">#</a>2b. A site&#39;s <code>frame-ancestors</code> allowlist cannot name a Safari extension</h3>
+<p><strong>What breaks.</strong> An extension page that embeds a first-party site in an iframe comes up blank, with <code>Refused to load https://… because it does not appear in the frame-ancestors directive of the Content Security Policy</code> in that page&#39;s console. Anything the extension does inside the frame is unreachable, including whatever UI lives there.</p>
+<p><strong>Why.</strong> The site decides who may embed it, and the list is written for Chrome. claude.ai serves this on the panel URL its extension embeds:</p>
+<div class="code"><pre><code>frame-ancestors 'self' chrome-extension://fcoeoabgfenejglbffodgkkbkcdhcgfn
+                       chrome-extension://dngcpimnedloihjnnfngkgjoidhnaolf</code></pre></div>
+<p>A converted extension page is <code>safari-web-extension://&lt;per-install UUID&gt;</code>, which is not on that list and cannot be added to it: the UUID differs per install, and the header comes from the site&#39;s server. Nothing in the bundle influences the check.</p>
+<p>Stripping the header is not available either: Safari&#39;s <code>declarativeNetRequest</code> accepts a header rule and then never applies it (see limitation 5). The native-host retry covers blocked API requests, not a frame navigation the browser refuses before any request leaves.</p>
+<p><strong>Real fix.</strong> The site adds a source the Safari origin can match, <code>frame-ancestors safari-web-extension:</code> being the practical one, since per-install UUIDs make an exact origin impossible. Until then, look for a non-embedded mode: the embed is often a newer opt-in path with the older native UI still shipping beside it. Claude for Chrome is exactly that shape. Up to 1.0.91 its options page carried a <em>&quot;New side panel experience&quot;</em> toggle whose off position restored the classic panel; 1.0.94 dropped the toggle and serves the choice from its feature-flag endpoint, but still renders the classic panel when its page is opened with <code>?mode=window</code>, the URL its own scheduled tasks use. viaduct derives that query from the bundle at conversion (the <code>windows.create</code> form of the panel page) and opens the popover with it, so a plain conversion gets the classic panel, which signs in and runs; <code>--panel-query</code> overrides it (<a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>). For that extension the frame-ancestors list is not even the first blocker: the panel&#39;s cookie probe (<code>claude.ai/api/bootstrap</code> from the extension origin) comes back anonymous in Safari, and the framed page itself only talks to a host whose origin matches a Chrome id. <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E11 carries the measurements.</p>
+<h3 id="3-storagesync-doesnt-sync-across-devices"><a class="anchor" href="#3-storagesync-doesnt-sync-across-devices" aria-hidden="true" tabindex="-1">#</a>3. <code>storage.sync</code> doesn&#39;t sync across devices</h3>
+<p><strong>What breaks.</strong> <code>chrome.storage.sync</code> reads and writes keep working, and data <strong>persists</strong>: but it does not sync across a user&#39;s devices.</p>
+<p><strong>Why.</strong> viaduct maps <code>storage.sync</code> onto <code>storage.local</code> because <strong>Safari has no iCloud-backed sync</strong> surface for web extensions. Local persistence is preserved; cross-device replication is simply not available on the platform.</p>
+<p><strong>Real fix.</strong> None at the extension layer for true sync. If cross-device state is essential, back it with your own hosted sync service. For most extensions, local persistence is enough and no action is needed.</p>
+<h3 id="4-native-messaging-has-no-host-manifest--host-binary"><a class="anchor" href="#4-native-messaging-has-no-host-manifest--host-binary" aria-hidden="true" tabindex="-1">#</a>4. Native messaging has no host manifest / host binary</h3>
+<p><strong>What breaks.</strong> <code>chrome.runtime.connectNative</code> / <code>sendNativeMessage</code> have no Chrome-style <strong>host manifest</strong> and no separate <strong>host binary</strong> in Safari. The analyzer flags any use.</p>
+<p><strong>Why.</strong> Safari routes native messages to the <strong>containing macOS app</strong>, not to a standalone host process registered by a JSON manifest. There is no equivalent of Chrome&#39;s native-messaging host registration.</p>
+<p><strong>Real fix.</strong> viaduct ships a <strong>native-messaging broker</strong> (the container app runs a loopback broker that can launch a Chrome native-messaging host from its on-disk manifest and pipe the stdio framing; the sandboxed app extension relays to it). But the broker only carries the frames, <strong>you implement the actual response</strong> in the app&#39;s <code>SafariWebExtensionHandler</code> (its <code>beginRequest</code> method). The permission stays; the host model changes. See <strong><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></strong> for where the handler lives in the generated Xcode project. <em>(Broker added in <code>05cc244</code>; usage flagging in <code>a9c2e80</code>.)</em></p>
+<h3 id="5-declarativenetrequest-header-rules-do-nothing-in-safari"><a class="anchor" href="#5-declarativenetrequest-header-rules-do-nothing-in-safari" aria-hidden="true" tabindex="-1">#</a>5. <code>declarativeNetRequest</code> header rules do nothing in Safari</h3>
+<p><strong>What breaks.</strong> Every <code>modifyHeaders</code> rule, in both <strong>static rulesets</strong> and <strong>dynamic</strong> <code>updateSessionRules</code> / <code>updateDynamicRules</code> calls. Spoofing <code>User-Agent</code> or <code>Referer</code>, stripping <code>Cookie</code>, injecting an auth header, a <strong>CORS bypass</strong>, removing <code>X-Frame-Options</code> — none of it converts. Every other rule in the ruleset is kept and works.</p>
+<p><strong>Why.</strong> Safari <em>accepts</em> such a rule, stores it and lists it back, and then never applies it to a request. Measured on Safari 26.6.2 against a live server, with a <code>block</code> rule in the same call blocking correctly as the control — so the rule list is compiled and live and the header action alone is inert. Response headers are not implemented at all (WebKit bug 263818), and a header name off WebKit&#39;s 93-name allowlist makes the call throw <em>synchronously</em>, which would abort the extension&#39;s own registration code. Full evidence table in <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1.</p>
+<p><strong>Real fix.</strong> Move the header rewrite to a <strong>native-messaging proxy</strong> — the native host fetches server-side and can set anything. There is no in-browser substitute: JS cannot set forbidden headers, blocking <code>webRequest</code> cannot rewrite them, and DNR ignores them.</p>
+<p><strong>Two related DNR warnings</strong> (rules are <em>dropped</em>, not crashed):</p>
+<ul>
+<li><strong><code>regexFilter</code></strong>: Safari supports only a <strong>limited regex subset</strong> and silently drops any rule it can&#39;t compile. viaduct warns when a ruleset uses <code>regexFilter</code> so you know coverage may be incomplete.</li>
+<li><strong>Rule-count overflow</strong>: enabled static rules over the count Safari honors (~the documented static-rule guideline, ~30,000) are <strong>ignored</strong> by Safari; viaduct warns.</li>
+</ul>
+<h3 id="6-apis-with-no-safari-equivalent-are-stubbed"><a class="anchor" href="#6-apis-with-no-safari-equivalent-are-stubbed" aria-hidden="true" tabindex="-1">#</a>6. APIs with no Safari equivalent are stubbed</h3>
+<p><strong>What breaks.</strong> Chrome APIs that Safari simply doesn&#39;t implement (e.g. <code>chrome.declarativeContent</code>, and others in the compat table) are <strong>stubbed</strong> so the extension loads and doesn&#39;t throw, but the <strong>underlying feature doesn&#39;t work</strong>. For example, <code>declarativeContent</code> rules never fire (the shim stubs the rule constructors so registration succeeds silently).</p>
+<p><strong>Why.</strong> A stub is the least-bad option: without it, the missing API throws on first access and can take the whole extension down at load. Stubbing keeps the extension alive; it can&#39;t conjure a capability WebKit doesn&#39;t have.</p>
+<p><strong>Real fix.</strong> The <strong>analyzer reports each stubbed API with a suggested remediation</strong>: read that output; it&#39;s per-API. See <strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong> for what each stub does and <strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong> for how to read the report.</p>
+<h3 id="7-platform-internal-issues-that-are-not-converter-bugs"><a class="anchor" href="#7-platform-internal-issues-that-are-not-converter-bugs" aria-hidden="true" tabindex="-1">#</a>7. Platform-internal issues that are NOT converter bugs</h3>
+<p>Some failures you&#39;ll see in Safari originate <strong>inside WebKit / the OS</strong>, downstream of anything viaduct touched. They surface during real-world debugging of converted extensions, and chasing them in the converter is wasted effort, the extension&#39;s bundle is correct; the platform is imposing its own rules. Document them, don&#39;t file conversion bugs:</p>
+<ul>
+<li><strong>WebAuthn / passkey RPID mismatches.</strong> The relying-party ID the site asserts doesn&#39;t match the origin Safari presents for the extension context, so a passkey ceremony fails. This is origin/RPID policy enforced by WebKit + the authenticator, not a manifest or shim defect.</li>
+<li><strong>WASM-SDK / dynamic chunk loaders.</strong> viaduct already handles the common cases, webpack&#39;s async chunks are <strong>pre-registered in <code>background.html</code></strong> so chunk loading keeps working, and <code>wasm-unsafe-eval</code> is preserved (Safari supports WebAssembly compilation and, unlike <code>&#39;unsafe-eval&#39;</code>, <code>&#39;wasm-unsafe-eval&#39;</code> does <strong>not</strong> enable <code>eval()</code>). SDKs that fetch or compile WASM in ways WebKit refuses are a WebKit limitation, not a conversion failure.</li>
+<li><strong>Webfont CSP refusals.</strong> Safari refusing to load a webfont because of a strict/mismatched <code>font-src</code> is a <strong>CSP decision by the browser</strong>, independent of conversion.</li>
+</ul>
+<p>If you hit one of these, treat it as a <strong>platform report</strong> (or a site/SDK issue), not a viaduct conversion bug.</p>
+<hr>
+<h3 id="8-code-evaluated-in-a-sandbox-page-cant-run"><a class="anchor" href="#8-code-evaluated-in-a-sandbox-page-cant-run" aria-hidden="true" tabindex="-1">#</a>8. Code evaluated in a <code>sandbox</code> page can&#39;t run</h3>
+<p>Safari doesn&#39;t sandbox the pages in <code>sandbox.pages</code>, and evaluating a string there is refused even though the page&#39;s own CSP allows it. An extension that downloads code and runs it there (Zotero Connector&#39;s site translators) loads and then can&#39;t do its job. See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> A11.</p>
+<h3 id="9-runtimeid-is-a-bundle-id-not-a-url-host"><a class="anchor" href="#9-runtimeid-is-a-bundle-id-not-a-url-host" aria-hidden="true" tabindex="-1">#</a>9. <code>runtime.id</code> is a bundle id, not a URL host</h3>
+<p>Safari&#39;s <code>runtime.id</code> is the app extension&#39;s bundle id, for example <code>com.viaduct.Foo.Extension (TEAMID)</code>. viaduct rewrites the common ways bundles compare it against URLs, but code that drops it into a CSS selector or an HTML attribute unquoted gets an invalid selector. Hypothesis does that in its boot script, and its sidebar never starts.</p>
+<h3 id="10-no-bookmarks-api"><a class="anchor" href="#10-no-bookmarks-api" aria-hidden="true" tabindex="-1">#</a>10. No bookmarks API</h3>
+<p>Safari has no <code>chrome.bookmarks</code>. The shim keeps an in-memory tree so the API answers, but it isn&#39;t Safari&#39;s bookmarks, so a bookmark sync extension like Floccus has nothing real to sync.</p>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<p>Recapping what you need to run viaduct at all:</p>
+<ul>
+<li><strong>macOS with a full Xcode install</strong>: <em>not</em> just the Command Line Tools. The packaging and build steps call <code>xcrun safari-web-extension-packager</code> and <code>xcodebuild</code>, which ship with Xcode. (This is also why viaduct is <strong>macOS-only</strong>: there is no Xcode on Windows or Linux.)</li>
+<li><strong>Node.js 18 or newer.</strong></li>
+<li>For <code>--platforms ios --install</code>: Xcode 15 or newer (it ships <code>devicectl</code>), an Apple ID signed in to Xcode → Settings → Accounts, and an iPhone or iPad paired with the Mac, with Developer Mode on and unlocked when the run starts.</li>
+<li><strong>No runtime dependencies.</strong> TypeScript and <code>@types/node</code> are the only dev dependencies.</li>
+</ul>
+<p>Verify your toolchain any time:</p>
+<div class="code"><pre><code>viaduct --doctor</code></pre></div>
+<p><code>--doctor</code> checks that Xcode (not just CLT), the packager, and <code>xcodebuild</code> are present and reports what&#39;s missing. See <strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong> for its full output.</p>
+<hr>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="the-extension-installed-but-disappears-when-i-restart-safari"><a class="anchor" href="#the-extension-installed-but-disappears-when-i-restart-safari" aria-hidden="true" tabindex="-1">#</a>The extension installed but disappears when I restart Safari.</h3>
+<p>Expected for <strong>ad-hoc (unsigned) builds</strong>. Without <code>--team</code>, Safari only loads the extension while <strong>&quot;Allow Unsigned Extensions&quot;</strong> (Develop menu) is on, and that toggle <strong>resets every time Safari restarts</strong>. With <code>--install</code>, viaduct sets the toggle and bounces Safari for you (pass <code>--no-safari-restart</code> to skip the bounce).</p>
+<p>For persistence across restarts, <strong>team-sign it</strong>: <code>--team</code> (or <code>--team auto</code>, or plain <code>--install</code>, which auto-detects your Team ID from Xcode or your signing certificate). A team-signed build loads without the unsigned toggle and survives quitting Safari. See <strong><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></strong>.</p>
+<h3 id="my-toolbar-button-does-nothing-in-safari"><a class="anchor" href="#my-toolbar-button-does-nothing-in-safari" aria-hidden="true" tabindex="-1">#</a>My toolbar button does nothing in Safari.</h3>
+<p>Safari <strong>does not dispatch <code>action.onClicked</code></strong> on the toolbar button. viaduct wires a workaround at convert time: if your background registers <code>action.onClicked</code>, it installs a <strong>synthetic popup</strong> that replays the click to your listeners on open (a brief popover), or an <strong>in-page hotkey</strong> path that avoids the popover entirely.</p>
+<p>The catch: the bridge only fires listeners it can <strong>statically determine</strong> at convert time. If your click handler is registered dynamically or indirectly, viaduct can&#39;t see it to bridge it. Check that your <code>action.onClicked</code> registration is a statically-determinable message. See <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>.</p>
+<h3 id="the-popup--sidebar-toggles-but-never-appears"><a class="anchor" href="#the-popup--sidebar-toggles-but-never-appears" aria-hidden="true" tabindex="-1">#</a>The popup / sidebar toggles but never appears.</h3>
+<p>Usually one of two dynamic-URL problems:</p>
+<ol>
+<li><strong><code>use_dynamic_url: true</code> on <code>web_accessible_resources</code>.</strong> This is Chrome-only; in Safari the resource fails to serve and <code>chrome.runtime.getURL()</code> hands back an <strong>unservable URL</strong>, so the panel 404s silently. viaduct <strong>clears it</strong> (sets <code>use_dynamic_url: false</code>) so the resource loads at its static extension URL. If you&#39;re on an older conversion, re-convert.</li>
+<li>The general <strong>dynamic-URL 404 class</strong>: a page requested at a rotated/dynamic URL that Safari never registered. Point the UI at the static extension URL.</li>
+</ol>
+<h3 id="can-i-use-this-on-windows-or-linux"><a class="anchor" href="#can-i-use-this-on-windows-or-linux" aria-hidden="true" tabindex="-1">#</a>Can I use this on Windows or Linux?</h3>
+<p><strong>No, macOS only.</strong> Conversion depends on Xcode (<code>safari-web-extension-packager</code>, <code>xcodebuild</code>), which only exists on macOS. There is no Windows or Linux path.</p>
+<h3 id="do-i-need-to-publish-to-the-app-store"><a class="anchor" href="#do-i-need-to-publish-to-the-app-store" aria-hidden="true" tabindex="-1">#</a>Do I need to publish to the App Store?</h3>
+<p><strong>No, not for development.</strong> For local dev / temp-load, no signing account is needed. For a build that <strong>persists across Safari restarts</strong>, use <strong>team signing</strong> (<code>--team</code>). The <strong>App Store is only for distribution</strong> to other users, not required to run your own converted extension.</p>
+<h3 id="how-do-i-edit-an-extensions-keyboard-shortcuts"><a class="anchor" href="#how-do-i-edit-an-extensions-keyboard-shortcuts" aria-hidden="true" tabindex="-1">#</a>How do I edit an extension&#39;s keyboard shortcuts?</h3>
+<p>In <strong>Safari → Settings → Extensions</strong>. Safari has <strong>no <code>chrome://extensions/shortcuts</code> page</strong>. Note also that Safari honors at most <strong>4</strong> command shortcuts with a suggested key; if your extension declares more, viaduct keeps the first four&#39;s default chords and strips the rest&#39;s, those commands still exist and stay <strong>bindable by the user in Safari → Settings → Extensions</strong>, they just ship without a default shortcut. Shortcuts also require a <strong>Ctrl/Command/Alt modifier</strong> or Safari ignores them.</p>
+<h3 id="how-do-i-convert-a-real-ad-blocker"><a class="anchor" href="#how-do-i-convert-a-real-ad-blocker" aria-hidden="true" tabindex="-1">#</a>How do I convert a real ad blocker?</h3>
+<p>Use the <strong>DNR-based</strong> build, not the blocking-<code>webRequest</code> one. For uBlock Origin that means <strong>uBlock Origin Lite (uBOL)</strong>. Full uBO&#39;s blocking can&#39;t work in Safari (see <a href="#1-blocking-webrequest-cant-block-in-safari">Limitation #1</a>); uBOL blocks for real because Safari honors DNR rulesets.</p>
+<h3 id="whats-the-fastest-way-to-iterate"><a class="anchor" href="#whats-the-fastest-way-to-iterate" aria-hidden="true" tabindex="-1">#</a>What&#39;s the fastest way to iterate?</h3>
+<p><strong><code>--temp-load</code>.</strong> It stages the extension for Safari 18+&#39;s <strong>&quot;Add Temporary Extension&quot;</strong> (Develop menu), <strong>no Xcode build, no signing</strong>, fastest edit-reload loop:</p>
+<div class="code"><pre><code>viaduct ./my-extension.zip --temp-load</code></pre></div>
+<p>Then in Safari: Settings → Developer → enable &quot;Allow Unsigned Extensions&quot;, then Develop → &quot;Add Temporary Extension&quot;. See <strong><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></strong>.</p>
+<h3 id="free-vs-paid-apple-account-whats-the-difference-for-persistence"><a class="anchor" href="#free-vs-paid-apple-account-whats-the-difference-for-persistence" aria-hidden="true" tabindex="-1">#</a>Free vs. paid Apple account, what&#39;s the difference for persistence?</h3>
+<p>A <strong>free personal Apple team</strong> works, but its provisioning profile <strong>expires about every 7 days</strong>: just re-run the command to re-sign. A <strong>paid Apple Developer Program</strong> account lasts <strong>about a year</strong>. Auto-detection picks a team Xcode holds an account for (<code>IDEProvisioningTeamByIdentifier</code> / <code>IDEProvisioningTeams</code>, in both the <code>com.apple.dt.Xcode</code> and <code>com.apple.dt.xcodebuild</code> domains) or one with a codesigning identity in your keychain. The provisioning profiles on disk only choose among those, newest first; a profile never nominates a team on its own, because profiles outlive the account that installed them. Only when neither source has a team does the build drop to ad-hoc signing.</p>
+<h3 id="i-signed-in-to-xcode-but-viaduct-still-says-no-apple-team-found"><a class="anchor" href="#i-signed-in-to-xcode-but-viaduct-still-says-no-apple-team-found" aria-hidden="true" tabindex="-1">#</a>I signed in to Xcode but viaduct still says &quot;No Apple team found&quot;.</h3>
+<p>Xcode caches the team id only after it has provisioned something, and it does not create a development certificate until the first signed build, so a freshly added account can leave every on-disk source empty. Open Xcode → Settings → Accounts, select the account, <strong>Manage Certificates → + → Apple Development</strong>; that writes both the certificate and the cached team, and the next run detects it. Or skip detection entirely and pass the id: <code>--team &lt;TEAMID&gt;</code>, from developer.apple.com → Account → Membership details.</p>
+<p>Until a team is found the run still completes — it warns, falls back to ad-hoc, and exits <code>0</code>. Only a team that reached <code>xcodebuild</code> and came out ad-hoc anyway is a failure.</p>
+<h3 id="can-i-install-the-converted-extension-on-my-iphone-or-ipad"><a class="anchor" href="#can-i-install-the-converted-extension-on-my-iphone-or-ipad" aria-hidden="true" tabindex="-1">#</a>Can I install the converted extension on my iPhone or iPad?</h3>
+<p>Yes, for your own devices: <code>viaduct &lt;input&gt; --platforms ios --install</code> builds the iOS app, signs it with your Apple team, and installs it on the paired device that is connected and unlocked (pass <code>--device &lt;name|UDID&gt;</code> when several are). Then turn it on in Settings → Apps → Safari → Extensions on the device. It has to be team-signed, so with no Apple account in Xcode the run stops before building. A free personal team&#39;s profile lasts about 7 days, after which the app stops opening until you re-run the command. <code>--ipa &lt;file.ipa&gt;</code> writes the app to a file instead, and <code>--unsigned</code> makes one you sign yourself; no device installs an unsigned <code>.ipa</code> as it is. Giving the extension to other people still goes through the App Store or TestFlight. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</p>
+<h3 id="the-ios-install-says-no-device-is-connected-but-my-iphone-is-right-here"><a class="anchor" href="#the-ios-install-says-no-device-is-connected-but-my-iphone-is-right-here" aria-hidden="true" tabindex="-1">#</a>The iOS install says no device is connected, but my iPhone is right here.</h3>
+<p>The run only picks a device that is paired, reachable and unlocked, and the <code>✗</code> line lists every paired device with what is wrong with it. <code>not reachable</code> means devicectl can&#39;t see it right now: plug it in by USB, or wake it and keep it on the Mac&#39;s Wi-Fi network. <code>locked</code> means unlock it; devicectl can&#39;t install on a locked device. A phone that is only on Wi-Fi can also drop out of reach once its screen turns off. <code>viaduct --doctor</code> shows the same list without running a conversion.</p>
+<h3 id="every-reinstall-signs-me-out-of-the-extension"><a class="anchor" href="#every-reinstall-signs-me-out-of-the-extension" aria-hidden="true" tabindex="-1">#</a>Every reinstall signs me out of the extension.</h3>
+<p>Something on your Mac is removing the old app from macOS&#39;s app registry while viaduct replaces it. Safari then treats the reinstall as an uninstall followed by a fresh install and deletes the extension&#39;s saved data, sign-in included. Seen live with <strong>Replacicon</strong> (the icon-customizing app): when an app bundle is replaced, Replacicon fails to resolve its saved link to the old copy and unregisters the app. The system log shows the sequence: <code>log show --last 10m --predicate &#39;process CONTAINS &quot;Replacicon&quot; OR (process == &quot;lsd&quot; AND eventMessage CONTAINS &quot;will unregister&quot;)&#39;</code>, then <code>nehelper … Received an apps uninstalled notification with bundle IDs (com.viaduct.&lt;Name&gt;)</code>. Quit the tool while you install. After such a wipe the extension runs its first-install behavior once, as Chrome would on a fresh install; if a later reload strands the page bridge in the sign-in tab it opened, viaduct reloads that tab (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E17).</p>
+<hr>
+<h2 id="issue-taxonomy-which-template-to-file"><a class="anchor" href="#issue-taxonomy-which-template-to-file" aria-hidden="true" tabindex="-1">#</a>Issue taxonomy, which template to file</h2>
+<p>The three issue templates on <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/new/choose">Viaduct-CLI</a>, where viaduct bugs are filed, encode a real failure taxonomy. <strong>Pick the one that matches your symptom</strong>: filing under the wrong one slows triage, and many &quot;bugs&quot; are the platform limits above.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Template</th>
+<th>What to include</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>The extension failed to convert</strong>: viaduct exited with an error and produced no working output.</td>
+<td><strong>Conversion Failure</strong> (<code>conversion-failure</code>)</td>
+<td>The <strong>Chrome extension</strong> (<code>.zip</code> or Chrome Web Store URL), the <strong>full terminal error output</strong> (paste it all), and your <strong>OS &amp; Xcode version</strong> (e.g. macOS 15.2, Xcode 16.2).</td>
+</tr>
+<tr>
+<td><strong>It converted fine but misbehaves in Safari</strong>: no conversion error, wrong runtime behavior.</td>
+<td><strong>Converted but broken</strong> (<code>bug</code>)</td>
+<td><strong>Extension</strong> name/version, <strong>expected</strong> vs <strong>actual</strong> behavior (with <strong>Safari console errors</strong>), exact <strong>steps to reproduce</strong> (convert command → load → …), and <strong>Safari &amp; macOS version</strong>.</td>
+</tr>
+<tr>
+<td><strong>You want a capability viaduct doesn&#39;t have yet.</strong></td>
+<td><strong>Feature request</strong> (<code>enhancement</code>)</td>
+<td>The <strong>problem/motivation</strong> (what you can&#39;t do today), a <strong>proposed solution</strong>, and any <strong>alternatives / workarounds</strong> you tried.</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Before filing anything</strong>, check this page: if your symptom is a documented limitation (blocking <code>webRequest</code>, <code>chrome.identity</code> OAuth, <code>storage.sync</code> not syncing, DNR header rules being inert, a stubbed API, or a WebKit-internal issue), it is <strong>working as designed</strong> and a bug report won&#39;t change the platform. The right move there is the listed remediation, or a <strong>Feature request</strong> if you have a concrete idea for a bridge viaduct could add.</p>
+<hr>
+<p><strong>See also:</strong> <a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a> · <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> · <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> · <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/viaduct-cli/docs/analyzer/">Analyzer</a> · <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/tested-extensions/"><small>Previous</small>Tested Extensions</a>
+      <a class="pager-next" href="/viaduct-cli/docs/input-handling/"><small>Next</small>Input Handling</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Limitations-and-FAQ" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#limitations-what-conversion-cant-fix">Limitations, what conversion can't fix</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#faq">FAQ</a></li><li><a href="#issue-taxonomy-which-template-to-file">Issue taxonomy, which template to file</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

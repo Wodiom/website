@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMO Signing · Lavaduct CLI docs</title>
+<meta name="description" content="Release and Beta Firefox only install add-ons Mozilla has signed. The amo route gets that signature by submitting the converted add-on to…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/amo-signing/">
+<meta property="og:title" content="AMO Signing · Lavaduct CLI docs">
+<meta property="og:description" content="Release and Beta Firefox only install add-ons Mozilla has signed. The amo route gets that signature by submitting the converted add-on to…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/amo-signing/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AMO Signing · Lavaduct CLI docs","description":"Release and Beta Firefox only install add-ons Mozilla has signed. The amo route gets that signature by submitting the converted add-on to…","url":"https://magicelklabs.com/lavaduct-cli/docs/amo-signing/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"AMO Signing","item":"https://magicelklabs.com/lavaduct-cli/docs/amo-signing/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/" aria-current="page">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>AMO Signing</p>
+    <article class="prose">
+      <h1>AMO Signing</h1>
+<p>Release and Beta Firefox only install add-ons Mozilla has signed. The <code>amo</code> route gets that signature by submitting the converted add-on to addons.mozilla.org (AMO) as an unlisted version, waiting for AMO&#39;s automatic signing, and downloading the signed <code>.xpi</code>. It is the only route that produces an add-on that installs permanently in release Firefox. How the route is chosen, and how the signed file is installed afterwards, is on <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/sign/credentials.ts</code></td>
+<td>Find the AMO key and secret, all from one source</td>
+</tr>
+<tr>
+<td><code>src/sign/jwt.ts</code></td>
+<td>Mint the HS256 token AMO wants on every request</td>
+</tr>
+<tr>
+<td><code>src/sign/addon-id.ts</code></td>
+<td>Validate add-on IDs and derive a stable, per-user one</td>
+</tr>
+<tr>
+<td><code>src/sign/amo.ts</code></td>
+<td>Upload, validate, submit, poll, download; the signed-file cache, version bumps, resume; the <code>--doctor</code> credential check</td>
+</tr>
+</tbody></table>
+</div>
+<p>The JWT, ID derivation and credential lookup came in <code>1167358</code>; the signing flow, cache, version bumps and resume in <code>5c345ab</code>. The protocol follows web-ext&#39;s <code>src/util/submit-addon.js</code> and the AMO v5 API docs (<code>docs/design.md</code>).</p>
+<hr>
+<h2 id="credentials"><a class="anchor" href="#credentials" aria-hidden="true" tabindex="-1">#</a>Credentials</h2>
+<p>AMO API credentials are a JWT issuer (the key, like <code>user:12345:67</code>) and a secret, created on AMO&#39;s <a rel="noopener" href="https://addons.mozilla.org/developers/addon/api/key/">API credentials page</a>. <code>resolveAmoCredentials(flag, config)</code> takes the first source that has either half:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Key</th>
+<th>Secret</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>--amo-key</code></td>
+<td><code>--amo-secret</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>LAVADUCT_AMO_KEY</code></td>
+<td><code>LAVADUCT_AMO_SECRET</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>WEB_EXT_API_KEY</code></td>
+<td><code>WEB_EXT_API_SECRET</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>amo-key</code> in <code>lavaduct.config.json</code></td>
+<td><code>amo-secret</code> in the config file</td>
+</tr>
+</tbody></table>
+</div>
+<p>Values are trimmed. A source with only one half set is an error naming both variables. lavaduct never pairs a key from one place with a secret from another, since that would sign as the wrong account, or fail in a confusing way. Nothing in <code>src/</code> writes the credentials to disk.</p>
+<p><code>cli.ts</code> resolves credentials for every run except <code>--analyze</code>. Having them set is enough for <code>--sign auto</code> to pick <code>amo</code>, with or without <code>--install</code>, so a shell that exports <code>LAVADUCT_AMO_KEY</code> uploads every conversion. Use <code>--sign unsigned</code> or <code>--sign temporary</code> to avoid that.</p>
+<p><code>--doctor</code> checks the credentials live with <code>checkAmoCredentials()</code>: <code>GET /api/v5/accounts/profile/</code>, reporting the account&#39;s name, username or numeric ID. It never throws.</p>
+<hr>
+<h2 id="the-jwt"><a class="anchor" href="#the-jwt" aria-hidden="true" tabindex="-1">#</a>The JWT</h2>
+<p><code>amoJwt(key, secret)</code> (<code>jwt.ts</code>) builds the token by hand with <code>node:crypto</code>, so the package needs no JWT dependency:</p>
+<ul>
+<li>Header <code>{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code>, base64url.</li>
+<li>Claims <code>iss</code> (the key), <code>jti</code> (a random UUID), <code>iat</code> (now) and <code>exp</code> (now + 300).</li>
+<li>HMAC-SHA256 over <code>header.claims</code> with the secret.</li>
+</ul>
+<p>AMO refuses tokens whose <code>exp</code> is more than 300 s after <code>iat</code>, and it checks <code>iat</code> against its own clock. <code>amoFetch()</code> mints a fresh token for every request, polls included, so long waits never run into expiry. A 401 on upload gets the hint &quot;check the AMO key and secret and the system clock&quot;, because a skewed clock produces the same refusal as a wrong secret. <code>jti</code> only keeps two tokens minted in the same second distinct.</p>
+<hr>
+<h2 id="add-on-ids"><a class="anchor" href="#add-on-ids" aria-hidden="true" tabindex="-1">#</a>Add-on IDs</h2>
+<p>A Firefox add-on is identified by <code>browser_specific_settings.gecko.id</code>, and on AMO an ID belongs to whoever submits it first. If every user converting Dark Reader produced <code>dark-reader@lavaduct</code>, the first to sign would own the ID and everyone else would get a 403.</p>
+<p><code>deriveAddonId({ chromeId, name })</code> (<code>addon-id.ts</code>) produces <code>&lt;stem&gt;.&lt;salt&gt;@lavaduct</code> when <code>--addon-id</code> isn&#39;t given:</p>
+<ul>
+<li>The stem is the Chrome Web Store ID. For a local input without one, it is computed the way Chrome turns a key into an ID: the first 128 bits of a SHA-256 (here of the extension&#39;s name), written with the letters <code>a</code> to <code>p</code> instead of hex digits.</li>
+<li>The salt is 8 hex characters, created once per user in <code>addon-id-salt.json</code> in the state directory.</li>
+<li>The suffix is <code>ADDON_ID_SUFFIX</code> from <code>src/name.ts</code>.</li>
+</ul>
+<p>So one user always gets the same ID for the same extension, which makes a new conversion an update that keeps the installed add-on&#39;s storage, and two users never collide. A typical result is 50 characters, well inside AMO&#39;s 80.</p>
+<p>The salt is written to a temp file and published with a hard link, which fails when the file already exists, so first runs racing each other share one salt and never read it half-written (<code>f3ad732</code>). An exclusive create (<code>wx</code>), used before and still the fallback on a file system without hard links, creates the file before writing it, and a racing run that read it in between failed with the restore-or-delete error. If the file exists but doesn&#39;t hold a valid salt, the run fails rather than quietly creating a new one, because a new salt changes every derived ID and turns each future conversion into a separate add-on with empty storage. The error says to restore the file from a backup, or delete it to start over. For the same reason the suffix must never change after release; <code>src/name.ts</code> and <code>docs/design.md</code> both warn about it.</p>
+<p><code>isAmoAddonId()</code> is AMO&#39;s rule: at most 80 characters, either a <code>{UUID}</code> or an email-like <code>[A-Za-z0-9._-]*@[A-Za-z0-9._-]+</code>. <code>cli.ts</code> checks <code>--addon-id</code> against it before anything runs, and <code>signWithAmo()</code> checks again before uploading.</p>
+<hr>
+<h2 id="the-signing-flow"><a class="anchor" href="#the-signing-flow" aria-hidden="true" tabindex="-1">#</a>The signing flow</h2>
+<p><code>signWithAmo(opts)</code> (<code>amo.ts</code>) is called from <code>convert.ts</code> with the add-on ID, the manifest version, the credentials and a <code>pack(version)</code> callback that rewrites the staged manifest&#39;s version and repacks the <code>.xpi</code>. In order:</p>
+<ol>
+<li>The first AMO run on a machine prints a reminder of Mozilla&#39;s add-on policies and records <code>amo-notice-shown.json</code>.</li>
+<li>An ID AMO wouldn&#39;t accept is rejected locally.</li>
+<li><code>pack(baseVersion)</code> gives the <code>.xpi</code> and its SHA-256. That content hash identifies this input from here on.</li>
+<li>If the signed-file cache has <code>&lt;cache&gt;/amo-signed/&lt;id&gt;/&lt;hash&gt;.xpi</code> with its <code>.json</code>, it is copied to <code>&lt;Name&gt;-signed.xpi</code> and AMO is not contacted at all.</li>
+<li>If <code>amo-pending.json</code> has a submission for this ID and content hash, the run goes straight back to polling it. If AMO no longer has that version, the run says so and submits again.</li>
+<li><code>bumpFourthComponent()</code> picks the version: the manifest version if AMO hasn&#39;t seen it (according to <code>amo-versions.json</code>), otherwise the same version with a fourth component one past the highest recorded. The add-on is repacked with the new version.</li>
+<li>The upload is <code>POST /api/v5/addons/upload/</code>, multipart form data with <code>channel=unlisted</code> and the file named <code>addon.xpi</code>, because AMO wants an <code>.xpi</code> file name and the local name means nothing to it. Then <code>GET /api/v5/addons/upload/&lt;uuid&gt;/</code> every second until <code>processed</code> is true, for at most 5 minutes.</li>
+<li><code>valid: false</code> turns the linter&#39;s errors and warnings into report issues (<code>category: &quot;amo-validation&quot;</code>, with file, line and description as the fix) and the run fails. Warnings on a valid upload are printed once each, with a count of places.</li>
+<li>The submission is <code>PUT /api/v5/addons/addon/&lt;id&gt;/</code> with <code>{&quot;version&quot;:{&quot;upload&quot;:&quot;&lt;uuid&gt;&quot;}}</code>. This creates the add-on (201) or a new version of it (200). Unlisted add-ons need no other metadata.</li>
+<li>The version goes into <code>amo-versions.json</code>, and a pending record (ID, content hash, version, version ID, status URL, time) into <code>amo-pending.json</code>, before any polling. A run killed while waiting is picked up next time.</li>
+<li><code>GET /api/v5/addons/addon/&lt;id&gt;/versions/&lt;versionId&gt;/</code> is polled every 5 seconds. <code>file.status</code> of <code>public</code> means signed; <code>disabled</code> means rejected.</li>
+<li><code>file.url</code> is downloaded with the JWT header, because unlisted files are only served to their developer. The bytes go into the cache (<code>.xpi</code> written before <code>.json</code>, both by temp file and rename, so a reader never finds metadata without the file) and to <code>&lt;outDir&gt;/&lt;Name&gt;-signed.xpi</code>. The pending record is dropped.</li>
+</ol>
+<p>The outcome is <code>signed</code>, <code>pending</code> or <code>rejected</code>. With <code>--install</code>, <code>convert.ts</code> installs a signed file through Firefox&#39;s prompt. For pending it fails after the status URL has been printed. For a rejection it appends the issues to the report file in the output directory, prints them and fails. If the version AMO signed differs from the manifest version, the report is rewritten with the signed version.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Timer</th>
+<th>Value</th>
+<th>Constant</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Upload status poll</td>
+<td>1 s</td>
+<td><code>UPLOAD_POLL_MS</code></td>
+</tr>
+<tr>
+<td>Validation timeout (throws)</td>
+<td>5 min</td>
+<td><code>VALIDATION_TIMEOUT_MS</code></td>
+</tr>
+<tr>
+<td>Signing status poll</td>
+<td>5 s</td>
+<td><code>DEFAULT_POLL_MS</code></td>
+</tr>
+<tr>
+<td>Wait for signature before &quot;pending&quot;</td>
+<td>15 min</td>
+<td><code>DEFAULT_APPROVAL_TIMEOUT_MS</code></td>
+</tr>
+<tr>
+<td>Version resubmissions after &quot;already exists&quot;</td>
+<td>5</td>
+<td><code>MAX_VERSION_RETRIES</code></td>
+</tr>
+<tr>
+<td>429 without usable <code>Retry-After</code></td>
+<td>60 s</td>
+<td><code>DEFAULT_RETRY_AFTER_SECONDS</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>convert.ts</code> doesn&#39;t pass <code>approvalTimeoutMs</code> or <code>pollMs</code>, so the defaults are what users get. <code>baseUrl</code> is only overridden by the tests, which run against a fake AMO server (<code>test/amo-sign.test.js</code>).</p>
+<hr>
+<h2 id="why-versions-get-bumped"><a class="anchor" href="#why-versions-get-bumped" aria-hidden="true" tabindex="-1">#</a>Why versions get bumped</h2>
+<p>AMO never accepts a version number twice for the same add-on, even a version that was rejected or deleted. Chrome extensions often ship changed code under an unchanged version, and a lavaduct update can change the converted output without the extension changing at all. Either way the same version would be submitted again.</p>
+<p><code>amo-versions.json</code> remembers every version submitted per ID. When the version is taken, lavaduct adds or raises a fourth component: <code>1.2.3</code> becomes <code>1.2.3.1</code>, then <code>1.2.3.2</code>; <code>1.2</code> becomes <code>1.2.0.1</code>. The highest recorded fourth component under that prefix is the starting point. Components stay within MV3&#39;s nine-digit limit. A version that already has four components can&#39;t be bumped, and the run fails with the hint to pass <code>--addon-version &lt;x.y.z.w&gt;</code> with a version never used on AMO.</p>
+<p>The local record can be incomplete: a different machine, a wiped state directory, or an upload made with web-ext. AMO&#39;s answer is then a 409 whose message contains &quot;already exists&quot; or &quot;uploaded before&quot;. lavaduct records the version, bumps, repacks and uploads again, up to five times, then gives up with the same <code>--addon-version</code> hint. The match is on English wording, so every request sends <code>Accept-Language: en-US</code>; AMO localizes its error messages.</p>
+<hr>
+<h2 id="errors-and-what-amo-rejects"><a class="anchor" href="#errors-and-what-amo-rejects" aria-hidden="true" tabindex="-1">#</a>Errors and what AMO rejects</h2>
+<p>AMO&#39;s errors are Django REST Framework payloads: <code>{&quot;detail&quot;: &quot;...&quot;}</code> or field names mapped to lists of messages, sometimes nested. <code>messagesOf()</code> flattens all of them into one line.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>AMO&#39;s answer</th>
+<th>What lavaduct does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before upload</td>
+<td>ID not <code>{UUID}</code> or <code>name@domain</code>, or over 80 characters</td>
+<td>Rejected locally with the format rule</td>
+</tr>
+<tr>
+<td>Before upload</td>
+<td>A <code>.js</code>, <code>.mjs</code>, <code>.jsm</code>, <code>.html</code>, <code>.htm</code>, <code>.json</code>, <code>.properties</code>, <code>.ftl</code> or <code>.dtd</code> file of 5 MiB or more in the staged add-on, which addons-linter refuses as <code>FILE_TOO_LARGE</code></td>
+<td>Stops with exit 1 and uploads nothing, even with <code>--force</code> (<code>acc9489</code>, <code>test/amo-text-file-too-large.test.js</code>). LastPass, Loom and Honey ship such bundles; use the unsigned or temporary route</td>
+</tr>
+<tr>
+<td>Upload</td>
+<td>401</td>
+<td>Rejected; check key, secret and system clock</td>
+</tr>
+<tr>
+<td>Upload</td>
+<td>Other 4xx</td>
+<td>Rejected with AMO&#39;s message</td>
+</tr>
+<tr>
+<td>Upload</td>
+<td>5xx, or no <code>uuid</code></td>
+<td>Throws (AMO-side failure)</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td><code>valid: false</code></td>
+<td>Rejected; linter errors and warnings become report issues</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Not processed after 5 min</td>
+<td>Throws: try again later</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>403 with <code>is_disabled_by_mozilla: true</code></td>
+<td>Rejected: Mozilla disabled the add-on, so it takes no new versions; pass a new <code>--addon-id</code> (<code>8f31d17</code>)</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>Other 403</td>
+<td>Rejected: the ID belongs to another AMO account; use its credentials or pass a different <code>--addon-id</code></td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>409 &quot;already exists&quot; / &quot;uploaded before&quot;</td>
+<td>Bump the fourth component and resubmit</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>409 &quot;duplicate add-on id&quot;</td>
+<td>Rejected: an add-on with that ID was deleted or blocked, and AMO never reuses the ID; pass a new <code>--addon-id</code></td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>Other 4xx</td>
+<td>Rejected with AMO&#39;s message</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td>5xx</td>
+<td>Throws</td>
+</tr>
+<tr>
+<td>Poll</td>
+<td><code>file.status: &quot;disabled&quot;</code></td>
+<td>Rejected; the status URL has the reason</td>
+</tr>
+<tr>
+<td>Poll</td>
+<td>404</td>
+<td>Treated as &quot;AMO no longer has this version&quot; (see below)</td>
+</tr>
+<tr>
+<td>Poll</td>
+<td>Other non-2xx</td>
+<td>Throws</td>
+</tr>
+<tr>
+<td>Any request</td>
+<td>Network failure, including a connection dropped partway through a response</td>
+<td>Throws &quot;Couldn&#39;t reach AMO at …&quot; with the underlying cause (<code>3a9c10d</code>). Nothing partial reaches the output or the cache.</td>
+</tr>
+</tbody></table>
+</div>
+<p>A thrown error ends the run, but anything AMO accepted before that is still in <code>amo-pending.json</code>, so the next run resumes it. The exception is a lost submit response: if AMO created the version but its answer never arrived, nothing was recorded, and the next run gets a 409 for that version and signs a bumped one instead.</p>
+<p>Beyond the protocol, Mozilla&#39;s policies apply. Unlisted add-ons are signed automatically, but they can be reviewed after signing, and a signed add-on can be disabled later. Obfuscated or minified code may be rejected, and from 2026-12-01 Mozilla requires the source code for machine-generated or minified code. Most Chrome Web Store extensions ship minified bundles, and lavaduct has no source to supply. That is what the one-time <code>POLICY_NOTICE</code> says, with a link to the <a rel="noopener" href="https://extensionworkshop.com/documentation/publish/add-on-policies/">add-on policies</a>. The README adds that only extensions you may redistribute should be submitted.</p>
+<p>AMO also wants <code>data_collection_permissions</code> in the manifest of new add-ons. lavaduct can&#39;t know what a third-party extension collects, so it only writes the key with <code>--data-collection</code> and otherwise passes AMO&#39;s validation warning on (README; see <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>).</p>
+<h3 id="rate-limits"><a class="anchor" href="#rate-limits" aria-hidden="true" tabindex="-1">#</a>Rate limits</h3>
+<p><code>amoFetch()</code> retries any 429 after its <code>Retry-After</code>, read either as seconds or as an HTTP date, at least 1 s, and 60 s when the header is missing or unparseable. It prints how long it will wait, in seconds below two minutes and minutes above. AMO allows about ten submissions per user per hour (README, <code>docs/design.md</code>), so a batch conversion will hit this and wait. The loop has no cap: lavaduct keeps waiting for as long as AMO keeps answering 429.</p>
+<h3 id="pending-signatures"><a class="anchor" href="#pending-signatures" aria-hidden="true" tabindex="-1">#</a>Pending signatures</h3>
+<p>If AMO hasn&#39;t signed within 15 minutes, the outcome is <code>pending</code>: the run prints the status URL, exits 1, and leaves the pending record in place. Running the same command again finds the record by add-on ID and content hash and resumes polling instead of uploading again. The content hash is taken at the base version, so the lookup works even after a bump.</p>
+<h3 id="the-404-problem"><a class="anchor" href="#the-404-problem" aria-hidden="true" tabindex="-1">#</a>The 404 problem</h3>
+<p>The README notes that, as of late October 2026, AMO answers 404 when a client polls an unlisted version for its status (<a rel="noopener" href="https://github.com/mozilla/web-ext/issues/3913">web-ext#3913</a>). <code>awaitSignature()</code> reads a 404 as &quot;AMO no longer has this version&quot;, drops the pending record, and returns nothing. On a fresh submission the run then reports &quot;AMO lost track of version X right after accepting it&quot; and points at the status URL. Because the version was already recorded as used, the next run bumps to a new fourth component and uploads again, which costs another submission against the hourly limit. When this happens, the signed file can still be downloaded from the Developer Hub.</p>
+<hr>
+<h2 id="listed-versus-unlisted"><a class="anchor" href="#listed-versus-unlisted" aria-hidden="true" tabindex="-1">#</a>Listed versus unlisted</h2>
+<p>AMO has two channels. Listed add-ons appear publicly on addons.mozilla.org, need listing metadata, and go through review before they are public. Unlisted add-ons are signed for self-distribution, need no metadata beyond the upload, and never appear on the site. lavaduct only uses the unlisted channel: <code>uploadForValidation()</code> hard-codes <code>channel=unlisted</code>, and there is no flag for listed. A converted extension is someone else&#39;s product, and publishing it on AMO is the original developer&#39;s call. Signing is all lavaduct needs.</p>
+<hr>
+<h2 id="state-and-cache-files"><a class="anchor" href="#state-and-cache-files" aria-hidden="true" tabindex="-1">#</a>State and cache files</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Directory</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addon-id-salt.json</code></td>
+<td>state</td>
+<td>The per-user salt in derived IDs. Must not change.</td>
+</tr>
+<tr>
+<td><code>amo-versions.json</code></td>
+<td>state</td>
+<td>Every version submitted, per add-on ID. Kept when the add-on is uninstalled, because AMO never forgets a version.</td>
+</tr>
+<tr>
+<td><code>amo-pending.json</code></td>
+<td>state</td>
+<td>Submissions accepted but not yet signed</td>
+</tr>
+<tr>
+<td><code>amo-state.lock</code></td>
+<td>state</td>
+<td>A directory held while <code>amo-versions.json</code> or <code>amo-pending.json</code> is rewritten, so runs signing at the same time don&#39;t overwrite each other&#39;s records. A waiting run polls every 10 ms, and a lock older than 10 s is taken as left by a run that died and is removed (<code>8c5b600</code>). Every state file is written to a temp file and renamed into place; on Windows, which refuses a rename onto a file another run is replacing at that moment, the rename is retried for up to two seconds.</td>
+</tr>
+<tr>
+<td><code>amo-notice-shown.json</code></td>
+<td>state</td>
+<td>When the policy notice was shown</td>
+</tr>
+<tr>
+<td><code>amo-signed/&lt;id&gt;/&lt;sha256&gt;.xpi</code>, <code>.json</code></td>
+<td>cache</td>
+<td>Signed files and the version AMO signed them as</td>
+</tr>
+</tbody></table>
+</div>
+<p>The state and cache directories per OS are listed on <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>. <code>--uninstall</code> calls <code>removeSignedCache()</code> for the add-on&#39;s ID; the version history stays.</p>
+<p>A cache hit is trusted as is. If Mozilla disables a version after signing, a re-run of the same input still copies the cached file. Changing the input, or uninstalling the add-on (which clears its cache), forces a new submission.</p>
+<hr>
+<h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
+<ul>
+<li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>: route selection and installing the signed <code>.xpi</code></li>
+<li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>: <code>--sign</code>, <code>--amo-key</code>, <code>--amo-secret</code>, <code>--addon-id</code>, <code>--addon-version</code>, <code>--data-collection</code>, <code>--doctor</code></li>
+<li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>: the gecko ID, version normalization and <code>data_collection_permissions</code></li>
+<li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/install-and-profiles/"><small>Previous</small>Install and Profiles</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/tested-extensions/"><small>Next</small>Tested Extensions</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/AMO-Signing" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#credentials">Credentials</a></li><li><a href="#the-jwt">The JWT</a></li><li><a href="#add-on-ids">Add-on IDs</a></li><li><a href="#the-signing-flow">The signing flow</a></li><li><a href="#why-versions-get-bumped">Why versions get bumped</a></li><li><a href="#errors-and-what-amo-rejects">Errors and what AMO rejects</a></li><li><a href="#listed-versus-unlisted">Listed versus unlisted</a></li><li><a href="#state-and-cache-files">State and cache files</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limitations and FAQ · Lavaduct CLI docs</title>
+<meta name="description" content="What conversion can't fix, what you need to run lavaduct, and answers to the problems people actually hit. Most limits here come from Firefox, AMO or the…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/limitations-and-faq/">
+<meta property="og:title" content="Limitations and FAQ · Lavaduct CLI docs">
+<meta property="og:description" content="What conversion can't fix, what you need to run lavaduct, and answers to the problems people actually hit. Most limits here come from Firefox, AMO or the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/limitations-and-faq/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Limitations and FAQ · Lavaduct CLI docs","description":"What conversion can't fix, what you need to run lavaduct, and answers to the problems people actually hit. Most limits here come from Firefox, AMO or the…","url":"https://magicelklabs.com/lavaduct-cli/docs/limitations-and-faq/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Limitations and FAQ","item":"https://magicelklabs.com/lavaduct-cli/docs/limitations-and-faq/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/" aria-current="page">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Limitations and FAQ</p>
+    <article class="prose">
+      <h1>Limitations and FAQ</h1>
+<p>What conversion can&#39;t fix, what you need to run lavaduct, and answers to the problems people actually hit. Most limits here come from Firefox, AMO or the extension&#39;s own servers, and no change to lavaduct would remove them. The <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> page covers the Firefox behaviors lavaduct does work around.</p>
+<p>If a symptom here matches yours, it&#39;s working as designed. Read the remedy before filing an issue.</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true" tabindex="-1">#</a>Contents</h2>
+<ul>
+<li><a href="#limitations">Limitations</a><ul>
+<li><a href="#1-release-firefox-installs-only-signed-add-ons">1. Release Firefox installs only signed add-ons</a></li>
+<li><a href="#2-amo-signing-is-mozillas-process">2. AMO signing is Mozilla&#39;s process</a></li>
+<li><a href="#3-a-temporary-add-on-lasts-until-firefox-quits">3. A temporary add-on lasts until Firefox quits</a></li>
+<li><a href="#4-the-sidebar-isnt-chromes-side-panel">4. The sidebar isn&#39;t Chrome&#39;s side panel</a></li>
+<li><a href="#5-chromedebugger-is-an-emulation">5. chrome.debugger is an emulation</a></li>
+<li><a href="#6-some-declarativenetrequest-rules-cant-be-kept">6. Some declarativeNetRequest rules can&#39;t be kept</a></li>
+<li><a href="#7-web-pages-can-send-messages-not-open-ports">7. Web pages can send messages, not open ports</a></li>
+<li><a href="#8-sign-in-that-depends-on-the-chrome-extensions-identity">8. Sign-in that depends on the Chrome extension&#39;s identity</a></li>
+<li><a href="#9-native-apps-may-check-who-is-calling">9. Native apps may check who is calling</a></li>
+<li><a href="#10-user-scripts-need-a-one-time-grant">10. User scripts need a one-time grant</a></li>
+<li><a href="#11-what-the-service-worker-emulation-cant-do">11. What the service worker emulation can&#39;t do</a></li>
+<li><a href="#12-apis-firefox-doesnt-have">12. APIs Firefox doesn&#39;t have</a></li>
+<li><a href="#13-android-snap-and-flatpak">13. Android, snap and Flatpak</a></li>
+<li><a href="#14-add-ons-that-take-their-own-firefox-branch">14. Add-ons that take their own Firefox branch</a></li>
+<li><a href="#15-content-scripts-live-beside-the-page-not-in-their-own-world">15. Content scripts live beside the page, not in their own world</a></li>
+<li><a href="#16-proxy-add-ons">16. Proxy add-ons</a></li>
+<li><a href="#17-smaller-conversion-edges">17. Smaller conversion edges</a></li>
+<li><a href="#18-what-hasnt-been-proven-yet">18. What hasn&#39;t been proven yet</a></li>
+</ul>
+</li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#filing-an-issue">Filing an issue</a></li>
+</ul>
+<hr>
+<h2 id="limitations"><a class="anchor" href="#limitations" aria-hidden="true" tabindex="-1">#</a>Limitations</h2>
+<p>Each entry says what breaks, why, and what you can do about it.</p>
+<h3 id="1-release-firefox-installs-only-signed-add-ons"><a class="anchor" href="#1-release-firefox-installs-only-signed-add-ons" aria-hidden="true" tabindex="-1">#</a>1. Release Firefox installs only signed add-ons</h3>
+<p><strong>What breaks.</strong> Release and Beta Firefox refuse an add-on Mozilla hasn&#39;t signed. Turning <code>xpinstall.signatures.required</code> off does nothing there.</p>
+<p><strong>Why.</strong> Those builds are compiled with <code>MOZ_REQUIRE_SIGNING</code>, which makes the pref inert. Nightly, Developer Edition, ESR and unbranded builds honor it. lavaduct reads the flag out of each install&#39;s <code>omni.ja</code> (<code>--doctor</code> shows it).</p>
+<p><strong>What you can do.</strong> Pick one: set AMO credentials and let <code>--sign auto</code> (the default) sign through AMO; install into Nightly, Developer Edition or ESR with <code>--firefox nightly</code> and the unsigned route; or accept a temporary add-on (limitation 3). A forced <code>--sign unsigned</code> against release Firefox stops with this explanation rather than half-installing. See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
+<h3 id="2-amo-signing-is-mozillas-process"><a class="anchor" href="#2-amo-signing-is-mozillas-process" aria-hidden="true" tabindex="-1">#</a>2. AMO signing is Mozilla&#39;s process</h3>
+<p><strong>What breaks.</strong> Several things lavaduct can&#39;t control:</p>
+<ul>
+<li>Unlisted add-ons are signed automatically but stay under <a rel="noopener" href="https://extensionworkshop.com/documentation/publish/add-on-policies/">Mozilla&#39;s add-on policies</a> and can be reviewed after signing. Obfuscated or minified code may be rejected, and a signed add-on can be disabled later.</li>
+<li>From 2026-12-01 the policies require the source code of any machine-generated or minified code. Most Chrome Web Store extensions contain such code, and lavaduct can&#39;t supply the source for you.</li>
+<li>Signing uploads the extension&#39;s code to Mozilla under your developer account. Only submit extensions you&#39;re allowed to redistribute.</li>
+<li>AMO takes about ten submissions an hour, never accepts a version number twice for the same add-on, and gives an add-on ID to whoever submits it first.</li>
+<li>AMO asks new add-ons for <code>data_collection_permissions</code>, which only the extension&#39;s author can answer truthfully.</li>
+<li>As of late October 2026, AMO answers 404 when a client polls an unlisted version for its signing status (<a rel="noopener" href="https://github.com/mozilla/web-ext/issues/3913">web-ext#3913</a>).</li>
+<li>AMO&#39;s validator refuses a <code>.js</code>, <code>.json</code>, <code>.html</code> or other text file of 5 MiB or more. LastPass, Loom and Honey ship bundles that size. lavaduct doesn&#39;t split bundles, so the amo route stops before uploading anything (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>); use the unsigned route (Nightly, Developer Edition, ESR) or the temporary one.</li>
+</ul>
+<p><strong>Why.</strong> These are AMO&#39;s rules and AMO&#39;s servers.</p>
+<p><strong>What you can do.</strong> lavaduct waits out the rate limit, adds a fourth version component when contents change under the same version (or asks for <code>--addon-version</code> when there are already four), and derives an add-on ID with a per-user salt so yours never collides with anyone else&#39;s. Pass <code>--data-collection none</code> (or the real categories) if you know the answer. While web-ext#3913 lasts, the amo route can fail to fetch a file AMO did sign: the run ends with &quot;AMO lost track of version ...&quot;, and running it again submits a new version. Download the signed file from the Developer Hub instead. lavaduct prints a policy reminder the first time it uses AMO. See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</p>
+<h3 id="3-a-temporary-add-on-lasts-until-firefox-quits"><a class="anchor" href="#3-a-temporary-add-on-lasts-until-firefox-quits" aria-hidden="true" tabindex="-1">#</a>3. A temporary add-on lasts until Firefox quits</h3>
+<p><strong>What breaks.</strong> The temporary route, the default without AMO credentials on release Firefox, loads the add-on until Firefox quits. Firefox reads it from the output folder, so deleting or moving that folder breaks it. A temporary add-on is never in <code>extensions.json</code>, so <code>--list</code> doesn&#39;t show it and <code>--verify</code> doesn&#39;t apply.</p>
+<p><strong>Why.</strong> That&#39;s what a temporary add-on is in Firefox. lavaduct loads it through Firefox&#39;s devtools server, the way <code>web-ext run</code> and about:debugging do.</p>
+<p><strong>What you can do.</strong> Keep the output folder while Firefox runs, and use limitation 1&#39;s options for something permanent. Know what the route turns on: whatever connects to the devtools server controls that Firefox completely, and it asks for no password. On macOS and Linux it listens on a socket in a folder only you can open. On Windows Firefox can only listen on a local TCP port, which other programs on the computer can reach while that Firefox runs. That&#39;s why the route uses its own <code>lavaduct</code> profile by default instead of yours.</p>
+<p>Firefox also fires <code>runtime.onInstalled</code> with <code>reason: &quot;install&quot;</code> on every temporary load. The shim turns a repeat into an update. Firefox keeps a temporary add-on&#39;s storage and internal UUID when it quits, so this works across restarts too, and the add-on&#39;s data, a sign-in included, is still there when it&#39;s loaded again (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> A11, M7).</p>
+<h3 id="4-the-sidebar-isnt-chromes-side-panel"><a class="anchor" href="#4-the-sidebar-isnt-chromes-side-panel" aria-hidden="true" tabindex="-1">#</a>4. The sidebar isn&#39;t Chrome&#39;s side panel</h3>
+<p><strong>What breaks.</strong> A converted side panel becomes Firefox&#39;s sidebar, which:</p>
+<ul>
+<li>is one per window and stays put as you switch tabs;</li>
+<li>opens only from a user action, so <code>chrome.sidePanel.open()</code> from a timer or a message handler is refused unless the sidebar is already open;</li>
+<li>starts closed after install;</li>
+<li>gives add-ons no open or close events (the shim reconstructs them, but a suspended background misses them), and <code>getLayout()</code> always answers left.</li>
+</ul>
+<p><strong>Why.</strong> Firefox has no side panel API, only <code>sidebarAction</code>, and it enforces the user-action rule.</p>
+<p><strong>What you can do.</strong> Open the sidebar from the toolbar button or Firefox&#39;s sidebar menu. For an extension that gives each tab its own panel, the shim keeps a tab&#39;s panel in the sidebar and gives a tab without one its panel, the way a toolbar click would (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> G5).</p>
+<h3 id="5-chromedebugger-is-an-emulation"><a class="anchor" href="#5-chromedebugger-is-an-emulation" aria-hidden="true" tabindex="-1">#</a>5. chrome.debugger is an emulation</h3>
+<p><strong>What breaks.</strong> Firefox gives add-ons no DevTools protocol. lavaduct emulates the commands extensions drive tabs with, and the emulation has hard edges:</p>
+<ul>
+<li>Input is synthetic: <code>isTrusted</code> is false and there&#39;s no user activation, so a <code>window.open</code> triggered by a &quot;click&quot; is blocked by the popup blocker.</li>
+<li>On a page whose CSP forbids <code>eval</code>, evaluating code fails.</li>
+<li>Response bodies aren&#39;t available, and evaluation, DOM access and console capture stay in the top frame.</li>
+<li>Dialogs are answered in the page (<code>confirm</code> returns true) before the client can choose. Dialogs a page opens while it loads are caught too, but only in documents that come from the network; <code>about:blank</code>, <code>srcdoc</code> and <code>data:</code> documents get the hooks after their first scripts ran.</li>
+<li>A &quot;Leave site?&quot; (<code>beforeunload</code>) check never stops a navigation the client starts. Typing through the emulation gives the page no user activation, so Firefox skips the prompt and navigates, and unsaved input is lost. In Chrome the same typing counts as user input, and Claude in Chrome&#39;s navigate tool reports &quot;Navigation was blocked by a Leave site? dialog&quot;. If a person has interacted with the page, Firefox shows its own prompt instead, which the emulation doesn&#39;t report.</li>
+<li>Pages Firefox protects from all add-ons (addons.mozilla.org among them) can&#39;t be attached.</li>
+<li>Some commands have no Firefox counterpart at all; the list is in <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> H8.</li>
+<li>The emulation needs access to every site, so the converted add-on asks for <code>&lt;all_urls&gt;</code>.</li>
+</ul>
+<p><strong>Why.</strong> Everything has to go through <code>scripting</code>, <code>tabs</code>, <code>webNavigation</code> and <code>webRequest</code>, which are the APIs Firefox does give add-ons.</p>
+<p><strong>What you can do.</strong> Nothing at the add-on level. Clients that drive ordinary pages with clicks, typing, screenshots and evaluation work; Claude in Chrome&#39;s browser tools do (<a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a>).</p>
+<h3 id="6-some-declarativenetrequest-rules-cant-be-kept"><a class="anchor" href="#6-some-declarativenetrequest-rules-cant-be-kept" aria-hidden="true" tabindex="-1">#</a>6. Some declarativeNetRequest rules can&#39;t be kept</h3>
+<p><strong>What breaks.</strong> Rules conditioned on response headers or top domains, rules whose only resource types are <code>webbundle</code> or <code>webtransport</code>, and rules whose <code>regexFilter</code> needs RE2 syntax are dropped with a note. A rule the extension adds at runtime with a <code>data:</code> redirect is left out, since no file can be written then. Domain entries that are no host name (<code>&lt;id&gt;@lavaduct*</code>, a partial IP) are left out, and a rule that names only such domains goes with them. Firefox enables at most 20 static rulesets (Chrome allows 50) and 1,000 regex rules per add-on. Firefox 160&#39;s DNR code is unchanged from 159&#39;s, so none of this moved in that release. <code>declarativeNetRequest.getMatchedRules</code> doesn&#39;t exist in Firefox.</p>
+<p>A <code>regexFilter</code> that uses RE2 syntax JavaScript also parses, but differently, is kept and matches something else in Firefox: <code>\A</code> and <code>\z</code> (a literal <code>A</code> and <code>z</code> there), POSIX classes such as <code>[[:alpha:]]</code>, <code>\pL</code> and <code>\Q…\E</code>. Firefox compiles <code>regexFilter</code> as a JavaScript RegExp without the <code>u</code> flag and accepts these without a word. None of the large rulesets checked (uBlock Origin Lite, AdBlock, Adblock Plus, AdGuard, Privacy Badger) use them. A redirect <code>transform</code> with <code>scheme: &quot;chrome-extension&quot;</code> or <code>&quot;ftp&quot;</code>, which Chrome accepts, is dropped by Firefox, which takes <code>http</code>, <code>https</code> and <code>moz-extension</code>.</p>
+<p><strong>Why.</strong> Firefox lacks those conditions and types, compiles patterns as JavaScript regular expressions, and refuses <code>data:</code> redirect targets (<a rel="noopener" href="https://bugzilla.mozilla.org/show_bug.cgi?id=1622986">bug 1622986</a>). Static <code>data:</code> redirects are rewritten to files in the add-on, which covers ad blockers&#39; stand-in resources.</p>
+<p><strong>What you can do.</strong> Read the DNR warnings the conversion prints, or <code>--analyze --json</code>, to see what was dropped and which rulesets won&#39;t load. For the 30,000-rule static quota, lavaduct raises <code>extensions.dnr.guaranteed_minimum_static_rules</code> to 330,000 in the profile when the add-on needs it. That raises the limit for every add-on in that profile, and a higher value you set yourself stays.</p>
+<h3 id="7-web-pages-can-send-messages-not-open-ports"><a class="anchor" href="#7-web-pages-can-send-messages-not-open-ports" aria-hidden="true" tabindex="-1">#</a>7. Web pages can send messages, not open ports</h3>
+<p><strong>What breaks.</strong> Firefox has no <code>externally_connectable</code>. lavaduct&#39;s page bridge gives the listed sites <code>chrome.runtime.sendMessage</code>, but a port they open with <code>runtime.connect</code> never connects.</p>
+<p><strong>Why.</strong> Firefox only delivers <code>onMessageExternal</code> from other add-ons. The bridge relays one message and one answer at a time.</p>
+<p><strong>What you can do.</strong> Nothing in the add-on, unless the site can fall back to <code>sendMessage</code>. Two more catches: telling messages for this add-on apart from messages for another extension needs the Chrome ID, which comes from the manifest&#39;s <code>key</code> (a Web Store download has it, a plain <code>.zip</code> may not), and <code>--no-oauth-bridge</code> turns the bridge off entirely. See <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</p>
+<h3 id="8-sign-in-that-depends-on-the-chrome-extensions-identity"><a class="anchor" href="#8-sign-in-that-depends-on-the-chrome-extensions-identity" aria-hidden="true" tabindex="-1">#</a>8. Sign-in that depends on the Chrome extension&#39;s identity</h3>
+<p><strong>What breaks.</strong> Anything a server ties to the Chrome extension&#39;s origin or ID: an OAuth redirect URI registered as <code>chrome-extension://&lt;id&gt;/...</code>, a site that lets only <code>chrome-extension://&lt;id&gt;</code> frame it, a backend that accepts only that origin, and Google sign-in through <code>identity.getAuthToken</code>, whose OAuth client is registered for the Chrome extension.</p>
+<p><strong>Why.</strong> A Firefox add-on&#39;s pages live at <code>moz-extension://&lt;random UUID&gt;</code>, different on every install, and the registration is on someone else&#39;s server. lavaduct leaves concrete <code>chrome-extension://&lt;id&gt;</code> URLs in the code alone for exactly this reason: rewriting a registered redirect URI turns a working flow into &quot;redirect URI not supported&quot;.</p>
+<p><strong>What you can do.</strong> lavaduct covers the common shapes when the Chrome ID is known. It sends the Chrome origin on the add-on&#39;s own requests to every host it has access to, and lets the add-on&#39;s own pages frame a site that allows the Chrome origin. For that one frame, the site&#39;s CSP is cut down to its <code>frame-ancestors</code> (plus the add-on), <code>object-src</code> and <code>base-uri</code>; the README&#39;s &quot;What the converter relaxes&quot; spells out the trade-off. A <code>runtime.id</code> origin the code sends as a referer header becomes the Chrome origin too. A URL to the add-on&#39;s own Chrome ID that names one of its packaged files resolves to the add-on in Firefox; one that names a page the add-on doesn&#39;t ship is taken for a redirect URI and left alone (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D3).</p>
+<p><code>getAuthToken</code> doesn&#39;t get Google sign-in working. It runs Google&#39;s flow through Firefox&#39;s loopback redirect (<code>http://127.0.0.1/mozoauth2/...</code>), and Firefox completes that flow, but Google refuses the loopback for the Chrome extension OAuth clients that extensions ship in their manifest (<code>invalid_request</code>), and refuses Firefox&#39;s other redirect address as well (<code>redirect_uri_mismatch</code>). The sign-in window shows Google&#39;s &quot;Access blocked&quot; page. It would take an OAuth client that allows the loopback, which only the extension&#39;s developer can create (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F2). Beyond that, the provider has to accept a Firefox redirect.</p>
+<h3 id="9-native-apps-may-check-who-is-calling"><a class="anchor" href="#9-native-apps-may-check-who-is-calling" aria-hidden="true" tabindex="-1">#</a>9. Native apps may check who is calling</h3>
+<p><strong>What breaks.</strong> An add-on that talks to a native app (<code>connectNative</code>, <code>sendNativeMessage</code>) can still be refused by the app.</p>
+<p><strong>Why.</strong> Firefox reads its own host manifests and starts the host with the manifest path and the add-on ID as arguments, where Chrome passes the caller&#39;s origin. A host that verifies its caller may not accept a Firefox add-on.</p>
+<p><strong>What you can do.</strong> With <code>--install</code> (or <code>--native-hosts</code>), lavaduct registers the add-on with each native app whose Chrome host manifest on this machine allows the extension, without touching Chrome&#39;s manifests. Apps that aren&#39;t installed, or whose manifest doesn&#39;t list the extension, aren&#39;t registered. Claude in Chrome&#39;s two hosts answered with Firefox&#39;s arguments. If yours doesn&#39;t, it&#39;s the app&#39;s check.</p>
+<h3 id="10-user-scripts-need-a-one-time-grant"><a class="anchor" href="#10-user-scripts-need-a-one-time-grant" aria-hidden="true" tabindex="-1">#</a>10. User scripts need a one-time grant</h3>
+<p><strong>What breaks.</strong> Userscript managers (Tampermonkey and the like) install, but scripts don&#39;t run until you grant the &quot;user scripts&quot; permission.</p>
+<p><strong>Why.</strong> Firefox treats <code>userScripts</code> as optional-only and grants it at runtime, never at install. The shim keeps the extension&#39;s listeners waiting until the grant arrives.</p>
+<p><strong>What you can do.</strong> Open about:addons, select the add-on, and turn on the permission under its permissions tab. You only do it once per install.</p>
+<p>Even with the grant, userscript managers behave differently in places:</p>
+<ul>
+<li><code>@run-at document-start</code> scripts in Violentmonkey and Tampermonkey often run once the page has loaded. Measured with Violentmonkey 2.50.0 in Firefox 160, such a script ran at <code>readyState</code> <code>complete</code>, after the page&#39;s own inline script. In Chrome both get their scripts synchronously by reading a blob URL the background created. In Firefox a content script or user-script world can&#39;t read the add-on&#39;s <code>blob:moz-extension://</code> URLs, so they wait for a message instead. The data would have to reach the world before the page&#39;s first script, which depends on the manager&#39;s own registration logic, so lavaduct has no general fix.</li>
+<li><code>tabs.connect</code> ports don&#39;t reach user scripts; Chrome&#39;s do. <code>tabs.sendMessage</code> does since <code>adb3adf</code> (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F31), which is how Violentmonkey&#39;s <code>GM_xmlhttpRequest</code> answers arrive. Tampermonkey&#39;s works too, for <code>http://</code> hosts since <code>84661ba</code> (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> B12).</li>
+</ul>
+<h3 id="11-what-the-service-worker-emulation-cant-do"><a class="anchor" href="#11-what-the-service-worker-emulation-cant-do" aria-hidden="true" tabindex="-1">#</a>11. What the service worker emulation can&#39;t do</h3>
+<p><strong>What breaks.</strong> A Chrome background is a service worker; in Firefox it&#39;s an event page. The shim gives pages <code>navigator.serviceWorker</code> and the background <code>clients</code>, <code>registration</code> and the <code>message</code> event, but:</p>
+<ul>
+<li><code>navigator.serviceWorker.controller</code> is the worker, except when the worker handles <code>fetch</code>: nothing can answer the pages&#39; fetches the way a worker&#39;s fetch handler does, so it stays null there;</li>
+<li>there&#39;s no Push API, and a bundle that uses <code>pushManager</code> gets no registration stand-in (it still gets the worker&#39;s <code>state</code>). Firebase Cloud Messaging refuses to start in a converted background (&quot;messaging/only-available-in-sw&quot;, &quot;messaging/unsupported-browser&quot;), so push-driven features don&#39;t arrive (Avira Password Manager);</li>
+<li>content scripts and the add-on&#39;s pages framed in a site get <code>storage.session</code> only through a stand-in the background answers, and only for an add-on whose code calls <code>setAccessLevel</code>. Each call is a message round trip, and an access level the background sets only in <code>onInstalled</code> is lost when Firefox suspends the event page; set it at startup, as Chrome&#39;s documentation does;</li>
+<li><code>importScripts</code> reached through <code>bind</code>, an alias or <code>self[&quot;importScripts&quot;]</code> isn&#39;t hoisted, and neither is a call through <code>apply</code> or a forwarding function whose URLs aren&#39;t string literals the converter can follow (a computed name, a template with an interpolation, a forwarder passed around as a value). The scripts it loads never run, and the analyzer warns. Calls through <code>call</code>, <code>apply</code> and forwarders like Closure&#39;s safe importScripts are hoisted when each URL comes down to one literal (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> A2). <code>WorkerGlobalScope</code> stays undefined in the event page, so code gated on it takes its non-worker branch;</li>
+<li>Firefox suspends an idle event page after about 30 seconds, even with a content script&#39;s port open. The shim keeps it awake while an offscreen document is open, while a <code>waitUntil</code> promise is pending, while a debugger session is attached, and while the page bridge waits for an answer; anything else has to survive a restart.</li>
+</ul>
+<p><strong>Why.</strong> Firefox runs no service worker for add-ons.</p>
+<p><strong>What you can do.</strong> Nothing at the add-on level.</p>
+<h3 id="12-apis-firefox-doesnt-have"><a class="anchor" href="#12-apis-firefox-doesnt-have" aria-hidden="true" tabindex="-1">#</a>12. APIs Firefox doesn&#39;t have</h3>
+<p><strong>What breaks.</strong> Calls into APIs Firefox lacks and the shim doesn&#39;t cover. <code>--analyze</code> lists each one with the Firefox release that added it, or none. The October round&#39;s one hard failure was Picture-in-Picture: Firefox offers pages no script API to start picture-in-picture, and rejects the <code>enterpictureinpicture</code> media session action. Others seen in November 2026:</p>
+<ul>
+<li><code>chrome://</code> pages other than the new tab and shortcuts pages (settings, history, downloads, extensions) can&#39;t be opened by an add-on; <code>tabs.create</code> and <code>tabs.update</code> refuse them. <code>tabs.update</code> can&#39;t send a tab to Firefox&#39;s new tab page either, unless the add-on has its own.</li>
+<li><code>navigator.usb</code> is undefined, so hardware-wallet flows over WebUSB (Rabby&#39;s Ledger code) don&#39;t work.</li>
+<li><code>notifications.onButtonClicked</code> isn&#39;t implemented (Lightshot, Fireflies, BlockSite), and <code>navigator.userAgentData</code> is Chrome-only (HARPA AI).</li>
+<li><code>chrome.tabCapture</code> and <code>chrome.desktopCapture</code> don&#39;t exist, so screen and tab recorders can&#39;t record (Screenity; Otter.ai&#39;s meeting capture).</li>
+<li><code>declarativeNetRequest.getMatchedRules</code> doesn&#39;t exist, so tracker counters built on it show errors or nothing (Avast Online Security&#39;s anti-tracking panel, Stands).</li>
+<li>Firefox fixes a download&#39;s filename in <code>downloads.download()</code> before the download has an ID, so <code>downloads.onDeterminingFilename</code> can&#39;t be emulated. The shim defines it as an event that never fires: an add-on that renames downloads there (Image Downloader&#39;s folder and rename options) downloads under Firefox&#39;s own names (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F29).</li>
+<li>Manifest keys Firefox ignores with a warning include <code>commands.&lt;name&gt;.global</code> (no global shortcuts), <code>action.default_state</code> (the action starts enabled), <code>chrome_settings_overrides.startup_pages</code>, <code>search_provider</code> <code>alternate_urls</code>, <code>image_url</code>, <code>instant_url</code> and <code>prepopulated_id</code>, <code>storage.managed_schema</code>, <code>oauth2</code>, <code>tts_engine</code>, <code>file_handlers</code>, <code>file_browser_handlers</code>, <code>input_components</code>, <code>version_name</code>, <code>offline_enabled</code>, <code>cross_origin_embedder_policy</code> and <code>cross_origin_opener_policy</code>.</li>
+</ul>
+<p><strong>Why.</strong> Firefox&#39;s API surface, as recorded in <code>@mdn/browser-compat-data</code>.</p>
+<p><strong>What you can do.</strong> Read the analyzer&#39;s warnings before converting. A missing API is a warning, not an error, so the conversion goes ahead and the extension decides how badly it minds. See <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a>.</p>
+<h3 id="13-android-snap-and-flatpak"><a class="anchor" href="#13-android-snap-and-flatpak" aria-hidden="true" tabindex="-1">#</a>13. Android, snap and Flatpak</h3>
+<p><strong>What breaks.</strong> <code>--platforms android</code> or <code>all</code> writes <code>browser_specific_settings.gecko_android</code>, but lavaduct never installs onto an Android device. On Linux, snap Firefox only reads folders in your home directory that aren&#39;t hidden, and Flatpak Firefox only reads <code>~/Downloads</code>. Profiles created only in Firefox&#39;s newer profile manager live in a database rather than <code>profiles.ini</code>, so lavaduct doesn&#39;t list them.</p>
+<p><strong>Why.</strong> Firefox&#39;s sandboxing and profile storage.</p>
+<p><strong>What you can do.</strong> For snap or Flatpak, pass <code>--output</code> to put the files where Firefox can read them; lavaduct warns when they aren&#39;t. For an unlisted profile, pass <code>--profile &lt;path&gt;</code>.</p>
+<h3 id="14-add-ons-that-take-their-own-firefox-branch"><a class="anchor" href="#14-add-ons-that-take-their-own-firefox-branch" aria-hidden="true" tabindex="-1">#</a>14. Add-ons that take their own Firefox branch</h3>
+<p><strong>What breaks.</strong> Some Chrome builds check whether they run in Firefox, through the user agent, <code>window.wrappedJSObject</code> in a content script, or <code>cloneInto</code>, and then run code written for the vendor&#39;s own Firefox build. That code can need files, permissions or an MV2 API the Chrome package doesn&#39;t have. Seen in November 2026:</p>
+<ul>
+<li>Enhancer for YouTube 3.0.19&#39;s content scripts switch themselves off on <code>window.wrappedJSObject</code>, so videos stay paused.</li>
+<li>Keepa 5.76 waits for consent on a page only its Firefox build ships, and opens an empty tab on install.</li>
+<li>Checker Plus for Gmail expects a script its Chrome manifest only loads in the offscreen document.</li>
+<li>Tab Session Manager 7.4.0 passes <code>cookieStoreId</code> to <code>tabs.create</code>, which Firefox refuses without the <code>cookies</code> permission. The shim covers the default store; a session saved from container tabs still can&#39;t restore into its containers.</li>
+<li>Total Adblock reads <code>contentSettings</code>, which Firefox doesn&#39;t have.</li>
+<li>Touch VPN 5.0.23&#39;s Chrome build refuses Firefox itself: after a user-agent check its PAC generation throws &quot;firefox not supported&quot;. The vendor ships a separate Firefox add-on.</li>
+<li>MetaMask 13.38.2 picks its Firefox path by user agent and there treats only ports named popup, notification and fullscreen as its UI. The side panel&#39;s port (<code>sidepanel</code>) is handled as a web page&#39;s, so the sidebar waits for an initialization message that never comes and shows &quot;background_init_timeout&quot;. The full-screen onboarding page works.</li>
+</ul>
+<p><strong>Why.</strong> The branch was written for another package and another manifest.</p>
+<p><strong>What you can do.</strong> lavaduct leaves those branches alone and doesn&#39;t spoof the user agent (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D7). It covers a few shapes generally: <code>browserAction</code> in MV3 (F17), the <code>browser_action</code> menu context (F18), the default cookie store (F21). If the extension is on addons.mozilla.org, install that version instead.</p>
+<h3 id="15-content-scripts-live-beside-the-page-not-in-their-own-world"><a class="anchor" href="#15-content-scripts-live-beside-the-page-not-in-their-own-world" aria-hidden="true" tabindex="-1">#</a>15. Content scripts live beside the page, not in their own world</h3>
+<p><strong>What breaks.</strong> A Firefox content script sees the page&#39;s objects through Xray wrappers, where Chrome gives each content script world its own copies.</p>
+<ul>
+<li><code>Object.freeze</code> or <code>Object.preventExtensions</code> on <code>Crypto</code>, <code>TextEncoder</code> and the other DOM constructors and their prototypes throws &quot;can&#39;t prevent extensions on this object&quot;. Extensions that harden their content script this way stop at that throw. Rabby 0.94.15 is one: its Warden throws on <code>Crypto</code>, the content script never relays, and a page&#39;s <code>window.ethereum</code> requests time out.</li>
+<li><code>postMessage</code> data a content script receives is built in the page&#39;s realm (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J9). Reading it works; storing an object into it throws. The shim fixes the same problem for <code>json()</code> (J6) and for <code>CustomEvent</code> details it hands the page (J7), not for <code>postMessage</code>.</li>
+<li>A page window&#39;s <code>Symbol</code> is opaque, so <code>parent.Symbol.for</code> is undefined (Stylus in URL-less frames; J8).</li>
+<li>Add-ons can&#39;t run in Firefox&#39;s built-in PDF viewer. Firefox shows PDFs in pdf.js (<code>resource://pdf.js</code>), and <code>scripting.executeScript</code> is refused there (&quot;Missing host permission for the tab&quot;) even with <code>&lt;all_urls&gt;</code>. Hypothesis can&#39;t annotate a PDF opened that way. Chrome&#39;s viewer is detected and swapped for the extension&#39;s own.</li>
+</ul>
+<p><strong>Why.</strong> Firefox&#39;s content-script sandbox.</p>
+<p><strong>What you can do.</strong> Nothing at the add-on level.</p>
+<h3 id="16-proxy-add-ons"><a class="anchor" href="#16-proxy-add-ons" aria-hidden="true" tabindex="-1">#</a>16. Proxy add-ons</h3>
+<p><strong>What breaks.</strong> The shim emulates Chrome&#39;s <code>proxy.settings</code> on <code>proxy.onRequest</code>, which needs no private-window grant (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F13), with these exceptions:</p>
+<ul>
+<li><code>auto_detect</code> only Firefox&#39;s own setting can do, and that needs the add-on allowed in private windows.</li>
+<li>A PAC script that needs real DNS answers gets them only when the add-on has the <code>dns</code> permission; otherwise a lookup fails.</li>
+<li>An add-on whose own sandbox CSP forbids <code>eval</code> can&#39;t run PAC scripts; its requests go direct.</li>
+<li>PAC scripts need Firefox 154 or later, where manifest sandbox pages exist. On ESR 153 <code>set()</code> with <code>pac_script</code> is refused with the reason; <code>fixed_servers</code> and <code>direct</code> work.</li>
+</ul>
+<p><strong>Why.</strong> Firefox&#39;s <code>proxy.settings</code> takes another config and refuses changes without the private-window grant, and code can only be compiled in a sandbox page.</p>
+<p><strong>What you can do.</strong> For <code>auto_detect</code>, allow the add-on in private windows (about:addons → the add-on → Run in Private Windows). Add-ons that detect <code>browser.proxy.onRequest</code> and use their own Firefox code (ZeroOmega) need that grant too.</p>
+<h3 id="17-smaller-conversion-edges"><a class="anchor" href="#17-smaller-conversion-edges" aria-hidden="true" tabindex="-1">#</a>17. Smaller conversion edges</h3>
+<ul>
+<li>A manifest path&#39;s case is matched to the file on disk, but a page or script that loads a file under the wrong case still misses it in a packed add-on.</li>
+<li>An input without a Chrome key gets an add-on ID from its name alone, so two different extensions with the same name collide. Pass <code>--addon-id</code>.</li>
+<li>Downloads over 100 MB (Read&amp;Write, Keeper) are refused; download the <code>.crx</code> yourself and pass the file.</li>
+<li>A <code>chrome-extension://</code> URL built by concatenation (<code>&quot;chrome-extension://&quot; + id + &quot;/page.html&quot;</code>) gets only the <code>moz-extension:</code> scheme. When <code>id</code> is the add-on&#39;s <code>runtime.id</code> or its Chrome ID rather than its UUID host, the URL still doesn&#39;t resolve as an image, a frame or a tab. Template literals are handled (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D3), and a <code>fetch</code> or XHR the add-on opens at its own Chrome origin is redirected (D10). A URL built inside WebAssembly or another compiled blob isn&#39;t seen by the rewrites at all.</li>
+<li><code>webRequest.onErrorOccurred</code> reports network failures other than a block or an abort under Firefox&#39;s names (<code>NS_ERROR_UNKNOWN_HOST</code>, <code>NS_ERROR_NET_RESET</code>, …), not Chrome&#39;s <code>net::ERR_*</code>, because they don&#39;t map one to one. Proxy and VPN add-ons that sort failures by Chrome&#39;s names (Browsec&#39;s Chromium branch, Hola, Urban VPN) may misfile them (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F24).</li>
+<li>webRequest gives no <code>documentId</code> for a frame&#39;s own navigation request, so an add-on can&#39;t inject into the new document before <code>webNavigation.onCommitted</code> (F25).</li>
+</ul>
+<h3 id="18-what-hasnt-been-proven-yet"><a class="anchor" href="#18-what-hasnt-been-proven-yet" aria-hidden="true" tabindex="-1">#</a>18. What hasn&#39;t been proven yet</h3>
+<p>Every real extension tested so far ran on macOS, nearly always loaded temporarily into release Firefox. Real extensions have gone through the unsigned route in Nightly 162, Developer Edition 161 and ESR 153.7, and survived a restart with their settings; Beta 161 has only run a small probe add-on, on the temporary and headless routes. None has been signed by AMO, the prompt routes haven&#39;t been run against a visible Firefox that takes the <code>.xpi</code> over a forwarded command line, and Windows and Linux have only run the test suite. That&#39;s a gap in evidence, not a known breakage. See <a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a> and <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</p>
+<hr>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<p>lavaduct runs on macOS, Windows and Linux with Node.js 22.13 or newer, for Node&#39;s built-in <code>WebSocket</code> and <code>node:sqlite</code>. It has no runtime dependencies.</p>
+<p>Converting and analyzing need nothing else. Installing needs a Firefox at least as new as the add-on&#39;s <code>strict_min_version</code>, which defaults to 153.0, the current ESR; <code>--min-firefox</code> changes it, and an install into an older Firefox is refused before the conversion builds anything. <code>--headless</code> needs Firefox 138 or newer.</p>
+<p>ESR 153.7 meets the default minimum, with one gap: it doesn&#39;t know <code>sandbox</code> or <code>content_security_policy.sandbox</code> (Firefox 154). It warns &quot;unexpected property&quot; and loads sandbox pages as ordinary extension pages, so <code>eval</code> there fails, PAC scripts included. The analyzer says so whenever <code>--min-firefox</code> is below 154.</p>
+<p>The amo route needs AMO API credentials. Create them on AMO&#39;s <a rel="noopener" href="https://addons.mozilla.org/developers/addon/api/key/">API credentials page</a> and set <code>LAVADUCT_AMO_KEY</code> and <code>LAVADUCT_AMO_SECRET</code>; web-ext&#39;s <code>WEB_EXT_API_KEY</code> and <code>WEB_EXT_API_SECRET</code> work too.</p>
+<p><code>lavaduct --doctor</code> lists the Firefox installs it finds with their channel, version and whether they can run unsigned add-ons, the profiles, the Node version, whether AMO credentials are set and work, and where lavaduct keeps its files.</p>
+<hr>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="the-add-on-disappeared-when-i-restarted-firefox"><a class="anchor" href="#the-add-on-disappeared-when-i-restarted-firefox" aria-hidden="true" tabindex="-1">#</a>The add-on disappeared when I restarted Firefox.</h3>
+<p>It was a temporary add-on: without AMO credentials, release Firefox can&#39;t take anything else (limitation 1). The run&#39;s output said &quot;Signing (temporary)&quot; and why. Its data isn&#39;t lost: load it again and it finds its storage, so a sign-in usually survives. Set AMO credentials for a signed install, or install into Nightly, Developer Edition or ESR with <code>--firefox &lt;channel&gt; --sign unsigned</code>.</p>
+<h3 id="firefox-wont-install-the-xpi-it-says-it-cant-verify-it"><a class="anchor" href="#firefox-wont-install-the-xpi-it-says-it-cant-verify-it" aria-hidden="true" tabindex="-1">#</a>Firefox won&#39;t install the <code>.xpi</code>; it says it can&#39;t verify it.</h3>
+<p>An unsigned <code>.xpi</code> opened in release or Beta Firefox. Same answer as above. <code>--sign unsigned</code> against such a Firefox refuses up front with the reason.</p>
+<h3 id="amo-signing-is-taking-forever-or-the-run-says-amo-lost-track-of-the-version"><a class="anchor" href="#amo-signing-is-taking-forever-or-the-run-says-amo-lost-track-of-the-version" aria-hidden="true" tabindex="-1">#</a>AMO signing is taking forever, or the run says AMO lost track of the version.</h3>
+<p>lavaduct waits up to 15 minutes, then prints the status URL and exits 1; running the same command again resumes polling that version without uploading again. &quot;AMO lost track of version ...&quot; right after a submission is most likely AMO&#39;s 404 bug (limitation 2): get the signed file from the Developer Hub.</p>
+<h3 id="amo-says-the-add-on-id-belongs-to-someone-else"><a class="anchor" href="#amo-says-the-add-on-id-belongs-to-someone-else" aria-hidden="true" tabindex="-1">#</a>AMO says the add-on ID belongs to someone else.</h3>
+<p>A 403 on submission means another AMO account submitted that ID first. A derived ID includes a random salt created on your machine, so in practice this happens with an ID you chose. Pick another with <code>--addon-id</code>.</p>
+<h3 id="amo-says-the-version-was-already-used"><a class="anchor" href="#amo-says-the-version-was-already-used" aria-hidden="true" tabindex="-1">#</a>AMO says the version was already used.</h3>
+<p>AMO never reuses a version number, even a rejected or deleted one. lavaduct adds a fourth component one higher than any it has recorded (1.2.3 becomes 1.2.3.1) and retries. When the version already has four parts there&#39;s nothing left to bump: pass <code>--addon-version</code>.</p>
+<h3 id="a-sign-in-page-says-my-browser-is-automated-or-a-bot"><a class="anchor" href="#a-sign-in-page-says-my-browser-is-automated-or-a-bot" aria-hidden="true" tabindex="-1">#</a>A sign-in page says my browser is automated, or a bot.</h3>
+<p>Pages see <code>navigator.webdriver</code> as true in a Firefox started for WebDriver: a <code>--headless</code> run, or a Firefox an earlier lavaduct version left running under its remote agent. The temporary route uses the devtools server, which leaves <code>navigator.webdriver</code> false, and it restarts a Firefox it finds under WebDriver control (with <code>--no-firefox-restart</code> it refuses instead).</p>
+<h3 id="firefoxs-address-bar-is-striped-and-shows-a-robot"><a class="anchor" href="#firefoxs-address-bar-is-striped-and-shows-a-robot" aria-hidden="true" tabindex="-1">#</a>Firefox&#39;s address bar is striped and shows a robot.</h3>
+<p>That Firefox was started by the temporary route with its devtools server listening. It&#39;s expected, and web pages can&#39;t see it. It goes away when that Firefox quits.</p>
+<h3 id="my-ad-blocker-loads-no-filter-lists-or-resets-its-settings"><a class="anchor" href="#my-ad-blocker-loads-no-filter-lists-or-resets-its-settings" aria-hidden="true" tabindex="-1">#</a>My ad blocker loads no filter lists, or resets its settings.</h3>
+<p>Its default lists need more than Firefox&#39;s 30,000 static rules per add-on. lavaduct raises <code>extensions.dnr.guaranteed_minimum_static_rules</code> to 330,000 in the profile&#39;s <code>user.js</code> and says so, but Firefox reads it only at startup: restart Firefox if lavaduct told you a restart is needed. The setting stays in <code>user.js</code> after the add-on is gone, and applies to every add-on in that profile.</p>
+<h3 id="does-blocking-webrequest-work"><a class="anchor" href="#does-blocking-webrequest-work" aria-hidden="true" tabindex="-1">#</a>Does blocking webRequest work?</h3>
+<p>Yes. Firefox still gives MV3 add-ons blocking <code>webRequest</code>. lavaduct adds <code>webRequestBlocking</code> to an MV3 add-on that asks for <code>webRequest</code>, because Firefox requires it for blocking listeners and Chrome store manifests never declare it.</p>
+<h3 id="can-i-convert-an-mv2-extension"><a class="anchor" href="#can-i-convert-an-mv2-extension" aria-hidden="true" tabindex="-1">#</a>Can I convert an MV2 extension?</h3>
+<p>Yes. Firefox still runs MV2 add-ons, and an MV2 background page is left as it is.</p>
+<h3 id="the-welcome-page-opens-every-time-firefox-starts"><a class="anchor" href="#the-welcome-page-opens-every-time-firefox-starts" aria-hidden="true" tabindex="-1">#</a>The welcome page opens every time Firefox starts.</h3>
+<p>Firefox reports <code>install</code> on every temporary load, and the shim reports a repeat as a browser update, across restarts too (limitation 3). If a welcome page still opens each time, the add-on&#39;s storage didn&#39;t survive: the profile was changed, or the add-on was removed by hand in about:debugging. A signed or unsigned install doesn&#39;t have this problem.</p>
+<h3 id="tampermonkey-or-another-userscript-manager-runs-no-scripts"><a class="anchor" href="#tampermonkey-or-another-userscript-manager-runs-no-scripts" aria-hidden="true" tabindex="-1">#</a>Tampermonkey (or another userscript manager) runs no scripts.</h3>
+<p>Grant the user scripts permission in about:addons once (limitation 10).</p>
+<h3 id="the-extensions-button-doesnt-open-its-side-panel"><a class="anchor" href="#the-extensions-button-doesnt-open-its-side-panel" aria-hidden="true" tabindex="-1">#</a>The extension&#39;s button doesn&#39;t open its side panel.</h3>
+<p>The sidebar opens only from a user action. Click the toolbar button again or open it from Firefox&#39;s sidebar menu. An extension that opens its panel from a timer or a message can&#39;t do that in Firefox (limitation 4).</p>
+<h3 id="the-extension-cant-reach-its-native-app"><a class="anchor" href="#the-extension-cant-reach-its-native-app" aria-hidden="true" tabindex="-1">#</a>The extension can&#39;t reach its native app.</h3>
+<p>Read the &quot;Native app&quot; lines the conversion printed; a skipped app comes with its reason. Then check, in order: the app is installed for Chrome on this machine; the extension&#39;s manifest asks for <code>nativeMessaging</code>; the conversion knew the extension&#39;s Chrome ID (it comes from the manifest&#39;s <code>key</code>, which a Web Store download has); the app&#39;s Chrome host manifest lists <code>chrome-extension://&lt;that ID&gt;/</code> in <code>allowed_origins</code>; you ran with <code>--install</code> or <code>--native-hosts</code>, and not <code>--no-native-hosts</code>. Then it&#39;s limitation 9.</p>
+<h3 id="snap-or-flatpak-firefox-cant-open-the-add-on"><a class="anchor" href="#snap-or-flatpak-firefox-cant-open-the-add-on" aria-hidden="true" tabindex="-1">#</a>Snap or Flatpak Firefox can&#39;t open the add-on.</h3>
+<p>Put the output where the sandbox can read it, with <code>--output</code>: a non-hidden folder in your home directory for snap, <code>~/Downloads</code> for Flatpak.</p>
+<h3 id="--logs-cant-find-my-add-on"><a class="anchor" href="#--logs-cant-find-my-add-on" aria-hidden="true" tabindex="-1">#</a><code>--logs</code> can&#39;t find my add-on.</h3>
+<p>For an add-on loaded with <code>--sign temporary</code>, pass <code>--profile lavaduct</code>, and pass the add-on ID rather than its name, because temporary add-ons aren&#39;t in the profile&#39;s add-on list. If it says the add-on has no internal UUID, Firefox hasn&#39;t saved its prefs yet; wait a moment. After a <code>--headless</code> run there may be no log at all: that Firefox quits right after loading the add-on, before the ring&#39;s first write. <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a> has the details.</p>
+<h3 id="firefox-wont-start-this-profile-was-last-used-with-a-newer-version"><a class="anchor" href="#firefox-wont-start-this-profile-was-last-used-with-a-newer-version" aria-hidden="true" tabindex="-1">#</a>Firefox won&#39;t start: &quot;This profile was last used with a newer version&quot;.</h3>
+<p>A newer Firefox, often Nightly or Developer Edition, used that profile last. Most often it&#39;s lavaduct&#39;s own temporary profile, which every install shares, and lavaduct stops with that message before starting Firefox. Use the newer Firefox (<code>--firefox</code>), pass another <code>--profile</code>, or delete <code>&lt;state dir&gt;/profiles/lavaduct</code> to start fresh. <code>MOZ_ALLOW_DOWNGRADE=1</code> forces it, at Firefox&#39;s own risk.</p>
+<h3 id="the-extensions-options-open-but-it-does-nothing-on-pages"><a class="anchor" href="#the-extensions-options-open-but-it-does-nothing-on-pages" aria-hidden="true" tabindex="-1">#</a>The extension&#39;s options open, but it does nothing on pages.</h3>
+<p>Some Chrome builds check whether they run in Firefox and then take a branch written for the vendor&#39;s own Firefox build (limitation 14). Enhancer for YouTube 3.0.19 and Keepa 5.76 do. If the extension is on addons.mozilla.org, install that version instead.</p>
+<h3 id="amo-wont-sign-it-a-file-is-too-large"><a class="anchor" href="#amo-wont-sign-it-a-file-is-too-large" aria-hidden="true" tabindex="-1">#</a>AMO won&#39;t sign it: a file is too large.</h3>
+<p>AMO refuses text files of 5 MiB or more, and lavaduct stops before uploading (limitation 2). Use <code>--sign unsigned</code> with Nightly, Developer Edition or ESR, or the temporary route.</p>
+<h3 id="which-firefox-and-profile-does-lavaduct-use"><a class="anchor" href="#which-firefox-and-profile-does-lavaduct-use" aria-hidden="true" tabindex="-1">#</a>Which Firefox and profile does lavaduct use?</h3>
+<p>The release channel if it&#39;s installed, otherwise the first install it finds; <code>--firefox release|beta|nightly|esr|developer-edition|&lt;path&gt;</code> overrides it. The profile is that Firefox&#39;s default profile, except on the temporary route, which uses its own <code>lavaduct</code> profile. <code>--profile</code> takes a name or a path.</p>
+<h3 id="my-profile-isnt-in-the-list"><a class="anchor" href="#my-profile-isnt-in-the-list" aria-hidden="true" tabindex="-1">#</a>My profile isn&#39;t in the list.</h3>
+<p>Profiles created only in Firefox&#39;s newer profile manager aren&#39;t in <code>profiles.ini</code>. Pass the profile&#39;s folder with <code>--profile &lt;path&gt;</code>.</p>
+<h3 id="why-is-my-add-on-id-so-long"><a class="anchor" href="#why-is-my-add-on-id-so-long" aria-hidden="true" tabindex="-1">#</a>Why is my add-on ID so long?</h3>
+<p>Unless you pass <code>--addon-id</code>, the ID is the extension&#39;s Chrome Web Store ID (or a hash of its name for a local input), a salt created once on your machine, and <code>@lavaduct</code>. You get the same ID every time you convert the same extension, so a new conversion updates the add-on you installed before and keeps its data. Don&#39;t delete <code>addon-id-salt.json</code> from lavaduct&#39;s state folder unless you mean it: every derived ID changes, and each conversion then installs as a new add-on with empty storage.</p>
+<h3 id="does-it-work-on-android"><a class="anchor" href="#does-it-work-on-android" aria-hidden="true" tabindex="-1">#</a>Does it work on Android?</h3>
+<p>The add-on can declare Android support (<code>--platforms android</code> or <code>all</code>), but lavaduct doesn&#39;t install onto devices.</p>
+<hr>
+<h2 id="filing-an-issue"><a class="anchor" href="#filing-an-issue" aria-hidden="true" tabindex="-1">#</a>Filing an issue</h2>
+<p>Open an issue at <a rel="noopener" href="https://github.com/magicelk235/Lavaduct/issues">magicelk235/Lavaduct</a> for the command-line tool. Problems with the Lavaduct app itself go to <a rel="noopener" href="https://github.com/Wodiom/Lavaduct-app/issues">Wodiom/Lavaduct-app</a>. magicelk235/Lavaduct has no issue templates, so include:</p>
+<ul>
+<li>the lavaduct version (<code>lavaduct --version</code>), your OS, and the Firefox version and channel;</li>
+<li>the input: a Web Store link, or the extension&#39;s name and version;</li>
+<li>the full command and its terminal output;</li>
+<li><code>CONVERSION_REPORT.md</code> from the output folder;</li>
+<li>for something that goes wrong inside Firefox, the <code>--logs</code> output of a <code>--debug</code> build (<a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>).</li>
+</ul>
+<p>Check this page and <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> first: a symptom listed here won&#39;t change with a bug report, but a concrete idea for a workaround is welcome.</p>
+<hr>
+<p><strong>See also:</strong> <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> · <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a> · <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> · <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a> · <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a> · <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a> · <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/tested-extensions/"><small>Previous</small>Tested Extensions</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/input-handling/"><small>Next</small>Input Handling</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Limitations-and-FAQ" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#faq">FAQ</a></li><li><a href="#filing-an-issue">Filing an issue</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

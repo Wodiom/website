@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install and Profiles · Lavaduct CLI docs</title>
+<meta name="description" content="This is the back half of the pipeline. Once the Conversion Pipeline has staged the add-on and packed it into an .xpi, lavaduct has to find a Firefox, pick…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/install-and-profiles/">
+<meta property="og:title" content="Install and Profiles · Lavaduct CLI docs">
+<meta property="og:description" content="This is the back half of the pipeline. Once the Conversion Pipeline has staged the add-on and packed it into an .xpi, lavaduct has to find a Firefox, pick…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/install-and-profiles/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install and Profiles · Lavaduct CLI docs","description":"This is the back half of the pipeline. Once the Conversion Pipeline has staged the add-on and packed it into an .xpi, lavaduct has to find a Firefox, pick…","url":"https://magicelklabs.com/lavaduct-cli/docs/install-and-profiles/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Install and Profiles","item":"https://magicelklabs.com/lavaduct-cli/docs/install-and-profiles/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/" aria-current="page">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Install and Profiles</p>
+    <article class="prose">
+      <h1>Install and Profiles</h1>
+<p>This is the back half of the pipeline. Once the <a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> has staged the add-on and packed it into an <code>.xpi</code>, lavaduct has to find a Firefox, pick a profile in it, decide how the add-on gets past Firefox&#39;s signature check, and get it loaded. Everything that touches a Firefox install or profile lives under <code>src/firefox/</code>. The route decision itself is <code>chooseRoute()</code> and <code>planRoute()</code> in <code>src/convert.ts</code>, and AMO signing has its own page, <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/firefox/locate.ts</code></td>
+<td>List Firefox installs and pick one for <code>--firefox</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/appconstants.ts</code></td>
+<td>Read channel, version and <code>MOZ_REQUIRE_SIGNING</code> out of <code>omni.ja</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/platform/{darwin,win32,linux}.ts</code></td>
+<td>Everything that differs per OS: discovery, profile roots, profile locks, quitting Firefox</td>
+</tr>
+<tr>
+<td><code>src/firefox/platform/shared.ts</code></td>
+<td>Path keys, symlink locks, process liveness and age</td>
+</tr>
+<tr>
+<td><code>src/firefox/platform/index.ts</code></td>
+<td>The <code>Platform</code> interface and the per-OS pick</td>
+</tr>
+<tr>
+<td><code>src/firefox/profiles.ts</code></td>
+<td><code>profiles.ini</code> / <code>installs.ini</code>, default profiles, <code>--profile</code>, the dedicated profile</td>
+</tr>
+<tr>
+<td><code>src/firefox/cityhash.ts</code></td>
+<td>CityHash64, which names each install&#39;s section in <code>profiles.ini</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/install.ts</code></td>
+<td><code>user.js</code> prefs, <code>--verify</code> polling, the install records behind <code>--list</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/launch.ts</code></td>
+<td>Starting Firefox, quitting it the way a user would, handing it an <code>.xpi</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/rdp.ts</code></td>
+<td>Client for Firefox&#39;s devtools server (Remote Debugging Protocol): the temporary route</td>
+</tr>
+<tr>
+<td><code>src/firefox/bidi.ts</code></td>
+<td>WebDriver BiDi client: <code>--headless</code> installs and <code>--uninstall</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/extensions-json.ts</code></td>
+<td>Reading a profile&#39;s <code>extensions.json</code></td>
+</tr>
+<tr>
+<td><code>src/firefox/native-hosts.ts</code></td>
+<td>Registering the add-on with native messaging hosts</td>
+</tr>
+<tr>
+<td><code>src/firefox/storage.ts</code></td>
+<td>Reading the <code>--debug</code> log out of <code>storage.local</code> on disk</td>
+</tr>
+<tr>
+<td><code>src/firefox/idb-key.ts</code>, <code>snappy.ts</code>, <code>structured-clone.ts</code></td>
+<td>Decoders for IndexedDB keys, Snappy data and SpiderMonkey structured clones</td>
+</tr>
+<tr>
+<td><code>src/zip/write.ts</code></td>
+<td>The deterministic <code>.xpi</code> packer</td>
+</tr>
+</tbody></table>
+</div>
+<p>Discovery, profiles and the platform layer arrived in <code>9cb841b</code>. Launching, quitting and install records came in <code>872b4b4</code>.</p>
+<hr>
+<h2 id="per-os-differences"><a class="anchor" href="#per-os-differences" aria-hidden="true" tabindex="-1">#</a>Per-OS differences</h2>
+<p>Every OS-specific decision goes through the <code>Platform</code> object in <code>platform/index.ts</code>, chosen once from <code>process.platform</code>. Anything that isn&#39;t Windows or macOS is treated as Linux.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>macOS</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Install discovery</td>
+<td>Known <code>.app</code> names in <code>/Applications</code> and <code>~/Applications</code>, then <code>mdfind</code> on the bundle IDs <code>org.mozilla.firefox</code>, <code>org.mozilla.firefoxdeveloperedition</code>, <code>org.mozilla.nightly</code> (skipping the Trash and <code>/Volumes</code>)</td>
+<td><code>reg query HKxx\SOFTWARE\Mozilla /s /v PathToExe</code> in HKLM and HKCU, 64- and 32-bit views, then default folders under <code>ProgramW6432</code>, <code>ProgramFiles</code>, <code>ProgramFiles(x86)</code>, <code>LOCALAPPDATA</code></td>
+<td><code>firefox</code>, <code>firefox-esr</code>, <code>firefox-developer-edition</code>, <code>firefox-nightly</code> on <code>PATH</code>, resolved through symlinks or shell wrappers; snap; system and per-user Flatpak</td>
+</tr>
+<tr>
+<td>Install dir (holds <code>omni.ja</code>)</td>
+<td><code>Firefox.app/Contents/MacOS</code> (<code>omni.ja</code> itself is in <code>../Resources</code>)</td>
+<td>Folder of <code>firefox.exe</code></td>
+<td>Folder of the real binary; snap <code>/snap/firefox/current/usr/lib/firefox</code>; Flatpak <code>.../org.mozilla.firefox/current/active/files/lib/firefox</code></td>
+</tr>
+<tr>
+<td><code>--firefox &lt;path&gt;</code> accepts</td>
+<td><code>.app</code>, binary or its folder</td>
+<td><code>firefox.exe</code> or its folder</td>
+<td>Binary, launcher script or folder</td>
+</tr>
+<tr>
+<td>Profile root</td>
+<td><code>~/Library/Application Support/Firefox</code></td>
+<td><code>%APPDATA%\Mozilla\Firefox</code></td>
+<td><code>~/.mozilla/firefox</code> or <code>$XDG_CONFIG_HOME/mozilla/firefox</code> (Firefox 147+); snap and Flatpak have their own</td>
+</tr>
+<tr>
+<td>Install hash directory</td>
+<td>Install dir</td>
+<td>Install dir</td>
+<td>Install dir; <code>/app/lib/firefox</code> for Flatpak; snap is legacy (no hash)</td>
+</tr>
+<tr>
+<td>&quot;Profile in use&quot; test</td>
+<td>Writers of <code>.parentlock</code> from <code>lsof -F pa</code>, or a symlink <code>.parentlock</code></td>
+<td><code>parent.lock</code> can&#39;t be opened (<code>EBUSY</code>)</td>
+<td><code>/proc/locks</code> entry for <code>.parentlock</code>&#39;s inode, else the <code>lock</code> symlink</td>
+</tr>
+<tr>
+<td>Who holds the lock</td>
+<td><code>lsof</code> PID, <code>ps -o comm=</code> for the binary</td>
+<td>PowerShell <code>Get-CimInstance Win32_Process</code>, command lines parsed for <code>-P</code>/<code>--profile</code></td>
+<td>PID from <code>/proc/locks</code>, <code>/proc/&lt;pid&gt;/exe</code></td>
+</tr>
+<tr>
+<td>Quit request</td>
+<td><code>NSRunningApplication.terminate</code> via <code>osascript -l JavaScript</code></td>
+<td><code>taskkill /PID</code> without <code>/F</code> (posts <code>WM_CLOSE</code>)</td>
+<td><code>SIGTERM</code></td>
+</tr>
+<tr>
+<td>Minimum age before quitting</td>
+<td>5 s</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Extra launch args</td>
+<td><code>-foreground</code></td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Devtools server address</td>
+<td>Unix socket in a 0700 <code>mkdtemp</code> folder</td>
+<td>Free <code>127.0.0.1</code> TCP port</td>
+<td>Unix socket in a 0700 <code>mkdtemp</code> folder</td>
+</tr>
+<tr>
+<td>Firefox native host manifests</td>
+<td><code>~/Library/Application Support/Mozilla/NativeMessagingHosts</code></td>
+<td>Registry <code>HKCU\Software\Mozilla\NativeMessagingHosts\&lt;name&gt;</code> pointing at a file in the state dir</td>
+<td><code>~/.mozilla/native-messaging-hosts</code></td>
+</tr>
+<tr>
+<td>State dir</td>
+<td><code>~/Library/Application Support/lavaduct</code></td>
+<td><code>%APPDATA%\lavaduct</code></td>
+<td><code>$XDG_CONFIG_HOME/lavaduct</code> (<code>~/.config/lavaduct</code>)</td>
+</tr>
+<tr>
+<td>Cache dir (signed <code>.xpi</code>s)</td>
+<td><code>&lt;state&gt;/cache</code></td>
+<td><code>&lt;state&gt;\cache</code></td>
+<td><code>$XDG_CACHE_HOME/lavaduct</code> (<code>~/.cache/lavaduct</code>)</td>
+</tr>
+<tr>
+<td>Process age (<code>processAgeMs</code>)</td>
+<td><code>ps -o etime=</code></td>
+<td>PowerShell <code>Get-CimInstance Win32_Process</code>, its <code>CreationDate</code></td>
+<td><code>ps -o etime=</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>LAVADUCT_STATE_DIR</code> and <code>LAVADUCT_CACHE_DIR</code> override the state and cache rows (<code>src/state.ts</code>); the tests use them to stay out of the real user directories.</p>
+<hr>
+<h2 id="finding-firefox"><a class="anchor" href="#finding-firefox" aria-hidden="true" tabindex="-1">#</a>Finding Firefox</h2>
+<p><code>findFirefoxInstalls()</code> (<code>locate.ts</code>) walks <code>platform.installCandidates()</code>, drops duplicates by <code>pathKey()</code> (real path, lowercased on Windows), and keeps only candidates whose build constants can be read. A folder without a readable <code>omni.ja</code> is not a Firefox as far as lavaduct is concerned.</p>
+<h3 id="build-constants"><a class="anchor" href="#build-constants" aria-hidden="true" tabindex="-1">#</a>Build constants</h3>
+<p><code>readAppConstants()</code> (<code>appconstants.ts</code>) opens the GRE <code>omni.ja</code> with the zip reader from <a href="/lavaduct-cli/docs/input-handling/">Input Handling</a> and pulls three values out of <code>modules/AppConstants.sys.mjs</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MOZ_REQUIRE_SIGNING</code></td>
+<td>Whether <code>xpinstall.signatures.required = false</code> has any effect. This alone decides whether the unsigned route is possible.</td>
+</tr>
+<tr>
+<td><code>MOZ_UPDATE_CHANNEL</code></td>
+<td><code>release</code>, <code>beta</code>, <code>aurora</code> (Developer Edition), <code>nightly</code>, <code>esr</code> or <code>default</code>. Display and <code>--firefox &lt;channel&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>MOZ_APP_VERSION</code></td>
+<td>Version check against the add-on&#39;s <code>strict_min_version</code>, and BiDi&#39;s Firefox 138 floor.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The channel can&#39;t come from <code>defaults/pref/channel-prefs.js</code> because macOS builds don&#39;t ship that file. The parser tolerates <code>//@line</code> comments the preprocessor leaves between a key and its value. <code>omni.ja</code> is an awkward zip: it puts its central directory at the front of the file and says so in the end record, so <code>src/zip/read.ts</code> trusts the written offset before trying to correct for prepended bytes.</p>
+<h3 id="picking-one"><a class="anchor" href="#picking-one" aria-hidden="true" tabindex="-1">#</a>Picking one</h3>
+<p><code>selectFirefox(installs, selector)</code>:</p>
+<ul>
+<li>No selector: the <code>release</code> channel if installed, otherwise the first install found. On Linux that means <code>PATH</code> order, then snap, then Flatpak.</li>
+<li>A channel name, with aliases: <code>stable</code> → <code>release</code>; <code>dev</code>, <code>devedition</code>, <code>developer</code>, <code>developer-edition</code> → <code>aurora</code>.</li>
+<li>The <code>binary</code> of a discovered install, compared as a resolved path without following symlinks. The snap&#39;s <code>/snap/bin/firefox</code> links to <code>/usr/bin/snap</code>, so the path route can&#39;t map it to an install, yet lavaduct-persist&#39;s <code>profiles --json</code> reports it as the install&#39;s path and the Lavaduct app on Linux passes it back as <code>--firefox</code>.</li>
+<li>Anything else is treated as a path via <code>platform.candidateFromPath()</code>. A path outside the discovered set is accepted as long as it holds a readable <code>omni.ja</code>. On macOS the <code>.app</code>, its <code>Contents/MacOS</code> folder or the binary all work.</li>
+</ul>
+<p>A channel name only finds installs discovery found. On macOS that is <code>/Applications</code>, <code>~/Applications</code> and what Spotlight indexes, so a Nightly unpacked into <code>/tmp</code> or another unindexed folder needs its path.</p>
+<p><code>findFirefox()</code> in <code>convert.ts</code> throws <code>noFirefoxMessage()</code> when nothing matches; <code>--doctor</code> prints the same text.</p>
+<h3 id="linux-launchers"><a class="anchor" href="#linux-launchers" aria-hidden="true" tabindex="-1">#</a>Linux launchers</h3>
+<p>Linux is the hard case because what is on <code>PATH</code> is often not the binary. <code>resolveLauncher()</code> (<code>platform/linux.ts</code>) first follows symlinks and looks for <code>omni.ja</code> next to the target. If that fails and the file starts with <code>#!</code>, it reads the first 64 KiB and tries every absolute path in the script, as the path itself, its parent, and <code>&lt;path&gt;/firefox</code>. That covers <code>exec /usr/lib/firefox/firefox</code> wrappers and Fedora&#39;s <code>MOZ_LIB_DIR=&quot;/usr/lib64&quot;</code> style. Ubuntu&#39;s <code>/usr/bin/firefox</code> only forwards to the snap and resolves to nothing; the separate snap probe finds the real install.</p>
+<p>Snap and Flatpak installs are tagged with a <code>sandbox</code> (<code>&quot;snap&quot; | &quot;flatpak&quot;</code>) because their Firefox sees only part of the home directory. That tag decides the profile root, the dedicated profile&#39;s location, the devtools socket location, and the warning <code>sandboxProblem()</code> in <code>convert.ts</code> prints when the output folder is out of the sandbox&#39;s reach: snap Firefox only reads non-hidden folders under <code>$HOME</code>, and Flatpak Firefox only <code>~/Downloads</code> (<code>cfeb7e4</code>).</p>
+<hr>
+<h2 id="profiles"><a class="anchor" href="#profiles" aria-hidden="true" tabindex="-1">#</a>Profiles</h2>
+<h3 id="reading-profilesini"><a class="anchor" href="#reading-profilesini" aria-hidden="true" tabindex="-1">#</a>Reading profiles.ini</h3>
+<p><code>parseProfilesIni()</code> (<code>profiles.ts</code>) mirrors Firefox&#39;s own reader rather than a generic INI parser, because Firefox has quirks that decide which profile a launch actually opens:</p>
+<ul>
+<li>It reads <code>Profile0</code>, <code>Profile1</code>, … and stops at the first section that has no <code>IsRelative</code>. Entries without <code>Path</code> or <code>Name</code> are skipped, not fatal.</li>
+<li>Relative paths resolve against the root that holds <code>profiles.ini</code>.</li>
+<li>Each <code>[Install&lt;hash&gt;]</code> section names that install&#39;s default profile by its <code>Path=</code> string.</li>
+<li>A <code>profiles.ini</code> without <code>[General] Version</code> was rewritten by a Firefox older than 67, which drops the install sections. Firefox then restores them from <code>installs.ini</code>, whose sections carry the bare hash, and lavaduct does the same.</li>
+<li>A UTF-8 BOM is stripped.</li>
+</ul>
+<p>Profiles that exist only in Firefox&#39;s newer profile groups (stored in SQLite) are not listed. <code>--profile &lt;path&gt;</code> still reaches them.</p>
+<h3 id="which-profile-is-the-default"><a class="anchor" href="#which-profile-is-the-default" aria-hidden="true" tabindex="-1">#</a>Which profile is the default</h3>
+<p>Since Firefox 67 each install has its own default profile, keyed by a hash of its install directory. <code>installHash()</code> (<code>cityhash.ts</code>) is CityHash64 v1.0 over the UTF-16LE path, printed as uppercase hex without zero padding. It is a bit-for-bit port of the copy Firefox bundles in <code>other-licenses/nsis/Contrib/CityHash</code>, little-endian unaligned loads included, because a single differing bit means lavaduct opens the wrong profile. <code>profilesFor()</code> hashes <code>realPath(setup.hashDir)</code>.</p>
+<p><code>pickDefaultProfile()</code> falls back to legacy rules (<code>Default=1</code>, or the only profile) when the install runs in legacy mode or the file has no install sections at all. The snap runs in legacy mode and never writes <code>[Install…]</code> sections. Flatpak Firefox hashes the path it sees inside its sandbox, <code>/app/lib/firefox</code>, not the host path (<code>FLATPAK_SANDBOX_DIR</code>).</p>
+<p>On Linux the root moved in Firefox 147: <code>linuxProfileRoot()</code> uses <code>~/.mozilla/firefox</code> when that folder (or <code>~/mozilla</code>, Firefox&#39;s <code>MOZ_USER_DIR</code>) exists or <code>MOZ_LEGACY_HOME=1</code>, and <code>$XDG_CONFIG_HOME/mozilla/firefox</code> otherwise. A bare <code>~/.mozilla</code> doesn&#39;t count: native messaging apps create <code>~/.mozilla/native-messaging-hosts</code> on XDG machines too, and Firefox&#39;s own check (<code>nsXREDirProvider::LegacyHomeExists</code>) looks only for the profile folder (<code>4f5d178</code>). A relative <code>XDG_CONFIG_HOME</code> is ignored, as the XDG spec requires. The snap keeps the legacy layout under <code>~/snap/firefox/common</code>. The Flatpak uses <code>~/.var/app/org.mozilla.firefox/.mozilla/firefox</code> if that folder exists, otherwise <code>config/mozilla/firefox</code> in the same app folder. <code>listProfiles()</code> (used by <code>--doctor</code>) reads all five Linux roots, because an older and a newer Firefox can share a machine, and ignores a relative <code>XDG_CONFIG_HOME</code> the same way (<code>4e91cc4</code>).</p>
+<h3 id="--profile"><a class="anchor" href="#--profile" aria-hidden="true" tabindex="-1">#</a>--profile</h3>
+<p><code>resolveProfile(selector, install)</code>:</p>
+<ol>
+<li>No selector: the install&#39;s default profile, or an error telling the user to start that Firefox once.</li>
+<li>A selector without a slash is a name. The install&#39;s own roots are searched first, then every root. If no registered profile has that name and the name is <code>lavaduct</code>, it means the dedicated profile. So a user-created profile called <code>lavaduct</code> wins over the dedicated one.</li>
+<li>Anything else is a directory. A directory Firefox doesn&#39;t list is still accepted, as <code>{ path, isDefault: false }</code>.</li>
+</ol>
+<h3 id="the-dedicated-profile"><a class="anchor" href="#the-dedicated-profile" aria-hidden="true" tabindex="-1">#</a>The dedicated profile</h3>
+<p>The temporary route turns on remote debugging in whatever profile it uses. To keep that out of the user&#39;s own profiles, <code>planRoute()</code> sends a temporary install without <code>--profile</code> to <code>dedicatedProfile()</code>: <code>&lt;state dir&gt;/profiles/lavaduct</code>. Snap and Flatpak Firefox can&#39;t reach the hidden state directory, so for them it is <code>lavaduct-profile</code> inside the sandbox&#39;s writable folder (<code>~/snap/firefox/common</code> or <code>~/.var/app/org.mozilla.firefox</code>) (<code>cfeb7e4</code>). The folder is created empty, and Firefox fills it on first launch.</p>
+<p>Every Firefox install shares that one profile, and Firefox refuses a profile a newer version ran last: it records the version in <code>compatibility.ini</code> (<code>LastVersion</code>), and with no window it prints &quot;This profile was last used with a newer version of this application&quot; and exits, or stays up without starting. Before <code>a8fefad</code> a temporary install with release after one with Nightly, or with ESR after release, waited 30 seconds and failed with &quot;connect ENOENT&quot;. Now, before lavaduct starts Firefox on any profile (route planning for a profile nobody has open, the temporary route&#39;s start, the unsigned route&#39;s restart, <code>--uninstall</code>), <code>profileDowngradeProblem()</code> reads <code>LastVersion</code> and stops at once naming both versions, unless <code>MOZ_ALLOW_DOWNGRADE</code> is set. Joining a Firefox that already has the profile open is still allowed. Use the newer Firefox, pass another <code>--profile</code>, or delete <code>&lt;state dir&gt;/profiles/lavaduct</code> to start fresh (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> L15).</p>
+<p>The other commands default to the install&#39;s default profile, not the dedicated one. To read the log of a temporarily installed add-on, pass <code>--profile lavaduct</code> to <code>--logs</code> and give the add-on&#39;s ID rather than its name: temporary add-ons never appear in <code>extensions.json</code>, so <code>--logs</code> can&#39;t look them up by name.</p>
+<hr>
+<h2 id="choosing-the-route"><a class="anchor" href="#choosing-the-route" aria-hidden="true" tabindex="-1">#</a>Choosing the route</h2>
+<p><code>chooseRoute(requested, hasCredentials, firefox)</code> in <code>convert.ts</code> resolves <code>--sign</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>--sign</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>amo</code></td>
+<td><code>amo</code>; usage error if there are no credentials</td>
+</tr>
+<tr>
+<td><code>unsigned</code></td>
+<td><code>unsigned</code>; throws if the target Firefox has <code>MOZ_REQUIRE_SIGNING</code> set (release, beta)</td>
+</tr>
+<tr>
+<td><code>temporary</code></td>
+<td><code>temporary</code></td>
+</tr>
+<tr>
+<td><code>auto</code> (default)</td>
+<td><code>amo</code> if credentials are set, else <code>unsigned</code> if the Firefox honours the pref, else <code>temporary</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>planRoute()</code> runs before any staging so a missing Firefox or profile fails at once. It adds a few rules on top:</p>
+<ul>
+<li>Without <code>--install</code>, only signing has anything to do: the route is <code>amo</code> when forced or when <code>auto</code> finds credentials, and otherwise the run ends at the unsigned <code>.xpi</code>. Setting <code>LAVADUCT_AMO_KEY</code>/<code>_SECRET</code> in your shell therefore makes every plain conversion upload to AMO.</li>
+<li><code>--headless</code> with <code>auto</code> always means <code>temporary</code>, ahead of credentials, because a windowless Firefox can&#39;t show an install prompt. <code>--headless</code> with <code>amo</code> or <code>unsigned</code> is a usage error.</li>
+<li><code>temporary</code> with <code>--no-launch</code> is refused: a temporary add-on only exists inside a Firefox that lavaduct starts.</li>
+<li>A Firefox older than the add-on&#39;s <code>strict_min_version</code> is refused, since it would reject the add-on anyway.</li>
+</ul>
+<p>The run prints <code>Signing (&lt;route&gt;): &lt;reason&gt;</code>.</p>
+<hr>
+<h2 id="the-prompt-routes-amo-and-unsigned"><a class="anchor" href="#the-prompt-routes-amo-and-unsigned" aria-hidden="true" tabindex="-1">#</a>The prompt routes (amo and unsigned)</h2>
+<p><code>installByPrompt()</code> hands the <code>.xpi</code> to Firefox and lets Firefox&#39;s own install prompt do the work. The user clicks Add. No automation protocol is involved.</p>
+<p>For <code>unsigned</code>, <code>allowUnsignedInProfile()</code> writes <code>user_pref(&quot;xpinstall.signatures.required&quot;, false);</code> into the profile&#39;s <code>user.js</code>. Firefox reads <code>user.js</code> only at startup, so when the pref is new and the profile is open, lavaduct quits that Firefox (<code>quitFirefoxForProfile</code>) and lets the next step start it again. It also restarts a Firefox that started before <code>user.js</code> was last written, even when the pref was already there, by comparing the file&#39;s modification time with the process&#39;s age (<code>startedBeforeUserJs</code>, <code>ce7a304</code>). Without that, a second run after <code>--no-firefox-restart</code> found the pref, printed &quot;Installed&quot;, and Firefox refused the unsigned add-on (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> L12). With <code>--no-firefox-restart</code> or <code>--no-launch</code> it leaves Firefox alone, says what is left to do, and reports the install as skipped.</p>
+<p><code>setUserPrefs()</code> (<code>install.ts</code>) is the shared writer. It replaces any line that already sets one of the prefs (<code>user_pref</code>, <code>pref</code> or <code>sticky_pref</code>), drops duplicates, keeps every other line, keeps the file&#39;s line endings, and only writes when the text changed. <code>changed: true</code> is how callers know a running Firefox needs a restart. It started as a single-pref function and was generalized when the temporary route needed four devtools prefs (<code>2f42a38</code>). A pref line that starts inside a <code>/* … */</code> block is left alone and the live value goes on a new line, because Firefox&#39;s pref parser skips the block; hardening templates such as arkenfox park prefs that way. The rule-limit check reads those lines the same way (<code>1a21bc5</code>).</p>
+<p><code>openXpiInFirefox()</code> (<code>launch.ts</code>) then launches Firefox with the profile and the absolute <code>.xpi</code> path:</p>
+<ul>
+<li>A registered profile goes by name (<code>-P &lt;name&gt;</code>), as long as it is the first profile with that name, because <code>-P</code> picks the first match. Otherwise it goes by <code>--profile &lt;path&gt;</code> (<code>7420683</code>).</li>
+<li>Passing the profile the way a normal start would matters: when Firefox already has the profile open, the new process forwards its command line to the running one and exits, and forwarding matches on the profile as the running Firefox spelled it.</li>
+<li>The path has to be absolute because macOS forwards no working directory.</li>
+<li>If the profile is open in a Firefox from a different install, the call throws and suggests <code>--firefox &quot;&lt;exe&gt;&quot;</code>. That Firefox can&#39;t take the request over, and the new process would end on Firefox&#39;s &quot;already running&quot; dialog. The comparison includes the install&#39;s hash dir, because a Flatpak process reports its executable by its in-sandbox path.</li>
+</ul>
+<p>On macOS <code>launchFirefox()</code> adds <code>-foreground</code> to a visible launch, because Firefox started from a terminal otherwise opens behind it. Visible Firefox processes are spawned detached and unref&#39;d so they outlive lavaduct; headless ones stay attached so stopping lavaduct stops them.</p>
+<h3 id="quitting-firefox"><a class="anchor" href="#quitting-firefox" aria-hidden="true" tabindex="-1">#</a>Quitting Firefox</h3>
+<p><code>quitFirefoxForProfile()</code> asks the Firefox holding the profile to quit the way a user would, then waits up to 30 s for both the lock and the process to go. Waiting for the process matters: until it is gone, it can still accept a command line forwarded from the relaunch. It returns false if the quit couldn&#39;t be sent or Firefox is still up, for example sitting on a &quot;close tabs?&quot; prompt.</p>
+<p>On macOS a Firefox asked to quit within its first moments sometimes drops the request and ignores every later one. Measured on Firefox 158, about one in nine processes asked within a second of taking the profile lock never quit; asked five seconds in, all of them did. So <code>platform.quitMinAgeMs</code> is 5000 on macOS, and <code>waitForSettledFirefox()</code> sleeps until the lock holder is that old, reading its age from <code>ps -o etime=</code> (<code>4dae03b</code>).</p>
+<p>Windows can&#39;t name the lock holder from the lock file, so <code>pickLockHolder()</code> reconstructs it from command lines. <code>splitCommandLine()</code> follows <code>CommandLineToArgvW</code>&#39;s backslash and quote rules, <code>profileFromArgs()</code> reads <code>-P</code>/<code>--profile</code> the way Firefox does (case-insensitive, <code>-</code>, <code>--</code> or <code>/</code>, <code>=value</code> or next argument, <code>--profile</code> wins over <code>-P</code>), content and background-task processes are skipped, and a main process with no profile flag is matched against its install&#39;s default profile. When a launcher process waits for its child (under <code>--remote-debugging-port</code> or <code>--headless</code>), both have the same command line, so the child is preferred.</p>
+<h3 id="--verify"><a class="anchor" href="#--verify" aria-hidden="true" tabindex="-1">#</a>--verify</h3>
+<p><code>waitForAddon()</code> polls <code>extensions.json</code> every 500 ms until the add-on ID is present, active, not user-disabled and at the expected version. <code>--verify</code> gives it 120 s (<code>VERIFY_TIMEOUT_MS</code>), enough to accept the prompt. Temporary installs skip it because Firefox never writes temporary add-ons to <code>extensions.json</code>; the devtools reply already confirmed the load.</p>
+<p><code>readInstalledAddons()</code> (<code>extensions-json.ts</code>) lists what about:addons would show: only <code>type: &quot;extension&quot;</code>, nothing <code>hidden</code>, names from <code>defaultLocale.name</code> falling back to the ID. A profile Firefox hasn&#39;t started yet has no file and no add-ons; a file that doesn&#39;t parse is an error rather than an empty list.</p>
+<hr>
+<h2 id="the-temporary-route"><a class="anchor" href="#the-temporary-route" aria-hidden="true" tabindex="-1">#</a>The temporary route</h2>
+<p><code>installTemporarily()</code> loads the staged folder itself, not the <code>.xpi</code>, through Firefox&#39;s devtools server: the same Remote Debugging Protocol that <code>web-ext run</code> and about:debugging use. The add-on skips the signature check and is gone when Firefox quits.</p>
+<p>The first implementation used WebDriver BiDi&#39;s <code>webExtension.install</code>. Firefox started with <code>--remote-debugging-port</code> runs its remote agent, and while that agent runs every page sees <code>navigator.webdriver === true</code>, which made sign-in checks such as Cloudflare&#39;s and Google&#39;s treat the browser as a bot. The devtools server doesn&#39;t set it, so the visible temporary route moved to RDP in <code>2f42a38</code>. BiDi stayed for <code>--headless</code> and <code>--uninstall</code> (see below).</p>
+<p>Steps:</p>
+<ol>
+<li>If a Firefox started by an earlier temporary install still has the profile open, <code>RdpSession.attach()</code> finds its address in <code>&lt;profile&gt;/lavaduct-debugger.json</code> and connects. The new add-on loads next to the old ones; restarting would drop them. When <code>--firefox</code> names another install than the one holding the profile, lavaduct says &quot;<profile> is open in the Firefox at <exe>, not the one --firefox picks.&quot; and restarts the profile in the requested install instead, or refuses under <code>--no-firefox-restart</code>. Before <code>f565322</code> it joined whichever Firefox had the profile, so <code>--firefox nightly</code> could load the add-on into release.</li>
+<li>Otherwise, if the profile is open in some other Firefox, lavaduct quits it (or refuses under <code>--no-firefox-restart</code>).</li>
+<li><code>enableDebuggerServerInProfile()</code> writes <code>DEBUGGER_SERVER_PREFS</code> into <code>user.js</code> and the run lists them.</li>
+<li><code>RdpSession.start()</code> claims a fresh address, launches Firefox with <code>--start-debugger-server &lt;address&gt; --profile &lt;path&gt;</code>, and retries connecting every 100 ms for up to 30 s. An exit code of 0 doesn&#39;t end the wait, because Firefox sometimes restarts itself in a new process. Firefox starts its devtools server before it opens its first window, so <code>start()</code> then waits, within the same 30 s, until <code>listTabs</code> returns a tab (<code>waitForBrowserWindow</code>, <code>81b1ae3</code>). An add-on installed before that has no window to open its welcome tab in (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> M8).</li>
+<li><code>getRoot</code> returns the <code>addonsActor</code>; <code>installTemporaryAddon { addonPath, openDevTools: false }</code> loads the folder and replies with the add-on ID. lavaduct warns if that ID differs from the one it wrote.</li>
+<li>The session disconnects. Firefox and its server keep running.</li>
+</ol>
+<p>Because Firefox loads the folder in place, the staged directory lives in the output directory (<code>staged_extension/</code>), not scratch space, and must stay there while Firefox runs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pref</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>devtools.debugger.remote-enabled</code></td>
+<td><code>true</code></td>
+<td>Firefox checks it before starting the server</td>
+</tr>
+<tr>
+<td><code>devtools.chrome.enabled</code></td>
+<td><code>true</code></td>
+<td>Same</td>
+</tr>
+<tr>
+<td><code>devtools.debugger.prompt-connection</code></td>
+<td><code>false</code></td>
+<td>Otherwise each connection waits for the user to accept a dialog</td>
+</tr>
+<tr>
+<td><code>devtools.debugger.force-local</code></td>
+<td><code>true</code></td>
+<td>The default; keeps a TCP server on loopback</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="the-rdp-client"><a class="anchor" href="#the-rdp-client" aria-hidden="true" tabindex="-1">#</a>The RDP client</h3>
+<p><code>rdp.ts</code> (<code>e070759</code>, extended in <code>e40b4fd</code>) is a small client on <code>node:net</code>. Packets are a decimal byte count, a colon and that many bytes of UTF-8 JSON. <code>PacketReader</code> handles packets split anywhere, including inside a multi-byte character, and throws if the header isn&#39;t digits within 20 characters, which is how it detects that whatever answered isn&#39;t a devtools server. Requests are serialized through a promise queue, and each waits for a reply from the actor it addressed. A request that times out (60 s) tears down the whole connection, because a late reply would otherwise be taken as the answer to the next request. Packets with a <code>type</code> are events; only watched types (<code>watchEvents</code>) are kept, and <code>takeEvent()</code> can claim one that arrived before the reply announcing it. The greeting has 10 s.</p>
+<h3 id="security-of-the-devtools-route"><a class="anchor" href="#security-of-the-devtools-route" aria-hidden="true" tabindex="-1">#</a>Security of the devtools route</h3>
+<p>The devtools server asks for no credentials, and anything that connects gets full chrome privileges in that Firefox. Its address is therefore the only access control, and <code>newAddress()</code> is written around that:</p>
+<ul>
+<li>On macOS and Linux it is a Unix socket. Firefox creates the socket file with mode 0666, so lavaduct puts it inside a <code>mkdtemp</code> folder (mode 0700) where only the user&#39;s own processes can reach it. The folder goes in the profile, which snap and Flatpak Firefox can see (their <code>/tmp</code> is private) and which takes it along when the profile is deleted. A socket address holds 104 bytes including the NUL, so when the in-profile path would pass 103 bytes, a non-sandboxed Firefox gets the folder in <code>$TMPDIR</code> instead. For sandboxed Firefox there is no fallback; it fails and asks for a shorter <code>--profile</code>.</li>
+<li>Windows Firefox has no Unix sockets, so the server listens on a free <code>127.0.0.1</code> port. Any local process, including another user&#39;s, can connect while that Firefox runs, which is the same exposure <code>web-ext run</code> has. The port is found by binding and closing a Node server first, so another process could grab it in between.</li>
+<li><code>forgetServer()</code> removes a previous socket only if it is named <code>socket</code> inside a folder starting with <code>lavaduct-debugger-</code>, whatever <code>lavaduct-debugger.json</code> claims, so a tampered file can&#39;t direct a deletion elsewhere.</li>
+<li>The prefs stay in <code>user.js</code>, but the server only listens in a Firefox started with the flag, and only until it quits. While it listens, Firefox shows its remote-control cue (striped address bar, robot icon). Pages can&#39;t see it.</li>
+<li>The dedicated profile is the default precisely so that the user&#39;s everyday profile never carries these prefs. Passing <code>--profile</code> with your own profile opts in.</li>
+</ul>
+<p>The design and its security reasoning are written up in <code>docs/design.md</code> (<code>8f3334a</code>).</p>
+<h3 id="storage-is-kept-across-a-restart"><a class="anchor" href="#storage-is-kept-across-a-restart" aria-hidden="true" tabindex="-1">#</a>Storage is kept across a restart</h3>
+<p>lavaduct doesn&#39;t set <code>extensions.webextensions.keepStorageOnUninstall</code> or <code>keepUuidOnUninstall</code>, and doesn&#39;t need to. At shutdown Firefox removes temporary add-ons through <code>BootstrapScope.uninstall()</code>, which never fires AddonManager&#39;s <code>onUninstalled</code>, so <code>Extension.clearOnUninstall</code> doesn&#39;t run: the UUID stays in <code>extensions.webextensions.uuids</code> and both storage folders remain (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> M7). Loading the add-on again after a restart gets the same <code>moz-extension://</code> UUID and its data, so a sign-in usually survives, and the shim&#39;s repeat-install correction reports the reload as <code>chrome_update</code>. This was seen on release 160, Beta 161, Developer Edition 161 and Nightly 162 in the November 2026 hunt; MDN and Extension Workshop describe the storage as cleared, which isn&#39;t what these releases do. Removing the add-on in about:debugging is a real uninstall and should clear it, but that wasn&#39;t tested. The captured test profile, <code>test/fixtures/storage/profile/prefs.js</code> (<code>02452dd</code>), sets the two prefs anyway.</p>
+<p>The same goes for <code>--logs</code>: the UUID lookup reads <code>prefs.js</code>, and both the entry and the log are still there after the Firefox that loaded the add-on quits. <code>--logs</code> after a quit printed the entry. The exception is <code>--headless</code>, whose Firefox quits right after loading the add-on, before the ring&#39;s first write.</p>
+<h3 id="--headless"><a class="anchor" href="#--headless" aria-hidden="true" tabindex="-1">#</a>--headless</h3>
+<p><code>installHeadless()</code> uses <code>BidiSession</code> (<code>bidi.ts</code>, on Node&#39;s built-in <code>WebSocket</code>). It starts Firefox with <code>--headless --remote-debugging-port 0 --profile &lt;path&gt;</code>, deletes any stale <code>WebDriverBiDiServer.json</code> first, reads the port Firefox writes there, connects to <code>ws://127.0.0.1:&lt;port&gt;/session</code> (Node sends no <code>Origin</code> header, which the agent requires), and sends <code>session.new</code>, <code>webExtension.install</code> and <code>browser.close</code>. <code>webExtension.install</code> exists from Firefox 137 but only installs temporarily, without a signature check, from 138, so older versions are refused up front. Nobody browses in that Firefox, so <code>navigator.webdriver</code> doesn&#39;t matter, and BiDi can close Firefox, which the devtools protocol has no command for. <code>closeBrowser()</code> waits up to 30 s for both the process and the profile lock, since Firefox may have restarted itself into a new process.</p>
+<p><code>8c38a89</code> briefly let a BiDi session attach to a Firefox an earlier run left running; that went away when the visible route moved to RDP (<code>2f42a38</code>).</p>
+<hr>
+<h2 id="static-rule-limit"><a class="anchor" href="#static-rule-limit" aria-hidden="true" tabindex="-1">#</a>Static rule limit</h2>
+<p>Every route calls <code>raiseRuleLimit()</code> when the add-on&#39;s rulesets hold more than 30,000 static DNR rules. <code>raiseStaticRuleLimitInProfile()</code> sets <code>extensions.dnr.guaranteed_minimum_static_rules</code> to 330,000 in <code>user.js</code> unless <code>user.js</code> or <code>prefs.js</code> already has an equal or higher value. Chrome guarantees 30,000 rules per extension and lends more from a 300,000-rule shared pool; Firefox has no pool, and this pref is its per-add-on quota. Ad blockers&#39; default lists need more than 30,000 (<code>09b12c0</code>). Firefox reads it at startup, so a run that doesn&#39;t restart an open Firefox says a restart is needed. The pref applies to every add-on in the profile. See <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> for the rule conversion itself.</p>
+<hr>
+<h2 id="native-messaging-hosts"><a class="anchor" href="#native-messaging-hosts" aria-hidden="true" tabindex="-1">#</a>Native messaging hosts</h2>
+<p>A Chrome extension reaches a native app through a host manifest the app installed for Chrome. Firefox reads host manifests from its own places and lists allowed add-on IDs in <code>allowed_extensions</code> where Chrome has <code>allowed_origins</code>. <code>registerNativeHosts()</code> (<code>native-hosts.ts</code>, <code>b57f22f</code>) bridges the two when the built manifest has <code>nativeMessaging</code> and either <code>--install</code> or <code>--native-hosts</code> is given (<code>--no-native-hosts</code> turns it off). It runs before any install so the manifests exist when the add-on first connects.</p>
+<ol>
+<li><code>nativeHostNames()</code> finds host names: in every script that mentions <code>connectNative</code> or <code>sendNativeMessage</code>, every string literal shaped like a host name (dot-separated <code>[a-z0-9_]</code> runs). False positives are harmless because the next step needs a real Chrome manifest for the name.</li>
+<li><code>chromeHost()</code> looks for the Chrome manifest: per-user then system folders for Chrome (all channels), Chromium, Brave, Edge, Vivaldi and Arc on macOS and Linux; <code>HKCU</code> then <code>HKLM</code> keys for Chrome, Chromium, Edge and Brave on Windows. It prefers one whose <code>allowed_origins</code> names <code>chrome-extension://&lt;chromeId&gt;/</code>.</li>
+<li>It skips the host unless that manifest allows the extension&#39;s Chrome ID and its <code>path</code> names a file that exists. An add-on never reaches an app that didn&#39;t let the original extension in, and a local input with no Chrome ID never gets registered.</li>
+<li>If a per-user Firefox manifest exists, the add-on ID is appended to its <code>allowed_extensions</code>; it is never overwritten. A machine-wide Firefox manifest is copied into a per-user one, which Firefox reads first, keeping its program and its existing add-ons. Firefox resolves a relative <code>path</code> (allowed on Windows) against the manifest&#39;s own folder, which the copy leaves, so a relative path is resolved against the machine-wide manifest&#39;s folder when it is copied (<code>74096eb</code>). With neither, a new per-user manifest names the Chrome manifest&#39;s program. On Windows the new file goes in <code>&lt;state&gt;/native-messaging-hosts</code> and <code>HKCU\Software\Mozilla\NativeMessagingHosts\&lt;name&gt;</code> points at it; if the registry write fails, the file is removed again.</li>
+<li>Each change is recorded in <code>native-hosts.json</code> in the state dir. <code>unregisterNativeHosts()</code> (called by <code>--uninstall</code> once no recorded install of that ID remains in any profile) removes the add-on ID, deletes manifests it created once they list nobody, and only deletes the registry key while it still points at lavaduct&#39;s file. When the add-on that created a manifest goes first, the record of having created it (and the registry key) passes to another add-on using the same file, so the last one to go still removes it; Firefox&#39;s schema refuses an empty <code>allowed_extensions</code> (<code>1c4993b</code>).</li>
+</ol>
+<p>Chrome&#39;s manifests are never touched. One gap stays open: Chrome starts a host with the caller&#39;s origin as its argument, Firefox with the manifest path and the add-on ID, so a host that checks who called it may still refuse the Firefox add-on. <code>LAVADUCT_NATIVE_HOSTS_DIR</code> redirects the Firefox manifests for tests. See <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> for the page side of native messaging.</p>
+<hr>
+<h2 id="managing-installed-add-ons"><a class="anchor" href="#managing-installed-add-ons" aria-hidden="true" tabindex="-1">#</a>Managing installed add-ons</h2>
+<p>Installs through the prompt routes are recorded in <code>installs.json</code> in the state dir (<code>recordInstall()</code>, one record per add-on ID and profile; removal added in <code>6ac1c4f</code>). Temporary installs aren&#39;t recorded because they are gone at the next restart. The records serve two commands:</p>
+<ul>
+<li><code>--list</code> reads <code>extensions.json</code> for each profile of the selected Firefox (or <code>--profile</code>) and marks add-ons with a matching record as <code>(installed by lavaduct)</code>.</li>
+<li><code>--uninstall &lt;name|id&gt;</code> (<code>uninstallAddon()</code> in <code>cli.ts</code>) finds the add-on by ID or case-insensitive name, from <code>extensions.json</code> and the records; a name shared by two add-ons is an error. It quits an open Firefox (unless <code>--no-firefox-restart</code>), starts a windowless <code>BidiSession</code> and calls <code>webExtension.uninstall</code>, which removes the add-on and its data as about:addons does. The devtools server&#39;s <code>uninstallAddon</code> can only remove temporary add-ons, which is why this path uses BiDi. Firefox is reopened afterwards if it was open. The signed-file cache for the ID, the install record, and (if no other profile has it) the native host registrations are removed too.</li>
+<li><code>--doctor</code> lists each install with its channel, version, which routes it allows, and its default profile; every profile, marking defaults and those in use; Node; AMO credentials with a live check; and the config, state and cache paths.</li>
+</ul>
+<hr>
+<h2 id="reading-the-debug-log-from-disk"><a class="anchor" href="#reading-the-debug-log-from-disk" aria-hidden="true" tabindex="-1">#</a>Reading the debug log from disk</h2>
+<p><code>--logs &lt;name|id&gt;</code> prints the ring buffer a <code>--debug</code> build keeps in <code>storage.local</code> under <code>__viaduct_debug_log__</code> (the key name is inherited from viaduct-cli; see <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> and <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>). It reads the profile on disk, so Firefox can stay open, and it never writes to the profile (<code>f4af135</code>). No public API exposes another add-on&#39;s storage, so <code>storage.ts</code> decodes Firefox&#39;s IndexedDB files itself:</p>
+<ol>
+<li>The add-on&#39;s internal UUID comes from the <code>extensions.webextensions.uuids</code> pref in <code>prefs.js</code>. The pref value is a JSON string that itself holds JSON, so it is parsed twice.</li>
+<li>The database is <code>storage/default/moz-extension+++&lt;uuid&gt;^userContextId=4294967295/idb/3647222921wleabcEoxlt-eengsairo.sqlite</code>. Extension storage lives in its own user context (<code>-1 &gt;&gt;&gt; 0</code>), and the file name is IndexedDB&#39;s hash of the database name <code>webExtensions-storage-local</code>.</li>
+<li>Firefox holds an exclusive lock on the live database on macOS and Linux, and opening it would leave a <code>-shm</code> file in the profile. So the <code>.sqlite</code> and its <code>-wal</code> are copied to a temp folder and the copy is opened read-only with <code>node:sqlite</code>. If either file&#39;s size or mtime changed during the copy, it is taken again, up to five times. The copy reads each file up to wherever it ends rather than using <code>copyFileSync</code>, whose libuv loop never ends when SQLite truncates the <code>-wal</code> mid-copy (<code>047e5da</code>). Node 22 prints an <code>ExperimentalWarning</code> the first time <code>node:sqlite</code> loads; <code>loadSqlite()</code> loads it lazily and swallows only that warning.</li>
+<li>The row is looked up by key in <code>object_data</code>, joined to the <code>storage-local-data</code> object store. The key is the IndexedDB binary encoding of the string (<code>encodeIdbStringKey()</code>, <code>idb-key.ts</code>): a <code>0x30</code> type byte, each UTF-16 code unit in one, two or three bytes, and trailing zero bytes trimmed, as <code>dom/indexedDB/Key.cpp</code> does.</li>
+<li>A small value is a raw Snappy block in the row. A value whose compressed size could pass 1 MiB is moved to <code>&lt;db&gt;.files/&lt;id&gt;</code> in Snappy&#39;s framing format, and the row&#39;s data becomes an integer indexing into <code>file_ids</code>. The captured fixture profile in <code>test/fixtures/storage/profile</code> has both shapes: <code>small@fixture.test</code> keeps its log in the row, <code>large@fixture.test</code> in <code>.files/1</code>.</li>
+<li>The decompressed bytes are a SpiderMonkey structured clone, decoded by <code>readStructuredClone()</code>.</li>
+</ol>
+<p>The decoders (<code>02452dd</code>) treat their input as hostile, because another program wrote it:</p>
+<ul>
+<li><code>snappy.ts</code> checks every length and offset before use and rejects an uncompressed length more than 32 times the input, so a corrupt preamble can&#39;t become a huge allocation. Overlapping back-copies are done byte by byte, which is how Snappy encodes runs. Framed chunks carry a masked CRC-32C. Firefox computes it without the final inversion the framing spec calls for, so both the spec value and Firefox&#39;s are accepted.</li>
+<li><code>structured-clone.ts</code> reads 8-byte pairs (data low, tag high) and decodes only what <code>storage.local</code> values contain: objects, arrays, strings (Latin-1 or UTF-16, padded to 8 bytes), int32, doubles (any pair whose tag is at or below <code>0xfff00000</code>), booleans, null, undefined and back-references. Anything else throws, naming its tag. Properties are set with <code>defineProperty</code>, so a <code>__proto__</code> key stays an own property instead of changing the prototype. The header pair holds the scope in its low 16 bits and, since Firefox 162, the format version in its high 16; a version above 9 is refused (<code>c48ff2e</code>).</li>
+</ul>
+<hr>
+<h2 id="packing-the-xpi"><a class="anchor" href="#packing-the-xpi" aria-hidden="true" tabindex="-1">#</a>Packing the .xpi</h2>
+<p><code>zipDirectory()</code> (<code>src/zip/write.ts</code>, <code>bf53fd0</code>) writes the <code>.xpi</code> as a pure function of the staged tree&#39;s paths and bytes: entries sorted by path, every timestamp 1980-01-01 00:00, no directory entries, &quot;made by&quot; MS-DOS so no Unix permissions are implied, each file deflated at level 9 or stored when that isn&#39;t smaller, and the UTF-8 flag set only on non-ASCII names. Symlinks are skipped, as is the output file itself if it sits inside the source tree.</p>
+<p>Determinism is what makes the AMO signed-file cache work: <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> keys the cache on the SHA-256 of the packed <code>.xpi</code>, so an unchanged conversion has to produce identical bytes. There is no Zip64 support, so packing fails above 65,535 files or 4 GiB.</p>
+<hr>
+<h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
+<ul>
+<li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>: the amo route in detail</li>
+<li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>: <code>--install</code>, <code>--sign</code>, <code>--firefox</code>, <code>--profile</code>, <code>--verify</code>, <code>--headless</code>, <code>--no-launch</code>, <code>--no-firefox-restart</code>, <code>--native-hosts</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>, <code>--doctor</code></li>
+<li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a>: Firefox behaviours the runtime works around</li>
+<li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>: <code>--debug</code>, <code>--logs</code> and the test suites (<code>test/firefox-*.test.js</code>, <code>test/storage-*.test.js</code>, <code>test/native-hosts.test.js</code>, <code>test/cli-temporary-install.test.js</code>)</li>
+<li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/cli-reference/"><small>Previous</small>CLI Reference</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/amo-signing/"><small>Next</small>AMO Signing</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Install-and-Profiles" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#per-os-differences">Per-OS differences</a></li><li><a href="#finding-firefox">Finding Firefox</a></li><li><a href="#profiles">Profiles</a></li><li><a href="#choosing-the-route">Choosing the route</a></li><li><a href="#the-prompt-routes-amo-and-unsigned">The prompt routes (amo and unsigned)</a></li><li><a href="#the-temporary-route">The temporary route</a></li><li><a href="#static-rule-limit">Static rule limit</a></li><li><a href="#native-messaging-hosts">Native messaging hosts</a></li><li><a href="#managing-installed-add-ons">Managing installed add-ons</a></li><li><a href="#reading-the-debug-log-from-disk">Reading the debug log from disk</a></li><li><a href="#packing-the-xpi">Packing the .xpi</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

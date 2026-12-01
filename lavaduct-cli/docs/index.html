@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavaduct CLI docs: convert Chrome extensions for Firefox</title>
+<meta name="description" content="lavaduct is a command-line tool that converts a Google Chrome extension into a Firefox add-on and can install it for you. It unpacks the extension,…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/">
+<meta property="og:title" content="Lavaduct CLI docs: convert Chrome extensions for Firefox">
+<meta property="og:description" content="lavaduct is a command-line tool that converts a Google Chrome extension into a Firefox add-on and can install it for you. It unpacks the extension,…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Lavaduct CLI docs: convert Chrome extensions for Firefox","description":"lavaduct is a command-line tool that converts a Google Chrome extension into a Firefox add-on and can install it for you. It unpacks the extension,…","url":"https://magicelklabs.com/lavaduct-cli/docs/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/" aria-current="page">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span>Docs</p>
+    <article class="prose">
+      <h1>lavaduct</h1>
+<p><strong>lavaduct</strong> is a command-line tool that converts a Google Chrome extension into a <strong>Firefox add-on</strong> and can install it for you. It unpacks the extension, reports what Firefox will refuse, rewrites the manifest for Firefox, prepends a runtime shim for the <code>chrome.*</code> APIs Firefox lacks, and packs the result as an <code>.xpi</code>. Then it gets the add-on into Firefox one of three ways: signed by Mozilla through addons.mozilla.org (AMO), installed unsigned into a Firefox build that allows it, or loaded temporarily.</p>
+<div class="code"><pre><code>npm install -g @wodiom/lavaduct
+lavaduct &lt;input&gt; [options]</code></pre></div>
+<ul>
+<li><strong>Package:</strong> <a rel="noopener" href="https://www.npmjs.com/package/@wodiom/lavaduct"><code>@wodiom/lavaduct</code></a> (up to 0.1.6 also published as <code>@magicelk235/lavaduct</code>) · <strong>Version:</strong> 0.1.6 · <strong>License:</strong> PolyForm Shield 1.0.0</li>
+<li><strong>Platform:</strong> macOS, Windows, Linux · <strong>Runtime:</strong> Node.js 22.13+ · no runtime dependencies</li>
+<li><strong>Repo:</strong> <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">magicelk235/Lavaduct</a></li>
+</ul>
+<p>lavaduct is a standalone command-line tool, and the engine of the <a rel="noopener" href="https://github.com/Wodiom/Lavaduct-app">Lavaduct app</a> for Windows, Linux and macOS, which converts and installs without a terminal. Viaduct for Mac up to 1.5 reached it through <code>viaduct --browser firefox</code> (<code>@magicelk235/viaduct</code> 2.x); Viaduct is now Safari only. Viaduct&#39;s Safari converter, published as aqueduct from 1.18.1 to 1.18.3 and merged back into viaduct in 3.0, documents itself in the <a href="/viaduct-cli/docs/">Viaduct-CLI wiki</a>. lavaduct&#39;s input handling, manifest parser and analyzer started as copies of the Safari converter&#39;s, so the two wikis share some ground.</p>
+<blockquote>
+<p>This wiki is contributor documentation, checked against the source under <code>src/</code> and grounded in the git history. Non-obvious behavior cites the commit that introduced it, and the <a href="/lavaduct-cli/docs/release-history/">Release History</a> maps each version to what shipped. Where the README and the code disagree, the page says so; the code wins.</p>
+</blockquote>
+<hr>
+<h2 id="quick-start"><a class="anchor" href="#quick-start" aria-hidden="true" tabindex="-1">#</a>Quick start</h2>
+<p>Convert straight from a Chrome Web Store link. This writes <code>./&lt;Name&gt;_Firefox/</code> with the <code>.xpi</code>, the staged extension and <code>CONVERSION_REPORT.md</code>:</p>
+<div class="code"><pre><code class="language-bash">lavaduct &quot;https://chromewebstore.google.com/detail/&lt;name&gt;/&lt;id&gt;&quot;</code></pre></div>
+<p>Convert and install, letting lavaduct pick the route (AMO if you have credentials, unsigned if the Firefox allows it, temporary otherwise):</p>
+<div class="code"><pre><code class="language-bash">lavaduct ./my-extension.zip --install</code></pre></div>
+<p>Analyze without converting:</p>
+<div class="code"><pre><code class="language-bash">lavaduct ./my-extension.zip --analyze
+lavaduct ./my-extension.zip --analyze --json</code></pre></div>
+<p>Check Firefox installs, profiles, Node and AMO credentials:</p>
+<div class="code"><pre><code class="language-bash">lavaduct --doctor</code></pre></div>
+<p>Full flag reference: <strong><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></strong>.</p>
+<hr>
+<h2 id="how-it-works-the-short-version"><a class="anchor" href="#how-it-works-the-short-version" aria-hidden="true" tabindex="-1">#</a>How it works (the short version)</h2>
+<p>A single orchestrator (<code>src/convert.ts</code>) runs the pipeline: <strong>load and stage → analyze → rewrite the manifest → inject the shim and bridges → pack the <code>.xpi</code> → sign or not → install</strong>. Blocking errors stop the run unless <code>--force</code>.</p>
+<figure class="diagram"><img src="/lavaduct-cli/docs/_diagrams/16be8114bec1.svg" width="1643" height="210" alt="Flowchart: Chrome extension; extract + stage; analyze; manifest transform; shim + bridges; pack .xpi; route; amo; AMO signs; install; unsigned; temporary; devtools load." loading="lazy" decoding="async"></figure>
+<p>The two hardest problems have their own subsystems: the <strong><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>, which fills the gaps in Firefox&#39;s <code>chrome.*</code> (side panel, offscreen documents, <code>chrome.debugger</code>, service worker messaging) without clobbering what Firefox already implements, and the <strong><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong>, which removes what Firefox refuses and reshapes what it needs. <strong><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></strong> catalogs the specific Firefox behaviors these work around.</p>
+<hr>
+<h2 id="documentation-map"><a class="anchor" href="#documentation-map" aria-hidden="true" tabindex="-1">#</a>Documentation map</h2>
+<h3 id="understand-it"><a class="anchor" href="#understand-it" aria-hidden="true" tabindex="-1">#</a>Understand it</h3>
+<ul>
+<li><strong><a href="/lavaduct-cli/docs/architecture/">Architecture</a></strong>: tech stack, source layout, invariants, the build.</li>
+<li><strong><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></strong>: every stage in <code>convert.ts</code>, in execution order, and where each mode stops.</li>
+</ul>
+<h3 id="use-it"><a class="anchor" href="#use-it" aria-hidden="true" tabindex="-1">#</a>Use it</h3>
+<ul>
+<li><strong><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></strong>: every flag, subcommand, default, config key, exit code and recipe.</li>
+<li><strong><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></strong>: finding Firefox on each OS, profiles, the three install routes, native messaging hosts.</li>
+<li><strong><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></strong>: credentials, the signing flow, add-on IDs, the signed-file cache.</li>
+<li><strong><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></strong>: which real extensions were converted and what worked.</li>
+<li><strong><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong>: what conversion can&#39;t fix, and troubleshooting.</li>
+</ul>
+<h3 id="subsystems"><a class="anchor" href="#subsystems" aria-hidden="true" tabindex="-1">#</a>Subsystems</h3>
+<ul>
+<li><strong><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></strong>: download, extraction, CRX parsing, the zip reader and writer, staging, icons.</li>
+<li><strong><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong>: the manifest rewrite, DNR rules and limits, the compat table.</li>
+<li><strong><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></strong>: issue detection, severities, the <code>--analyze --json</code> output.</li>
+<li><strong><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>: what the shim backfills and emulates, and the rules it follows.</li>
+<li><strong><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></strong>: <code>chrome.identity</code>, <code>externally_connectable</code>, the page bridge.</li>
+<li><strong><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></strong>: the catalog of Firefox behaviors lavaduct works around.</li>
+</ul>
+<h3 id="contribute"><a class="anchor" href="#contribute" aria-hidden="true" tabindex="-1">#</a>Contribute</h3>
+<ul>
+<li><strong><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></strong>: the test suite, the Firefox-driven tests, debugging a converted add-on.</li>
+<li><strong><a href="/lavaduct-cli/docs/release-history/">Release History</a></strong>: what each release shipped.</li>
+</ul>
+<hr>
+<h2 id="what-it-cant-do-read-before-filing-a-bug"><a class="anchor" href="#what-it-cant-do-read-before-filing-a-bug" aria-hidden="true" tabindex="-1">#</a>What it can&#39;t do (read before filing a bug)</h2>
+<p>Some things are Firefox or AMO constraints that no converter can fix. Release and Beta Firefox only install add-ons Mozilla has signed, so without AMO credentials an add-on there can only be loaded temporarily, until Firefox quits. See <strong><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong> for the full list and what to do about each.</p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <span></span>
+      <a class="pager-next" href="/lavaduct-cli/docs/architecture/"><small>Next</small>Architecture</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Home" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#quick-start">Quick start</a></li><li><a href="#how-it-works-the-short-version">How it works (the short version)</a></li><li><a href="#documentation-map">Documentation map</a></li><li><a href="#what-it-cant-do-read-before-filing-a-bug">What it can't do (read before filing a bug)</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

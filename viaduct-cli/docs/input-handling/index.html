@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Input Handling · Viaduct CLI docs</title>
+<meta name="description" content="Before viaduct can transform a manifest or emit a Safari Web Extension, it has to get the extension onto disk and reduce it to a clean tree rooted at…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/input-handling/">
+<meta property="og:title" content="Input Handling · Viaduct CLI docs">
+<meta property="og:description" content="Before viaduct can transform a manifest or emit a Safari Web Extension, it has to get the extension onto disk and reduce it to a clean tree rooted at…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/input-handling/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Input Handling · Viaduct CLI docs","description":"Before viaduct can transform a manifest or emit a Safari Web Extension, it has to get the extension onto disk and reduce it to a clean tree rooted at…","url":"https://magicelklabs.com/viaduct-cli/docs/input-handling/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Input Handling","item":"https://magicelklabs.com/viaduct-cli/docs/input-handling/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/" aria-current="page">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Input Handling</p>
+    <article class="prose">
+      <h1>Input Handling</h1>
+<p>Before viaduct can transform a manifest or emit a Safari Web Extension, it has to <strong>get the extension onto disk and reduce it to a clean tree</strong> rooted at <code>manifest.json</code>. That is the job of the four modules under <code>src/input/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>File</th>
+<th>Entry point</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Download</strong></td>
+<td><code>input/download.ts</code></td>
+<td><code>downloadExtension()</code></td>
+<td>Turn a Chrome Web Store URL or a direct <code>.crx</code>/<code>.zip</code> link into a local archive file.</td>
+</tr>
+<tr>
+<td><strong>Extract</strong></td>
+<td><code>input/extract.ts</code></td>
+<td><code>extractExtension()</code></td>
+<td>Unpack a <code>.zip</code>/<code>.crx</code>/<code>.xpi</code> (or pass a directory through), find the real extension root, recover the Chrome id from the CRX.</td>
+</tr>
+<tr>
+<td><strong>Stage</strong></td>
+<td><code>input/stage.ts</code></td>
+<td><code>stageExtension()</code></td>
+<td>Copy the tree into a clean <code>staged_extension/</code>, dropping dev cruft while preserving every manifest-declared runtime asset.</td>
+</tr>
+<tr>
+<td><strong>Icons</strong></td>
+<td><code>input/icons.ts</code></td>
+<td><code>synthesizePlaceholderIcons()</code></td>
+<td>Synthesize placeholder PNGs when the extension ships no usable icons.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The pipeline that wires these together (input → stage → transform → build) is the <a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>; how the manifest is rewritten afterward is <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</p>
+<blockquote>
+<p>This tree hardening is a repeated security theme, untrusted archives, symlinks, path traversal, injected names. Each guard is called out in its own callout below; they are a deliberate selling point, not incidental (<code>7395bec</code>, <code>0ed107a</code>).</p>
+</blockquote>
+<hr>
+<h2 id="download-inputdownloadts"><a class="anchor" href="#download-inputdownloadts" aria-hidden="true" tabindex="-1">#</a>Download (<code>input/download.ts</code>)</h2>
+<p><code>downloadExtension(url, scratchDir)</code> accepts two URL shapes and returns the local path to the saved archive.</p>
+<p><strong>Exported functions:</strong> <code>isUrl</code>, <code>extractStoreId</code>, <code>crxEndpoint</code>, <code>storeEndpoints</code>, <code>downloadExtension</code>.</p>
+<h3 id="accepted-url-forms"><a class="anchor" href="#accepted-url-forms" aria-hidden="true" tabindex="-1">#</a>Accepted URL forms</h3>
+<ol>
+<li><p><strong>Chrome Web Store detail URL</strong>: <code>extractStoreId()</code> parses the URL and, if the host is <code>chromewebstore.google.com</code> or the legacy <code>chrome.google.com</code> (<code>/webstore/detail/…</code>), pulls out the <strong>32-char extension id</strong>. The id alphabet is <code>a</code> through <code>p</code> (<code>EXT_ID_RE = /^[a-p]{32}$/</code>), Chrome&#39;s base-16-ish encoding. The scan walks path segments <strong>last-to-first</strong> because store URLs put the id in the final segment.</p>
+</li>
+<li><p><strong>Direct <code>.crx</code> / <code>.zip</code> URL</strong>: anything <code>isUrl()</code> accepts (<code>http://</code> or <code>https://</code>) that is <em>not</em> a store URL is fetched verbatim.</p>
+</li>
+</ol>
+<p><code>downloadExtension()</code> branches on <code>extractStoreId()</code>:</p>
+<ul>
+<li>Store id found → download from the CRX endpoint.</li>
+<li>Looks like a store URL but <strong>no id found</strong> → hard error with the expected <code>…/detail/&lt;name&gt;/&lt;id&gt;</code> shape, rather than blindly fetching an HTML page.</li>
+<li>Otherwise → fetch the URL directly.</li>
+</ul>
+<h3 id="how-the-crx-download-url-is-built"><a class="anchor" href="#how-the-crx-download-url-is-built" aria-hidden="true" tabindex="-1">#</a>How the CRX download URL is built</h3>
+<p><code>crxEndpoint(id, prodversion?)</code> constructs Google&#39;s <code>clients2</code> update endpoint, which <strong>302-redirects to the real CRX</strong>:</p>
+<div class="code"><pre><code>https://clients2.google.com/service/update2/crx
+  ?response=redirect&amp;acceptformat=crx2,crx3&amp;prodversion=&lt;CRX_PRODVERSION&gt;
+  &amp;x=&lt;urlencoded &quot;id=&lt;id&gt;&amp;installsource=ondemand&amp;uc&quot;&gt;</code></pre></div>
+<p>The endpoint gates on <code>prodversion</code>: if the extension&#39;s <code>minimum_chrome_version</code> is newer than the Chrome version viaduct claims, the answer is <strong>204 with an empty body</strong>, not an error. Chrome majors ship every few weeks, so any hardcoded value eventually starts declining extensions.</p>
+<p><code>storeEndpoints(id)</code> is therefore a list, tried in order:</p>
+<ol>
+<li><code>CRX_PRODVERSION</code>, default <code>&quot;138.0&quot;</code>, overridable with the <code>VIADUCT_CRX_PRODVERSION</code> env var.</li>
+<li><code>CRX_PRODVERSION_MAX</code> (<code>&quot;9999.0&quot;</code>), a version no extension can gate past.</li>
+</ol>
+<p><code>downloadFromStore()</code> walks the list and stops at the first non-empty body, so the second request only happens for an extension the first claim was too old for. Measured against the live endpoint for Enhancer for YouTube (<code>ponfpcnoihfmfllpaingbgckeeldkhle</code>): <code>prodversion=120.0.0.0</code> returns 204 and 0 bytes, <code>130.0</code> and up return 200 and 498,490 bytes. This is <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/16">issue #16</a>, which surfaced through the Viaduct app&#39;s own Swift downloader, still pinned at <code>120.0.0.0</code>, and the same retry now lives there in <code>ChromeStore.downloadCRX</code>.</p>
+<h3 id="error-handling-a-hardened-fetcher-not-a-bare-fetch"><a class="anchor" href="#error-handling-a-hardened-fetcher-not-a-bare-fetch" aria-hidden="true" tabindex="-1">#</a>Error handling (a hardened fetcher, not a bare <code>fetch</code>)</h3>
+<p>The internal <code>httpGet()</code> is deliberately careful because the endpoints are untrusted:</p>
+<ul>
+<li><strong>Size cap</strong>: 100 MB (<code>MAX_BYTES</code>); the connection is destroyed the moment the running total exceeds it.</li>
+<li><strong>Two independent timeouts</strong>: a 60 s socket <strong>idle</strong> timeout <em>and</em> a 5-minute <strong>wall-clock</strong> deadline. The comment records why they differ: equal values made the 100 MB cap unreachable below ~1.7 MB/s, and a slow-drip server that sends a few bytes every <code>&lt;TIMEOUT_MS</code> would never trip the idle timeout alone. The wall-clock deadline is a single <strong>shared</strong> deadline threaded through the redirect recursion (<code>httpGet</code> takes a <code>deadlineAt</code> arg and arms each hop&#39;s timer to the remaining time), so it bounds the <em>whole</em> fetch — chain included. It used to be re-created per hop, so a 5-hop redirect chain could run ~6× the advertised limit (<code>92fa2ee</code>).</li>
+<li><strong>Settle-exactly-once</strong> guard so a size-cap reject and a buffered <code>end</code> can&#39;t both fire.</li>
+<li><strong>Protocol-matched agent</strong>: <code>isUrl()</code> permits <code>http://</code>, and <code>https.get</code> throws synchronously on it; the fetcher picks the matching <code>node:http</code>/<code>node:https</code> agent.</li>
+</ul>
+<blockquote>
+<p><strong>Security callout, redirect scheme pinning.</strong> Redirects are followed at most <code>MAX_REDIRECTS = 5</code> times, and <strong>only <code>https:</code> redirect targets are honored</strong>. An untrusted endpoint cannot bounce the fetch down to <code>http://</code> (or another scheme) to reach an internal host. Missing <code>Location</code>, too many hops, and unparseable <code>Location</code> values all fail loudly.</p>
+</blockquote>
+<p>Two response-body pitfalls are turned into actionable errors:</p>
+<ul>
+<li><strong>Empty / declined package</strong>: a body under 4 bytes cannot be a CRX or a ZIP, since both are longer than their magic header. For a store download that means the endpoint declined, so <code>downloadFromStore()</code> moves on to the next <code>prodversion</code> and only fails once the whole list is exhausted, saying the listing is likely delisted, region-blocked, or restricted to managed installs and to pass a local <code>.crx</code> instead. For a direct URL there is nothing to retry, so it fails immediately. Without this guard <code>inferKind()</code> would fall back to the URL suffix, write a 0-byte file, and the user would hit a bad-magic error deep inside the extractor.</li>
+<li><strong>HTML error/captcha page</strong>: <code>inferKind()</code> sniffs CRX (<code>Cr24</code>) / ZIP (<code>PK\x03\x04</code>) magic; if neither matches and the response looks like HTML (content-type <code>text/html</code> or a leading <code>&lt;</code>), it says so rather than trusting a misleading <code>.crx</code>/<code>.zip</code> suffix.</li>
+</ul>
+<p>The saved file is written to <code>scratchDir/download.&lt;kind&gt;</code> and its path returned for <code>extractExtension()</code>.</p>
+<hr>
+<h2 id="extract-inputextractts"><a class="anchor" href="#extract-inputextractts" aria-hidden="true" tabindex="-1">#</a>Extract (<code>input/extract.ts</code>)</h2>
+<p><code>extractExtension(inputPath, scratchDir)</code> unpacks an archive, or passes a directory straight through, and returns the <strong>extension root</strong> (the folder that actually holds <code>manifest.json</code>).</p>
+<p><strong>Exported functions:</strong> <code>cleanExtendedAttributes</code>, <code>extractExtension</code>.</p>
+<h3 id="magic-byte-type-detection"><a class="anchor" href="#magic-byte-type-detection" aria-hidden="true" tabindex="-1">#</a>Magic-byte type detection</h3>
+<p>The archive kind is decided from <strong>magic bytes, not the file extension</strong> (<code>sniffArchiveKind()</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signature</th>
+<th>Bytes</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Cr24</code></td>
+<td><code>43 72 32 34</code> (ASCII)</td>
+<td>CRX</td>
+</tr>
+<tr>
+<td><code>PK\x03\x04</code></td>
+<td><code>50 4B 03 04</code></td>
+<td>ZIP</td>
+</tr>
+</tbody></table>
+</div>
+<p>This is why a <strong>CRX renamed to <code>.zip</code></strong> (or a zip-based <code>.xpi</code>) still works, the content is authoritative. The file suffix is only a fallback when the bytes are inconclusive (<code>.crx</code>→crx, <code>.zip</code>/<code>.xpi</code>→zip).</p>
+<h3 id="crx2-vs-crx3-header-parsing"><a class="anchor" href="#crx2-vs-crx3-header-parsing" aria-hidden="true" tabindex="-1">#</a>CRX2 vs CRX3 header parsing</h3>
+<p><code>crxToZip()</code> strips the CRX container to recover the embedded ZIP. After validating the <code>Cr24</code> magic it reads the version at offset 4:</p>
+<ul>
+<li><strong>CRX2</strong>: layout <code>magic(4) version(4) pubKeyLen(4) sigLen(4)</code>; the ZIP starts at <code>16 + pubKeyLen + sigLen</code>.</li>
+<li><strong>CRX3</strong>: layout <code>magic(4) version(4) headerLen(4)</code>; the ZIP starts at <code>12 + headerLen</code>. The CRX3 header is a protobuf (<code>CrxFileHeader</code>).</li>
+</ul>
+<p>Every length is bounds-checked against the buffer, and a header that fills the entire file (leaving a 0-byte payload) is rejected with a CRX-specific error instead of failing later with a vague unzip error.</p>
+<p><strong>Public-key extraction → Chrome-id derivation.</strong> CWS manifests ship <em>without</em> a <code>key</code> field, so the Chrome id can&#39;t be derived from the staged manifest alone, but the CRX carries the key. <code>crxPublicKeyBase64()</code> recovers it:</p>
+<ul>
+<li><strong>CRX2</strong>: the public key is stored inline right after the header.</li>
+<li><strong>CRX3</strong>: a minimal protobuf field-walker reads the <code>CrxFileHeader</code>. The <code>signed_header_data</code> (field <code>10000</code>) holds the authoritative 16-byte <code>crx_id</code> (field <code>1</code>); the header also carries several <code>AsymmetricKeyProof</code>s (fields <code>2</code>/<code>3</code>). The code returns the proof key whose SHA-256, truncated to 16 bytes, <strong>matches the <code>crx_id</code></strong>: there can be several proofs and only one matches.</li>
+</ul>
+<p>After extraction, if the input was a CRX, <code>extractExtension()</code> injects the recovered key into the staged <code>manifest.json</code> (only when <code>key</code> is absent), so the rest of the pipeline (chrome-extension origin, <code>runtime.id</code> spoof, see <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>) has a real id. The manifest is read for this with the lenient <code>parseJsonc</code> (same as <code>loadManifest</code>), not strict <code>JSON.parse</code> — a Chrome bundle whose <code>manifest.json</code> carries a BOM, <code>//</code> comment, or trailing comma used to throw here, silently dropping the recovered key and losing the derived Chrome id downstream (<code>92fa2ee</code>). This id-from-CRX-key feature landed in <code>34d4724</code>; its CRX3-parsing tests in <code>748a9eb</code>.</p>
+<h3 id="folder-unwrap-single-manifest-subdir-descent"><a class="anchor" href="#folder-unwrap-single-manifest-subdir-descent" aria-hidden="true" tabindex="-1">#</a>Folder unwrap (single-manifest-subdir descent)</h3>
+<p>Archives rarely place <code>manifest.json</code> at the top level. <code>resolveExtensionRoot()</code> resolves the true root in three steps:</p>
+<ol>
+<li>Root already has <code>manifest.json</code> → use it.</li>
+<li>Exactly <strong>one</strong> subdirectory (ignoring <code>__MACOSX</code>/<code>.DS_Store</code>) that contains a manifest → descend into it. This handles the common &quot;zip wraps everything in one top-level folder&quot; case.</li>
+<li>Otherwise, look for subdirs that <em>carry</em> a manifest. If <strong>exactly one</strong> does, descend into it, this covers a <strong>repo-style layout</strong> where the extension sits alongside non-extension siblings (host binaries, docs, build scripts), e.g. the Chrome native-messaging sample&#39;s <code>extension/</code> + <code>host/</code> + <code>README.md</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Multi-variant packages are deliberately NOT unwrapped.</strong> If two or more subdirs each carry a manifest (a monorepo of extensions, or a sample bundle of variants), the resolver <strong>stays put</strong> rather than silently picking the wrong one, the caller then errors, and you point the CLI at the specific subdir. Introduced in <code>e64f335</code>.</p>
+</blockquote>
+<h3 id="extraction-mechanics--cleanup"><a class="anchor" href="#extraction-mechanics--cleanup" aria-hidden="true" tabindex="-1">#</a>Extraction mechanics &amp; cleanup</h3>
+<p><code>unzipTo()</code> uses macOS-native <code>ditto -x -k --sequesterRsrc</code> (which preserves structure and sequesters resource forks), falling back to <code>unzip -q -o</code>. Extended attributes that break code signing are stripped with <code>xattr -cr</code> via <code>cleanExtendedAttributes()</code>. <code>ditto</code>&#39;s <code>--sequesterRsrc</code> plus the <code>__MACOSX</code>/<code>.DS_Store</code> filtering keep resource-fork noise out of the tree. This zip/crx/dir extraction with xattr cleanup is the original <code>3846882</code>.</p>
+<blockquote>
+<p><code>xattr -cr</code> is <strong>only</strong> run on extracted archives and the staged copy, never on a user&#39;s own source directory, since it is irreversible and that path is also hit by read-only <code>--analyze</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Security callout, zip-slip / path-traversal guard.</strong> After every extraction, <code>assertNoPathEscape()</code> realpath-walks the whole tree. Both extractors already sanitize literal <code>../</code> entries, so this walk&#39;s real target is the <strong>symlink vector</strong>: any symbolic link is <strong>rejected outright</strong>: an in-tree symlink whose realpath happens to stay inside would pass a naive location check yet still let later <code>cpSync</code> staging follow it out of the package. Any entry whose realpath escapes the extraction root also fails, and the extraction dir is torn down on rejection. Added in <code>748a9eb</code>; hardened further in <code>7395bec</code>.</p>
+</blockquote>
+<hr>
+<h2 id="stage-inputstagets"><a class="anchor" href="#stage-inputstagets" aria-hidden="true" tabindex="-1">#</a>Stage (<code>input/stage.ts</code>)</h2>
+<p><code>stageExtension(sourceDir, stageDir, keep)</code> recreates <code>stageDir</code> from scratch and copies the extension into it, dropping development cruft and store metadata while preserving runtime assets. It returns the list of manifest-referenced assets that <strong>could not</strong> be staged (so the caller can warn).</p>
+<p><strong>Exported functions:</strong> <code>stageExtension</code>, plus the source-rewrite passes that run over the staged tree, <code>walkScripts</code>, <code>guardLocaleTailMessage</code>, <code>stripDanglingSourcemaps</code>, <code>inlineImmutableEnums</code>, <code>rewriteChromeSchemeLiterals</code>, <code>rewriteNativeMessagingCalls</code>, <code>rewriteExtensionIdPlaceholderUrls</code>, <code>rewriteRuntimeIdUrlMatchers</code>, <code>guardAncestorOriginsAccess</code>, <code>guardGeckoSettingsAccess</code>, <code>rewriteExtensionOriginFromRuntimeId</code>, <code>idempotentContentScriptGlobals</code>, <code>guardContentScriptReruns</code>, <code>rewriteSelfPageExtensionUrls</code>, <code>rewriteBackgroundContextChecks</code>. (The rewrite passes are Safari-compat surgery on the bundle source; they are documented under <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> / <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a>. This page covers only the copy/keep behavior.)</p>
+<blockquote>
+<p><strong><code>idempotentContentScriptGlobals</code></strong> is one of three rewrite passes that take the transformed manifest as well as the staged dir (<code>guardContentScriptReruns</code> and <code>rewriteBackgroundContextChecks</code> are the others): it only touches files an isolated-world <code>content_scripts</code> entry references, demoting their top-level <code>const</code>/<code>let</code> to <code>var</code> so a second Safari evaluation of the group into a shared world can&#39;t throw <em>&quot;Can&#39;t create duplicate variable&quot;</em>. It normalizes each <code>js</code> path the same way <code>collectReferencedPaths</code> does (<code>^\.?/</code>, <code>\</code>→<code>/</code>). See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E4.</p>
+</blockquote>
+<h3 id="what-gets-dropped-vs-kept"><a class="anchor" href="#what-gets-dropped-vs-kept" aria-hidden="true" tabindex="-1">#</a>What gets dropped vs kept</h3>
+<p><strong>Dropped as cruft</strong> (<code>shouldExclude()</code>):</p>
+<ul>
+<li><strong>Exact names</strong> (<code>EXCLUDE_EXACT</code>): <code>.DS_Store</code>, <code>__MACOSX</code>, <code>.git</code>/<code>.gitignore</code>/<code>.github</code>, <code>.svn</code>, <code>node_modules</code>, <code>_metadata</code> (CWS signing metadata), <code>package.json</code>, <code>package-lock.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>tsconfig.json</code>.</li>
+<li><strong>Suffixes</strong> (<code>EXCLUDE_SUFFIX</code>): <code>.map</code>, <code>.ts</code>, <code>.tsx</code>, <code>.md</code>, <code>.log</code>.</li>
+<li><strong>Doc files</strong> (<code>EXCLUDE_DOC_RE</code>): <code>README</code>/<code>CHANGELOG</code>/<code>LICENSE</code>, optionally with a doc extension (<code>.txt</code>, <code>.md</code>, <code>.markdown</code>, <code>.rst</code>, <code>.adoc</code>).</li>
+<li><strong>Tool dotfiles</strong> (<code>EXCLUDE_DOTFILE</code>): names starting <code>.eslint</code>, <code>.prettier</code>.</li>
+</ul>
+<p>Exclusion is checked against <strong>every path segment</strong>, not just the basename, so <code>_metadata/junk.js</code> is dropped because its <em>parent</em> is excluded even though its own name is clean.</p>
+<p>The doc/lockfile regexes are intentionally <strong>not</strong> prefix matches: a runtime file that merely shares a doc name, <code>license.js</code>, <code>changelog.html</code>, <code>LICENSE_KEY.js</code>, <code>READMExporter.js</code>, must ship, or it 404s at runtime.</p>
+<blockquote>
+<p><strong>The key correctness behavior, manifest-asset preservation.</strong> The <code>keep</code> set is a set of manifest-relative paths (forward-slash) that the manifest <strong>declares as runtime assets</strong>. Any path in <code>keep</code> is copied <strong>even if its name matches an exclusion rule</strong>, and an excluded <em>directory</em> is still entered when a kept path lives inside it, otherwise <code>cpSync</code> wouldn&#39;t recurse into it and the kept child would be lost. This is why a <code>web_accessible_resources</code>-served <code>LICENSE.txt</code>, a content-script CSS file, or a <code>.map</code> a page actually fetches <strong>isn&#39;t 404&#39;d in Safari</strong>.</p>
+<p>The <code>keep</code> set is built by <strong><code>collectReferencedPaths()</code></strong> (<code>manifest/manifest.ts</code>, part of <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>), which sweeps every asset-bearing manifest slot: content-script <code>js</code>/<code>css</code>, <code>background.scripts</code>/<code>service_worker</code>/<code>page</code>, action/browser_action/page_action popups and icons, top-level <code>icons</code>, <code>options_page</code>/<code>options_ui</code>, <code>devtools_page</code>, <code>chrome_url_overrides</code>, <code>sandbox.pages</code>, <code>declarative_net_request</code> rule resources, <code>side_panel</code>/<code>sidebar_action</code>, <code>storage.managed_schema</code>, and <code>web_accessible_resources</code> in every form (MV2 <code>string[]</code>, MV3 <code>[{resources}]</code>, and the bare-string variant). Glob entries (<code>*</code>) are skipped and <code>#fragment</code>/<code>?query</code> suffixes are stripped so the concrete on-disk file is preserved.</p>
+</blockquote>
+<h3 id="symlink-handling-clean-copy-that-never-ships-a-link"><a class="anchor" href="#symlink-handling-clean-copy-that-never-ships-a-link" aria-hidden="true" tabindex="-1">#</a>Symlink handling (clean-copy that never ships a link)</h3>
+<p><code>stageExtension</code> is <strong>always a clean copy</strong>: it never reproduces a symlink into the package. The <code>cpSync</code> filter drops every symlink: <code>cpSync</code> copies links verbatim, so a source link like <code>evil.txt → /etc/hosts</code> would ship a dangling/absolute link that both leaks the build host&#39;s layout <strong>and</strong> 404s in Safari.</p>
+<blockquote>
+<p><strong>Security callout, symlink leak in staging.</strong> Dropping <em>all</em> symlinks would also drop a legitimately symlinked runtime asset (common with pnpm/monorepo asset linking). So for <strong>kept paths only</strong>, a second pass dereferences the link and copies the <em>actual target bytes</em>, but only when the realpath stays <strong>inside the source tree</strong>; a target that escapes, vanishes, or isn&#39;t a regular file is recorded as <em>dropped</em> and reported, never followed. This fixed the symlink-leak-in-staging in <code>b0c81a1</code>.</p>
+</blockquote>
+<p>The containment check compares against the <strong>realpath&#39;d</strong> root (<code>realRoot</code>), not <code>resolve()</code>. On macOS, scratch dirs live under <code>/tmp</code> (a symlink to <code>/private/tmp</code>); without realpathing the root, an in-tree target would realpath to <code>/private/…</code>, fail a naive <code>startsWith(root)</code>, and get silently dropped. That &quot;stage symlink base&quot; fix is <code>23aef5e</code>. After copying, the staged tree gets its own <code>xattr -cr</code> pass.</p>
+<h3 id="--ci----clean-symlink-vs-copy-lives-downstream-not-here"><a class="anchor" href="#--ci----clean-symlink-vs-copy-lives-downstream-not-here" aria-hidden="true" tabindex="-1">#</a><code>--ci</code> / <code>--clean</code> (symlink-vs-copy lives downstream, not here)</h3>
+<p>A common point of confusion: <strong><code>stageExtension</code> does not implement a symlink-for-dev mode</strong>: it always clean-copies. The <code>--ci</code> flag controls how resources are wired into the <strong>Xcode project</strong> during packaging, not how this module stages:</p>
+<ul>
+<li><code>--ci</code> sets <code>copyResources: true</code>, which <code>runPackager()</code> forwards as <code>--copy-resources</code>, the packager <strong>clean-copies</strong> resources into the project (CI/TestFlight-safe).</li>
+<li>The default (<code>--ci</code> off) <strong>symlinks</strong> resources into the project so live source edits are picked up without re-staging. The staged dir is written to a <strong>persistent</strong> location (not scratch) precisely so those dev-mode symlinks survive scratch cleanup.</li>
+<li><code>--clean</code> wipes the <strong>output directory</strong> before staging, to drop stale leftovers.</li>
+</ul>
+<p>See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> for the packaging step and <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> for the flags.</p>
+<hr>
+<h2 id="icons-inputiconsts"><a class="anchor" href="#icons-inputiconsts" aria-hidden="true" tabindex="-1">#</a>Icons (<code>input/icons.ts</code>)</h2>
+<p><code>synthesizePlaceholderIcons(stageDir, manifest, appName)</code> is the only export. It synthesizes a placeholder icon set when the extension ships <strong>no usable icons</strong>, and returns the sizes it wrote (empty array = no-op).</p>
+<h3 id="when-and-why"><a class="anchor" href="#when-and-why" aria-hidden="true" tabindex="-1">#</a>When and why</h3>
+<p>Safari cannot render non-PNG toolbar icons, and an extension with <strong>no</strong> icons shows a blank toolbar glyph <em>and</em> gets rejected on App Store upload. The function is a <strong>no-op</strong> when the manifest already declares any usable icon:</p>
+<ul>
+<li>returns early if <code>manifest.icons</code> has any entry, and</li>
+<li>respects <strong>MV3 action-only icons</strong>: it also bails if <code>action</code>/<code>browser_action</code>&#39;s <code>default_icon</code> is a non-empty string or object.</li>
+</ul>
+<p>Only when both checks find nothing does it generate a placeholder set. (The dedup guard that prevents double-writing when an action icon already exists is <code>e9150d8</code>; the synthesis path itself gained test coverage in <code>b8d8c31</code>.)</p>
+<h3 id="how-a-png-is-generated"><a class="anchor" href="#how-a-png-is-generated" aria-hidden="true" tabindex="-1">#</a>How a PNG is generated</h3>
+<p>The module writes real PNGs <strong>with no image dependency, just <code>node:zlib</code></strong>:</p>
+<ol>
+<li>Sizes <code>48, 128, 256, 512</code> (<code>SIZES</code>).</li>
+<li><code>colorFor(appName)</code> hashes the app name to a hue and converts HSL→RGB at mid-brightness, so the color is <strong>deterministic and stable across runs</strong> and the glyph stays visible on both light and dark chrome.</li>
+<li><code>solidPng(size, r, g, b)</code> hand-assembles a truecolor PNG: the 8-byte signature, an <code>IHDR</code> chunk (bit depth 8, color type 2), an <code>IDAT</code> chunk of the deflate-compressed raw scanlines (each row is a <code>0</code> filter byte + <code>size</code> RGB pixels), and <code>IEND</code>. Chunk CRCs are computed with a locally built CRC-32 table.</li>
+<li>Each file is written as <code>icon-&lt;size&gt;.png</code>, and the manifest is <strong>mutated</strong>: <code>manifest.icons</code> is set, and if an <code>action</code>/<code>browser_action</code> exists its <code>default_icon</code> is wired to the same set.</li>
+</ol>
+<p>Because it mutates <code>manifest.icons</code>, this runs as part of building the transformed manifest, see <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> and, for the Safari icon-format constraint, <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a>.</p>
+<hr>
+<h3 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true" tabindex="-1">#</a>Related pages</h3>
+<p><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> · <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> · <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/limitations-and-faq/"><small>Previous</small>Limitations and FAQ</a>
+      <a class="pager-next" href="/viaduct-cli/docs/manifest-transform/"><small>Next</small>Manifest Transform</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Input-Handling" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#download-inputdownloadts">Download (input/download.ts)</a></li><li><a href="#extract-inputextractts">Extract (input/extract.ts)</a></li><li><a href="#stage-inputstagets">Stage (input/stage.ts)</a></li><li><a href="#icons-inputiconsts">Icons (input/icons.ts)</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

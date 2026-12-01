@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyzer · Lavaduct CLI docs</title>
+<meta name="description" content="The analyzer reads a Chrome extension and lists what Firefox will refuse, ignore or run differently. Each finding is an issue with a severity. It runs at…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/analyzer/">
+<meta property="og:title" content="Analyzer · Lavaduct CLI docs">
+<meta property="og:description" content="The analyzer reads a Chrome extension and lists what Firefox will refuse, ignore or run differently. Each finding is an issue with a severity. It runs at…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/analyzer/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Analyzer · Lavaduct CLI docs","description":"The analyzer reads a Chrome extension and lists what Firefox will refuse, ignore or run differently. Each finding is an issue with a severity. It runs at…","url":"https://magicelklabs.com/lavaduct-cli/docs/analyzer/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Analyzer","item":"https://magicelklabs.com/lavaduct-cli/docs/analyzer/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/" aria-current="page">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Analyzer</p>
+    <article class="prose">
+      <h1>Analyzer</h1>
+<p>The analyzer reads a Chrome extension and lists what Firefox will refuse, ignore or run differently. Each finding is an issue with a severity. It runs at the start of every conversion, where errors stop the run, and on its own with <code>--analyze</code>, which prints the issues and a preview of the manifest changes without writing an add-on.</p>
+<p>Two functions produce the issues:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>File</th>
+<th>Looks at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>analyzeManifest(m, { minFirefox })</code></td>
+<td><code>src/manifest/manifest.ts</code></td>
+<td>The parsed manifest: match patterns, permissions, version gates, Chrome-only keys, CSP, background, side panel, shortcuts, icons. Also returns <code>permissionsToRemove</code>, which the transform uses.</td>
+</tr>
+<tr>
+<td><code>scanExtension(extPath, manifest, { minFirefox })</code></td>
+<td><code>src/analyze/analyze.ts</code></td>
+<td>Files on disk: missing icons and referenced files, <code>_locales</code> consistency, and a scan of every <code>.js</code>, <code>.mjs</code>, <code>.html</code> and <code>.css</code> file for Chrome APIs and patterns that break in Firefox.</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>issuesOf()</code> in <code>src/convert.ts</code> concatenates the two. Both run on the extracted input before staging, so the shim, bridge and other files the conversion adds never produce false hits. <code>issuesOf()</code> passes <code>generateShim</code> and <code>oauthBridge</code> along, so under <code>--no-shim</code> the emulated APIs, permissions, favicon and newtab issues become warnings without the <code>[shimmed]</code> tag, and under <code>--no-oauth-bridge</code> the <code>externally_connectable</code> issue warns (<code>27702cd</code>, <code>test/analyze-no-shim-not-shimmed.test.js</code>). The rendering lives in <code>src/analyze/report.ts</code>.</p>
+<p>The analyzer only reports. <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> makes the changes, and several issues exist to tell you a change was made.</p>
+<h2 id="history"><a class="anchor" href="#history" aria-hidden="true" tabindex="-1">#</a>History</h2>
+<p>The analyzer came over from viaduct-cli in <code>18321aa</code>. <code>27a71a2</code> retargeted it at Firefox: every message was rewritten, and Safari-only checks were deleted, including the PNG-only icon rule (Firefox renders SVG icons), the blocking-webRequest warnings (Firefox honors blocking webRequest, see the test &quot;a blocking-webRequest ad blocker converts without a blocking issue&quot;), and the Safari 18 <code>tabs.connect</code> bug. <code>e4aad3e</code> dropped the iOS checks. The manifest checks were rewritten for Firefox in <code>5ef7a71</code>, <code>a9d5aeb</code> added the manifest values Firefox refuses outright, and <code>64632d6</code> made the API scan skip gates the minimum Firefox already meets.</p>
+<hr>
+<h2 id="the-issue-model"><a class="anchor" href="#the-issue-model" aria-hidden="true" tabindex="-1">#</a>The issue model</h2>
+<div class="code"><pre><code class="language-ts">// src/types.ts
+type Severity = &quot;error&quot; | &quot;warning&quot; | &quot;info&quot;;
+
+interface Issue {
+  severity: Severity;
+  category: string;    // &quot;api&quot;, &quot;manifest&quot;, &quot;permission&quot;, &quot;content_scripts&quot;, &quot;background&quot;,
+                       // &quot;ui&quot;, &quot;icons&quot;, &quot;i18n&quot;, &quot;resources&quot;; &quot;amo&quot;/&quot;amo-validation&quot; from signing
+  message: string;
+  file?: string;       // &quot;manifest.json&quot; or a path relative to the extension root
+  line?: number;       // 1-based, for source hits
+  fix?: string;
+  autoFixed?: boolean; // the conversion handles it
+  shimmed?: boolean;   // the runtime shim emulates it, so the call won't throw
+}</code></pre></div>
+<h3 id="severity-and-the-blocking-gate"><a class="anchor" href="#severity-and-the-blocking-gate" aria-hidden="true" tabindex="-1">#</a>Severity and the blocking gate</h3>
+<p>One function decides what blocks, so the terminal verdict, the report and the exit code always agree (<code>report.ts</code>):</p>
+<div class="code"><pre><code class="language-ts">export function countBlocking(issues: Issue[], strict = false): number {
+  return issues.filter(
+    (i) =&gt; !i.autoFixed &amp;&amp; (i.severity === &quot;error&quot; || (strict &amp;&amp; i.severity === &quot;warning&quot;))
+  ).length;
+}</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Meaning</th>
+<th>Blocks?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>error</code></td>
+<td>Firefox refuses to load the add-on, or AMO validation rejects it.</td>
+<td>Yes, unless <code>--force</code>. An <code>autoFixed</code> error never blocks.</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>Something degrades or behaves differently, but the add-on loads.</td>
+<td>Only with <code>--strict</code>, and never when <code>autoFixed</code>.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>Background information, often about something the conversion already handled.</td>
+<td>No.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Because an error stops the whole conversion, a check only uses <code>error</code> when Firefox would really refuse the add-on. In the current code that is: a content-script match pattern Firefox can&#39;t parse, a declared icon or manifest-referenced file missing from the package, and the three <code>_locales</code> problems. Everything the transform fixes is <code>autoFixed</code>, so it reads as a warning or info but can&#39;t block.</p>
+<h3 id="auto-fixed-and-shimmed"><a class="anchor" href="#auto-fixed-and-shimmed" aria-hidden="true" tabindex="-1">#</a><code>[auto-fixed]</code> and <code>[shimmed]</code></h3>
+<ul>
+<li><code>autoFixed</code>: the conversion takes care of it, such as a removed <code>key</code>, a rewritten version, or a shortcut Firefox would refuse. It also takes the issue out of the blocking count.</li>
+<li><code>shimmed</code>: Firefox lacks the API or permission, but the <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> or <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a> emulates it.</li>
+</ul>
+<p>The counts are disjoint: an issue that is both counts as shimmed (<code>printIssues()</code>, <code>buildReportMarkdown()</code> and the JSON payload all use <code>if (i.shimmed) shimmed++; else if (i.autoFixed) autoFixed++;</code>), and the <code>[shimmed]</code> badge wins in the terminal.</p>
+<hr>
+<h2 id="manifest-checks-analyzemanifest"><a class="anchor" href="#manifest-checks-analyzemanifest" aria-hidden="true" tabindex="-1">#</a>Manifest checks (<code>analyzeManifest</code>)</h2>
+<p><code>before(v)</code> is true when <code>--min-firefox</code> (default <code>153.0</code>) is older than <code>v</code>. Commit is where the Firefox version of the check landed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Severity</th>
+<th>Auto-fixed / shimmed</th>
+<th>Why</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Content-script <code>matches</code> or <code>exclude_matches</code> pattern Firefox can&#39;t parse (<code>matchPatternError</code>)</td>
+<td>error</td>
+<td></td>
+<td>Firefox refuses the whole manifest over one bad pattern. Nothing removes it, so it blocks.</td>
+<td><code>18321aa</code>, <code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Chrome&#39;s port wildcard (<code>host:*</code>) in any pattern list</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>The transform drops <code>:*</code>, since a Firefox pattern without a port matches every port; content scripts no longer block on it, and host permissions keep their access.</td>
+<td><code>1d3fc44</code></td>
+</tr>
+<tr>
+<td>Valid pattern with a port (<code>portIssue</code>), in content scripts, host permissions or API permissions</td>
+<td>warning</td>
+<td></td>
+<td>Firefox compares the port as part of the host and never matches. Not removed, so <code>--strict</code> blocks on it.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>content_scripts[].world: &quot;MAIN&quot;</code> below Firefox 128</td>
+<td>warning</td>
+<td></td>
+<td>Older releases run it in the isolated world.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Host or optional host permission pattern Firefox can&#39;t parse</td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Firefox grants nothing through it; the transform removes it.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Permission Firefox doesn&#39;t know (<code>FIREFOX_PERMISSION_SUPPORT</code> is <code>null</code>)</td>
+<td>warning, or info when shimmed</td>
+<td>auto-fixed; shimmed for <code>debugger</code>, <code>favicon</code>, <code>identity.email</code>, <code>offscreen</code>, <code>sidePanel</code></td>
+<td>Stripped from the manifest. The fix text comes from <code>UNSUPPORTED_PERMISSIONS</code>.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Permission newer than <code>--min-firefox</code></td>
+<td>warning</td>
+<td></td>
+<td>Older releases ignore it, so the API is missing there.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Install-time permission in <code>optional_permissions</code></td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Moved to <code>permissions</code>; <code>permissions.request()</code> for it throws in Firefox. For <code>declarativeNetRequest</code> the note says Firefox asks for it at install.</td>
+<td><code>5ef7a71</code>, <code>e719c3b</code></td>
+</tr>
+<tr>
+<td><code>userScripts</code> in <code>permissions</code></td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Moved to <code>optional_permissions</code>; the API stays unavailable until the user allows it.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Host pattern in <code>permissions</code>/<code>optional_permissions</code> Firefox can&#39;t grant</td>
+<td>warning, or info for <code>chrome://favicon</code></td>
+<td>auto-fixed; shimmed for favicon</td>
+<td>Removed.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Valid host pattern in MV3 <code>permissions</code></td>
+<td>warning</td>
+<td></td>
+<td>MV3 ignores it there; move it to <code>host_permissions</code>.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>Key gates (<code>KEY_GATES</code>): module background (112), MV3 <code>host_permissions</code> granted at install (127), <code>optional_host_permissions</code> (128), <code>sandbox.pages</code> (154)</td>
+<td>warning</td>
+<td></td>
+<td>Each only when <code>--min-firefox</code> is older. With the default 153, <code>sandbox</code> always warns.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>sandbox.pages</code> without a sandbox CSP</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Firefox applies <code>script-src &#39;self&#39;</code> to sandbox pages without one, so Chrome&#39;s default sandbox policy is written (<a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>).</td>
+<td><code>4ab5141</code></td>
+</tr>
+<tr>
+<td><code>chrome_settings_overrides.search_provider</code> <code>search_url</code> or <code>suggest_url</code> that isn&#39;t <code>https</code> or localhost (a <code>__MSG_</code> value is skipped, since Firefox checks the localized one)</td>
+<td>error</td>
+<td></td>
+<td>Firefox refuses the whole add-on; Chrome accepts <code>http</code>. lavaduct can&#39;t know whether the server speaks https, so nothing rewrites it.</td>
+<td><code>6046f96</code></td>
+</tr>
+<tr>
+<td><code>key</code>, <code>update_url</code>, <code>minimum_chrome_version</code> present</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Removed.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>version</code> missing</td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Packed as <code>0.0.0</code> unless <code>--addon-version</code>.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>version</code> not a Firefox version</td>
+<td>info (digits and dots only) or warning</td>
+<td>auto-fixed</td>
+<td>Shows the <code>toFirefoxVersion()</code> result.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td>CSP <code>script-src</code>/<code>script-src-elem</code> allows remote origins (<code>*</code>, <code>http(s):</code>, <code>//</code>, <code>ws(s):</code>, <code>*:</code>, or a bare host name)</td>
+<td>warning</td>
+<td></td>
+<td>Firefox refuses remote scripts in MV3, and AMO&#39;s policies forbid remote code. Only <code>extension_pages</code> (or the MV2 string) is read; the sandbox policy is ignored on purpose.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>background.service_worker</code> without <code>scripts</code> or <code>page</code></td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Runs as an event page, which has a DOM and <code>window</code>, so worker-detection code may branch differently.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>side_panel</code> present</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Says whether it becomes a sidebar, is replaced by the author&#39;s <code>sidebar_action</code>, or (no <code>default_path</code>) yields none.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>incognito: &quot;split&quot;</code></td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Firefox would treat it as <code>not_allowed</code>; removed.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>use_dynamic_url</code> in <code>web_accessible_resources</code></td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Removed; an entry left with neither <code>matches</code> nor <code>extension_ids</code> is dropped, since Firefox refuses it.</td>
+<td><code>5ef7a71</code>, <code>55bb262</code></td>
+</tr>
+<tr>
+<td><code>web_accessible_resources</code> matches Firefox refuses</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>The whole manifest would be refused; the pattern is removed.</td>
+<td><code>a9d5aeb</code></td>
+</tr>
+<tr>
+<td>Chrome extension IDs in <code>web_accessible_resources</code> <code>extension_ids</code></td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Firefox refuses an ID that isn&#39;t a <code>{GUID}</code> or <code>name@domain</code>; they are removed, and an entry left matching nothing is dropped.</td>
+<td><code>405f4d2</code></td>
+</tr>
+<tr>
+<td>MV3 search engine <code>favicon_url</code> is a web address</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Same, for Firefox&#39;s MV3 schema.</td>
+<td><code>a9d5aeb</code></td>
+</tr>
+<tr>
+<td><code>author</code> is an object</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Turned into a string.</td>
+<td><code>a9d5aeb</code></td>
+</tr>
+<tr>
+<td><code>externally_connectable.matches</code></td>
+<td>info</td>
+<td>shimmed</td>
+<td>Relayed by the page bridge; <code>runtime.connect</code> ports never connect.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>externally_connectable.ids</code> (other than <code>*</code>)</td>
+<td>warning</td>
+<td></td>
+<td>The shim keeps other add-ons out and lets a listed extension through only when lavaduct converted it too, since its Firefox build has another ID. Under <code>--no-shim</code> the warning says any add-on may message this one (<code>test/analyze-external-ids-claim.test.js</code>).</td>
+<td><code>5ef7a71</code>, <code>1c577a3</code></td>
+</tr>
+<tr>
+<td><code>nativeMessaging</code> permission</td>
+<td>warning</td>
+<td></td>
+<td>Firefox reads host manifests from its own locations and they must name the add-on ID. The fix text points at <code>--install</code>/<code>--native-hosts</code>.</td>
+<td><code>5ef7a71</code>, <code>3207f90</code></td>
+</tr>
+<tr>
+<td>Shortcut Firefox would refuse (<code>analyzeCommands</code>)</td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>One per platform chord. The chord is removed, the command kept.</td>
+<td><code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>chrome_url_overrides</code> other than <code>newtab</code></td>
+<td>warning</td>
+<td>auto-fixed</td>
+<td>Firefox only lets add-ons replace the new tab page and refuses the whole add-on over the others, so they are removed.</td>
+<td><code>5ef7a71</code>, <code>053f6e1</code></td>
+</tr>
+<tr>
+<td>No <code>icons</code> and no action icon</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Placeholder icons are generated (<a href="/lavaduct-cli/docs/input-handling/">Input Handling</a>).</td>
+<td><code>5ef7a71</code>; <code>b1e5190</code></td>
+</tr>
+<tr>
+<td>No <code>icons</code>, but the action declares some</td>
+<td>info</td>
+<td></td>
+<td>Firefox&#39;s add-ons manager shows a generic icon for the add-on; nothing is generated (<code>test/analyze-placeholder-icons-claim.test.js</code>).</td>
+<td><code>b1e5190</code></td>
+</tr>
+<tr>
+<td>A wildcard CSP host followed by a path</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>The default port is written after it (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> K5).</td>
+<td><code>0ef0348</code></td>
+</tr>
+<tr>
+<td>MV3 without an <code>extension_pages</code> CSP</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Chrome&#39;s default is written, since Firefox&#39;s upgrades http requests (B12).</td>
+<td><code>84661ba</code></td>
+</tr>
+<tr>
+<td><code>localhost</code> or <code>127.0.0.1</code> in an MV3 <code>extension_pages</code> script-src or worker-src</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Removed, instead of being reported as a remote origin; the report names the sources (B13).</td>
+<td><code>3a32c9e</code></td>
+</tr>
+<tr>
+<td>Omnibox keyword with whitespace, a colon or a leading <code>?</code></td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Rewritten (B14).</td>
+<td><code>d66251f</code></td>
+</tr>
+<tr>
+<td>Commands Chrome ignores (<code>_</code>-names, action commands without their action)</td>
+<td>info</td>
+<td>auto-fixed</td>
+<td>Removed (B15).</td>
+<td><code>850e636</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="source-checks-scanextension"><a class="anchor" href="#source-checks-scanextension" aria-hidden="true" tabindex="-1">#</a>Source checks (<code>scanExtension</code>)</h2>
+<h3 id="disk-checks"><a class="anchor" href="#disk-checks" aria-hidden="true" tabindex="-1">#</a>Disk checks</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Severity</th>
+<th>Why</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Icon in <code>icons</code> or an action&#39;s <code>default_icon</code> missing from the package</td>
+<td>error</td>
+<td>Firefox shows a blank icon and AMO validation rejects the package.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td>File referenced by <code>content_scripts</code> <code>js</code>/<code>css</code>, <code>background.scripts</code>/<code>service_worker</code>/<code>page</code>, a <code>default_popup</code>, <code>side_panel.default_path</code>, <code>options_page</code>, <code>options_ui.page</code>, <code>devtools_page</code> or <code>sandbox.pages</code> missing (after cutting <code>#fragment</code> and <code>?query</code>)</td>
+<td>error</td>
+<td>The script or page never runs, and AMO rejects the package.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>_locales/</code> present without <code>default_locale</code></td>
+<td>error</td>
+<td>Firefox refuses to load the add-on.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>default_locale</code> without <code>_locales/&lt;locale&gt;/messages.json</code>, or that file isn&#39;t valid JSON (lenient parse)</td>
+<td>error</td>
+<td>The load fails.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>__MSG_key__</code> in <code>name</code> or <code>description</code> not found in the default locale</td>
+<td>error</td>
+<td>Manifest fields are localized from <code>default_locale</code> only. <code>resolveI18nStringStrict()</code> checks just that locale, so a key present only in <code>en</code> still fails; the lenient resolver used for naming the output would hide it.</td>
+<td><code>27a71a2</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="file-scan"><a class="anchor" href="#file-scan" aria-hidden="true" tabindex="-1">#</a>File scan</h3>
+<p><code>walkFiles()</code> visits each file once. It skips <code>node_modules</code>, <code>.git</code>, <code>staged_extension</code> (lavaduct&#39;s own output) and <code>__MACOSX</code>, follows symlinks that stay inside the input, skips those whose target lies outside it (staging never ships one; <code>a431c47</code>), and tracks real paths to break cycles. HTML and CSS are only read for the once-per-extension checks and are skipped once those have fired.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Files</th>
+<th>Severity</th>
+<th>Why</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>chrome://favicon</code> or <code>_favicon/</code> (<code>FAVICON_RE</code>)</td>
+<td>all</td>
+<td>info, shimmed</td>
+<td>The shim serves those URLs for <code>&lt;img&gt;</code> and fetch, not for CSS. Once per extension.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td>Hardcoded <code>chrome-extension://&lt;32 a-p chars&gt;</code> (<code>HARDCODED_EXT_URL_RE</code>)</td>
+<td>all</td>
+<td>warning</td>
+<td>Firefox gives every install a random UUID, so the Chrome ID never resolves. Only the literal ID form matches, not a URL built from a variable. Once per extension.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td>Link to a <code>chrome://</code> page other than favicon and newtab (<code>CHROME_PAGE_URL_RE</code>)</td>
+<td>all</td>
+<td>warning</td>
+<td>Add-ons can&#39;t open <code>chrome://</code> pages in Firefox. The bare <code>chrome://</code> prefix in restricted-URL checks has no host and doesn&#39;t match. The fix suggests <code>commands.openShortcutSettings()</code> (Firefox 137+) for shortcut links. Once per extension.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>&quot;chrome://newtab&quot;</code> as a quoted literal (<code>NEW_TAB_URL_RE</code>)</td>
+<td>JS</td>
+<td>info, shimmed</td>
+<td>The shim drops the URL from <code>tabs.create</code>, <code>tabs.update</code> and <code>windows.create</code>, which refuse <code>chrome://</code> URLs, so Firefox opens its new tab page. Once per extension.</td>
+<td><code>64632d6</code></td>
+</tr>
+<tr>
+<td><code>world: &quot;MAIN&quot;</code> or <code>ExecutionWorld.MAIN</code> in code (<code>MAIN_WORLD_RE</code>)</td>
+<td>JS</td>
+<td>warning</td>
+<td>Only when <code>--min-firefox</code> is below 128. Once per extension.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>chrome.*</code> or <code>browser.*</code> API from <code>UNSUPPORTED_APIS</code></td>
+<td>JS</td>
+<td>per entry</td>
+<td>See below. One issue per API per file, at the first hit.</td>
+<td><code>fda9450</code>, <code>64632d6</code></td>
+</tr>
+<tr>
+<td>User-agent Chrome-version sniff (<code>UA_CHROME_SNIFF_RE</code>: <code>Chrome/</code>, <code>Chromium/</code>, <code>Chrom(e|ium)</code>)</td>
+<td>JS</td>
+<td>warning</td>
+<td>Firefox&#39;s UA has no Chrome token, so the match comes back empty.</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>setTimeout</code>/<code>setInterval</code> in a file whose path contains <code>background</code> or <code>service-worker</code></td>
+<td>JS</td>
+<td>warning</td>
+<td>Firefox&#39;s event page unloads when idle and drops pending timers. Only for MV3 or an MV2 background with <code>persistent: false</code>; an MV2 persistent page never unloads in Firefox (<code>f0d3fc8</code>, <code>test/analyze-timer-persistent-background.test.js</code>).</td>
+<td><code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>importScripts()</code> in the manifest&#39;s classic service worker</td>
+<td>JS</td>
+<td>info when every call is static (hoisted); info when a dynamic call is webpack&#39;s chunk loader; warning for any other dynamic call, including a forwarded URL that doesn&#39;t come down to one literal; warning for <code>importScripts</code> reached through <code>bind</code>, an alias or <code>self[&quot;importScripts&quot;]</code></td>
+<td>The worker becomes <code>background.scripts</code>, where <code>importScripts</code> doesn&#39;t exist. Calls are classified by <code>importScriptsCalls()</code>, the converter&#39;s own classifier: calls by name, through <code>call</code> or <code>apply</code>, and through a function forwarding its arguments to <code>importScripts.apply</code> (Closure&#39;s safe importScripts in Google Dictionary), which count as static when each URL comes down to one string literal (<code>10f7338</code>). Arguments are cut with the converter&#39;s balanced scanner, so <code>importScripts(o.p+o.u(t))</code> isn&#39;t cut at the first <code>)</code>. A bound or aliased <code>importScripts</code> can&#39;t be found or hoisted, so the scripts it loads won&#39;t run (<code>IS_INDIRECT_RE</code>; <code>3f95131</code>, <code>test/analyze-importscripts-indirect.test.js</code>). Module workers and other workers are left alone.</td>
+<td><code>18321aa</code>, <code>27a71a2</code>, <code>3f95131</code>, <code>10f7338</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="the-api-table"><a class="anchor" href="#the-api-table" aria-hidden="true" tabindex="-1">#</a>The API table</h3>
+<p><code>UNSUPPORTED_APIS</code> is built from browser-compat-data by <code>buildApiTable()</code> in <code>compat-data.ts</code> (<a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> describes how). For the scan:</p>
+<ul>
+<li>Plain keys are found with <code>indexOf</code>, and a <code>chrome.</code> key also matches <code>browser.</code>, since webextension-polyfill code writes <code>browser.*</code>. Keys with a <code>\b</code> (added where one API name prefixes another, such as <code>chrome.management.uninstall\b</code>) are compiled to a regex with the same prefix widening.</li>
+<li>An entry with <code>since</code> is skipped when <code>--min-firefox</code> is at least that release (<code>64632d6</code>). Without this, every extension using <code>tabGroups</code> would warn even when the minimum is already 139 or later.</li>
+<li>A more specific hit suppresses its namespace: <code>chrome.identity.getAuthToken</code> hides a separate <code>chrome.identity</code> hit in the same file.</li>
+<li>Shimmed entries (<code>chrome.debugger</code>, <code>chrome.offscreen</code>, <code>chrome.sidePanel</code>, <code>chrome.declarativeContent</code>, the identity token APIs, <code>declarativeNetRequest.setExtensionActionOptions</code> from <code>c5272d0</code>) are <code>info</code> with <code>shimmed: true</code>; missing APIs are warnings; <code>HAND_NOTES</code> adds <code>identity.launchWebAuthFlow</code> (info), <code>proxy.settings</code> (info, shimmed, with the old warning as its <code>--no-shim</code> text; <code>d41cded</code>) and <code>OFFSCREEN_DOCUMENT</code> (info, shimmed). The last matches both the string and <code>runtime.ContextType.OFFSCREEN_DOCUMENT</code>, which the shim adds to Firefox&#39;s enum (<code>bcd1f15</code>, <code>831c314</code>). <code>declarativeContent</code> counts as shimmed only with its permission in the Chrome manifest (<code>e3ea558</code>).</li>
+</ul>
+<p>The scan is substring-based and doesn&#39;t parse JavaScript, so it can hit on comments and strings, and a bundle that aliases <code>chrome</code> (<code>const c = chrome; c.tabGroups</code>) is missed.</p>
+<hr>
+<h2 id="output"><a class="anchor" href="#output" aria-hidden="true" tabindex="-1">#</a>Output</h2>
+<h3 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true" tabindex="-1">#</a>Terminal</h3>
+<p><code>printIssues(issues, strict)</code> prints to stdout, grouped error, warning, info. Each line shows the category, <code>file:line</code>, the badge, the message and the fix (prefixed <code>fix:</code> unless auto-fixed). A tally follows, then, when <code>strict</code> is passed (as <code>--analyze</code> does), the verdict:</p>
+<div class="code"><pre><code>Convertible: no blocking issues.
+3 blocking issue(s) (--strict: warnings count as blocking).</code></pre></div>
+<p><code>--analyze</code> then lists &quot;Manifest changes the converter would apply&quot;. Progress lines (<code>›</code>, <code>✓</code>, <code>!</code>, <code>✗</code>) go to stderr (<code>util.ts</code>), so stdout carries only the report.</p>
+<h3 id="what-the-preview-is-built-from"><a class="anchor" href="#what-the-preview-is-built-from" aria-hidden="true" tabindex="-1">#</a>What the preview is built from</h3>
+<p><code>analyzeExtension()</code> in <code>convert.ts</code> runs the real <code>buildAddon()</code> into a scratch directory with a silent logger, then diffs the original manifest against the built one with <code>summarizeManifestChanges()</code>. The preview is therefore the actual output, not a prediction. It covers: dropped Chrome-only keys, the version change, permissions moved between lists (<code>04ae2d4</code>, so a move isn&#39;t reported as a removal), removed and added permissions and host patterns, the gecko block, <code>gecko_android</code>, the service worker conversion, the sidebar mapping, <code>incognito</code>, <code>use_dynamic_url</code>, and scripts added ahead of the content scripts. It is deliberately not a full diff: the <code>author</code>, <code>favicon_url</code>, <code>web_accessible_resources</code> match and shortcut fixes don&#39;t appear in it, though each has its own issue.</p>
+<h3 id="json---analyze---json"><a class="anchor" href="#json---analyze---json" aria-hidden="true" tabindex="-1">#</a>JSON (<code>--analyze --json</code>)</h3>
+<p>One object on stdout, built in <code>analyzeOnly()</code> (<code>cli.ts</code>):</p>
+<div class="code"><pre><code class="language-json">{
+  &quot;name&quot;: &quot;Panel Helper&quot;,
+  &quot;appName&quot;: &quot;PanelHelper&quot;,
+  &quot;addonId&quot;: &quot;eimadpbcbfnmbkopoojfekhnkhdbieeh.1a2b3c4d@lavaduct&quot;,
+  &quot;version&quot;: &quot;1.2&quot;,
+  &quot;manifestVersion&quot;: 3,
+  &quot;platforms&quot;: &quot;desktop&quot;,
+  &quot;counts&quot;: { &quot;error&quot;: 0, &quot;warning&quot;: 1, &quot;info&quot;: 3 },
+  &quot;autoFixed&quot;: 2,
+  &quot;shimmed&quot;: 1,
+  &quot;blocking&quot;: 0,
+  &quot;convertible&quot;: true,
+  &quot;removedPermissions&quot;: [&quot;sidePanel&quot;],
+  &quot;manifestChanges&quot;: [
+    &quot;Removed permission(s): `sidePanel`.&quot;,
+    &quot;Set `browser_specific_settings.gecko`: id `eimadpbcbfnmbkopoojfekhnkhdbieeh.1a2b3c4d@lavaduct`, strict_min_version `153.0`.&quot;,
+    &quot;Mapped `side_panel` to `sidebar_action` → `panel.html` (not opened on install).&quot;
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;category&quot;: &quot;permission&quot;,
+      &quot;message&quot;: &quot;Permission \&quot;sidePanel\&quot; is removed (Firefox doesn't know it), but the shim keeps the feature working.&quot;,
+      &quot;file&quot;: &quot;manifest.json&quot;,
+      &quot;fix&quot;: &quot;The side panel's page becomes Firefox's sidebar ...&quot;,
+      &quot;autoFixed&quot;: true,
+      &quot;shimmed&quot;: true
+    }
+  ]
+}</code></pre></div>
+<p>The <code>issues</code> array is shortened here.</p>
+<ul>
+<li><code>version</code> is the extension&#39;s own version, before conversion.</li>
+<li><code>blocking</code> is <code>countBlocking(issues, strict)</code>, and <code>convertible</code> is <code>blocking === 0</code>, the same gate a conversion uses.</li>
+<li><code>removedPermissions</code> is <code>permissionsToRemove</code>: tokens stripped because Firefox doesn&#39;t know them. Moves between lists aren&#39;t in it.</li>
+<li>If extraction or the manifest fails, the output is still JSON: <code>{ &quot;error&quot;: &quot;&lt;message&gt;&quot;, &quot;convertible&quot;: false }</code>, exit 1.</li>
+<li><code>--json</code> without <code>--analyze</code> is a usage error (exit 2), and so is <code>--json</code> with several inputs.</li>
+</ul>
+<p><code>docs/design.md</code> names this payload, with the progress lines and exit codes, as the contract the apps depend on.</p>
+<h3 id="report-files"><a class="anchor" href="#report-files" aria-hidden="true" tabindex="-1">#</a>Report files</h3>
+<p><code>--report &lt;file&gt;</code> (only with <code>--analyze</code>, single input) writes the JSON payload with <code>--json</code>, otherwise the Markdown from <code>buildReportMarkdown()</code>. A file that can&#39;t be written fails the analysis with <code>✗ Could not write report …</code> and exit <code>1</code>.</p>
+<h3 id="notes-from-the-build"><a class="anchor" href="#notes-from-the-build" aria-hidden="true" tabindex="-1">#</a>Notes from the build</h3>
+<p>Some issues only the build can find. They reach <code>--analyze --json</code>, <code>--report</code> and <code>CONVERSION_REPORT.md</code> alongside the analyzer&#39;s own (<code>a550013</code>, <code>test/cli-analyze-build-notes.test.js</code>):</p>
+<ul>
+<li>DNR (<code>category: &quot;dnr&quot;</code>): warnings for rules or rulesets Firefox won&#39;t load, auto-fixed infos for renames, redirect files and domain entries left out (<a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>).</li>
+<li>Files the manifest names that staging couldn&#39;t copy (<code>category: &quot;staging&quot;</code>, warning).</li>
+<li>Manifest paths respelled to the file&#39;s case on disk (info, auto-fixed; <code>31559d6</code>).</li>
+<li>Text files of 5 MiB or more (<code>.js</code>, <code>.mjs</code>, <code>.jsm</code>, <code>.html</code>, <code>.htm</code>, <code>.json</code>, <code>.properties</code>, <code>.ftl</code>, <code>.dtd</code>), which AMO&#39;s validator refuses (<code>category: &quot;amo&quot;</code>, warning; <code>acc9489</code>). The amo route stops before uploading over them, <code>--force</code> or not (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>).</li>
+</ul>
+<p>Under <code>--strict</code> a conversion fails after the build when one of these is a warning, as <code>--analyze</code> would.</p>
+<p>A conversion always writes <code>CONVERSION_REPORT.md</code> into the output directory (<code>writeReportFile()</code>). The Markdown has a title, a status line that uses the same blocking count (and wording under <code>--strict</code>) as the terminal, version, manifest version, platforms and per-severity counts, then &quot;Removed permissions&quot;, &quot;Manifest changes&quot;, and the grouped issues tagged <code>_(shimmed, handled at runtime)_</code> or <code>_(auto-fixed)_</code>. When AMO rejects a submission, its validation messages (category <code>amo-validation</code>, with AMO&#39;s own severities) and errors (category <code>amo</code>) are appended and the report is written again (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>).</p>
+<h3 id="exit-codes"><a class="anchor" href="#exit-codes" aria-hidden="true" tabindex="-1">#</a>Exit codes</h3>
+<p><code>--analyze</code> exits 1 when anything blocks (or the input can&#39;t be read), 0 otherwise. A conversion with blocking issues and no <code>--force</code> prints the issues and <code>&lt;n&gt; blocking error(s). Re-run with --force to convert anyway.</code>, writes nothing to the output directory, and exits 1. In a batch the exit code is 1 if any input failed. See <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
+<hr>
+<h2 id="known-gaps"><a class="anchor" href="#known-gaps" aria-hidden="true" tabindex="-1">#</a>Known gaps</h2>
+<ul>
+<li>The scan reads the raw extracted input, including files staging later drops (<code>_metadata/</code>, test folders that aren&#39;t excluded), so issues can point at files that don&#39;t ship.</li>
+<li>In <code>--analyze</code> output the version is the original one, while <code>CONVERSION_REPORT.md</code> from a conversion shows the converted version.</li>
+</ul>
+<h2 id="related"><a class="anchor" href="#related" aria-hidden="true" tabindex="-1">#</a>Related</h2>
+<ul>
+<li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>: the changes the preview shows, and the compat tables.</li>
+<li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>: what backs each shimmed issue.</li>
+<li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a>: the Firefox behaviors these checks guard against.</li>
+<li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>: <code>--analyze</code>, <code>--json</code>, <code>--report</code>, <code>--strict</code>, <code>--force</code>, <code>--min-firefox</code>.</li>
+<li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>: what can&#39;t be converted at all.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/manifest-transform/"><small>Previous</small>Manifest Transform</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/runtime-shim/"><small>Next</small>Runtime Shim</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Analyzer" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#history">History</a></li><li><a href="#the-issue-model">The issue model</a></li><li><a href="#manifest-checks-analyzemanifest">Manifest checks (analyzeManifest)</a></li><li><a href="#source-checks-scanextension">Source checks (scanExtension)</a></li><li><a href="#output">Output</a></li><li><a href="#known-gaps">Known gaps</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

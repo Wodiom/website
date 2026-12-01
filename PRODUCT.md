@@ -12,7 +12,9 @@ Brand / marketing. Design IS the product here: the site must sell $9–$29
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
 three product pages (`/spyglass/`, `/viaduct/`, `/lector/`), 29 SEO extension guides
-+ hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages.
++ hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages,
+and the two command-line tools' pages, Viaduct CLI (`/viaduct-cli/`, Safari) and
+Lavaduct CLI (`/lavaduct-cli/`, Firefox), each with its docs (`<tool>/docs/`).
 
 ## Audience
 
@@ -20,6 +22,11 @@ Mac users who care how software looks and feels; developers and power users
 (Viaduct, and Spyglass's format previews), Google Drive users on macOS
 (Spyglass's Drive plan), people who keep hitting text on their Mac's screen
 they can't select or read (Lector).
+The CLI pages are for extension developers porting their own extension (CI
+checks, signing, iOS, AMO). They sell nothing: no pricing, and every "Start
+using" goes to the docs. One line sends people who would rather click than
+type to the app (Viaduct for Mac, or Lavaduct), and one to the other browser's
+CLI.
 
 ## Conversion paths
 

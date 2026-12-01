@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tested Extensions · Viaduct CLI docs</title>
+<meta name="description" content="Which extensions have actually been converted with viaduct and driven in Safari, and what happened. Nothing here comes from a clean --analyze run or a…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/tested-extensions/">
+<meta property="og:title" content="Tested Extensions · Viaduct CLI docs">
+<meta property="og:description" content="Which extensions have actually been converted with viaduct and driven in Safari, and what happened. Nothing here comes from a clean --analyze run or a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/tested-extensions/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tested Extensions · Viaduct CLI docs","description":"Which extensions have actually been converted with viaduct and driven in Safari, and what happened. Nothing here comes from a clean --analyze run or a…","url":"https://magicelklabs.com/viaduct-cli/docs/tested-extensions/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Tested Extensions","item":"https://magicelklabs.com/viaduct-cli/docs/tested-extensions/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/" aria-current="page">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Tested Extensions</p>
+    <article class="prose">
+      <h1>Tested Extensions</h1>
+<p>Which extensions have actually been converted with viaduct and driven in Safari, and what happened. Nothing here comes from a clean <code>--analyze</code> run or a successful build: a row gets a status only after someone installed the extension and used it.</p>
+<p>None of this is a promise. A new version of the extension, or of Safari, can invalidate any row. And when something fails because Safari can&#39;t do it at all, the row points at <strong><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong> instead of re-explaining it.</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true" tabindex="-1">#</a>Contents</h2>
+<ul>
+<li><a href="#how-to-read-a-status">How to read a status</a></li>
+<li><a href="#verified-on-recent-builds-19x-to-1180">Verified on recent builds</a></li>
+<li><a href="#iphone-november-2026-after-1183">iPhone, November 2026</a></li>
+<li><a href="#stress-round-october-2026-1170">Stress round, October 2026</a></li>
+<li><a href="#verified-in-the-june-corpus-round-v140-era">Verified in the June corpus round</a></li>
+<li><a href="#converted-but-not-driven-yet">Converted but not driven yet</a></li>
+<li><a href="#convert-something-else-instead">Convert something else instead</a></li>
+<li><a href="#adding-a-result">Adding a result</a></li>
+</ul>
+<hr>
+<h2 id="how-to-read-a-status"><a class="anchor" href="#how-to-read-a-status" aria-hidden="true" tabindex="-1">#</a>How to read a status</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>✅ <strong>Working</strong></td>
+<td>Installed, enabled, and the extension&#39;s main job works. Minor cosmetics may still be off.</td>
+</tr>
+<tr>
+<td>⚠️ <strong>Partial</strong></td>
+<td>Loads and runs, but a real feature is missing. The row says which, and whether it&#39;s a viaduct gap or a platform limit.</td>
+</tr>
+<tr>
+<td>🚧 <strong>Untested</strong></td>
+<td>Converts and builds. Nobody has driven it in Safari yet, so it has no result.</td>
+</tr>
+<tr>
+<td>❌ <strong>Blocked</strong></td>
+<td>Converts, but the thing you install it for cannot work on Safari. See <a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>&quot;Version&quot; is the version of the <em>Chrome</em> extension that was converted. Extensions ship fast, so a newer build may behave differently.</p>
+<p>The build numbers in the section headings are viaduct&#39;s own version line. Results recorded before v1.18.1 are from <code>@magicelk235/viaduct</code> 1.x, and those from v1.18.1 to v1.18.3 from the same converter published as <code>@magicelk235/aqueduct</code>.</p>
+<hr>
+<h2 id="verified-on-recent-builds-19x-to-1180"><a class="anchor" href="#verified-on-recent-builds-19x-to-1180" aria-hidden="true" tabindex="-1">#</a>Verified on recent builds (1.9.x to 1.18.0)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>MV</th>
+<th>Status</th>
+<th>Exercised</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dark Reader</strong></td>
+<td>4.9.128</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Pages restyle dark, popup and its controls render, per-site toggles stick.</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
+<td>1.0.104</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Converted from the store with no flags (the classic-panel script is picked up from <code>~/.viaduct/page-scripts/fcoeoabgfenejglbffodgkkbkcdhcgfn.js</code>), installed into a hidden Safari Technology Preview 27 and driven through the <code>--debug</code> RPC bridge, signed in with a real account. The popover signs in over the OAuth bridge, the sign-in survives a reinstall and a browser restart (session mirror), the first-run consent and onboarding complete, and the classic chat renders with its composer and model selector. A prompt reached <code>api.anthropic.com</code> and was authenticated: the browser&#39;s own request answers 401 (the org allows only the Chrome extension origin), the native proxy retry carries that origin and got 429 (the account&#39;s usage limit was spent that day), and the desktop-bridge WebSocket tunnel answers pings. Neither worked before the Xcode 27 project fix (<a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>): the appex had no network entitlement, so the proxy and the tunnel could not resolve any host. One harness lesson: claude.ai&#39;s consent page enables <strong>Authorize</strong> only after the tab has held focus for 2 s, so a hidden window never gets past it on its own; a few seconds of focus and it completes.</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
+<td>1.0.102</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The popover first refused to run at all (<em>&quot;Claude isn&#39;t available on this page&quot;</em>), because Safari answered <code>tabs.getCurrent</code> with the web page in front and the panel took that for one of its own task windows (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C17, <code>8c5dbf7</code>). Past that, a signed-in panel stops at <em>&quot;Sign in to Claude&quot;</em>: 1.0.102 removed the <code>mode=window</code> classic panel that made 1.0.94 usable, and with the account&#39;s cowork flag on it always embeds <code>claude.ai/cic/new</code>, which cannot authenticate in Safari (E11). The panel falls back to its classic chat when the embed posts <code>cic_sidepanel_cowork_unavailable</code>, so a page script passed with <code>--page-script</code> (<a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>) posts that message whenever a <code>claude.ai/cic/</code> frame mounts. The script is kept outside viaduct because nothing in it applies to another extension. Confirmed in regular Safari with a signed-in account: the popover opens the classic chat instead of <em>&quot;Sign in to Claude&quot;</em>. The script is <code>claude-classic-panel.js</code>; it only posts the message the embed itself sends when cowork is unavailable. Headless testing can&#39;t reach this step, because claude.ai&#39;s consent page keeps <em>Authorize</em> disabled while its window is hidden. The rerun-guard and <em>&quot;Tab not found&quot;</em> lines in Safari&#39;s error list are expected noise (E20, E10).</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
+<td>1.0.94</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Converted with no flags and driven in regular Safari 27.0 through the <code>--debug</code> RPC bridge, signed in with a real account. The classic panel signs in over the OAuth bridge and runs: a plain prompt round-trips (<code>PONG</code>), and a tool turn goes plan → approve → <code>tabs_context</code> → answer with the bound tab&#39;s title. The popover opens as <code>sidepanel.html?mode=window</code>, the window-mode query viaduct now derives from the bundle (<code>windows.create</code> of the panel page), which selects the classic panel; opened bare it is stuck on <em>&quot;Sign in to Claude&quot;</em>: 1.0.94 dropped the <em>&quot;New side panel experience&quot;</em> toggle and embeds <code>claude.ai/cic/new</code> by default, and that embed cannot work in Safari for four reasons measured live, the site&#39;s <code>frame-ancestors</code> being only one of them (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E11; DNR <code>responseHeaders</code> re-checked on 27.0, still never applied, D1). The <code>mode=window</code> branch is the extension&#39;s own scheduled-task URL, so the trade is: no <code>close_side_panel</code> listener (the shim&#39;s popover toggle closes the panel anyway) and <code>EXECUTE_TASK</code> without a <code>sessionId</code> ignored. <strong>The Cowork route that does reach Safari is the browser bridge</strong>: the background&#39;s <code>wss://bridge.claudeusercontent.com</code> session, which the Claude desktop app&#39;s Cowork uses to list and drive connected browsers, died at the handshake on the Safari origin (E16) and now connects through the native tunnel; the server accepts the extension&#39;s <code>connect</code> and answers its keepalives. Selecting the Safari extension from the desktop app&#39;s browser picker and running a task through it is the step not yet exercised here (the app&#39;s web view is not readable over accessibility). Install opens one sign-in tab, not one per reload: Safari reports <code>install</code> again whenever it reloads the extension mid-session, and re-opening the host app used to add a second authorize tab (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> A10, verified in Safari Technology Preview 27). <strong>Open:</strong> the in-panel embed is Anthropic&#39;s call (<code>frame-ancestors safari-web-extension:</code>, a Safari branch in the page&#39;s host check, and a cookie or <code>externally_connectable</code> path Safari has); everything listed as open on 1.0.91 still stands.</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
+<td>1.0.91</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Driven entirely from a hidden Safari Technology Preview through the <code>--debug</code> RPC bridge (<a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>), signed in with a real account. The agent loop works end to end in the classic side panel: plan → approve → navigate → find → click → type → submit → screenshot → answer (duckduckgo search, first result read back); dialogs (<code>alert</code>/<code>confirm</code>/<code>prompt</code>) no longer stall a driven tab; <em>read network requests</em> lists the page&#39;s requests with their status codes; <em>Share as GIF</em> encodes in the emulated offscreen document and saves a real <code>.gif</code> in <code>~/Downloads</code>; native messaging pings the real Claude Code host and gets <code>pong</code>; its startup <code>User-Agent</code>/<code>anthropic-client-*</code> header rule is applied to its own API calls. Eight viaduct fixes, none Claude-specific, and one of them shaped everything before it: the native-messaging bridge had republished <code>chrome</code>/<code>browser</code> as a Proxy in <strong>every</strong> converted background, so no content script&#39;s message or port ever reached a background main frame (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E15a); then CDP dialogs (C8) and Network events (C9), one tab-group registry with a real <code>groupId</code> filter (C10), own-request DNR header rules (D1a), real downloads through the appex&#39;s Downloads entitlement (F1a), <code>blob:</code> in <code>connect-src</code>, and the rewrite that routes <code>connectNative</code> to the bridge. <strong>Open:</strong> <code>tabs_create</code> in the classic chat reports the new tab &quot;not in the same group&quot; and the agent works in the current tab instead; Claude only groups tabs on a <code>groupId</code> change it sees, and the user&#39;s Chrome profile holds no group metadata either, so this may be the same in Chrome — unverified. The Cowork side-panel embed is still the site&#39;s <code>frame-ancestors</code> (E11), notifications and the notification sound were not fired live (a banner steals attention), and the toolbar/<code>⌘E</code> toggle was not re-driven on this version (its mechanism is unchanged from 1.0.85).</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
+<td>1.0.85</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Signs in end to end: the consent page&#39;s Authorize button completes, the extension exchanges the code, and the window dismisses itself. The popup and side panel toggle, including the <code>Cmd+E</code> open/close cycle that used to spawn a stray tab every other press (<code>4d1109a</code>). The login took four fixes, none specific to Claude: the bridged sender&#39;s origin taken from the page URL rather than Safari&#39;s <code>sender.origin</code>, the relay probing both transports instead of assuming one <code>sendMessage</code> lands, the page bridge re-injected as a web-accessible <code>&lt;script&gt;</code> when Safari ignores its <code>world:&quot;MAIN&quot;</code> entry, and the bridged sender carrying a tab so the handler can navigate the consent window away. <strong>What does not work is the new embedded side panel.</strong> With <em>&quot;New side panel experience&quot;</em> on, the panel loads <code>claude.ai/cic/new</code> in an iframe and claude.ai&#39;s <code>frame-ancestors</code> names only its two <code>chrome-extension://</code> origins, so Safari refuses the frame and the panel sits empty. That is the site&#39;s header, not a conversion gap, and no rule can reach it (see <a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> 2b). Turning the toggle off, or <em>&quot;Switch back to classic&quot;</em> in the panel menu, restores a working panel. Earlier rows read 1.0.80 with the login unexercised, which is why the bridge looked healthy for so long. See <a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</td>
+</tr>
+<tr>
+<td><strong>TWP - Translate Web Pages</strong></td>
+<td>10.1.1</td>
+<td>2</td>
+<td>✅ Working</td>
+<td>Toolbar button opens the real popup, page translation runs end to end. Took three fixes: the background crash and double content-script injection (<code>7247e8b</code>), the <code>setPopup</code> hijack that replaced its popup with a gray stub (<code>6f63db2</code>), and keeping content scripts on native messaging (<code>4010230</code>).</td>
+</tr>
+<tr>
+<td><strong>TWP - Translate Web Pages</strong></td>
+<td>10.2.5</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The MV3 rewrite of the same extension, and a completely different failure from 10.1.1&#39;s: its <code>webRequest</code> permission routed the converted background into the shim&#39;s url-sanitizer, whose global-root republish silently detached the page from all message dispatch, so every <code>translateHTML</code> resolved <code>undefined</code> and no page translated (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E15, <code>895e7a3</code>). Its context-menu entries also never existed, <code>menus.create</code> threw on <code>file://*/*</code> and <code>page_action</code> (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> F4, <code>cf96d63</code>). Verified live after both fixes: popup translate turns the page English; earlier 10.2.5 conversions (July 2026 onward) were broken the whole time.</td>
+</tr>
+<tr>
+<td><strong>Cloaked - Privacy &amp; Password Manager</strong></td>
+<td>3.6.2</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Popup renders, and clicking Log in opens a real Cloaked sign-in window with the extension listening on the other side. Testing here stopped at the account wall, so anything behind the login (identity generation, autofill, one-time passwords) is unverified rather than known broken. A user with an account then reported the next step failing: the dashboard shows <em>“Extension Authentication Successful”</em> and closes itself, and the extension is still on its Log In screen. Cause found and fixed, and it is not about tokens: Cloaked installs its page↔extension bridge from <code>webNavigation.onHistoryStateUpdated</code>, and its dashboard pushes the <code>extension-auth</code> status route programmatically once the token exchange returns — seconds after the last click. Measured on Safari 26, that push re-injects no content script and produced no event, so the bridge was never installed and the dashboard&#39;s broadcast had nobody to hand the session to. The content script now watches <code>location.href</code> continuously wherever the extension actually listens for the event, and the whole round trip (report → event → <code>tabs.sendMessage</code> back to that tab) is measured working (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C5). Six fixes to get here, every one of them cross-cutting: content scripts kept on native messaging (<code>4010230</code>), the relay Proxy that made Safari stop delivering content-script messages to extension pages (<code>8acef29</code>), a background page that reported FOREGROUND to its own dispatcher (<code>cd58700</code>), <code>windows.create</code> handing back a Window with no tabs (<code>7fd15e8</code>), the inert <code>onHistoryStateUpdated</code> stub its page bridge waits on (<code>0949657</code>), and that event missing the one navigation the login depends on. The login itself is pending a retest by someone with an account.</td>
+</tr>
+<tr>
+<td><strong>Honey: Automated Coupons &amp; Rewards</strong></td>
+<td>19.4.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Popup renders, and a session signed in on joinhoney.com is recognized after the popup is reopened. Took four fixes, all of them shim-wide rather than anything to do with coupons: the storage relay&#39;s own <code>sender.url</code> keeping its query (<code>11a00b4</code>), <code>?tabId</code> being injected into an action popup (<code>064812b</code>), <code>getURL(&quot;&quot;)</code> and <code>getURL(&quot;/&quot;)</code> being lowercased while <code>location.href</code> was not (<code>bf014e0</code>), and <code>tabs.onActivated</code> never firing in the background (<code>7b1b69a</code>). Coupon application at checkout is unverified.</td>
+</tr>
+<tr>
+<td><strong>Tampermonkey</strong></td>
+<td>5.5.0</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Dashboard, settings and the editor all work, a userscript saves and persists, the version renders, and its registered runtime is now delivered to and evaluated on every page. <strong>Userscripts still have no effect</strong>, but the sandbox-setter explanation this row used to carry was a misdiagnosis: that code path is Tampermonkey&#39;s Firefox branch, gated on <code>chrome.userScripts.onBeforeScript</code>, which Safari (and Chrome) never has, and the Chrome-path shared-global handshake between <code>content.js</code> and <code>page.js</code> is already satisfied by the injector — <code>test/userscripts-injection.test.js</code> proves it with the real registration payloads. The remaining suspects are the injector&#39;s late (post-<code>storage.local</code>-read) start defeating <code>document_start</code>, the page CSP applying where Chrome&#39;s USER_SCRIPT world is exempt, and the <code>raw</code> sandbox&#39;s detached-iframe realm, which WebKit may discard; Settings → Sandbox mode <code>DOM</code> sidesteps the last one and is the first thing to try with a <code>--debug</code> build. See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C3. Five viaduct bugs were fixed getting this far (<code>3403ff7</code>, <code>3dd05f2</code>, <code>479d518</code>, <code>937da18</code>, <code>62ec130</code>), all of which affected any extension shaped the same way.</td>
+</tr>
+<tr>
+<td><strong>Google Translate</strong></td>
+<td>2.0.17</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Popup renders and typing a phrase returns its translation. The popup also points at Chrome&#39;s built-in page translation, which is a browser feature rather than anything the extension drives, so there&#39;s nothing there for viaduct to convert. The analyzer flags a Chrome UA-version sniff in the popup and options that the shim doesn&#39;t spoof outside content scripts, but it didn&#39;t stop the popup working here.</td>
+</tr>
+<tr>
+<td><strong>Requestly</strong></td>
+<td>26.6.10</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Converts and installs, and the popup renders with the &quot;Requestly running&quot; toggle live. The core rule engine can&#39;t be exercised, but not because of the conversion: Requestly&#39;s own dashboard detects Safari and refuses to load HTTP Rules and Sessions (&quot;Currently, only the API Client feature works on Safari&quot;), pushing you to their desktop app or Chrome. That&#39;s a vendor gate on their side, not a viaduct gap or a Safari platform limit the shim could close. The background console shows a burst of failed <code>ws://127.0.0.1:5976x</code> connections; that&#39;s <code>serviceWorker.js</code> scanning local ports for the Requestly desktop app, and it fails the same way in Chrome when that app isn&#39;t running, so it&#39;s not a conversion fault.</td>
+</tr>
+<tr>
+<td><strong>Session Buddy</strong></td>
+<td>4.1.2</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The toolbar popup is intentionally empty and opens the manager in a full page (same as Chrome). The manager reads every open tab across all windows, and saving the current window writes a collection that shows up under COLLECTIONS, so <code>tabs.query</code> and the storage relay both work. Restore and survival across a full Safari restart weren&#39;t re-checked in this pass.</td>
+</tr>
+<tr>
+<td><strong>Tampermonkey BETA</strong></td>
+<td>5.5.6237</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Same result as the stable build one version back: the dashboard and editor open, a userscript saves and stays enabled, but it never runs. A trivial <code>@match https://example.com/*</code> script set to alert, redden the page, and rewrite the title did none of the three on load. Same open question as the stable row — see there for the corrected diagnosis and the sandbox-mode test to run next.</td>
+</tr>
+<tr>
+<td><strong>Grammarly</strong></td>
+<td>14.1304.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Re-verified on 1.9.x: the popup renders and the account loads, settings open, and the in-field checker flags bad grammar on a live page. Still standing on the June fix chain, whose unblocker was a conversion-time rewrite stripping the <code>runtime.id +</code> prefix out of the popup&#39;s port-routing regex, because Safari&#39;s <code>runtime.id</code> is the App-Extension bundle id, not the UUID in extension URLs (<code>72c50ad</code>).</td>
+</tr>
+<tr>
+<td><strong>LastPass</strong></td>
+<td>4.154.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Popup renders and reaches the login screen after a shim fix. 4.154.0 used to hang on the loading splash: the popup boots via <code>stateSync</code> = <code>chrome.runtime.sendMessage({initialize})</code> and the background answers only past a sender gate <code>new URL(sender.url).origin === sender.origin</code>. Safari serves <code>getURL(&quot;&quot;)</code> with an UPPERCASE UUID host while every origin is lowercase (live-confirmed: <code>getURL(&quot;&quot;)</code>=<code>…A000EA25…</code>, <code>location.origin</code>=<code>…a000ea25…</code>), and the shim was rewriting the message sender&#39;s <code>origin</code> up to that uppercase (to satisfy uBlock&#39;s <code>sender.origin === getURL(&quot;&quot;).slice(0,-1)</code>), so LastPass&#39;s lowercase <code>new URL(...).origin</code> never matched → <code>Cannot destructure property &#39;state&#39; from null</code>. Fixed by lowercasing the host for the empty-arg <code>getURL(&quot;&quot;)</code> only (real case kept for <code>/</code> and resource paths), regression-tested in <code>test/geturl-host-case.test.js</code>. Behind the login wall (vault, autofill) is unverified.</td>
+</tr>
+<tr>
+<td><strong>uBlock Origin</strong></td>
+<td>1.71.0</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>The popup renders again, and strict blocking works — both verified live after the port-sender fix. The popup had come up blank since the June build: uBlock privilege-gates its popup port at connect time, <code>privileged = origin !== undefined ? origin === PRIVILEGED_ORIGIN : url.startsWith(PRIVILEGED_ORIGIN)</code> (<code>vapi-background.js</code>), with <code>PRIVILEGED_ORIGIN = getURL(&#39;&#39;).slice(0,-1)</code>, and neither branch could pass on Safari: the port&#39;s <code>sender</code> is an exotic read-only getter the shim&#39;s old <code>port.sender = fixed</code> assignment silently bounced off, and the url fallback compares Safari&#39;s UPPERCASE <code>sender.url</code> against the lowercase <code>getURL(&quot;&quot;)</code> base. The onConnect wrapper now installs the corrected sender in place where the slot allows it, and otherwise hands listeners a memoized delegating Port whose <code>sender</code> carries the canonical origin (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> B4, <code>test/port-sender-origin.test.js</code>). Strict blocking survives because it never depended on the blocking return value: a w3schools ad&#39;s cookie-sync navigation to <code>sync.richaudience.com</code> was replaced with uBlock&#39;s interstitial, citing <code>||richaudience.com^</code> from Peter Lowe&#39;s list — which also proves list loading, the filter engine, and <code>webRequest</code> event delivery all work (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D4). A console error about <code>assets/thirdparties/pgl.yoyo.org/as/serverlist.txt</code> being missing is uBlock&#39;s own: its <code>assets.json</code> lists that path as a fallback candidate it has never shipped (the bundled file is extensionless <code>serverlist</code>, the next candidate, which loads); Chrome fails the same fetch quietly. One strict-block misfire was found and fixed the same day: Safari&#39;s <code>webRequest</code> labels every iframe document load <code>main_frame</code> (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D4a), so visiting w3schools.com got the whole tab replaced by the interstitial over an ad iframe&#39;s cookie-sync — the shim now normalizes the mislabel to <code>sub_frame</code> and the interstitial should only appear for real top-level navigations (fix in <code>test/webrequest-frame-type.test.js</code>, re-test pending). <strong>Subresource blocking still can&#39;t work</strong> — <code>{cancel:true}</code> for scripts/images/frames is ignored by WebKit, so in-page ad requests go out and the counters stay near 0; hiding is cosmetic. For real network blocking use uBOL (pure <code>declarativeNetRequest</code>). Cosmetic filtering is unverified.</td>
+</tr>
+<tr>
+<td><strong>Kondo</strong></td>
+<td>1.12.1</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Reported dead by a user (&quot;nothing is working&quot;, issue #1). Every path the conversion owns now runs: the web app at app.trykondo.com signs in, loads the inbox shell and reaches Kondo&#39;s own plan-selection screen (so the background answered <code>/voyager/api/me</code> with the LinkedIn session it read out of Safari&#39;s cookie jar); visiting <code>linkedin.com/messaging</code> fires the second content script and auto-opens the Kondo inbox; and the toolbar button&#39;s context menu carries Kondo&#39;s own <code>contexts:[&quot;action&quot;]</code> items with &quot;Open Kondo automatically&quot; correctly ticked, so <code>contextMenus</code> and the <code>storage.sync</code> read behind it round-trip. Anything behind Kondo&#39;s paid plan (inbox sync, badge counts, notifications, reminders, the multi-profile cookie swap) is <strong>unverified rather than known broken</strong> — the account used for testing has no subscription. Two fixes, both general: Kondo&#39;s only channel is a <code>MessagePort</code> handed to the background through <code>navigator.serviceWorker</code> from a hidden <code>ext.html</code> iframe, which never resolves on a converted extension (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C7); and once the background did run, <code>cookies.get</code> returned a stale <code>.linkedin.com</code> JSESSIONID instead of the real <code>.www.linkedin.com</code> one, so every LinkedIn call carried a <code>Csrf-Token</code> contradicting its own Cookie header and came back 403 &quot;CSRF check failed&quot; (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E8). The toolbar popup still looks broken and isn&#39;t: Kondo&#39;s popup only does <code>window.open(app); window.close()</code>, the tab opens, and Safari won&#39;t let script close the popover it drew (A5), so an empty grey panel lingers.</td>
+</tr>
+<tr>
+<td><strong>Replace AI Translator API</strong></td>
+<td>1.0.21</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Reported by a user: converted with no error or warning, then the popup would not scroll and clicking a provider in API settings did nothing. Two unrelated causes, both fixed and both measured in the real popover. Its worker imports its libraries by root-absolute path (<code>importScripts(&quot;/src/lib/actions.js&quot;, …)</code>), which the hoist resolved against the worker&#39;s own directory instead of the extension root, so <code>background.html</code> got none of them and every message handler threw on the first missing global — the popup&#39;s <code>GET_STATE</code> came back <code>{ok:false, error:&quot;exception&quot;}</code> in 11 ms and left its settings <code>null</code> (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> G1a). And Safari&#39;s popover cannot scroll its main frame at all: the viewport measured <code>360x600</code> against a <code>989</code>-tall document with <code>scrollTo</code> a no-op, so a third of the UI was unreachable (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> F5). After both: settings load, Page Down and Page Up move through the whole popup, and picking Anthropic selects the card and persists (<code>provider=anthropic</code> read back from the background). Its Chrome-version UA sniffs and its <code>chrome://extensions/shortcuts</code> link still don&#39;t apply on Safari; the analyzer warns about both.</td>
+</tr>
+<tr>
+<td><strong>Bypass Paywalls Clean</strong></td>
+<td>4.4.3.8</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Converts with nothing blocking (6 warnings, all UA sniffs and timers) and the 4.4.3.x line was driven live in the August DNR pass. Its <code>block</code> rules apply and its content-script fixes run, so any site BPC handles by blocking a script or editing the DOM works. Two platform limits cap the rest, both measured in <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1 and D2. Every site whose bypass is a <strong>request-header rewrite is dead</strong>: Safari accepts a <code>modifyHeaders</code> rule and never applies it, so viaduct drops them (<a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> 5). Counted from <code>sites.js</code>: 135 of 596 sites need one (60 Googlebot <code>User-Agent</code>, 77 <code>Cookie</code> strip, 4 custom UA, a handful of <code>Referer</code>/<code>X-Forwarded-For</code>), 281 are block-only, 180 content-script-only. <strong>The Economist is on the dead list</strong>, reported 2026-09-04 against a science article: since BPC 4.3.3.0 (2026-03-15, changelog <em>&quot;Fix The Economist (user-agent)&quot;</em>) its bypass is a custom <code>User-Agent</code> set on every resource type plus one block regex, and the UA half is inert on Safari. No shim change fixes that; the site also fronts with DataDome and Cloudflare, which challenge curl and headless Chromium, so it can only be probed in a real browser. Second cap: Safari refuses 249 of its 253 <code>regexFilter</code> session rules (95 <code>block_regex</code> entries use alternation or classes, the Economist&#39;s included); the shim salvages the batch rule by rule so the 530 <code>urlFilter</code> rules still land. Note for reports: the GitHub zip of <code>magnolia1234/bypass-paywalls-chrome-clean</code> is a placeholder (<code>not-for-install.txt</code>, no manifest) and viaduct refuses it with <code>No manifest.json found</code>; the real bundle is <code>bypass-paywalls-chrome-clean-master.zip</code> in the <code>bpc_uploads</code> project on gitflic.</td>
+</tr>
+<tr>
+<td><strong>AdGuard AdBlocker</strong></td>
+<td>5.5.3</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Reported by a user with <em>&quot;There is no such pages __c2sPanelPort&quot;</em> and <em>&quot;Cannot be started&quot;</em> in the background console. Driven from a hidden Safari Technology Preview over the <code>--debug</code> RPC bridge. The engine now starts (<code>isAppStarted</code> and <code>cosmeticsInjectedOnStartup</code> both true) after three fixes: the shim&#39;s own ports are hidden from its <code>onConnect</code> (E18), <code>permissions.contains({permissions:[&#39;privacy&#39;]})</code> answers <code>false</code> instead of throwing (C11), and its startup session rules land in one call instead of a rule-by-rule retry that never finished (D2, D8). Blocking and the popup were checked in the October round below. Its enabled static rules (about 75,000) exceed what Safari honors (D3), and it still logs that <code>declarativeNetRequest.getDisabledRuleIds</code> is missing, which it catches.</td>
+</tr>
+<tr>
+<td><strong>Glide</strong></td>
+<td>1.0.7</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Reported with an empty gray teardrop under the toolbar button. Glide has no popup; its <code>onClicked</code> re-injects <code>content.js</code>, which toggles the Playback Speed widget, so it runs on the click bridge (A5 Path 2). The toggle always worked; the bridge popup&#39;s <code>window.close()</code> came too early for Safari and the popover stayed (<code>b912e7e</code>). Now the widget shows and hides on each click and the popover closes by itself.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Between them these cover most of the pipeline: manifest transform, shim injection, message routing, action wiring, and the MV3 service-worker to background-page conversion.</p>
+<hr>
+<h2 id="iphone-november-2026-after-1183"><a class="anchor" href="#iphone-november-2026-after-1183" aria-hidden="true" tabindex="-1">#</a>iPhone, November 2026 (after 1.18.3)</h2>
+<p>Installed on an iPhone 15 Pro running iOS 27.3 with <code>--platforms ios --install</code>, from a build of main after 1.18.3, and used by hand in Safari on the phone. Both were enabled in Settings → Apps → Safari → Extensions with website access set to Allow.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>MV</th>
+<th>Status</th>
+<th>Exercised</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dark Reader</strong></td>
+<td>4.9.125</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The popup opens from Safari&#39;s page menu, pages turn dark, and switching it off in the popup turns them light again. Right after the install the popup didn&#39;t open and pages stayed light. A few minutes later it worked, with nothing reinstalled or changed in between, so the cause isn&#39;t known.</td>
+</tr>
+<tr>
+<td><strong>Google Translate</strong></td>
+<td>2.0.16</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The popup opens from the page menu, and typing a word returns its translation.</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="stress-round-october-2026-1170"><a class="anchor" href="#stress-round-october-2026-1170" aria-hidden="true" tabindex="-1">#</a>Stress round, October 2026 (1.17.0)</h2>
+<p>Twenty-three extensions picked because each leans hard on one subsystem, driven from a hidden Safari Technology Preview on macOS 27 through the <code>--debug</code> RPC bridge. The commits in the rows came out of this round and shipped in 1.17.0. Features behind a login were left alone, and so was anything that needs a real keystroke, a file dialog or Web Inspector. Extensions with no content script were driven through a test-only copy carrying an empty content script on <code>127.0.0.1</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>MV</th>
+<th>Status</th>
+<th>Exercised</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vimium</strong></td>
+<td>2.4.2</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Link hints across a cross-origin iframe, the Vomnibar with recency-sorted tabs, every tab command, find, <code>storage.sync</code> across a restart. Showing the HUD used to kill the tab (<code>423e994</code>, <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E19) and zoom reset halved the page (<code>e859795</code>). <code>restoreTab</code> does nothing: Safari has no <code>sessions</code> API. Real keystrokes can&#39;t be sent headless, since Vimium only takes trusted events.</td>
+</tr>
+<tr>
+<td><strong>Surfingkeys</strong></td>
+<td>1.19.2</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Help overlay, hints, the tabs omnibar, settings snippets through the <code>userScripts</code> emulation, settings from a URL, the PDF viewer. Proxy commands need the <code>proxy</code> API, which Safari lacks.</td>
+</tr>
+<tr>
+<td><strong>Refined GitHub</strong></td>
+<td>26.10.15</td>
+<td>3</td>
+<td>⚠️ Partial</td>
+<td>Content script and options page work. Logged out it stops by design and API features want a token; no GitHub account was used, so the features themselves are unverified.</td>
+</tr>
+<tr>
+<td><strong>Augmented Steam</strong></td>
+<td>5.0.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Regional prices, the ITAD box, player stats, HLTB. Every widget used to be drawn 49 times (<code>11b831c</code>, E20).</td>
+</tr>
+<tr>
+<td><strong>Keepa</strong></td>
+<td>5.72</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The price box renders on amazon.de and the options page works. Tracking needs a Keepa account.</td>
+</tr>
+<tr>
+<td><strong>SponsorBlock</strong></td>
+<td>6.1.6</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Segments drawn and auto-skipped, the skip notice and Unskip, SPA navigation, popup and options. Backup &quot;Save to file&quot; opens a failed tab instead of a file: the native download path needs <code>nativeMessaging</code>, which SponsorBlock doesn&#39;t declare.</td>
+</tr>
+<tr>
+<td><strong>Enhancer for YouTube</strong></td>
+<td>3.0.19</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Player controls injected once, loop, volume boost, the page-world to options-page round trip.</td>
+</tr>
+<tr>
+<td><strong>Language Reactor</strong></td>
+<td>5.1.8</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>The subtitle panel and controls on YouTube. Its page script used to be refused by YouTube&#39;s CSP (<code>5b8093d</code>). Netflix needs an account.</td>
+</tr>
+<tr>
+<td><strong>Immersive Translate</strong></td>
+<td>1.33.3</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Whole-page bilingual translation of a German Wikipedia article and selection translation. PDF and video subtitles not exercised.</td>
+</tr>
+<tr>
+<td><strong>Hypothesis</strong></td>
+<td>1.1754.0</td>
+<td>3</td>
+<td>❌ Blocked</td>
+<td>Badge counts and the action toggle work, and <code>scripting.executeScript</code> with a borrowed <code>this</code> was fixed (<code>d4b03ee</code>). The sidebar can&#39;t start: its boot script puts <code>runtime.id</code> unquoted into a CSS selector, and Safari&#39;s id is a bundle id with spaces and parentheses (<a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> 9).</td>
+</tr>
+<tr>
+<td><strong>uBlock Origin Lite</strong></td>
+<td>2026.1012.1545</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>On theverge.com, Optimal mode cuts 73 hosts to 16 and ad hosts from 22 to 2; Complete mode leaves 0 ad hosts, with cosmetic filtering applied. Per-site mode changes work.</td>
+</tr>
+<tr>
+<td><strong>Ghostery</strong></td>
+<td>10.6.8</td>
+<td>3</td>
+<td>🚧 Untested</td>
+<td>Panel, settings and onboarding render. It blocks nothing until onboarding accepts its terms and telemetry, which was not accepted on anyone&#39;s behalf.</td>
+</tr>
+<tr>
+<td><strong>Privacy Badger</strong></td>
+<td>2026.9.15</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>theverge.com loads 16 hosts instead of 87, the popup lists the third parties, and the per-domain slider takes effect. Its background used to die at startup twice over (<code>ee8b963</code>, <code>a78248e</code>).</td>
+</tr>
+<tr>
+<td><strong>Wappalyzer</strong></td>
+<td>6.12.7</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>react.dev shows 11 technologies, from JS globals, the DOM and headers. Its background used to load nothing (<code>8f12407</code>, G1b).</td>
+</tr>
+<tr>
+<td><strong>Cookie-Editor</strong></td>
+<td>1.13.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Cookies with every flag round-trip, the popup lists and deletes them. Import and export aren&#39;t drivable headless.</td>
+</tr>
+<tr>
+<td><strong>Violentmonkey</strong></td>
+<td>2.49.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Install from a <code>.user.js</code> URL, then GM storage, <code>GM_addStyle</code>, menu commands and cross-origin <code>GM_xmlhttpRequest</code>. The request used to fail with &quot;Offscreen document disconnected&quot; (<code>2bc90ba</code>, C2a), and the install page rendered in quirks mode (<code>4b46652</code>, F6). <code>@run-at document-start</code> arrives late (C3).</td>
+</tr>
+<tr>
+<td><strong>Stylus</strong></td>
+<td>2.4.14</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Installing GitHub Dark from a <code>.user.css</code> URL styles github.com, a <code>@var</code> style applies, and an edit restyles an open page live. Every Stylus page used to hang on &quot;Loading...&quot; (<code>807e7cd</code>, C7a), the <code>.user.css</code> redirect never happened (<code>4306790</code>, D9), its installer frame came up empty (<code>66ebcd4</code>, B4a) and its SPA reply was rejected (<code>96573ff</code>, C14). Its own-page detection compares against <code>getURL(&quot;&quot;)</code>, which B4 keeps lowercase.</td>
+</tr>
+<tr>
+<td><strong>Tab Session Manager</strong></td>
+<td>7.4.0</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Save all windows, close them, restore into new windows. A pinned tab used to be saved once per window (<code>d7f2f01</code>, C12). Timed auto-save across a restart and JSON import not exercised.</td>
+</tr>
+<tr>
+<td><strong>Web Scraper</strong></td>
+<td>1.111.13</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>A sitemap scrape of the webscraper.io test site stores 12 rows in about 8 s. The side panel used to be blank (<code>9692656</code>), the scrape request gave up after 30 s (<code>3cce38c</code>), and the scraper stored nothing while waiting on navigation events (<code>1b72267</code>, C13). The Web Inspector panel and CSV download not exercised.</td>
+</tr>
+<tr>
+<td><strong>Zotero Connector</strong></td>
+<td>5.0.217</td>
+<td>3</td>
+<td>❌ Blocked</td>
+<td>Its background used to be empty (<code>8c9f649</code>, G1c); now it boots, starts its offscreen document and fetches translators from repo.zotero.org. Translators can&#39;t run: they are evaluated in a manifest <code>sandbox</code> page, and Safari refuses eval there (A11).</td>
+</tr>
+<tr>
+<td><strong>Floccus</strong></td>
+<td>5.11.0</td>
+<td>3</td>
+<td>❌ Blocked</td>
+<td>Converting it used to hang for over half an hour (<code>5664653</code>). The dashboard works, but Safari has no bookmarks API, so there are no real bookmarks to sync.</td>
+</tr>
+<tr>
+<td><strong>Tampermonkey</strong></td>
+<td>5.5.1</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>Opening a <code>.user.js</code> URL reaches the install page through the redirect emulation (D9), and the installed script runs with GM storage, <code>GM_addStyle</code>, menu commands and cross-origin <code>GM_xmlhttpRequest</code>. <code>@run-at document-start</code> arrives late (C3).</td>
+</tr>
+<tr>
+<td><strong>AdGuard AdBlocker</strong></td>
+<td>5.5.3</td>
+<td>3</td>
+<td>✅ Working</td>
+<td>712 session rules plus two static rulesets; cnn.com made no request to an ad host out of 250. The popup renders. Blocked counts stay at 0, since Safari reports no rule matches.</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="verified-in-the-june-corpus-round-v140-era"><a class="anchor" href="#verified-in-the-june-corpus-round-v140-era" aria-hidden="true" tabindex="-1">#</a>Verified in the June corpus round (~v1.4.0 era)</h2>
+<p>These were live-tested against the complexity corpus (see <code>test extensions/rating</code>) around 2026-06-23. <strong>They have not been re-checked since</strong>, and more than a dozen minor releases of shim and manifest work have landed on top, so read them as history rather than current state. Re-running any of them is a genuinely useful contribution.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Status</th>
+<th>Result at the time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bitwarden</strong></td>
+<td>⚠️ Partial</td>
+<td>UI loads and works. The WASM SDK and passkeys are platform limits, not conversion bugs.</td>
+</tr>
+<tr>
+<td><strong>Loom</strong></td>
+<td>⚠️ Partial</td>
+<td>Shim intact, popup blank while logged out (it opens web signup by design). <code>tabCapture</code> / <code>desktopCapture</code> are dropped, so recording is a platform limit. Logged-in flow unverified.</td>
+</tr>
+<tr>
+<td><strong>Honey</strong></td>
+<td>⚠️ Partial</td>
+<td>Background runs, network works, and a real <code>setBadgeText</code> init-abort got fixed out of it. Popup still comes up empty: <code>stores:action</code> never gets a reply on Safari. <strong>Resolved on 1.9.x</strong>, see the row above; the diagnosis in this line was wrong, <code>stores:action</code> was being rejected rather than dropped.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The cross-cutting bugs this round turned up (frozen API roots aborting the shim, the immutable <code>chrome.scripting</code> slot, extension-UUID case mismatch, <code>getURL(&quot;&quot;)</code> on a frozen runtime, <code>connect</code> to a suspended background) are documented in <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong> with the fixes that came out of them.</p>
+<hr>
+<h2 id="converted-but-not-driven-yet"><a class="anchor" href="#converted-but-not-driven-yet" aria-hidden="true" tabindex="-1">#</a>Converted but not driven yet</h2>
+<p>These build and install. Nobody has sat down with them in Safari, so they have no result yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>MV</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ChatGPT</td>
+<td>1.2.27221</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Jump Cutter</td>
+<td>1.32.2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Salesforce Inspector Reloaded</td>
+<td>1.271</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Inject Control</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+</tbody></table>
+</div>
+<p>Tampermonkey ships a stable and a BETA build one version apart from the same code; both are in the table above now, with the same result. The stable one is worth reading as a case study: getting it from &quot;installs and registers fine&quot; to &quot;saves a script&quot; took five separate fixes, and only the first two were visible before install. It ships <code>chrome://favicon/</code> in <code>permissions</code>, which made Safari reject the whole manifest (<code>31d13b9</code>), and it declares <code>webRequestBlocking</code> over <code>&lt;all_urls&gt;</code> while building its DNR rules at runtime, which made the content-blocker check mistake a userscript manager for an ad blocker and abort the conversion (<code>3403ff7</code>). The other three only showed up under live use.</p>
+<hr>
+<h2 id="convert-something-else-instead"><a class="anchor" href="#convert-something-else-instead" aria-hidden="true" tabindex="-1">#</a>Convert something else instead</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Convert</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uBlock Origin (full)</td>
+<td><strong>uBlock Origin Lite (uBOL)</strong></td>
+<td>Blocking <code>webRequest</code> doesn&#39;t block on Safari. WebKit decides each request before extension JS runs and ignores your listener&#39;s return value, so no shim can change the outcome. uBOL is pure <code>declarativeNetRequest</code>, which Safari honors.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Any extension whose core feature is blocking <code>webRequest</code>, <code>chrome.identity</code> OAuth, cross-device <code>storage.sync</code>, or <code>tabCapture</code> lands in the same bucket. <strong><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong> has the full list with the real remediation for each.</p>
+<hr>
+<h2 id="adding-a-result"><a class="anchor" href="#adding-a-result" aria-hidden="true" tabindex="-1">#</a>Adding a result</h2>
+<p>Convert, install, and actually use the extension:</p>
+<div class="code"><pre><code class="language-bash">viaduct &quot;test extensions/Some Extension.zip&quot; --install --force --clean</code></pre></div>
+<p>Then open the background page in Safari&#39;s Web Inspector (Develop, Web Extension Background Pages) and drive the feature you&#39;d normally use it for. The background console is reliable; the popover console is not, which is why <strong><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></strong> recommends writing diagnostics to <code>chrome.storage.local</code> and reading them from the background.</p>
+<p>Record a result once you can say what you did and what happened, along the lines of &quot;popup renders and account loads&quot;. A build that merely succeeded doesn&#39;t tell anyone much. For a failure, open an issue with the <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/new?template=converted-but-broken.yml">converted-but-broken</a> template, and include the extension version you used, since the next release may behave differently.</p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/build-and-install/"><small>Previous</small>Build and Install</a>
+      <a class="pager-next" href="/viaduct-cli/docs/limitations-and-faq/"><small>Next</small>Limitations and FAQ</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Tested-Extensions" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#how-to-read-a-status">How to read a status</a></li><li><a href="#verified-on-recent-builds-19x-to-1180">Verified on recent builds (1.9.x to 1.18.0)</a></li><li><a href="#iphone-november-2026-after-1183">iPhone, November 2026 (after 1.18.3)</a></li><li><a href="#stress-round-october-2026-1170">Stress round, October 2026 (1.17.0)</a></li><li><a href="#verified-in-the-june-corpus-round-v140-era">Verified in the June corpus round (~v1.4.0 era)</a></li><li><a href="#converted-but-not-driven-yet">Converted but not driven yet</a></li><li><a href="#convert-something-else-instead">Convert something else instead</a></li><li><a href="#adding-a-result">Adding a result</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

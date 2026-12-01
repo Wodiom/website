@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing and Debugging · Lavaduct CLI docs</title>
+<meta name="description" content="How the test suite is laid out, which tests need a real Firefox and how they get out of the way when there isn't one, what CI runs, and how to debug a…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/testing-and-debugging/">
+<meta property="og:title" content="Testing and Debugging · Lavaduct CLI docs">
+<meta property="og:description" content="How the test suite is laid out, which tests need a real Firefox and how they get out of the way when there isn't one, what CI runs, and how to debug a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/testing-and-debugging/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Testing and Debugging · Lavaduct CLI docs","description":"How the test suite is laid out, which tests need a real Firefox and how they get out of the way when there isn't one, what CI runs, and how to debug a…","url":"https://magicelklabs.com/lavaduct-cli/docs/testing-and-debugging/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Testing and Debugging","item":"https://magicelklabs.com/lavaduct-cli/docs/testing-and-debugging/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/" aria-current="page">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Testing and Debugging</p>
+    <article class="prose">
+      <h1>Testing and Debugging</h1>
+<p>How the test suite is laid out, which tests need a real Firefox and how they get out of the way when there isn&#39;t one, what CI runs, and how to debug a converted add-on once it&#39;s loaded in Firefox.</p>
+<p>Unlike viaduct-cli&#39;s, lavaduct&#39;s suite is committed: every file under <code>test/</code> is tracked in git, and a fresh clone runs all of it.</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true" tabindex="-1">#</a>Contents</h2>
+<ul>
+<li><a href="#running-the-tests">Running the tests</a></li>
+<li><a href="#what-the-suite-covers">What the suite covers</a></li>
+<li><a href="#the-helpers">The helpers</a></li>
+<li><a href="#tests-that-need-a-real-firefox">Tests that need a real Firefox</a></li>
+<li><a href="#ci">CI</a></li>
+<li><a href="#writing-a-test">Writing a test</a></li>
+<li><a href="#debugging-a-converted-add-on">Debugging a converted add-on</a></li>
+</ul>
+<hr>
+<h2 id="running-the-tests"><a class="anchor" href="#running-the-tests" aria-hidden="true" tabindex="-1">#</a>Running the tests</h2>
+<div class="code"><pre><code class="language-bash">npm test            # build, then run every test file under node:test
+npm run typecheck   # tsc --noEmit, types only</code></pre></div>
+<p><code>npm test</code> is <code>npm run build &amp;&amp; node --test &quot;test/*.test.js&quot;</code>.</p>
+<p>The build has to come first, because every test imports from <code>dist/</code>, not <code>src/</code>. Running <code>node --test</code> after editing <code>src/</code> without building tests the old code. <code>scripts/build.mjs</code> deletes <code>dist/</code>, runs <code>tsc</code>, then copies <code>src/runtime/</code> and <code>src/templates/</code> (the plain-JS shim, debugger emulation and bridge templates) next to the compiled output.</p>
+<p>The glob is quoted on purpose: <code>node --test</code> expands <code>test/*.test.js</code> itself instead of leaving it to the shell, so the same script works in Windows shells, which don&#39;t expand globs.</p>
+<p>The runner is Node&#39;s built-in <code>node:test</code> with <code>node:assert/strict</code>; there&#39;s no other test dependency. Node 22.13 or newer is required, as for the CLI: the <code>--logs</code> tests need <code>node:sqlite</code> and the BiDi tests need the global <code>WebSocket</code>.</p>
+<p>To run part of the suite, build once and point <code>node --test</code> at a file or a name pattern:</p>
+<div class="code"><pre><code class="language-bash">npm run build
+node --test test/shim-sidepanel.test.js
+node --test --test-name-pattern &quot;sidebar&quot; &quot;test/*.test.js&quot;</code></pre></div>
+<p>At v0.1.0 the suite had 54 test files and 342 tests as <code>node --test</code> counts them (a few tests are generated in loops). After the November 2026 hunt, main had 195 test files and 683 <code>test(</code> calls, counted with grep as the table below counts them; after the round of 2026-11-14 it has 225 and 759.</p>
+<hr>
+<h2 id="what-the-suite-covers"><a class="anchor" href="#what-the-suite-covers" aria-hidden="true" tabindex="-1">#</a>What the suite covers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Files</th>
+<th>How they run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manifest and DNR</td>
+<td><code>manifest-transform</code> (19), <code>manifest-analysis</code> (12), <code>manifest-compat-table</code> (5), <code>manifest-version</code> (6), <code>manifest-port-wildcard</code> (5), <code>manifest-sandbox-default-csp</code> (5), <code>manifest-url-overrides-unsupported</code> (4), <code>manifest-optional-dnr-permission</code> (3), <code>manifest-search-provider-http</code> (3), <code>manifest-war-chrome-extension-ids</code> (3), <code>manifest-war-dynamic-url-only</code> (3), <code>manifest-empty-exclude-matches</code> (2), <code>dnr-firefox-rules</code> (12), <code>dnr-empty-rule-resources</code> (2), <code>dnr-uppercase-domains</code> (2), <code>compat-offscreen-get-contexts</code> (3), <code>compat-version-compare-prerelease</code> (2), <code>analyze-scan</code> (8), <code>report-summary</code> (6), <code>report-missing-version</code> (1). From the November 2026 hunt: <code>manifest-csp-wildcard-host-path</code> (5), <code>manifest-csp-localhost-source</code> (4), <code>manifest-extension-pages-default-csp</code> (3), <code>manifest-omnibox-keyword</code> (5), <code>manifest-reserved-commands</code> (5), <code>manifest-gecko-max-below-min</code> (3), <code>dnr-domain-not-host</code> (3), <code>analyze-importscripts-indirect</code> (3), <code>analyze-no-shim-not-shimmed</code> (3), <code>analyze-placeholder-icons-claim</code> (2), <code>analyze-symlink-outside-input</code> (2), <code>analyze-timer-persistent-background</code> (2), <code>analyze-external-ids-claim</code> (2)</td>
+<td>Plain function calls on manifests and temp folders; most of the newer files also load the result into a real Firefox through <code>firefox-load.js</code> and read its verdict</td>
+</tr>
+<tr>
+<td>Staging and the background</td>
+<td><code>background-wire</code> (9), <code>background-wire-outside-paths</code> (2), <code>input-stage</code> (7), <code>input-extract</code> (3), <code>input-extract-wrapped-repo-root</code> (2), <code>stage-loaded-excluded-assets</code> (2), <code>stage-script-file-extension</code> (3), <code>stage-sourcemap-remote-and-root-refs</code> (1), <code>stage-ancestor-origins-complex-receiver</code> (1), <code>stage-symlinked-source-dir</code> (1), <code>icons-placeholder-keeps-existing-files</code> (1), <code>zip-read</code> (8), <code>zip-read-cp437-names</code> (2), <code>zip-read-file-folder-clash</code> (2), <code>zip-read-zip64-prepended</code> (2), <code>zip-write</code> (4). From the hunt: <code>background-wire-webpack-ui-chunks</code> (2), <code>stage-locale-catalog-firefox-json</code> (3), <code>stage-locale-folder-without-catalog</code> (3), <code>stage-manifest-path-case</code> (2), <code>stage-runtime-id-origin-header</code> (3), <code>stage-background-context-shared</code> (2), <code>stage-background-predicate-nested</code> (2), <code>stage-window-alias-module-imports</code> (1), <code>stage-secrets-left-out</code> (2), <code>stage-signed-xpi-leftovers</code> (1), <code>icons-page-action-and-sidebar</code> (4), <code>zip-read-resource-caps</code> (4), <code>input-download-connect-error</code> (2). From the round of 2026-11-14: <code>background-wire-importscripts-indirect</code> (3), <code>background-wire-sentry-debug-id-chunks</code> (2), <code>background-wire-webpack-unreachable-chunks</code> (2), <code>stage-self-url-in-template</code> (6), <code>stage-self-url-own-chrome-id</code> (4), <code>stage-window-alias-global-param</code> (2), <code>stage-background-pathname-param</code> (2), <code>stage-mv3-worker-branch</code> (1)</td>
+<td>Temp folders; CRX3 and zip archives are built in the test (<code>zip-fixtures.js</code>)</td>
+</tr>
+<tr>
+<td>Shim and bridges</td>
+<td><code>shim-sidepanel</code> (14), <code>shim-firefox-gaps</code> (15), <code>shim-debugger</code> (12), <code>shim-debugger-*</code> (9 files, 13), <code>shim-favicon</code> (9), <code>shim-identity</code> (8), <code>shim-identity-interactive-inflight</code> (1), <code>shim-offscreen</code> (7), <code>shim-offscreen-without-storage</code> (1), <code>shim-getcontexts-incognito</code> (1), <code>shim-getcontexts-offscreen-enum</code> (2), <code>shim-panel-query</code> (7), <code>shim-oninstalled</code> (4), <code>shim-html-inject</code> (4), <code>shim-html-inject-bom</code> (2), <code>shim-html-inject-encoding</code> (2), <code>shim-html-inject-fragment</code> (1), <code>shim-permissions-removed</code> (5), <code>shim-message-json-fallback</code> (5), <code>shim-webrequest-extraheaders</code> (2), <code>shim-webrequest-empty-spec</code> (1), <code>shim-sandbox-page-chrome</code> (2), <code>shim-dnr-uppercase-domains</code> (1), <code>shim-enums</code> (4), <code>shim-sw-scope</code> (2), <code>shim-backend-origin</code> (1), <code>shim-debug</code> (2), <code>shim-debug-entry-size</code> (1), <code>shim-debug-content-page-errors</code> (2), <code>oauth-bridge</code> (13), <code>oauth-bridge-*</code> (3 files, 6), <code>page-bridge-json-response</code> (2), <code>frame-grants</code> (4). From the hunt: <code>shim-sw-lifecycle</code> (3), <code>shim-sw-controller</code> (2), <code>shim-sw-state-minified</code> (3), <code>shim-manifest-service-worker</code> (5), <code>shim-worker-storage-global-assign</code> (3), <code>shim-chrome-urls</code> (4), <code>shim-external-ids</code> (3), <code>shim-injected-scripts</code> (4), <code>shim-declarative-content</code> (4), <code>shim-sidepanel-undeclared</code> (2), <code>shim-reserved-session-rules</code> (2), <code>shim-dnr-own-id-domain</code> (3), <code>shim-dnr-domain-not-host</code> (2), <code>shim-storage-clone-fallback</code> (4), <code>shim-storage-accessor-values</code> (4), <code>shim-session-content-scripts</code> (5), <code>shim-proxy-settings</code> (11), <code>shim-promise-only-callback</code> (3), <code>shim-userscript-import-base</code> (2), <code>shim-listener-falsy-filter</code> (4), <code>shim-browser-action-alias</code> (4), <code>shim-menus-browser-action-context</code> (3), <code>shim-default-cookie-store</code> (11), <code>shim-content-json-realm</code> (3), <code>shim-custom-event-detail</code> (4), <code>shim-debugger-hold-document</code> (3), <code>shim-debug-console-scuttled</code> (1), <code>page-bridge-long-reply</code> (3), <code>shim-own-id-selector</code> (3). From the round of 2026-11-14: <code>shim-webrequest-error-names</code> (6), <code>shim-own-chrome-id-messages</code> (4), <code>shim-tabs-query-frozen</code> (4), <code>shim-injected-paths-from-root</code> (4), <code>shim-content-window-builtins</code> (6), <code>shim-own-chrome-urls</code> (4), <code>shim-dnr-action-count-options</code> (2), <code>shim-event-has-listeners</code> (3), <code>shim-downloads-determining-filename</code> (2), <code>shim-management-homepage-url</code> (3)</td>
+<td>The generated shim, run in <code>node:vm</code> against a fake <code>browser</code>; the debugger files through <code>debugger-sandbox.js</code></td>
+</tr>
+<tr>
+<td>Finding and driving Firefox</td>
+<td><code>firefox-platform</code> (9), <code>firefox-profiles</code> (8), <code>firefox-install</code> (8), <code>firefox-locate</code> (5), <code>firefox-cityhash</code> (3), <code>firefox-extensions-json</code> (2), <code>firefox-launch</code> (1), <code>firefox-rdp</code> (6), <code>firefox-userjs-block-comments</code> (3), <code>firefox-linux-xdg-legacy-root</code> (3), <code>firefox-linux-relative-xdg-profile-roots</code> (1), <code>firefox-linux-symlink-only-lock</code> (2), <code>native-hosts</code> (6), <code>native-hosts-machine-manifest-relative-path</code> (1), <code>native-hosts-shared-manifest-cleanup</code> (1). From the hunt: <code>firefox-profile-downgrade</code> (6)</td>
+<td>Fixture files under a fake home; a fake devtools server; a shell script standing in for Firefox</td>
+</tr>
+<tr>
+<td><code>--logs</code></td>
+<td><code>storage-read-debug-log</code> (9), <code>storage-wal-shrinks-during-copy</code> (1), <code>storage-snappy</code> (5), <code>storage-structured-clone</code> (7), <code>storage-idb-key</code> (2)</td>
+<td>Files captured from a headless Firefox 158</td>
+</tr>
+<tr>
+<td>AMO</td>
+<td><code>amo-sign</code> (20), <code>amo-sign-connection-drop</code> (1), <code>amo-sign-mozilla-disabled</code> (2), <code>amo-state-concurrent-runs</code> (1), <code>addon-id-derive</code> (5), <code>addon-id-salt-concurrent-first-run</code> (1), <code>amo-credentials</code> (3), <code>amo-jwt</code> (2). From the hunt: <code>amo-text-file-too-large</code> (3)</td>
+<td><code>amo-sign</code> talks to a fake AMO on a local HTTP server; no test reaches the real AMO. The two concurrency files race worker threads or child processes</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td><code>cli-convert</code> (6), <code>cli-analyze</code> (4), <code>cli-analyze-json-unreadable-input</code> (2), <code>cli-analyze-report-unwritable</code> (1), <code>cli-config</code> (4), <code>cli-config-opposite-flag</code> (3), <code>cli-help-version-broken-config</code> (1), <code>cli-input-archive-kept</code> (3), <code>cli-output-inside-input-unresolved</code> (3), <code>cli-batch-same-name</code> (1), <code>cli-app-name-combining-marks</code> (2), <code>cli-app-name-windows-reserved</code> (1), <code>cli-route</code> (4), <code>cli-profile-commands</code> (4), <code>cli-temporary-install</code> (4). From the hunt: <code>cli-analyze-build-notes</code> (3)</td>
+<td><code>dist/cli.js</code> in a child process; <code>cli-route</code> calls <code>chooseRoute</code> directly</td>
+</tr>
+<tr>
+<td>Real Firefox</td>
+<td><code>firefox-bidi</code> (3), <code>firefox-debugger</code> (1), <code>firefox-debugger-enter-on-input-button</code> (1), <code>firefox-framed-site</code> (1), <code>firefox-sidebar-tab</code> (1), <code>firefox-page-bridge-onconnect</code> (2, one live). From the hunt: <code>firefox-backend-origin-host-access</code> (1), <code>firefox-content-json-realm</code> (1), <code>firefox-custom-event-detail</code> (1), <code>firefox-debugger-dialog-during-load</code> (1), <code>firefox-proxy-settings</code> (1), <code>firefox-temporary-install-waits-for-window</code> (1), <code>firefox-temporary-other-install</code> (1), <code>firefox-unsigned-pref-unread</code> (2), <code>firefox-own-id-selector</code> (1). From the round of 2026-11-14: <code>firefox-webrequest-error-names</code> (1), <code>firefox-identity-loopback</code> (1), <code>firefox-self-url-in-template</code> (1), <code>firefox-injected-paths-from-subfolder</code> (2), <code>firefox-user-script-tab-message</code> (1), <code>firefox-user-script-world-event-detail</code> (1), <code>firefox-own-chrome-urls</code> (1), <code>firefox-content-console-assign</code> (1), <code>firefox-content-window-globals</code> (2, one live), <code>firefox-content-window-builtins</code> (1), <code>firefox-content-window-method-receiver</code> (1), <code>firefox-content-prototype-assign</code> (2, one live)</td>
+<td>Headless Firefox on a throwaway profile</td>
+</tr>
+</tbody></table>
+</div>
+<p>The counts are the <code>test(...)</code> calls in each file. The <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> page names the test behind each workaround.</p>
+<hr>
+<h2 id="the-helpers"><a class="anchor" href="#the-helpers" aria-hidden="true" tabindex="-1">#</a>The helpers</h2>
+<p>Eight files in <code>test/</code> aren&#39;t tests themselves.</p>
+<p><strong><code>test/shim-sandbox.js</code></strong> runs the generated shim in a <code>node:vm</code> context that looks like a Firefox extension context. <code>buildShim(config, files)</code> calls the real <code>writeShim</code> with a shim config and optional staged files and returns the source. <code>fakeBrowser()</code> builds a <code>browser</code> namespace whose <code>runtime.lastError</code> is a getter like Firefox&#39;s, with <code>makeEvent</code>, <code>makeStorageArea</code> and <code>makeLocalStorage</code> (pass the same instance twice to simulate a restart). <code>runInContext(source, { browser, href, globals })</code> picks the kind of context from <code>href</code>: the default is the generated background page, another <code>moz-extension:</code> URL is an extension page, and an <code>http(s)</code> URL is a content script, where passing your own <code>window</code> in <code>globals</code> stands in for the Xray. This is how a shim fix gets proved before anyone loads Firefox.</p>
+<p><strong><code>test/cli-helpers.js</code></strong> runs the built CLI in a child process. It strips <code>LAVADUCT_AMO_*</code> and <code>WEB_EXT_API_*</code> from the environment, so a developer&#39;s own AMO credentials never reach AMO from a test, and points <code>LAVADUCT_STATE_DIR</code> and <code>LAVADUCT_CACHE_DIR</code> at a temp folder. Passing <code>home</code> makes profile discovery read that folder instead of the real Firefox profiles. <code>sampleExtension()</code> is a small MV3 extension with a classic worker that imports a library, a side panel, a content script and two permissions Firefox handles differently. <code>runCliAsync</code> keeps the event loop free for tests that serve pages to Firefox while the CLI runs.</p>
+<p><strong><code>test/firefox-fixtures.js</code></strong> has <code>withFakeHome(fn)</code>, which points <code>HOME</code>, <code>USERPROFILE</code> and <code>APPDATA</code> at a temp folder with an empty profile root and a fake install, and clears <code>XDG_CONFIG_HOME</code> and <code>MOZ_LEGACY_HOME</code>, then restores everything afterwards.</p>
+<p><strong><code>test/firefox-devtools.js</code></strong> has <code>startPrivilegedFirefox(install, profile)</code>. It starts a headless Firefox with its devtools server, connects, and returns <code>chrome(js)</code>, which evaluates <code>js</code> in Firefox&#39;s parent process and resolves with the result, plus <code>installAddon(dir)</code> and <code>close()</code>. That&#39;s how a test reaches Firefox&#39;s own UI (the sidebar, the selected tab), which neither add-on APIs nor WebDriver BiDi can. It also closes the onboarding dialog a new profile shows, which otherwise blocks tab switching. <code>close()</code> asks Firefox to quit, kills it after ten seconds, and then waits until the profile is released. On Windows <code>firefox.exe --headless</code> is the launcher process, and the browser it started can hold the profile for a moment after the launcher is gone (<code>bc8064b</code>).</p>
+<p><strong><code>test/firefox-load.js</code></strong> is built on <code>startPrivilegedFirefox</code> and exports <code>firefox</code> (the install the tests use, or none), <code>loadAddon(manifest, files, inspect)</code>, which loads a manifest and files as a temporary add-on and hands the running Firefox to <code>inspect</code>, and <code>firefoxRefusal(manifest, files)</code>, which returns Firefox&#39;s own error for a manifest it won&#39;t install. The manifest tests use it to prove that Firefox refuses the input and accepts the converted output. <code>firefoxInstalledManifest(manifest, files)</code> reads the manifest the way Firefox reads a signed or unsigned install rather than a temporary one (<code>ExtensionData</code> with <code>temporarilyInstalled: false</code>) and returns Firefox&#39;s <code>{ errors, warnings, manifest }</code>. Use it for values Firefox takes only from temporary loads, which <code>firefoxRefusal</code> can&#39;t see, such as a localhost CSP source (<code>3a32c9e</code>).</p>
+<p><strong><code>test/debugger-sandbox.js</code></strong> holds the fake Firefox the <code>chrome.debugger</code> tests run against. Its <code>executeScript</code> behaves like Firefox&#39;s (<code>ExtensionContent.sys.mjs</code>): it awaits a result only when it is a native promise of the page, fails the whole call when a result can&#39;t be cloned, supports several frames per tab, and gives frames a content script&#39;s <code>runtime.sendMessage</code>.</p>
+<p><strong><code>test/firefox-debugger-driver.js</code></strong> converts a probe extension and drives it in a real Firefox through the emulated <code>chrome.debugger</code>, for the live debugger tests.</p>
+<p><strong><code>test/zip-fixtures.js</code></strong> has <code>buildZip</code>, which writes zip archives with chosen flags, zip64 records and prepended bytes for the reader tests.</p>
+<p><strong><code>test/fixtures/storage/</code></strong> is a profile captured from a headless Firefox 158 with three temporary add-ons: a <code>prefs.js</code> with their UUIDs, and their <code>storage.local</code> databases, one with a value large enough to live in the <code>.files</code> folder, one with its newest rows only in the <code>-wal</code>. <code>types.clone</code>, <code>types.snappy</code> and <code>types.framed</code> are the decoder fixtures. The captured <code>prefs.js</code> sets <code>extensions.webextensions.keepStorageOnUninstall</code> and <code>keepUuidOnUninstall</code>, which lavaduct itself never sets and which a temporary add-on doesn&#39;t need to keep its storage across a restart (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> M7).</p>
+<hr>
+<h2 id="tests-that-need-a-real-firefox"><a class="anchor" href="#tests-that-need-a-real-firefox" aria-hidden="true" tabindex="-1">#</a>Tests that need a real Firefox</h2>
+<p>These find a Firefox with the same code the CLI uses, <code>selectFirefox(findFirefoxInstalls())</code> (release if installed, otherwise the first install found), and skip with &quot;no Firefox install found&quot; when there&#39;s none. They run Firefox headless on throwaway profiles, never on yours, and take minutes, with per-test timeouts of three to four minutes. On the CI runners that means the release Firefox the macOS and Windows images ship (159.0.1 in November 2026), and Nightly only on Linux, whose image has no Firefox besides the one <code>setup-firefox</code> installs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Tests</th>
+<th>What it does in Firefox</th>
+<th>Extra skips</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cli-temporary-install</code></td>
+<td>4</td>
+<td><code>--install --headless</code>; temporary installs over the devtools server, checking pages and content scripts see <code>navigator.webdriver</code> false and that a second install joins the first Firefox; restarting a Firefox left under WebDriver; <code>--no-firefox-restart</code></td>
+<td>The WebDriver-restart test skips on Windows (taskkill can&#39;t close a windowless Firefox)</td>
+</tr>
+<tr>
+<td><code>firefox-bidi</code></td>
+<td>3</td>
+<td>A BiDi session installs and uninstalls an add-on; a quit frees the profile; an <code>.xpi</code> isn&#39;t handed to another install&#39;s profile</td>
+<td>Two skip on Windows</td>
+</tr>
+<tr>
+<td><code>firefox-debugger</code></td>
+<td>1</td>
+<td>A converted extension drives a local page through the emulated <code>chrome.debugger</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-framed-site</code></td>
+<td>1</td>
+<td>A site framed in the add-on&#39;s page reaches it, gets an answer built from Chrome&#39;s enums, and hands its parent a port</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-sidebar-tab</code></td>
+<td>1</td>
+<td>The sidebar&#39;s page keeps the tab its panel belongs to, opened from the toolbar, from Firefox&#39;s menu and after tab switches (through <code>startPrivilegedFirefox</code>). It selects tabs by their add-on tab ID, and before switching it waits for the page to pin its panel for the window, read from Firefox&#39;s <code>sidebarAction</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cli-profile-commands</code></td>
+<td>1 of 4</td>
+<td>&quot;--uninstall of an add-on the profile doesn&#39;t have fails before starting Firefox&quot; needs an install to resolve, though it never launches it</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-backend-origin-host-access</code></td>
+<td>1</td>
+<td>A local server that reflects <code>Origin</code> sees the Chrome origin from a host the add-on may access (fetch and WebSocket), <code>moz-extension://</code> from one it may not, and the page&#39;s origin from a content script</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-json-realm</code></td>
+<td>1</td>
+<td><code>json()</code> in a content script returns objects of the script&#39;s own realm</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-custom-event-detail</code></td>
+<td>1</td>
+<td>A <code>world: &quot;MAIN&quot;</code> script reads the object an isolated content script put in a <code>CustomEvent</code>&#39;s detail</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-debugger-dialog-during-load</code></td>
+<td>1</td>
+<td>Inline, <code>DOMContentLoaded</code>, <code>load</code> and child-frame dialogs, and a console call during parsing, reach the emulated <code>chrome.debugger</code> client</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-proxy-settings</code></td>
+<td>1</td>
+<td>Chrome&#39;s <code>proxy.settings</code> sends a page&#39;s requests through a local proxy, honours <code>bypassList</code>, and runs a PAC script. It waits for each page to load rather than sleeping a fixed time (<code>583975e</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-temporary-install-waits-for-window</code></td>
+<td>1</td>
+<td>When <code>RdpSession.start()</code> returns, Firefox lists a tab</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-temporary-other-install</code></td>
+<td>1</td>
+<td><code>--firefox</code> naming a second install restarts the dedicated profile there instead of joining the install that holds it</td>
+<td>Windows (needs a shell script as the second install)</td>
+</tr>
+<tr>
+<td><code>firefox-unsigned-pref-unread</code></td>
+<td>2</td>
+<td>The unsigned route restarts a Firefox that started before <code>user.js</code> was written</td>
+<td>The live test needs a Firefox that runs unsigned add-ons (Nightly, Developer Edition, ESR)</td>
+</tr>
+<tr>
+<td><code>firefox-profile-downgrade</code></td>
+<td>2 of 6</td>
+<td>A profile a newer Firefox ran last is refused before Firefox starts, and <code>MOZ_ALLOW_DOWNGRADE</code> lets it through</td>
+<td>Windows (a shell script plays the binary)</td>
+</tr>
+<tr>
+<td><code>firefox-own-id-selector</code></td>
+<td>1</td>
+<td>A file the add-on injects finds elements by <code>runtime.id</code> in an unquoted selector</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-webrequest-error-names</code></td>
+<td>1</td>
+<td><code>onErrorOccurred</code> gets Chrome&#39;s names for a DNR block, a webRequest cancel and an aborted fetch, and Firefox&#39;s for a sign-in flow&#39;s stopped redirect; a finished and a cancelled download and a redirect report no block</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-identity-loopback</code></td>
+<td>1</td>
+<td><code>getAuthToken</code> completes through Firefox&#39;s loopback redirect against a stand-in provider reached through a DNR redirect, and a second, silent call comes from the cache</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-self-url-in-template</code></td>
+<td>1</td>
+<td>A content script&#39;s <code>&lt;img&gt;</code> built from <code>chrome-extension://${runtime.id}</code> inside a template, inline and through an alias, loads the add-on&#39;s file</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-injected-paths-from-subfolder</code></td>
+<td>2</td>
+<td>An MV3 and an MV2 page in a subfolder inject, style and register files from the add-on&#39;s root. Each waits for its site tab to load (<code>e16cb5d</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-user-script-tab-message</code></td>
+<td>1</td>
+<td><code>tabs.sendMessage</code> reaches a USER_SCRIPT world&#39;s <code>onMessage</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-user-script-world-event-detail</code></td>
+<td>1</td>
+<td>The USER_SCRIPT world reads CustomEvent details as its own, its details reach the page, and it has no <code>cloneInto</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-own-chrome-urls</code></td>
+<td>1</td>
+<td>The background reads its own files and its shipped manifest at its Chrome origin</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-console-assign</code></td>
+<td>1</td>
+<td>Content scripts wrap console methods again and again, in a release and a <code>--debug</code> build</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-window-globals</code></td>
+<td>1 of 2</td>
+<td>A content script&#39;s top-level declarations are readable off <code>window</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-window-builtins</code></td>
+<td>1</td>
+<td>A content script&#39;s <code>window</code> and <code>self</code> give its own built-ins, and a Firefox-aware bundle still gets the page&#39;s</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-window-method-receiver</code></td>
+<td>1</td>
+<td>A window method a content script calls without the window runs on it</td>
+<td></td>
+</tr>
+<tr>
+<td><code>firefox-content-prototype-assign</code></td>
+<td>1 of 2</td>
+<td>Two content scripts each wrap DOM prototype and window methods with a Sentry-shaped fill, and the page&#39;s methods stay untouched</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Many files from the hunt in the other areas also have one live test that loads the converted output into Firefox and skips without one: <code>manifest-csp-wildcard-host-path</code>, <code>manifest-csp-localhost-source</code>, <code>manifest-extension-pages-default-csp</code>, <code>manifest-omnibox-keyword</code>, <code>manifest-reserved-commands</code>, <code>icons-page-action-and-sidebar</code>, <code>stage-locale-catalog-firefox-json</code>, <code>stage-locale-folder-without-catalog</code>, <code>stage-manifest-path-case</code>, <code>shim-dnr-own-id-domain</code>, <code>shim-dnr-domain-not-host</code>, <code>shim-storage-accessor-values</code> and <code>dnr-domain-not-host</code>, and from the round of 2026-11-14 <code>shim-own-chrome-id-messages</code> and <code>shim-tabs-query-frozen</code>.</p>
+<p><code>firefox-debugger</code> and <code>firefox-framed-site</code> share a pattern that&#39;s easy to reuse: the probe extension writes its own observations into <code>storage.local</code> under <code>__viaduct_debug_log__</code>, as <code>{ t, ctx, msg }</code> entries, and the test polls them with <code>readDebugLog</code> from the profile while Firefox runs. <code>cli-temporary-install</code> reports over HTTP to a local server instead.</p>
+<p>Other tests skip for reasons of their own:</p>
+<ul>
+<li><strong>macOS only, needs <code>/Applications/Firefox.app</code>:</strong> <code>firefox-locate</code> &quot;the local release Firefox requires signing&quot;, <code>zip-read</code> &quot;reads AppConstants out of Firefox&#39;s omni.ja&quot;, <code>firefox-cityhash</code> &quot;installHash matches this Mac&#39;s installs.ini&quot;.</li>
+<li><strong>POSIX only:</strong> three <code>firefox-platform</code> Linux tests (symlinks and <code>PATH</code> lookup), <code>firefox-rdp</code>&#39;s Unix-socket test, and <code>firefox-launch</code> (a shell script plays Firefox).</li>
+<li><strong>The maintainer&#39;s corpus:</strong> <code>input-extract</code> extracts <code>dark reader.crx</code> and <code>Lighthouse.zip</code> from a hardcoded path on the maintainer&#39;s machine (<code>/Users/magicelk235/Desktop/Projects/magicelklabs/aqueduct/test extensions</code>) and skips with &quot;corpus not present&quot; everywhere else.</li>
+</ul>
+<hr>
+<h2 id="ci"><a class="anchor" href="#ci" aria-hidden="true" tabindex="-1">#</a>CI</h2>
+<p><code>.github/workflows/test.yml</code> runs on every push to <code>main</code> and every pull request, on <code>macos-latest</code>, <code>windows-latest</code> and <code>ubuntu-latest</code> with <code>fail-fast: false</code>. It installs Node 22 and Firefox Nightly (<code>browser-actions/setup-firefox</code>, <code>latest-nightly</code>), then runs <code>npm ci</code>, <code>npm run typecheck</code> and <code>npm test</code>. A skipped test passes CI. Each job stops after 30 minutes, so a test file that never exits fails the run instead of holding it for GitHub&#39;s six-hour limit (<code>d7a8966</code>).</p>
+<p><code>.gitattributes</code> checks every file out with LF line endings, Windows included (<code>c772cab</code>). The shim and the page bridge are spliced together at marker lines that end in <code>\n</code>, and a CRLF checkout drops the spliced code without an error. See <a href="/lavaduct-cli/docs/architecture/">Architecture</a>.</p>
+<p><code>.github/workflows/publish.yml</code> runs when a GitHub release is published. On <code>macos-latest</code> it updates npm (trusted publishing needs a recent one), runs <code>npm ci</code> and <code>npm test</code>, then <code>npm publish --provenance --access public</code>, authenticated through OIDC (<code>id-token: write</code>) rather than a stored token. Both workflows came in <code>f9b5a22</code>.</p>
+<p>For that to work, the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>magicelk235/Lavaduct</code>, workflow <code>publish.yml</code>, no environment, with <strong>Allow npm publish</strong> checked. Without the publisher npm refuses the upload with <code>E404 … could not be found or you do not have permission</code>. Without <strong>Allow npm publish</strong> the trusted publisher may only run <code>npm stage publish</code>, which leaves each version waiting for approval on npmjs.com. The publisher was added on 2026-11-09 for v0.1.1, on <code>@magicelk235/lavaduct</code>. npm only lets a trusted publisher be added to a package that already exists, so <code>@wodiom/lavaduct</code> needs one first version published by hand before <code>publish.yml</code> can take over, and the trusted publisher added to it after that.</p>
+<p><strong>What failed at v0.1.0.</strong> The <em>Test</em> run for the tagged commit <code>7b8cd0c</code> passed on macOS, failed on Linux, and hung on Windows until GitHub&#39;s six-hour limit. There were five separate causes:</p>
+<ul>
+<li>Linux ran the live tests on Nightly 162. Since Firefox 162 (bug 2061903) a structured clone&#39;s header carries the format version, and the decoder refused every value Nightly wrote with &quot;invalid scope (589827)&quot;. <code>firefox-debugger</code> and <code>firefox-framed-site</code> read their results back with <code>readDebugLog</code>, so both waited a minute and found nothing. Fixed in <code>c48ff2e</code>; see <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> O4.</li>
+<li>Git on the Windows runner checked text files out with CRLF. None of the shim&#39;s splice markers matched, so every shim built there lacked <code>cdp-emulation.js</code> and the frame templates: the debugger probe found no <code>chrome.debugger</code>, and the framed site never saw its parent as the Chrome origin. Fixed by <code>.gitattributes</code> (<code>c772cab</code>). The npm package was never affected, because it&#39;s packed from LF files.</li>
+<li><code>firefox-sidebar-tab</code> closed Firefox in a <code>t.after</code> hook added after the one that deletes its scratch folder. <code>node:test</code> runs after hooks in the order they were added and stops at the first one that throws. On Windows the delete threw <code>EBUSY</code> while Firefox still had the profile open, so Firefox was never closed and the test file never exited. That was the six-hour hang (<code>bc8064b</code>).</li>
+<li>&quot;with --no-firefox-restart, a temporary install leaves alone a Firefox that has the profile open without remote debugging&quot; killed the Firefox it had started and removed the profile right away. On Windows that process is the launcher, which takes the browser down through a job object when it dies, and the browser still held <code>cert9.db</code> when the folder was removed (<code>126bd63</code>).</li>
+<li>&quot;Linux: each kind of install reads its own profile root&quot; spelled one expected path with forward slashes, while <code>linuxProfileRoot</code> uses <code>path.join</code>, which gives backslashes on Windows (<code>a4dfb3b</code>).</li>
+</ul>
+<p>The release&#39;s <em>Publish to npm</em> run was cancelled, and 0.1.0 was published by hand; see <a href="/lavaduct-cli/docs/release-history/">Release History</a>.</p>
+<p><strong>The sidebar test&#39;s tab switch.</strong> The sidebar page pins its tab&#39;s panel for the window only after two lookups, the window&#39;s active tab and then that tab&#39;s record in <code>storage.session</code>. A tab switch before the pin still shows Firefox&#39;s default page, which asks for a panel for the new tab (see <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> G5). The test used to switch as soon as the page&#39;s URL changed. It lost that race once in a while locally, and on every Linux and macOS CI run once the fixes above were in, probably because the other live tests then ran their full workload alongside it. It now waits for Firefox&#39;s <code>sidebarAction</code> to report the window&#39;s panel before switching (<code>3482e01</code>). Delaying the pin by 800 ms in a built shim reproduces the old failure.</p>
+<p><strong>The sidebar test&#39;s tab lookup.</strong> After the fix above, the same test still failed now and then in a full <code>npm test</code> with &quot;couldn&#39;t select the tab at /one&quot;, and never when run alone. It opened its two tabs with <code>gBrowser.addTab</code> and then looked for the tab whose <code>currentURI</code> ended in <code>/one</code>. A tab&#39;s <code>currentURI</code> stays <code>about:blank</code> until its page commits, and the page commits in a content process Firefox starts for the tab. With many Firefoxes running at once, that took anywhere from 5 seconds to over a minute, while the local server had answered both requests within 200 ms. The test gave up after 50 polls with every tab still at <code>about:blank</code>. On Firefox 160 the first tab of a new profile is <code>about:welcome</code>, which shows up in the failure output but played no part in it. The test now selects each tab through <code>tabTracker.getTab</code> with the ID it already had (<code>dabda14</code>). Holding the server&#39;s answer back for a few seconds reproduces the old failure. Nothing later in the test reads the pages, so the fixed test passes either way.</p>
+<p><strong>The temporary install that opened no tab.</strong> In a full run, &quot;a temporary install doesn&#39;t flag the browser as automated, and the next one joins the same Firefox&quot; once failed with no report at all. Firefox answers on its devtools server before it opens its first window, and an add-on installed in that gap can&#39;t open a tab; under load the install finished 60 to 200 ms before the first tab existed. That this race explains the failure is an inference, since 16 runs under load never reproduced it. <code>RdpSession.start()</code> now waits for a window (<code>81b1ae3</code>, <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> M8), and <code>firefox-temporary-install-waits-for-window</code> failed 3 of 3 runs without the fix.</p>
+<p><strong>Where <code>docs/design.md</code> is ahead of the suite.</strong> Its Testing section says the integration tests install through the unsigned and temporary routes, and that an opt-in AMO test signs a fixture when <code>AMO_TEST_KEY</code> and <code>AMO_TEST_SECRET</code> are set. The AMO test doesn&#39;t exist; AMO is only tested against the fake server in <code>amo-sign</code>. The temporary route is installed into a real Firefox, and since the November 2026 hunt one test runs <code>--install --sign unsigned</code> against a Firefox that takes unsigned add-ons (<code>firefox-unsigned-pref-unread</code>, which skips when only release or Beta is installed); otherwise the unsigned route is exercised as far as <code>--sign unsigned --no-launch</code> (<code>cli-convert</code>). The design&#39;s source layout also names <code>scripts/gen-compat.ts</code>; the file is <code>scripts/gen-compat.mjs</code>.</p>
+<hr>
+<h2 id="writing-a-test"><a class="anchor" href="#writing-a-test" aria-hidden="true" tabindex="-1">#</a>Writing a test</h2>
+<p>Follow the files around it:</p>
+<ul>
+<li><code>import { test } from &quot;node:test&quot;</code> and <code>import assert from &quot;node:assert/strict&quot;</code>, importing the code under test from <code>../dist/</code>.</li>
+<li>Temp folders with cleanup: <code>tempDir(t)</code> from <code>cli-helpers.js</code>, or <code>mkdtempSync</code> plus <code>t.after(() =&gt; rmSync(...))</code>.</li>
+<li>Never touch the real user&#39;s state. Use <code>withFakeHome</code> for anything that reads profiles, and <code>runCli(..., { state, home })</code> or <code>LAVADUCT_STATE_DIR</code> and <code>LAVADUCT_CACHE_DIR</code> for anything that writes state. Native host manifests can be redirected with <code>LAVADUCT_NATIVE_HOSTS_DIR</code>.</li>
+<li>A test that needs Firefox, an OS or a local file takes a <code>skip</code> option whose value is the reason string, so the output says why it didn&#39;t run.</li>
+<li>Test names are sentences about behavior (&quot;a 429 is waited out for Retry-After and the request retried&quot;). Where a Firefox behavior or a real extension made the test necessary, a comment above it says which.</li>
+</ul>
+<p>A behavior that only real Firefox shows gets a live test shaped like <code>firefox-debugger.test.js</code>: write a small extension into a temp folder, convert it with <code>convert()</code> from <code>dist/convert.js</code>, start a headless Firefox on a fresh profile (<code>BidiSession.start</code> or <code>startPrivilegedFirefox</code>), load the staged folder, have the extension write what it saw to <code>storage.local</code> under <code>__viaduct_debug_log__</code>, poll it with <code>readDebugLog</code>, and close Firefox in a <code>finally</code>.</p>
+<p>Close Firefox in that <code>finally</code>, or at least before the profile&#39;s folder is removed, and wait for it to let go of the profile. An after hook added later won&#39;t do: <code>node:test</code> runs after hooks in the order they were added and skips the rest once one throws, and Windows refuses to delete files Firefox still has open. A Firefox left running keeps the test file&#39;s process alive.</p>
+<hr>
+<h2 id="debugging-a-converted-add-on"><a class="anchor" href="#debugging-a-converted-add-on" aria-hidden="true" tabindex="-1">#</a>Debugging a converted add-on</h2>
+<h3 id="start-with-the-report"><a class="anchor" href="#start-with-the-report" aria-hidden="true" tabindex="-1">#</a>Start with the report</h3>
+<p><code>lavaduct &lt;input&gt; --analyze</code> prints every issue and previews the manifest changes without converting anything. A conversion writes the same findings to <code>CONVERSION_REPORT.md</code> in the output folder. Issues tagged <code>[auto-fixed]</code> are handled by the conversion and <code>[shimmed]</code> by the shim; a warning without either tag is something nobody handles. Many failures are already described there, so read it before anything else. See <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a>.</p>
+<h3 id="build-with---debug"><a class="anchor" href="#build-with---debug" aria-hidden="true" tabindex="-1">#</a>Build with <code>--debug</code></h3>
+<p><code>--debug</code> builds the shim with its tracing on and splices in a ring buffer (<code>src/runtime/debug-ring.js</code>) that persists the trace to the add-on&#39;s <code>storage.local</code> under <code>__viaduct_debug_log__</code>. A release build carries no trace of it: the ring is only spliced in for <code>--debug</code>, and the shim&#39;s <code>dbg()</code> calls do nothing. <code>--debug</code> and <code>--no-shim</code> contradict each other, and the CLI refuses the pair.</p>
+<p>Each entry is <code>{ t, ctx, msg }</code>: an epoch-millisecond time, the context (<code>background</code> for the generated background page or the manifest&#39;s <code>background.page</code>, <code>page</code> for other extension pages, <code>content</code> for content scripts), and the text, cut to 4,000 characters. The ring keeps the last 2000 entries and batches writes behind a one-second timer so logging can&#39;t hammer storage. Besides the shim&#39;s own traces (which also go to <code>console.log</code> with a <code>[compat-shim]</code> prefix), it records:</p>
+<ul>
+<li>uncaught errors, as <code>[uncaught] &lt;message&gt; @&lt;file&gt;:&lt;line&gt;:&lt;col&gt;</code>, and unhandled rejections, as <code>[unhandled rejection] &lt;reason&gt;</code>, in the background and extension pages. An uncaught error in a background script stops it registering its listeners, and this is often the only place it shows. Content scripts don&#39;t record them: their global hears only the web page&#39;s errors, never the content script&#39;s own.</li>
+<li>everything the extension itself sends to <code>console.error</code> and <code>console.warn</code>, as <code>[console.error] ...</code> and <code>[console.warn] ...</code>. The tee keeps the console object it was installed on, so LavaMoat&#39;s scuttling of <code>globalThis.console</code> (MetaMask&#39;s content script) doesn&#39;t make every warning throw in a debug build (<code>c805fe6</code>).</li>
+<li>the page bridge&#39;s diagnostics, which turn on in a <code>--debug</code> build.</li>
+<li>every part of the shim that failed to install (<code>dbg(&quot;sidePanel shim failed:&quot;, ...)</code>), and every runtime DNR rule the rule filter left out.</li>
+</ul>
+<p>A <code>--debug</code> build logs URLs and state a shipped add-on shouldn&#39;t. Convert again without the flag before you hand the <code>.xpi</code> to anyone.</p>
+<h3 id="read-the-log-back"><a class="anchor" href="#read-the-log-back" aria-hidden="true" tabindex="-1">#</a>Read the log back</h3>
+<div class="code"><pre><code class="language-bash">lavaduct --logs &lt;name or ID&gt;                       # the selected Firefox's default profile
+lavaduct --logs &lt;add-on ID&gt; --profile lavaduct     # an add-on loaded with --sign temporary
+lavaduct --logs &lt;add-on ID&gt; --profile /path/to/profile</code></pre></div>
+<p><code>--logs</code> reads the database straight from the profile on disk, so Firefox can stay open, and never writes to the profile: it copies the database and its <code>-wal</code> file to a temp folder and reads the copy. It prints one line per entry, <code>&lt;ISO time&gt; [&lt;context&gt;] &lt;message&gt;</code>. The details of how it finds and decodes the data are in <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> section O.</p>
+<p>Things that trip people up:</p>
+<ul>
+<li><code>--logs</code> defaults to the selected Firefox&#39;s default profile, like <code>--uninstall</code>. The temporary route installs into its own <code>lavaduct</code> profile, so pass <code>--profile lavaduct</code> for an add-on loaded that way.</li>
+<li>Names are looked up in the profile&#39;s <code>extensions.json</code>, which never lists temporary add-ons, so pass the add-on ID. A temporary install prints it (&quot;Loaded <id> temporarily&quot;), and it&#39;s in <code>browser_specific_settings.gecko.id</code> of the output&#39;s <code>staged_extension/manifest.json</code>; a derived ID looks like <code>&lt;chromeId&gt;.&lt;salt&gt;@lavaduct</code>.</li>
+<li>&quot;has no internal UUID&quot; means Firefox hasn&#39;t saved its prefs since the add-on first stored something. The UUID comes from <code>prefs.js</code>, which Firefox writes shortly afterwards; wait a moment and try again.</li>
+<li>&quot;has no storage.local data&quot; or &quot;has no debug log&quot; means the add-on hasn&#39;t logged anything yet, or wasn&#39;t built with <code>--debug</code>.</li>
+<li>Firefox removes a temporary add-on when it quits, and the add-on&#39;s storage goes with it unless the profile keeps uninstalled add-ons&#39; storage. Read the log while that Firefox is still running.</li>
+</ul>
+<p>From any console that belongs to the add-on (its background, a popup, the sidebar), the same log is one call away:</p>
+<div class="code"><pre><code class="language-js">browser.storage.local.get(&quot;__viaduct_debug_log__&quot;).then((r) =&gt;
+  console.log((r.__viaduct_debug_log__ || []).map((e) =&gt; `${new Date(e.t).toISOString()} [${e.ctx}] ${e.msg}`).join(&quot;\n&quot;)));</code></pre></div>
+<h3 id="firefoxs-own-tools"><a class="anchor" href="#firefoxs-own-tools" aria-hidden="true" tabindex="-1">#</a>Firefox&#39;s own tools</h3>
+<p><strong>about:debugging.</strong> Open <code>about:debugging#/runtime/this-firefox</code> in the Firefox that has the add-on. It lists temporary and installed add-ons with their ID and internal UUID (the UUID names the add-on&#39;s storage folder), shows manifest warnings, and has <strong>Inspect</strong>, which opens devtools on the background page: its console, debugger and storage. <strong>Reload</strong> reloads a temporary add-on from its folder, so after editing files under <code>staged_extension/</code> you can reload without converting again. A rebuilt shim, of course, needs a new conversion.</p>
+<p><strong>Consoles.</strong> Content-script errors appear in the web page&#39;s own console. The Browser Console (Ctrl+Shift+J, Cmd+Shift+J on macOS) collects errors from every context, the add-on&#39;s included. A popup closes, and takes its devtools with it, as soon as it loses focus; opening the popup&#39;s page (<code>moz-extension://&lt;uuid&gt;/popup.html</code>) in a tab keeps it open, with the caveat that its &quot;active tab&quot; is then itself.</p>
+<p><strong>The robot icon.</strong> A Firefox the temporary route started shows a striped address bar with a robot icon while its devtools server listens. That&#39;s expected, and web pages can&#39;t see it.</p>
+<h3 id="driving-firefox-from-a-script"><a class="anchor" href="#driving-firefox-from-a-script" aria-hidden="true" tabindex="-1">#</a>Driving Firefox from a script</h3>
+<p>The devtools client lavaduct uses for temporary installs is exported, with type declarations, so other code can drive Firefox through it (<code>e40b4fd</code>). <code>RdpSession.attach(profile)</code> connects to a Firefox lavaduct started on that profile, using the address recorded in <code>&lt;profile&gt;/lavaduct-debugger.json</code>; <code>RdpSession.start(install, profile, { headless })</code> starts one. <code>request(actor, type, params)</code> sends a packet and waits for the reply, and <code>watchEvents(type)</code> with <code>takeEvent(type, match)</code> catch events whether they arrive before or after the reply that announces them. See <code>src/firefox/rdp.ts</code> (<code>e070759</code>, <code>e40b4fd</code>).</p>
+<p>To read the background page&#39;s console, list the add-ons from the root actor, get the add-on&#39;s descriptor&#39;s watcher, and watch <code>frame</code> targets: the generated background page is one of them, with a console actor. In Firefox 159 an add-on descriptor has <code>getWatcher</code> but no <code>getTarget</code>, and Firefox 160 refuses the request outright (&quot;does not recognize the packet type &#39;getTarget&#39;&quot;). To evaluate in the background on Firefox 160, the round of 2026-11-14 used an extension tab&#39;s <code>runtime.getBackgroundPage()</code>, or prepended a probe to a copy of the staged background and asked it over <code>runtime.sendMessage</code> from an extension page. A process descriptor&#39;s <code>getTarget</code> still works: for anything in Firefox&#39;s own UI, <code>startPrivilegedFirefox</code> in <code>test/firefox-devtools.js</code> shows how to evaluate in the parent process (<code>getProcess</code> with id 0, then the console actor&#39;s <code>evaluateJSAsync</code>).</p>
+<p>Mind the profile. Whatever connects to the devtools server controls that Firefox completely, which is why the temporary route keeps it in the dedicated <code>lavaduct</code> profile by default. And <code>installTemporaryAddon</code> needs an absolute path; a relative one fails with <code>NS_ERROR_FILE_UNRECOGNIZED_PATH</code>.</p>
+<h3 id="prove-a-shim-fix-outside-firefox-first"><a class="anchor" href="#prove-a-shim-fix-outside-firefox-first" aria-hidden="true" tabindex="-1">#</a>Prove a shim fix outside Firefox first</h3>
+<p>Reproduce the failing call in <code>node:vm</code> with <code>test/shim-sandbox.js</code>: give <code>fakeBrowser()</code> the Firefox behavior you&#39;re working around (a method that rejects the way Firefox does, an enum that&#39;s missing, a <code>lastError</code> getter), run the built shim with <code>runInContext</code>, and assert on what the extension&#39;s code sees. Most <code>shim-*.test.js</code> files are built this way. Then confirm in a real Firefox with a <code>--debug</code> build, and add a live test if the behavior can&#39;t be faked.</p>
+<h3 id="pitfalls-seen-while-debugging"><a class="anchor" href="#pitfalls-seen-while-debugging" aria-hidden="true" tabindex="-1">#</a>Pitfalls seen while debugging</h3>
+<ul>
+<li>A popup opened as a tab acts on itself: its &quot;active tab&quot; is its own tab, so host-permission errors and &quot;Receiving end does not exist&quot; from a popup opened that way say nothing about the add-on.</li>
+<li>A new profile&#39;s first window shows an onboarding dialog, and tab switches don&#39;t take effect until it&#39;s closed.</li>
+<li>Firefox suspends an idle event page after about 30 seconds, so a background that looked fine can be gone when the next message arrives. about:debugging shows whether the background script is running.</li>
+<li>WebDriver BiDi allows one session at a time. A second session on the same Firefox is refused, and closing the socket doesn&#39;t end the first.</li>
+<li>Pages in a Firefox started with <code>--remote-debugging-port</code> see <code>navigator.webdriver</code> as true, and sign-in pages may refuse them. Reproduce sign-in problems through the devtools server, which is what <code>--sign temporary</code> uses.</li>
+<li>A temporary add-on loads from the output folder, so keep that folder while Firefox runs. The add-on disappears when Firefox quits.</li>
+<li><code>--install</code> writes to a real profile, the real state folder and, for add-ons that talk to native apps, the real native host manifests. When experimenting, use a scratch profile with <code>--profile</code>, pass <code>--no-native-hosts</code>, or point <code>LAVADUCT_STATE_DIR</code> somewhere else.</li>
+<li>When a file injected with <code>scripting.executeScript</code> throws an error object Firefox can&#39;t structured-clone (a <code>DOMException</code>, say), the call rejects with &quot;Script &#39;<last file>&#39; result is non-structured-clonable data&quot;, which hides the real exception. Catch and log inside the injected file, or reproduce in a page, to see it (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D9).</li>
+</ul>
+<hr>
+<h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
+<ul>
+<li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a>, for the Firefox behavior behind each test</li>
+<li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>, for the shim&#39;s parts and <code>--debug</code> gate</li>
+<li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>, for the temporary route and the devtools server</li>
+<li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>, for <code>--debug</code>, <code>--logs</code>, <code>--list</code> and <code>--profile</code></li>
+<li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a>, for what has been run in Firefox</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/firefox-quirks/"><small>Previous</small>Firefox Quirks</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/release-history/"><small>Next</small>Release History</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#what-the-suite-covers">What the suite covers</a></li><li><a href="#the-helpers">The helpers</a></li><li><a href="#tests-that-need-a-real-firefox">Tests that need a real Firefox</a></li><li><a href="#ci">CI</a></li><li><a href="#writing-a-test">Writing a test</a></li><li><a href="#debugging-a-converted-add-on">Debugging a converted add-on</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

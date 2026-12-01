@@ -599,6 +599,7 @@ function chrome(inner, updated) {
       <a href="/viaduct/#features">Features</a>
       <a href="/viaduct/#pricing">Pricing</a>
       <a href="/viaduct/#faq">FAQ</a>
+      <a href="/viaduct-cli/">CLI</a>
     </div>
     <div class="nav-actions">
       <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-sm nav-download">Download</a>
@@ -1171,7 +1172,17 @@ const urls = [
   `${SITE}/viaduct/extensions/${GENERAL.slug}/`,
   ...EXTENSIONS.map((x) => `${SITE}/viaduct/extensions/${x.slug}/`),
   ...GUIDES.map((g) => `${SITE}/viaduct/guides/${g.slug}/`),
+  // The command-line tools' pages; their docs come from assets/cli/build.mjs,
+  // so list whatever it wrote last.
+  ...['viaduct-cli', 'lavaduct-cli'].flatMap((dir) => [`${SITE}/${dir}/`, ...cliDocs(dir)]),
 ];
+
+function cliDocs(dir) {
+  const docs = path.join(ROOT, dir, 'docs');
+  if (!fs.existsSync(docs)) return [];
+  const pages = fs.readdirSync(docs).filter((page) => fs.existsSync(path.join(docs, page, 'index.html'))).sort();
+  return [`${SITE}/${dir}/docs/`, ...pages.map((page) => `${SITE}/${dir}/docs/${page}/`)];
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

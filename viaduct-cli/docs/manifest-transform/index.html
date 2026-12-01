@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manifest Transform · Viaduct CLI docs</title>
+<meta name="description" content="How viaduct rewrites a Chrome manifest.json into one Safari will load, plus the declarativeNetRequest sanitizer and the Safari compat-data tables that…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/manifest-transform/">
+<meta property="og:title" content="Manifest Transform · Viaduct CLI docs">
+<meta property="og:description" content="How viaduct rewrites a Chrome manifest.json into one Safari will load, plus the declarativeNetRequest sanitizer and the Safari compat-data tables that…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/manifest-transform/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Manifest Transform · Viaduct CLI docs","description":"How viaduct rewrites a Chrome manifest.json into one Safari will load, plus the declarativeNetRequest sanitizer and the Safari compat-data tables that…","url":"https://magicelklabs.com/viaduct-cli/docs/manifest-transform/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Manifest Transform","item":"https://magicelklabs.com/viaduct-cli/docs/manifest-transform/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/" aria-current="page">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Manifest Transform</p>
+    <article class="prose">
+      <h1>Manifest Transform</h1>
+<p>How viaduct rewrites a Chrome <code>manifest.json</code> into one Safari will load, plus the <code>declarativeNetRequest</code> sanitizer and the Safari compat-data tables that drive it.</p>
+<blockquote>
+<p><strong>Scope.</strong> This page covers the <strong>manifest rewrite</strong>: the <code>manifest.json</code> keys viaduct deletes, injects, and reshapes, and the DNR rule files it edits on disk. The <em>analysis</em> that decides what to strip (JS scanning, issue reporting, severity) lives on <strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong>; the runtime <code>browser</code>/<code>chrome</code> emulation those strips lean on lives on <strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>. Where a transform only makes sense together with a Safari behavior, the deep &quot;why&quot; is on <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>.</p>
+</blockquote>
+<p>All code references are to <code>src/manifest/manifest.ts</code>, <code>src/manifest/compat-data.ts</code>, <code>src/manifest/dnr.ts</code>, and, for the pipeline steps that mutate the manifest object outside the pure transform, <code>src/convert.ts</code>, <code>src/runtime/shim.ts</code>, and <code>src/input/stage.ts</code>.</p>
+<hr>
+<h2 id="where-the-rewrite-happens"><a class="anchor" href="#where-the-rewrite-happens" aria-hidden="true" tabindex="-1">#</a>Where the rewrite happens</h2>
+<p>The manifest rewrite is not one function. It is a pipeline, orchestrated in <code>src/convert.ts</code>:</p>
+<ol>
+<li><strong><code>analyzeManifest(m)</code></strong>: read-only. Returns <code>{ issues, permissionsToRemove, needsCdpShim }</code>. It decides <em>what</em> is unsupported (consulting the compat tables) but changes nothing. See <strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong>.</li>
+<li><strong><code>transformManifest(m, permissionsToRemove, extPath, opts)</code></strong>: the pure core rewrite. Deep-clones its input (<code>JSON.parse(JSON.stringify(m))</code>), never touches disk, returns the Safari manifest object.</li>
+<li><strong>Pipeline mutators</strong> that run <em>after</em> <code>transformManifest</code> and further mutate the same object as a side effect of writing files, <code>applyDnr</code>, <code>convertServiceWorkerToBackgroundPage</code>, <code>wireActionHotkey</code> / <code>wireActionClickBridge</code>, <code>wirePageWorldMainInjection</code>, plus the on-disk source rewrites <code>rewriteChromeSchemeLiterals</code> / <code>rewriteSelfPageExtensionUrls</code> / <code>idempotentContentScriptGlobals</code> in <code>stage.ts</code>. (<code>idempotentContentScriptGlobals</code> reads the transformed <code>content_scripts</code> but only rewrites source, it doesn&#39;t mutate the manifest.)</li>
+<li><strong><code>writeManifest(targetDir, manifest)</code></strong>: the final write. Drops an empty <code>content_scripts: []</code> (Safari rejects it) then serializes.</li>
+</ol>
+<p>So &quot;the transform&quot; below means <em>the whole rewrite</em>, and each row says which function actually performs it.</p>
+<hr>
+<h2 id="a-the-rewrite-key-by-key"><a class="anchor" href="#a-the-rewrite-key-by-key" aria-hidden="true" tabindex="-1">#</a>A) The rewrite, key by key</h2>
+<h3 id="chrome-key--safari-action--why"><a class="anchor" href="#chrome-key--safari-action--why" aria-hidden="true" tabindex="-1">#</a>Chrome key → Safari action → why</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chrome key / field</th>
+<th>Safari action</th>
+<th>Why</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>update_url</code></td>
+<td><strong>Kept</strong></td>
+<td>Safari never fetches it, but a self-hosted bundle reads the field back at runtime, and deleting it made a container-only <code>browser_specific_settings</code> guard fall through to <code>.gecko.update_url</code> and throw (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E3b).</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td><strong>Deleted</strong></td>
+<td>CRX packing identity; Safari derives identity from the bundle id.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>minimum_chrome_version</code></td>
+<td><strong>Deleted</strong></td>
+<td>Meaningless on Safari.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>version_name</code></td>
+<td><strong>Kept</strong></td>
+<td>A real runtime field (<code>getManifest().version_name</code>); some extensions render it and crash on <code>undefined</code> if it is dropped.</td>
+<td><code>(5b1bd03)</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><strong>Clamped</strong></td>
+<td>Xcode needs dot-separated integers, ≤ 3 components, each ≤ 65535; keep leading numeric parts, stop at the first non-numeric, else fall back to <code>1.0.0</code>.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>permissions</code> / <code>optional_permissions</code></td>
+<td><strong>Filtered</strong>: every token in <code>permissionsToRemove</code> removed, <strong>plus</strong> any host-pattern entry with an unparseable scheme (<code>chrome://favicon/</code>, <code>ws://…</code>) dropped</td>
+<td>Safari rejects or ignores the unsupported permission tokens (see compat tables). A <code>chrome://</code>-scheme URL left in <code>permissions</code> is worse than ignored: Safari treats the whole manifest as invalid and won&#39;t load the extension, so it&#39;s stripped like <code>host_permissions</code> patterns, see <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> A6 <code>(31d13b9)</code>.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>declarativeNetRequestWithHostAccess</code></td>
+<td>Stripped, then <strong>plain <code>declarativeNetRequest</code> re-added</strong> to whichever list held the variant</td>
+<td>Safari doesn&#39;t recognize the variant token, but both grant the same API, losing it silently would kill DNR.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>host_permissions</code> / <code>optional_host_permissions</code></td>
+<td><strong>Bad patterns dropped</strong> (<code>matchPatternError</code>)</td>
+<td>A pattern Safari&#39;s parser rejects (e.g. <code>ws://*/*</code>) grants <em>no</em> host access silently; dropping it matches what Safari would do anyway and keeps the valid rest.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td>MV2 <code>background.persistent</code></td>
+<td><strong>Forced <code>false</code></strong></td>
+<td>Safari does not honor a persistent MV2 background page.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td>MV3 <code>background.type: &quot;module&quot;</code></td>
+<td><strong>Deleted</strong> (unless <code>--keep-module</code>)</td>
+<td>A module background produces silent popup / listener failures on Safari.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>commands</code></td>
+<td><strong>Capped at 4</strong>: <code>suggested_key</code> stripped from the 5th onward (declaration order)</td>
+<td>Safari rejects the whole manifest with a 5th shortcut (&quot;only 4 shortcuts are allowed&quot;); extras stay bindable manually.</td>
+<td><code>(d3fcb9a)</code></td>
+</tr>
+<tr>
+<td><code>commands._execute_*</code></td>
+<td><strong>Dropped</strong> when the reserved command is a bare <code>{}</code></td>
+<td>Safari lists &quot;Empty or invalid command in the <code>commands</code> manifest entry&quot; in Settings → Extensions and synthesizes the same command anyway. Runs after the action hotkey is wired.</td>
+<td><code>dropEmptyReservedCommands</code> <code>(c22f8b3)</code></td>
+</tr>
+<tr>
+<td><code>page_action</code></td>
+<td><strong>Folded</strong> into <code>action</code> (MV3) or <code>browser_action</code> (MV2)</td>
+<td>Safari has no <code>page_action</code>; empty <code>{}</code> stubs are treated as absent first.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td>MV3 string <code>content_security_policy</code></td>
+<td><strong>Wrapped</strong> to <code>{ extension_pages: &lt;string&gt; }</code></td>
+<td>Safari silently ignores a bare-string CSP under MV3, dropping the author&#39;s policy.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>content_security_policy</code> <code>connect-src</code></td>
+<td><strong><code>&#39;self&#39;</code> and <code>blob:</code> injected</strong> (<code>addSelfToConnectSrc</code>)</td>
+<td>Safari enforces <code>connect-src</code> strictly and refuses same-origin fetch of the extension&#39;s own bundled assets when <code>&#39;self&#39;</code> is absent, and per spec <code>&#39;self&#39;</code> never matches a <code>blob:</code> URL, so the page&#39;s own blob URLs (Chrome implies both) need the explicit source; <code>downloads.download</code> of a blob depends on it (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> F1a).</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td>MV3 <code>web_accessible_resources</code> (bare <code>string[]</code>)</td>
+<td><strong>Wrapped</strong> to <code>[{ resources, matches: [&quot;&lt;all_urls&gt;&quot;] }]</code> (mixed arrays handled per-entry)</td>
+<td>A bare MV2-style list makes Safari reject the manifest at load.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>web_accessible_resources[].use_dynamic_url</code></td>
+<td><strong>Cleared to <code>false</code></strong> on every object entry</td>
+<td>Chrome-only per-session URL rotation; left <code>true</code>, <code>runtime.getURL()</code> returns an unservable URL that 404s and the asset silently fails.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>browser_specific_settings.safari</code></td>
+<td><strong>Injected</strong> with <code>strict_min_version</code> (default <strong>15.4</strong>, override via <code>--min-safari</code>; an existing value is preserved) and <strong>no max cap</strong>. Raised to <strong>18.4</strong> afterwards when the conversion injected a <code>world:&quot;MAIN&quot;</code> content script that cannot run below it</td>
+<td>15.4 is the MV3 floor; a <code>strict_max_version</code> (e.g. <code>18.*</code>) would hide the extension on newer Safari. Safari ignores a <code>world:&quot;MAIN&quot;</code> entry below 18.4 in silence, so declaring 15.4 while depending on one ships a manifest that quietly does less than it claims.</td>
+<td><code>(45f4d29)</code>, <code>raiseMinVersionForMainWorld</code></td>
+</tr>
+<tr>
+<td><code>action</code> / <code>browser_action</code></td>
+<td><strong>Normalized</strong> to the key valid for this MV; a mismatched key is migrated, a duplicate wrong key deleted; a <code>default_popup</code> is wired only when safe</td>
+<td>Safari rejects <code>action</code> in an MV2 manifest and ignores <code>browser_action</code> under MV3; wiring a popup onto a code-driven button hijacks the click.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td><code>content_scripts[].js</code></td>
+<td><strong>Shim + polyfill prepended</strong> (order: <code>[polyfill, shim, ...original]</code>); <code>world:&quot;MAIN&quot;</code> scripts skipped</td>
+<td>The page context has no <code>chrome</code>/<code>browser</code>; the bundled polyfill throws there.</td>
+<td><code>transformManifest</code></td>
+</tr>
+<tr>
+<td>MV2 <code>background.scripts</code></td>
+<td><strong>Left untouched</strong> (no shim/polyfill prepended)</td>
+<td>The compat shim wraps the runtime in a relay <code>Proxy</code>, and Safari only delivers a content script&#39;s native <code>runtime.sendMessage</code> to a background registered on the real, unwrapped runtime. Wrapping the background breaks that delivery, so an extension whose content script messages its background goes dead (TWP: <code>translateHTML</code> never reaches the background). See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E6.</td>
+<td><code>transformManifest</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="permission-stripping-in-detail"><a class="anchor" href="#permission-stripping-in-detail" aria-hidden="true" tabindex="-1">#</a>Permission stripping in detail</h3>
+<p><code>analyzeManifest</code> walks <code>permissions</code> + <code>optional_permissions</code>, and for any token present in <code>UNSUPPORTED_PERMISSIONS</code> pushes it onto <code>permissionsToRemove</code>. <code>transformManifest</code> then filters both lists against that set. Examples of what gets stripped: <code>tabGroups</code>, <code>offscreen</code>, <code>sidePanel</code>, <code>debugger</code>, <code>identity</code>, <code>proxy</code>, <code>gcm</code>, and the ChromeOS-only family, see the <a href="#c-compat-data-the-source-of-truth">compat tables</a>.</p>
+<p>Two tokens are <strong>Safari-unrecognized</strong> rather than merely unimplemented, and were added specifically so they stop passing through verbatim as dead tokens: <strong><code>webRequestAuthProvider</code></strong> and <strong><code>declarativeNetRequestWithHostAccess</code></strong> <code>(774d0a8)</code>. The latter is special-cased so the DNR capability survives (row above).</p>
+<p>A stripped permission whose API the shim still <em>emulates</em> (in <code>SHIMMED_PERMISSIONS</code>) is reported as &quot;removed but the shim keeps it working&quot; rather than a bare removal, but it is stripped from the manifest all the same. That distinction is an <strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong> concern; the transform just removes the token.</p>
+<h3 id="mv3-service-worker--non-persistent-background-page"><a class="anchor" href="#mv3-service-worker--non-persistent-background-page" aria-hidden="true" tabindex="-1">#</a>MV3 service worker → non-persistent background page</h3>
+<p><code>(bd3bbc7)</code> This is <strong>not</strong> done in <code>transformManifest</code>. <code>convertServiceWorkerToBackgroundPage</code> (<code>src/runtime/shim.ts</code>, called from <code>convert.ts</code>) builds a <code>background.html</code> (SW-lifecycle shim, polyfill, compat shim, optional identity polyfill, hoisted <code>importScripts</code> targets, then the SW itself as a <code>&lt;script&gt;</code>), writes it, and rewrites the manifest to:</p>
+<div class="code"><pre><code class="language-js">manifest.background = { page: BACKGROUND_PAGE_FILENAME, persistent: false };</code></pre></div>
+<p>with the comment <code>// MV3 (Safari) rejects persistent background: &quot;A manifest_version &gt;= 3 must be non-persistent.&quot;</code>. So a converted MV3 background is <em>always</em> <strong>non-persistent</strong>: Safari would refuse a persistent one outright. (<code>transformManifest</code>&#39;s <code>persistent:false</code> write handles only the MV2 case.)</p>
+<h3 id="toolbar-button-behavior-popover-free-toggle--synthetic-popup"><a class="anchor" href="#toolbar-button-behavior-popover-free-toggle--synthetic-popup" aria-hidden="true" tabindex="-1">#</a>Toolbar-button behavior: popover-free toggle &amp; synthetic popup</h3>
+<p><code>(e9ba1e3)</code> Safari never dispatches <code>action.onClicked</code> to a converted background, so a popup-less, code-driven toolbar button is inert. The pipeline (<code>convert.ts</code>) prefers, in order:</p>
+<ol>
+<li><strong><code>wireActionHotkey</code></strong>: a <strong>popover-free</strong> in-page hotkey that toggles the extension; the toolbar button stays inert, avoiding the popover Safari draws for any toolbar popup.</li>
+<li><strong><code>wireActionClickBridge</code></strong>: fallback <strong>synthetic popup</strong> (<code>__viaduct-action.html</code>) that, on open, replays the shim-captured <code>onClicked</code> listeners for the active tab and closes itself.</li>
+</ol>
+<p><code>transformManifest</code> deliberately <strong>does not</strong> guess a <code>default_popup</code> when the background registers <code>action.onClicked</code>, it leaves the slot empty so the click bridge can replay the real handler instead of hijacking it into an orphan popover <code>(5b1bd03)</code>. This is a high-level summary; the full popover mechanics are on <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>.</p>
+<h3 id="page-world-injections--worldmain"><a class="anchor" href="#page-world-injections--worldmain" aria-hidden="true" tabindex="-1">#</a>Page-world injections → <code>world:&quot;MAIN&quot;</code></h3>
+<p><code>(d35e3ad)</code> A content script that injects a page-world <code>&lt;script src=getURL(X)&gt;</code> is CSP-blocked in Safari (Chrome exempts web-accessible-resource scripts from the page CSP; Safari doesn&#39;t). <code>wirePageWorldMainInjection</code> (<code>src/runtime/shim.ts</code>, called from <code>convert.ts</code>) re-declares each such <code>X</code> as a <code>world:&quot;MAIN&quot;</code> content script, which Safari runs CSP-exempt (Safari 18.4+). Note <code>transformManifest</code> treats existing MAIN-world scripts as read-only (skips prepending the polyfill to them), because they run where <code>chrome</code>/<code>browser</code> do not exist.</p>
+<h3 id="chrome-extension-scheme-references"><a class="anchor" href="#chrome-extension-scheme-references" aria-hidden="true" tabindex="-1">#</a><code>chrome-extension:</code> scheme references</h3>
+<p>Compiled bundles hardcode <code>chrome-extension:</code> when classifying their own pages; Safari pages are <code>safari-web-extension://</code>, so those checks fail. The staged sources (not the manifest) are rewritten in <code>stage.ts</code>:</p>
+<ul>
+<li><strong><code>rewriteChromeSchemeLiterals</code></strong> <code>(5a12186)</code>, rewrites bare <code>chrome-extension:</code> scheme literals, via <code>CHROME_SCHEME_RE = /(?&lt;![-\w])chrome-extension:(?!\/\/[\w$])/g</code>. It <strong>deliberately skips concrete-host URLs</strong> <code>chrome-extension://&lt;id&gt;/…</code> (literal or <code>${…}</code>) <code>(1b7b6f5)</code>, those can be real OAuth <code>redirect_uri</code>s and rewriting one breaks a working flow.</li>
+<li><strong><code>rewriteSelfPageExtensionUrls</code></strong>: for the narrow case where a <code>chrome-extension://${id}/page.html</code> literal is the <em>whole</em> URL of a self-page navigation, converts it to <code>runtime.getURL(...)</code> so it doesn&#39;t open a dead <code>chrome-extension://&lt;bundle-id&gt;/…</code> tab.</li>
+</ul>
+<hr>
+<h2 id="b-dnr-sanitizer-applydnr"><a class="anchor" href="#b-dnr-sanitizer-applydnr" aria-hidden="true" tabindex="-1">#</a>B) DNR sanitizer, <code>applyDnr</code></h2>
+<p><code>src/manifest/dnr.ts</code>, called from <code>convert.ts</code>. <code>applyDnr(stageDir, manifest)</code> sanitizes <code>declarativeNetRequest</code> static rule files on disk and returns human-readable <code>notes</code> (surfaced as warnings). It iterates <code>manifest.declarative_net_request.rule_resources</code>.</p>
+<p><strong>Drops <code>modifyHeaders</code> action rules</strong>, via the exported <code>stripModifyHeaders(rules)</code>. Safari accepts a header rule, stores it, lists it back, and never applies it — measured, with a <code>block</code> rule in the same call blocking as the control (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1). They are dead weight in a rule store that has a cap, and a header name off WebKit&#39;s allowlist makes <code>update{Session,Dynamic}Rules</code> throw <em>synchronously</em> and take the batch&#39;s working rules with it. The file is rewritten and a note reports the count. The runtime shim drops the same rules from dynamic <code>updateSessionRules</code> / <code>updateDynamicRules</code>, but static <code>rule_resources</code> files load straight from disk and never pass through it, hence this pass. <code>block</code> / <code>redirect</code> / <code>allow</code> / <code>upgradeScheme</code> rules pass through untouched.</p>
+<p><strong>Warns (does not strip)</strong> on:</p>
+<ul>
+<li><strong><code>regexFilter</code> rules</strong>: Safari supports only a limited regex subset and <em>silently drops</em> rules it can&#39;t compile; the note advises preferring <code>urlFilter</code>.</li>
+<li><strong>Rule-count over the honored cap</strong>: enabled static rules beyond <code>SAFARI_STATIC_RULE_GUIDELINE = 30000</code> load in Chrome but are silently ignored in Safari; warn so the author splits/trims rather than ships a half-applied ruleset. (Disabled rulesets, <code>res.enabled === false</code>, don&#39;t count.)</li>
+</ul>
+<p><strong>Robustness / safety.</strong> Paths are resolved with <code>resolveInside</code> (a <code>path.relative</code>-based containment check), <code>res.path</code> comes from the untrusted manifest, and the <code>writeFileSync</code> back to it would otherwise be an arbitrary-overwrite primitive from a malicious extension. Rule files are parsed with the same lenient <code>parseJsonc</code> the manifest uses (Chrome tolerates BOM/comments/trailing commas); a missing path, escaping path, missing file, non-JSON, or non-array ruleset each yields a note and is skipped rather than crashing.</p>
+<p><strong>Anthropic CORS note</strong> <code>(cd9b73c, 5d1d542)</code>. When the extension talks to <code>api.anthropic.com</code> (<code>needsAnthropicCorsBypass</code>), <code>applyDnr</code> emits a note only, no CORS-bypass ruleset is shipped. The org CORS gate keys on <code>sec-fetch-site</code>, a forbidden header JS cannot set and that is off Safari&#39;s DNR header allowlist; the viable path is the native-messaging retry through <code>SafariWebExtensionHandler</code>, so the note flags whether <code>nativeMessaging</code> is declared. (The earlier &quot;pin Origin&quot; ruleset that commit <code>5d1d542</code> introduced was superseded by this native-host retry.)</p>
+<hr>
+<h2 id="c-compat-data-the-source-of-truth"><a class="anchor" href="#c-compat-data-the-source-of-truth" aria-hidden="true" tabindex="-1">#</a>C) Compat data, the source of truth</h2>
+<p><code>src/manifest/compat-data.ts</code> <code>(3f919d0)</code> is <strong>pure data, no logic</strong>: extracted out of <code>manifest.ts</code> to keep that file focused on parse + transform. It is imported by <code>manifest.ts</code> and <strong>re-exported</strong> so existing importers (<code>analyze.ts</code>, <code>report.ts</code>) keep their path. <strong>This is the file a contributor edits to add a newly-discovered unsupported permission or API</strong>: add a token here and the analyzer strips + reports it automatically.</p>
+<p>Three tables:</p>
+<ul>
+<li><strong><code>UNSUPPORTED_PERMISSIONS: Record&lt;string, string&gt;</code></strong>: permission → remediation note. Membership here is what makes <code>analyzeManifest</code> add the token to <code>permissionsToRemove</code>.</li>
+<li><strong><code>SHIMMED_PERMISSIONS: Set&lt;string&gt;</code></strong>: the subset whose API the shim <em>functionally emulates</em>, so the analyzer tags them &quot;removed but still working&quot; instead of a bare removal. Only real emulations belong here; APIs that merely reject gracefully do not.</li>
+<li><strong><code>UNSUPPORTED_APIS: Record&lt;string, {severity, message, fix, shimmed?}&gt;</code></strong>: <code>chrome.*</code> call patterns matched during JS scans (an <strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong> concern; some keys are regex fragments like <code>chrome.tts\b</code>).</li>
+</ul>
+<h3 id="representative-sample"><a class="anchor" href="#representative-sample" aria-hidden="true" tabindex="-1">#</a>Representative sample</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Verdict</th>
+<th>Note (abridged)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>identity</code></td>
+<td>removed</td>
+<td>No <code>chrome.identity</code>; use a hosted web OAuth2 flow + <code>postMessage</code>.</td>
+</tr>
+<tr>
+<td><code>debugger</code></td>
+<td><strong>shimmed</strong></td>
+<td>CDP subset (Page/Target/Input/DOM/Runtime/Accessibility) over Safari tabs + scripting; Network/Fetch and trusted input unavailable.</td>
+</tr>
+<tr>
+<td><code>sidePanel</code></td>
+<td><strong>shimmed</strong></td>
+<td>Emulated via the action popover (Safari 17.4+) / tab fallback.</td>
+</tr>
+<tr>
+<td><code>offscreen</code></td>
+<td><strong>shimmed</strong></td>
+<td>Emulated via an extension-origin iframe; still no DOM in a true SW context.</td>
+</tr>
+<tr>
+<td><code>tabGroups</code></td>
+<td><strong>shimmed</strong></td>
+<td>Emulated in memory (no tab-bar coloring).</td>
+</tr>
+<tr>
+<td><code>tts</code></td>
+<td><strong>shimmed</strong></td>
+<td>Routed to Web Speech API (<code>speechSynthesis</code>).</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td><strong>shimmed</strong></td>
+<td>Backed by Screen Wake Lock (<code>navigator.wakeLock</code>).</td>
+</tr>
+<tr>
+<td><code>userScripts</code>, <code>idle</code>, <code>sessions</code>, <code>topSites</code>, <code>search</code></td>
+<td><strong>shimmed</strong></td>
+<td>Management surface / degraded fallbacks emulated.</td>
+</tr>
+<tr>
+<td><code>webRequestBlocking</code></td>
+<td>removed</td>
+<td>Use <code>declarativeNetRequest</code>.</td>
+</tr>
+<tr>
+<td><code>webRequestAuthProvider</code></td>
+<td>removed</td>
+<td>Safari can&#39;t provide <code>onAuthRequired</code> credentials via webRequest. <code>(774d0a8)</code></td>
+</tr>
+<tr>
+<td><code>declarativeNetRequestWithHostAccess</code></td>
+<td>removed → re-added as <code>declarativeNetRequest</code></td>
+<td>Safari doesn&#39;t recognize the variant token. <code>(774d0a8)</code></td>
+</tr>
+<tr>
+<td><code>gcm</code>, <code>instanceID</code></td>
+<td>removed</td>
+<td>Chrome-only push; use APNs natively or poll.</td>
+</tr>
+<tr>
+<td><code>proxy</code>, <code>privacy</code>, <code>contentSettings</code>, <code>browsingData</code>, <code>management</code></td>
+<td>removed</td>
+<td>No Safari equivalent; drop or move to the native host.</td>
+</tr>
+<tr>
+<td><code>tabCapture</code>, <code>desktopCapture</code>, <code>pageCapture</code></td>
+<td>removed</td>
+<td>Use <code>getDisplayMedia()</code> or a native bridge.</td>
+</tr>
+<tr>
+<td><code>system.cpu</code> / <code>.memory</code> / <code>.storage</code> / <code>.display</code></td>
+<td>removed</td>
+<td>Native bridge or drop.</td>
+</tr>
+<tr>
+<td><code>omnibox</code>, <code>declarativeContent</code></td>
+<td>removed</td>
+<td>No Safari surface; reshape to popup / content scripts.</td>
+</tr>
+<tr>
+<td><code>fileBrowserHandler</code>, <code>fileSystemProvider</code>, <code>documentScan</code>, <code>printing</code>, <code>certificateProvider</code>, <code>vpnProvider</code>, <code>wallpaper</code>, …</td>
+<td>removed</td>
+<td>ChromeOS/enterprise-only; always drop on Safari.</td>
+</tr>
+</tbody></table>
+</div>
+<p>(The <code>SHIMMED_PERMISSIONS</code> entries above are the ones tagged &quot;shimmed&quot;; everything else is a bare removal. The full tables carry 47 permissions and 41 API patterns.)</p>
+<hr>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true" tabindex="-1">#</a>Related pages</h2>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong>: <code>analyzeManifest</code>, JS scanning, issue severities, and the analysis-vs-transform split.</li>
+<li><strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>: the <code>browser</code>/<code>chrome</code> emulation the stripped permissions rely on (sidePanel, offscreen, tts, debugger/CDP, …).</li>
+<li><strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>: the deep &quot;why&quot; behind the popover-free toggle, MAIN-world CSP exemption, and <code>connect-src &#39;self&#39;</code>.</li>
+<li><strong><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></strong>: where <code>transformManifest</code>, <code>applyDnr</code>, and the shim wiring sit in the end-to-end <code>convert</code> flow.</li>
+<li><strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong>: <code>--min-safari</code>, <code>--keep-module</code>, <code>--no-shim</code>, and the other flags this rewrite reads.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/input-handling/"><small>Previous</small>Input Handling</a>
+      <a class="pager-next" href="/viaduct-cli/docs/analyzer/"><small>Next</small>Analyzer</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Manifest-Transform" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#where-the-rewrite-happens">Where the rewrite happens</a></li><li><a href="#a-the-rewrite-key-by-key">A) The rewrite, key by key</a></li><li><a href="#b-dnr-sanitizer-applydnr">B) DNR sanitizer, applyDnr</a></li><li><a href="#c-compat-data-the-source-of-truth">C) Compat data, the source of truth</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

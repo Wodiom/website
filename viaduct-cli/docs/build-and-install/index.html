@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build and Install · Viaduct CLI docs</title>
+<meta name="description" content="The build-and-install subsystem is the back half of the pipeline: it takes the staged web-extension payload produced by the Conversion Pipeline, wraps it…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/build-and-install/">
+<meta property="og:title" content="Build and Install · Viaduct CLI docs">
+<meta property="og:description" content="The build-and-install subsystem is the back half of the pipeline: it takes the staged web-extension payload produced by the Conversion Pipeline, wraps it…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/build-and-install/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Build and Install · Viaduct CLI docs","description":"The build-and-install subsystem is the back half of the pipeline: it takes the staged web-extension payload produced by the Conversion Pipeline, wraps it…","url":"https://magicelklabs.com/viaduct-cli/docs/build-and-install/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Build and Install","item":"https://magicelklabs.com/viaduct-cli/docs/build-and-install/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/" aria-current="page">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Build and Install</p>
+    <article class="prose">
+      <h1>Build and Install</h1>
+<p>The build-and-install subsystem is the back half of the pipeline: it takes the staged web-extension payload produced by the <a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>, wraps it in an Xcode project via Apple&#39;s own packager, builds and signs a real macOS/iOS host app + Safari extension (<code>.appex</code>), then moves it into place and registers it with Safari. Everything lives under <code>src/build/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/build/packager.ts</code></td>
+<td>Xcode project generation, bundle-id patching, native-messaging codegen, build, and <strong>built-bundle verification</strong></td>
+</tr>
+<tr>
+<td><code>src/build/installer.ts</code></td>
+<td>Move-to-<code>~/Applications</code>, LaunchServices registration, Safari toggle/restart, uninstall, legacy broker LaunchAgent cleanup</td>
+</tr>
+<tr>
+<td><code>src/build/verify.ts</code></td>
+<td><code>--verify</code>: read <code>pluginkit</code> to confirm the extension is registered <strong>and</strong> enabled; <code>verifySigning</code>: read the built <code>.appex</code>&#39;s signature back with <code>codesign -dvv</code> on every run that asked for a team (plain <code>--install</code> counts)</td>
+</tr>
+<tr>
+<td><code>src/build/ios-device.ts</code></td>
+<td><code>--platforms ios --install</code>: read the paired devices and their lock state from <code>devicectl</code>, pick the device, install with <code>devicectl device install app</code>, and check it landed for <code>--verify</code> (<a href="#iphone-and-ipad">iPhone and iPad</a>)</td>
+</tr>
+<tr>
+<td><code>src/build/tempload.ts</code></td>
+<td><code>--temp-load</code>: stage-only path for Safari 18&#39;s &quot;Add Temporary Extension…&quot;</td>
+</tr>
+<tr>
+<td><code>src/build/xcproj.ts</code></td>
+<td>Reads and edits the generated project in either format, the <code>project.pbxproj</code> plist or Xcode 27&#39;s JSON <code>project.xcproj</code> (<a href="#two-project-formats">Two project formats</a>)</td>
+</tr>
+<tr>
+<td><code>src/build/appicon.ts</code></td>
+<td>Icon Composer <code>AppIcon.icon</code> so the app icon follows the system appearance (<a href="#app-icon-follows-the-system-appearance">App icon</a>)</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true" tabindex="-1">#</a>Requirements</h2>
+<h3 id="installing-viaduct"><a class="anchor" href="#installing-viaduct" aria-hidden="true" tabindex="-1">#</a>Installing viaduct</h3>
+<p>Viaduct needs macOS and Node 18 or later:</p>
+<div class="code"><pre><code class="language-bash">npm install -g @wodiom/viaduct
+viaduct &lt;input&gt; [options]</code></pre></div>
+<p>Every flag is on <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>. The Viaduct Mac app runs the same command.</p>
+<p>Coming from viaduct 2.x (<code>@magicelk235/viaduct</code>) or aqueduct (<code>@magicelk235/aqueduct</code>), uninstall that package first; the Safari inputs, flags and output are unchanged. Firefox conversion moved to <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> (<code>npm install -g @wodiom/lavaduct</code>).</p>
+<h3 id="xcode"><a class="anchor" href="#xcode" aria-hidden="true" tabindex="-1">#</a>Xcode</h3>
+<p>Packaging needs a <strong>full Xcode install, not just the Command Line Tools</strong>. Both <code>xcrun safari-web-extension-packager</code> and <code>xcodebuild</code> ship inside Xcode.app; a bare CLT install has neither.</p>
+<p><code>viaduct --doctor</code> checks the toolchain before you commit to a build (<code>doctor()</code> in <code>src/cli.ts</code>). It probes each dependency and prints a fix hint on failure:</p>
+<ul>
+<li><code>xcrun</code> → &quot;Install Xcode command line tools.&quot;</li>
+<li><code>safari-web-extension-packager</code> → resolved via <code>xcrun --find</code>; &quot;Requires a full Xcode install (not just CLT).&quot;</li>
+<li><code>xcodebuild</code> → &quot;Requires full Xcode.&quot;</li>
+<li><code>plutil</code>, <code>ditto</code>, <code>osascript</code>, <code>lsregister</code> → part of macOS; <code>pluginkit</code> is checked with no hint.</li>
+<li><code>devicectl</code> (<code>xcrun devicectl --version</code>), then the paired iPhones and iPads with their model, OS version, UDID, and whether each is reachable and unlocked. Only installing on a device needs these, so a missing <code>devicectl</code> (Xcode before 15) is a warning and never changes the exit code.</li>
+</ul>
+<p><code>lsregister</code> is not on <code>PATH</code>; its absolute location is pinned in <code>installer.ts</code> as <code>LSREGISTER</code> (<code>/System/Library/Frameworks/CoreServices.framework/…/Support/lsregister</code>).</p>
+<hr>
+<h2 id="packaging"><a class="anchor" href="#packaging" aria-hidden="true" tabindex="-1">#</a>Packaging</h2>
+<p><code>runPackager()</code> (<code>packager.ts</code>) shells out to Apple&#39;s packager with a fixed argument set, <code>--swift --no-open --no-prompt --force</code>, and threads the caller&#39;s staged dir, output dir, app name, and bundle id through. Platform selection maps the <code>Platforms</code> type to packager flags:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>opts.platforms</code></th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>macos</code></td>
+<td><code>--macos-only</code></td>
+</tr>
+<tr>
+<td><code>ios</code></td>
+<td><code>--ios-only</code></td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td><em>(neither flag, packager emits both)</em></td>
+</tr>
+</tbody></table>
+</div>
+<p>The packager writes a host app target plus a Safari-extension <code>.appex</code> target into a generated <code>.xcodeproj</code>. Because a reused output dir can hold a stale project from a prior run (and <code>readdir</code> order is not guaranteed), <code>runPackager</code> prefers the project whose basename is exactly <code>&lt;appName&gt;.xcodeproj</code> before falling back to whatever it finds.</p>
+<p><strong>Resource copy vs. symlink.</strong> <code>--copy-resources</code> is passed only when <code>opts.copyResources</code> is set. The CLI wires that to <code>--ci</code> (<code>copyResources: values.ci</code>, <code>src/cli.ts</code>); the default is <code>false</code>, which leaves the packager to <strong>symlink</strong> the staged resources for a fast dev loop. <code>--ci</code> clean-copies them into the project instead, which is what you want for a CI or TestFlight-safe archive.</p>
+<hr>
+<h2 id="bundle-identifier-patching"><a class="anchor" href="#bundle-identifier-patching" aria-hidden="true" tabindex="-1">#</a>Bundle-identifier patching</h2>
+<p><code>patchProjectBundleIds()</code> (<code>packager.ts</code>) forces every <code>PRODUCT_BUNDLE_IDENTIFIER</code> in the generated project file (<code>project.pbxproj</code>, or <code>project.xcproj</code> on Xcode 27, see <a href="#two-project-formats">Two project formats</a>) to the intended value: app targets get <code>bundleId</code>, extension targets get <code>bundleId.Extension</code>. The two rewrites avoid a collision where both targets end up with the same id, the appex regex is written so a user bundle id that itself ends in <code>.Extension</code> isn&#39;t rewritten into the appex id on a re-run, which would leave both targets identical (<code>b0c81a1</code>). The same pass grants <code>ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES</code> to every sandboxed target that lacks it, because <code>xcrun</code> only grants it to the app target, without it the appex&#39;s <code>URLSession</code> can&#39;t resolve any host and the native proxy dies.</p>
+<p>The default id comes from <code>defaultBundleId(appName)</code> → <code>com.viaduct.&lt;slug&gt;</code>. aqueduct, the name this converter shipped under from 1.18.1 to 1.18.3, kept the same prefix, so re-converting an extension keeps the bundle id an earlier install used. The slug strips non-alphanumerics and drops leading digits (a <code>CFBundleIdentifier</code> segment starting with a digit is rejected by parts of Apple&#39;s toolchain). It keeps the clean slug <strong>only when the slug is a lossless rendering of the name</strong> — i.e. the name is already <code>[A-Za-z][A-Za-z0-9]*</code>. Otherwise (the slug dropped or reordered anything: non-ASCII, a hyphen/underscore, a leading digit, all-symbol) it derives a stable per-name suffix from a SHA-1 of the original name. This is what stops two distinct names that <em>reduce to the same non-empty slug</em> — <code>Foo</code>/<code>1Foo</code>, <code>Cafe</code>/<code>Café</code>, <code>MyExt</code>/<code>My-Ext</code> — from collapsing to one id and shadowing each other in LaunchServices; the earlier code only hashed when the slug was <em>entirely</em> empty, so those pairs collided (<code>92fa2ee</code>). Covered by <code>test/derive-app-name.test.js</code> and <code>test/default-bundle-id.test.js</code>.</p>
+<p>The app name itself is sanitized upstream by <code>deriveAppName(rawName)</code>, which <strong>whitelists</strong> letters (any script), digits, <code>-</code>, and <code>_</code> and drops everything else. The name becomes a directory, an <code>xcodebuild</code> scheme, and part of the bundle id, and is passed verbatim to <code>--app-name</code>, which writes it into the generated <code>.xcodeproj</code> XML, so a whitelist (not a blacklist) closes XML / scheme / make-variable injection via characters like <code>&lt; &gt; &amp; &quot; $ \</code> ( ) |<code> (</code>ba89cc7`).</p>
+<h3 id="two-project-formats"><a class="anchor" href="#two-project-formats" aria-hidden="true" tabindex="-1">#</a>Two project formats</h3>
+<p>Xcode 27 changed what <code>safari-web-extension-packager</code> writes. Up to Xcode 26 the project is a <code>project.pbxproj</code> plist; from Xcode 27.2 it is <code>project.xcproj</code>, a JSON document with trailing commas where each target carries a <code>&quot;build-settings&quot;: { ... }</code> object of string and string-array values. Every project patch viaduct makes (<code>setBuildVersion</code>, <code>patchProjectBundleIds</code>, <code>unsandboxAppTarget</code>, <code>grantDownloadsFolder</code>, <code>writeAppearanceAwareIcon</code>) goes through <code>src/build/xcproj.ts</code> (<code>0ae45ba</code>). <code>readProjectFile</code> opens whichever file the project has, <code>project.pbxproj</code> first, and the JSON form is edited as text, one <code>&quot;build-settings&quot;</code> block at a time, so Xcode&#39;s formatting and the trailing commas (which <code>JSON.parse</code> rejects) survive. The appex&#39;s block is the one whose <code>PRODUCT_BUNDLE_IDENTIFIER</code> ends in <code>.Extension</code> (<code>isExtensionBlock</code>), and a missing setting is inserted after a named neighbour; the outgoing-network and Downloads keys go right after <code>ENABLE_APP_SANDBOX</code>. The icon bundle is registered as a <code>{ &quot;path&quot;: &quot;AppIcon.icon&quot;, &quot;target-membership&quot;: [...] }</code> line next to the catalog&#39;s, with the group chain above it giving the directory on disk. Covered by <code>test/xcproj-format.test.js</code>.</p>
+<p>Before this (v1.17.0 and earlier, on Xcode 27.2; fixed in v1.18.0), every patch looked for the plist only and silently did nothing. The built app still verified, because the packager had already been given the right bundle id, but the appex had no outgoing-network entitlement, so the native proxy and the WebSocket tunnel failed on every host (&quot;A server with the specified hostname could not be found&quot;); the container app stayed sandboxed, so native messaging could not launch a host; the version stayed <code>1.0</code>, so Safari served stale resources across reinstalls; and the Dock icon stayed the packager&#39;s white tile. Measured on Claude in Chrome 1.0.104: every <code>/v1/messages</code> call answered 401 in the browser (the org only allows the Chrome extension origin) and the proxy retry failed to resolve the host. The entitlements of a built app are the quick check: <code>codesign -d --entitlements :- &quot;&lt;App&gt;.app/Contents/PlugIns/&lt;App&gt; Extension.appex/Contents/MacOS/&lt;App&gt; Extension&quot;</code> must list <code>com.apple.security.network.client</code>.</p>
+<blockquote>
+<h3 id="️-the-differentiator-verify-the-compiled-appex-not-the-project-files"><a class="anchor" href="#️-the-differentiator-verify-the-compiled-appex-not-the-project-files" aria-hidden="true" tabindex="-1">#</a>⚠️ The differentiator: verify the <em>compiled</em> <code>.appex</code>, not the project files</h3>
+<p>Patching the project file is best-effort. The authoritative check is <code>verifyBuiltBundleId(appPath, bundleId)</code> (<code>packager.ts</code>), which reads the <strong>built</strong> <code>Info.plist</code> of both the app and the compiled <code>.appex</code> and confirms their <code>CFBundleIdentifier</code>s match intent (<code>e3e3007</code>).</p>
+<p>This is the check the previous generation lacked: it patched the project but never verified the compiled <code>.appex</code>, so Safari could end up registering the <strong>packager-default id</strong> for the wrong extension. <code>verifyBuiltBundleId</code> handles both bundle layouts, macOS nests everything under <code>Contents/</code>, iOS <code>.app</code>s are flat, resolving the <code>Info.plist</code> dir per-bundle so iOS builds don&#39;t spuriously fail (the old macOS-only <code>Contents/</code> paths returned <code>null</code> for every iOS app, which the caller treats as a fatal mismatch). If it returns <code>ok: false</code>, the build aborts rather than registering the wrong extension with Safari.</p>
+</blockquote>
+<p>Related build-config and iOS hardening: CORS-proxy + build-config hardening (<code>8255ebc</code>) and a batch of iOS-build / crash / codegen fixes from a multi-agent bug hunt (<code>eb71af6</code>).</p>
+<hr>
+<h2 id="native-messaging-handler-cors-proxy-and-downloads-writer"><a class="anchor" href="#native-messaging-handler-cors-proxy-and-downloads-writer" aria-hidden="true" tabindex="-1">#</a>Native-messaging handler, CORS proxy, and downloads writer</h2>
+<p>Apple&#39;s packager generates a stub <code>SafariWebExtensionHandler.swift</code> that just echoes messages. <code>writeNativeHandler()</code> (<code>packager.ts</code>) rewrites its <code>beginRequest(with:)</code> to do three real jobs inside the sandboxed appex, and is written whenever the extension declares proxy hosts, <code>nativeMessaging</code>, or <code>downloads</code>:</p>
+<ol>
+<li><strong>HTTP/CORS proxy</strong>: for <code>__c2sProxy</code> messages it performs the request server-side (no browser CORS) and sets the Chrome-extension <code>Origin</code> header that Safari forbids JS/DNR from setting.</li>
+<li><strong>Native-messaging client</strong>: for <code>__c2sNM</code> envelopes it frames the JSON over a loopback TCP connection to a broker running in the (unsandboxed) container app, since the sandbox forbids the appex from exec&#39;ing the host (<code>05cc244</code>).</li>
+<li><strong>Downloads writer</strong>: for <code>__c2sDownload</code> envelopes (<code>filename</code>, <code>base64</code>, <code>conflictAction</code>) it writes the bytes into <code>~/Downloads</code> under the requested relative name, creating subfolders, sanitizing path components, and uniquifying (<code>name-1.ext</code>) unless asked to overwrite; it replies with the resolved path and size. <code>grantDownloadsFolder()</code> sets <code>ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite</code> on the <code>.Extension</code> build configs, which Xcode turns into the <code>com.apple.security.files.downloads.read-write</code> entitlement; the sandbox itself stays on, so Safari still registers the appex. This is what makes <code>chrome.downloads.download()</code> save a real file with its filename (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> F1a).</li>
+</ol>
+<p>The allowed hosts, Chrome origin, and broker token are baked into Swift <code>static let</code> literals. Every value is <strong>whitelisted to characters valid in a hostname/origin/token</strong> before it&#39;s spliced in (<code>allowHosts</code> → <code>[a-zA-Z0-9.\-:]</code>, origin → adds <code>/</code>, token → <code>[a-zA-Z0-9]</code>), so a malformed manifest can&#39;t break out of the Swift string literal (<code>dab04f1</code>). The broker side of this, the loopback server that actually launches the native host, is generated by <code>writeAppBroker()</code> into the container app, and <code>unsandboxAppTarget()</code> drops the app target&#39;s sandbox so it can exec the host binary. See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a> for how the browser-side shim talks to this proxy. Codegen is covered by <code>test/native-messaging-handler.test.js</code>.</p>
+<hr>
+<h2 id="signing-modes"><a class="anchor" href="#signing-modes" aria-hidden="true" tabindex="-1">#</a>Signing modes</h2>
+<p><code>buildXcodeProject(xcodeproj, appName, platforms, team?, { teamAutoDetected? })</code> (<code>packager.ts</code>) picks the scheme, builds <code>Release</code> into a <strong>throwaway DerivedData dir under <code>$TMPDIR</code></strong> (never the project tree, an iCloud-synced volume stamps the fresh <code>.appex</code> with file-provider xattrs that make <code>codesign</code> abort), and chooses one of two signing strategies based on whether a <code>team</code> is passed:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Ad-hoc</strong> (no <code>--team</code>)</th>
+<th><strong>Team-signed</strong> (<code>--team &lt;id&gt;</code> / auto)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>xcodebuild</code> flags</td>
+<td><code>CODE_SIGN_IDENTITY=-</code>, <code>CODE_SIGN_STYLE=Manual</code>, empty team/profile, <code>CODE_SIGNING_REQUIRED=NO</code></td>
+<td><code>-allowProvisioningUpdates</code>, <code>CODE_SIGN_STYLE=Automatic</code>, <code>DEVELOPMENT_TEAM=&lt;id&gt;</code>, <code>CODE_SIGN_IDENTITY=Apple Development</code></td>
+</tr>
+<tr>
+<td>Safari requirement</td>
+<td>Needs <strong>&quot;Allow Unsigned Extensions&quot;</strong> toggle</td>
+<td>Loads with <strong>no</strong> toggle</td>
+</tr>
+<tr>
+<td>Persistence across Safari restart</td>
+<td>✗ toggle <strong>resets every Safari session</strong>: must re-enable</td>
+<td>✓ <strong>survives</strong> restarts (<code>1a6ecef</code>)</td>
+</tr>
+<tr>
+<td>Provisioning profile</td>
+<td>none</td>
+<td>Xcode creates/refreshes one (App Sandbox entitlement requires it)</td>
+</tr>
+<tr>
+<td>Typical expiry</td>
+<td>n/a</td>
+<td>Free personal team ≈ <strong>7 days</strong>; paid Developer Program ≈ <strong>1 year</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>Both modes sign <strong>with</strong> the App Sandbox entitlement (the targets set <code>ENABLE_APP_SANDBOX=YES</code>), Safari refuses to register a web-extension appex that lacks it, so <code>CODE_SIGNING_ALLOWED=NO</code> is deliberately <em>not</em> used (it would silently strip the entitlement and the extension would never appear).</p>
+<p><strong>Auto team detection.</strong> With <code>--team auto</code> (or plain <code>--install</code>) the CLI calls <code>detectXcodeTeam()</code> (<code>packager.ts</code>), which reads three sources and returns a team id you can actually sign with, so you team-sign without ever knowing or typing the id. The team id is the whole job: the build runs <code>xcodebuild -allowProvisioningUpdates</code>, so Xcode mints the development certificate and profile itself.</p>
+<ol>
+<li><strong>Xcode&#39;s cached team list</strong>, <code>IDEProvisioningTeamByIdentifier</code> and <code>IDEProvisioningTeams</code>, read from both the <code>com.apple.dt.Xcode</code> and <code>com.apple.dt.xcodebuild</code> domains. Which key and which domain get written depends on the Xcode version and on what the user has provisioned, so all four are tried.</li>
+<li><strong>Provisioning profiles on disk</strong>, <code>~/Library/Developer/Xcode/UserData/Provisioning Profiles</code> then <code>~/Library/MobileDevice/Provisioning Profiles</code> (Xcode 16 moved the directory, so both are read), newest first. Profiles are CMS-signed but the payload plist sits in the blob as plain XML, so the team id is scanned straight out of the bytes rather than shelling out to <code>security cms -D</code> per file. <code>TeamIdentifier</code> is the modern key; profiles cut before Xcode 6 carry only <code>ApplicationIdentifierPrefix</code>, and the <code>com.apple.developer.team-identifier</code> entitlement is read as well.</li>
+<li><strong>The keychain</strong>, <code>security find-identity -v -p codesigning</code>, then the team id out of the certificate&#39;s subject <code>OU</code>. Development identities are preferred (<code>Apple Development</code>, <code>Mac Developer</code>, <code>Apple Distribution</code>, <code>iPhone Developer</code>), then <code>Developer ID Application</code> and <code>3rd Party Mac Developer Application</code>: a paid account that has only ever signed notarized releases has nothing else in the keychain, and reading the team off that beats telling the user they have no Apple account. Authoritative when it hits, since the certificate is what <code>codesign</code> consumes.</li>
+</ol>
+<p>A team id found <strong>on disk is not proof this Mac can sign for it</strong>. Profiles outlive the account that installed them, and installers drop profiles for their vendor&#39;s team, so a profile-only match hands <code>xcodebuild</code> a team it has no account for and every build dies on <code>error: No Account for Team &quot;…&quot;</code> (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/15">#15</a> auto-detected a third-party vendor&#39;s team on a Mac with no Apple account). So only sources 1 and 3 <strong>nominate</strong> a team, the ones that mean an account or a usable certificate exists; the profiles then <strong>choose among those</strong>, newest first, which is how the team you most recently provisioned for wins when the keychain holds several. When nothing usable turns up, detection returns <code>null</code> and the build <strong>falls back to ad-hoc</strong>, announced up front, and a warning rather than a failure at the end. Covered by <code>test/detect-xcode-team.test.js</code>.</p>
+<p>The reason for the breadth: a preference cache alone was not enough. Xcode writes it asynchronously and only after it has provisioned something, so an account that was signed in and could sign perfectly well read as &quot;no Apple account&quot; and dropped to ad-hoc, and the remedy the tool printed (&quot;sign in to Xcode&quot;) was one the user had already followed (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/14">#14</a>). See <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> for <code>--team</code> / <code>--install</code>.</p>
+<p><strong>When a detected team still can&#39;t sign.</strong> Detection can only be as good as what the machine reports: a certificate expires, an account is revoked, a free team hits Apple&#39;s app-id limit. When a team that came from <strong>detection</strong> fails the build for a <em>signing</em> reason (<code>No Account for Team</code>, <code>No Accounts</code> (Xcode 27, no Apple ID signed in), <code>No signing certificate</code>, <code>Signing certificate is invalid</code> (revoked or expired), <code>requires a development team</code>, <code>No profiles for</code>, a profile that doesn&#39;t match), the build is retried <strong>ad-hoc</strong> rather than throwing the whole conversion away, and returns <code>adHocFallback: true</code>. <code>convert.ts</code> then treats the run as ad-hoc throughout, so the install skips the team-signed path, the &quot;Allow Unsigned Extensions&quot; warning prints, and the signature check expects ad-hoc instead of failing the run. A team the user <strong>named</strong> with <code>--team &lt;id&gt;</code> is never downgraded this way: that is a deliberate request for a signature that survives Safari quitting, so the run fails, says why, and points at signing in to Xcode, <code>--team auto</code>, or dropping <code>--team</code> for an ad-hoc build (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/19">#19</a>). Covered by <code>test/xcodebuild-signing-failure.test.js</code>.</p>
+<p><strong>Reading a failed build.</strong> <code>xcodebuild</code> splits a failure across both streams: the diagnostics that say <em>why</em> go to <strong>stdout</strong>, while <strong>stderr</strong> carries only run-destination noise and <code>** BUILD FAILED **</code>. Viaduct used to print stderr and fall back to stdout only when stderr was empty, which it never is, so every signing error was reported as a build failure with no cause, in the terminal and in bug reports alike (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/15">#15</a>). <code>xcodebuildDiagnostics()</code> now collects the <code>error:</code> lines from both streams, de-duplicated across targets (xcodebuild repeats each one per target), capped at 20, and falls back to the tail of the raw output when a failure carries no diagnostic at all.</p>
+<p>The build returns <code>{ builtApp, derivedDir, adHocFallback? }</code> with the app still sitting in DerivedData, the installer moves it in one hop (no copy onto the synced project tree) and then deletes <code>derivedDir</code>, keeping the signature/seal untouched.</p>
+<p><code>setBuildVersion()</code> stamps a unique <code>MARKETING_VERSION</code> / <code>CURRENT_PROJECT_VERSION</code> on every target first, because the packager hardcodes <code>1.0 (1)</code> and Safari keys its cached copy of the resources on the short version, serving <strong>stale JS</strong> across reinstalls until the version is bumped.</p>
+<h3 id="app-icon-follows-the-system-appearance"><a class="anchor" href="#app-icon-follows-the-system-appearance" aria-hidden="true" tabindex="-1">#</a>App icon follows the system appearance</h3>
+<p><strong>Quirk.</strong> <code>safari-web-extension-packager</code> composites the extension&#39;s icon onto an opaque <strong>white</strong> plate (gradient + shadow baked into every <code>AppIcon.appiconset</code> PNG). macOS 26 then wraps that PNG in its glass squircle, so the Dock/Finder icon of a converted extension stays white in Dark Mode while every other app icon goes dark.</p>
+<p><strong>Handling.</strong> <code>src/build/appicon.ts</code>, called from <code>convert.ts</code> right after <code>setBuildVersion</code>, writes an Icon Composer bundle <code>AppIcon.icon</code> next to every <code>Assets.xcassets</code> the pbxproj references and registers it (a <code>PBXFileReference</code> with <code>lastKnownFileType = folder.iconcomposer.icon</code>, a child of the same <code>PBXGroup</code>, and a <code>PBXBuildFile</code> in the same Resources phase). On Xcode 27&#39;s <code>project.xcproj</code> the registration is the JSON line described under <a href="#two-project-formats">Two project formats</a>. Xcode 26+ prefers the <code>.icon</code> over an <code>appiconset</code> of the same name, compiles both appearances into <code>Assets.car</code> (<code>NSAppearanceNameAqua</code> / <code>NSAppearanceNameDarkAqua</code> icon groups, plus the tintable mono variant), and renders the flat <code>AppIcon.icns</code> fallback for macOS &lt; 26 from the same bundle. The packager&#39;s appiconset is left untouched.</p>
+<p>The bundle has one layer, the extension&#39;s own glyph, chosen by <code>sourceIconFor</code>: the largest <code>icons</code> entry, else the largest <code>action.default_icon</code>, PNG or SVG only, and only if the file is actually staged (anything else leaves the packager&#39;s icon in place). The plate is a <strong>single white automatic-gradient <code>fill</code> and nothing else</strong>. macOS 27 renders every icon style from that: Default uses the fill as authored, Dark replaces it with the system dark plate, Clear and Tinted go mono, all derived at draw time from the same <code>Assets.car</code>. Authoring a <code>dark</code> fill specialization (as the first version did, <code>0.14/0.14/0.15</code>) is worse, not better: on macOS 27 the system honors it and the plate comes out visibly lighter than every other Dark-style icon on the desktop (<code>57,56,60</code> sampled against the system&#39;s <code>39,37,39</code>); with no specialization the plate is pixel-identical to Apple&#39;s own icons. Liquid Glass translucency is on at <code>0.3</code>, the value current macOS 27 icons ship with (Icon Composer&#39;s default <code>0.5</code> visibly washes brand colors toward the plate). Two details that were found empirically with <code>actool</code>:</p>
+<ul>
+<li><strong>Layers render at native pixel size on a 1024pt canvas</strong>, not fit-to-canvas. <code>imageSize</code> reads the PNG <code>IHDR</code> (or the SVG <code>viewBox</code> / <code>width</code>+<code>height</code>) and <code>iconComposerJson</code> sets <code>position.scale = 0.8 × 1024 / longest side</code>, so a 128px Chrome icon gets <code>6.4</code> and an 800px one <code>1.024</code>. Without this a 128px glyph is a dot in the middle of the plate. <code>0.8</code> follows the macOS 27 icon style, where the artwork runs out to about 80% of the plate (Apple&#39;s Calculator is a 636px layer at scale 1.3); the packager&#39;s legacy composite gave the glyph about 75%.</li>
+<li><strong>Dark grayscale silhouettes vanish on the dark plate.</strong> <code>glyphStats</code> converts the PNG to a 32-bit BMP with <code>sips</code> and averages the ≥50%-alpha pixels; when coverage is below 85% (it is a glyph, not an opaque square), mean luminance is below 0.3 and mean chroma below 0.12, <code>invertsInDark</code> adds a layer <code>fill-specializations</code> entry that paints the glyph solid white under the <code>dark</code> appearance, the way Apple&#39;s own mono logos flip. Opaque squares are never repainted (filling one white would erase whatever is drawn on it) and colored glyphs keep their colors.</li>
+</ul>
+<p>Gated on <code>xcodeMajorVersion() &gt;= 26</code> (<code>xcodebuild -version</code>); older Xcode can&#39;t compile <code>.icon</code> and keeps the packager&#39;s white icon. The <code>.icon</code> schema (<code>fill-specializations</code>, <code>position.scale</code>, <code>translation-in-points</code>, <code>supported-platforms</code>) was taken from Apple&#39;s Landmarks sample&#39;s <code>Landmarks App Icon.icon/icon.json</code>; Apple publishes no schema. Regression test: <code>test/appearance-aware-appicon.test.js</code>.</p>
+<p>Verifying a change here is fiddly: IconServices returns the generic document icon for any app under <code>/tmp</code>, so copy the built app somewhere under <code>$HOME</code> before asking <code>NSWorkspace.icon(forFile:)</code> for it, and check the light variant off the <code>AppIcon.icns</code> fallback (<code>iconutil -c iconset</code>) because a process can&#39;t request an appearance the system isn&#39;t in. The plate color to match is whatever Apple&#39;s own icons render to under the user&#39;s <code>AppleIconAppearanceTheme</code> (<code>defaults read -g</code>), so sample a system icon rendered the same way and compare pixels rather than eyeballing.</p>
+<hr>
+<h2 id="install"><a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
+<p><code>installToSafari(opts)</code> (<code>installer.ts</code>) makes the extension persist:</p>
+<ol>
+<li><strong>Move, not copy</strong>, the built app to the target dir (default <code>~/Applications</code>, overridable with <code>--install-dir</code>) via <code>moveBundle</code>, a same-volume rename is atomic and leaves no duplicate behind, and preserves the signature/seal (<code>bd3bbc7</code>). It does <strong>not</strong> re-sign: a plain <code>codesign --sign -</code> would strip the entitlements and Safari would stop registering the appex.</li>
+<li><strong>Register with LaunchServices</strong> via <code>lsregister -f &lt;dest&gt;</code>.</li>
+<li><strong>Ad-hoc only</strong> (<code>!opts.signed &amp;&amp; opts.safariRestart</code>): quit Safari and <code>defaults write com.apple.Safari AllowUnsignedAppExtensions -bool true</code>; Safari is reopened after step 4. A team-signed build skips this whole dance because it loads without the toggle. <code>--no-safari-restart</code> also skips it (gentler mode).</li>
+<li><strong>Launch the host app once</strong> (<code>open &lt;dest&gt;</code>) so Safari actually registers the appex. With <code>--background-launch</code> both launches stay in the background: <code>open -g -j &lt;dest&gt;</code> for the app and <code>open -g -a Safari</code> for the reopen, so neither takes focus.</li>
+<li>Confirm with <code>pluginkit</code>, <code>bundleRegistered()</code> matches the <strong>appex</strong> id (<code>&lt;bundleId&gt;.Extension</code>), not a bare substring, so it doesn&#39;t report success when only the app (not the extension) appears.</li>
+</ol>
+<h3 id="the-host-app-runs-while-safari-does"><a class="anchor" href="#the-host-app-runs-while-safari-does" aria-hidden="true" tabindex="-1">#</a>The host app runs while Safari does</h3>
+<p>When the extension uses native messaging, the container app hosts the broker (<code>writeAppBroker</code>, <code>packager.ts</code>), so it has to be running whenever the extension talks to a native host. It runs exactly as long as Safari does (<code>86b9f20</code>):</p>
+<ul>
+<li><strong>Started on demand by the extension.</strong> When a native call finds nothing listening on the broker&#39;s port, the appex (<code>launchBroker</code> in the generated <code>SafariWebExtensionHandler</code>) opens the app&#39;s broker URL, <code>&lt;app bundle id&gt;.broker:launch</code>, with <code>NSWorkspace.open(_:withApplicationAt:configuration:)</code> and <code>activates = false</code>, waits up to 10 s for the broker, and retries the call. It retries only when the first connect failed, because a round-trip that broke after connecting may already have been acted on. Concurrent calls wait on one lock instead of each launching. The app&#39;s <code>Info.plist</code> registers the scheme as <code>$(PRODUCT_BUNDLE_IDENTIFIER).broker</code> (<code>registerBrokerUrlScheme</code>). The appex derives the app&#39;s id from its own id minus <code>.Extension</code>, because the sandbox won&#39;t let it read the app&#39;s <code>Info.plist</code> (<code>Bundle(url:)</code> on the containing app returns nil, checked live). A sandboxed launch opens a URL rather than passing an argument because, per Apple&#39;s <code>NSWorkspace.OpenConfiguration.arguments</code> docs, a sandboxed caller&#39;s launch arguments are ignored.</li>
+<li><strong>A failed launch isn&#39;t retried by every queued call.</strong> If the open reports an error (the app was moved or trashed while Safari still has its extension loaded) or the broker never comes up, the appex sets <code>launchRetryAfter</code> 30 s out, and calls fail fast until then instead of each waiting out the same 10 s behind the lock (<code>91d45c3</code>). A call that reaches a broker clears it. Checked live by moving the running app out of <code>~/Applications</code> and killing it: every extension request in the following 20 s completed at once.</li>
+<li><strong>Windowless when the extension starts it.</strong> The window is ordered out in <code>applicationWillFinishLaunching</code>, before it is drawn. A launch URL arrives in <code>application(_:open:)</code> before <code>applicationDidFinishLaunching</code>, which sets <code>launchedByExtension</code>. Any other launch shows the window again. <code>NSApplication.launchIsDefaultUserInfoKey</code> can&#39;t be used for this: it came back <code>false</code> for a plain <code>open</code> of the app, because AppKit restores the window on launch (checked live).</li>
+<li><strong>Quits with Safari.</strong> An <code>NSWorkspace.didTerminateApplicationNotification</code> observer terminates the app once no <code>com.apple.Safari</code> or <code>com.apple.SafariTechnologyPreview</code> is running and its window isn&#39;t on screen. The ids are matched exactly: Safari&#39;s helper apps (<code>com.apple.Safari.SandboxBroker</code>, <code>com.apple.SafariPlatformSupport.Helper</code>) share the prefix and keep running. With the window open, the app quits when the window closes instead (<code>applicationShouldTerminateAfterLastWindowClosed</code> returns <code>true</code> once no Safari is running).</li>
+<li><strong>A user quit sticks for that Safari session.</strong> Claude in Chrome polls its native port about every 150 ms, so an app the extension restarts on demand would be back before Finder could trash it. <code>applicationWillTerminate</code> records the running Safari sessions (<code>pid@launchDate</code>) under <code>ViaductDeclinedBrowserSessions</code> in the app&#39;s defaults, and clears the key when no Safari is running. An extension launch during a recorded session terminates straight away, before the broker starts. When the appex sees the app exit without a broker, it sets <code>launchDeclined</code> and stops launching until a call reaches a broker again, so a quit costs one brief relaunch. The record is ignored in a new Safari session, and a user launch clears it. A crash or <code>kill -9</code> never reaches <code>applicationWillTerminate</code>, so the next native call brings the broker back.</li>
+</ul>
+<p>macOS&#39;s automatic termination still has to be held off while the app runs windowless: it reaps an idle windowless app and wipes the broker&#39;s host map, so <code>applicationDidFinishLaunching</code> holds a background activity for the whole process lifetime.</p>
+<p><strong>The setup button no longer quits.</strong> Apple&#39;s template button, <em>Quit and Open Safari Settings…</em>, opens Safari&#39;s settings and then terminates the app. That quit would count as the user&#39;s and turn native messaging off for the rest of the Safari session, and the button is the first thing a user clicks after installing. So <code>writeAppBroker</code> also patches the app target: <code>ViewController.swift</code>&#39;s <code>terminate(nil)</code> becomes <code>self.view.window?.close()</code>, and <code>Script.js</code> / <code>Main.html</code> drop &quot;Quit and&quot; from the label. Builds without native messaging keep Apple&#39;s button unchanged.</p>
+<p><strong>History.</strong> Until <code>86b9f20</code> a per-user LaunchAgent (<code>~/Library/LaunchAgents/&lt;bundleId&gt;.broker.plist</code>, <code>open -g -W &lt;app&gt; --args --viaduct-broker</code>, <code>RunAtLoad</code> + <code>KeepAlive</code>) kept the app running from login onward, with or without Safari. It relaunched the app after every quit, so the app could never stay quit and Finder refused to delete it: <em>&quot;The item “Claude.app” can’t be moved to the Trash because it’s open.&quot;</em> <code>cc15125</code> hid the window on the agent&#39;s relaunches, and <code>e759a30</code> had the app boot the agent out on quit. Both were superseded by running the app on demand. <code>open -W</code> exits 0 however the app ended (checked against <code>kill -9</code> and a quit Apple event), so launchd couldn&#39;t tell a quit from a crash anyway.</p>
+<p><strong>Reinstalling replaces a running app.</strong> <code>installToSafari</code> first removes any broker LaunchAgent an earlier install left (<code>removeLegacyBrokerAgent</code>, keyed on the id of the bundle already at the destination and on the new id), then stops a process running from the destination with <code>SIGTERM</code> (<code>stopRunningApp</code>). It uses a signal rather than a quit Apple event, because a quit while Safari runs would be recorded as the user&#39;s. The extension starts the new app on its next native call.</p>
+<p><strong>Uninstall.</strong> <code>uninstallFromSafari(appName, installDir?)</code> removes a leftover broker LaunchAgent, stops the running app, unregisters (<code>lsregister -u</code>) <strong>before</strong> deleting so LaunchServices drops the appex record cleanly, then removes the <code>.app</code>. A leftover agent is keyed on the app&#39;s bundle id, which may be a custom <code>--bundle-id</code> rather than <code>com.viaduct.&lt;name&gt;</code>, so uninstall reads the installed bundle&#39;s <strong>real <code>CFBundleIdentifier</code></strong> off disk (before the <code>rmSync</code>, layout-aware for both macOS-nested and iOS-flat <code>Info.plist</code>) and falls back to the derived default only when that read fails (<code>92fa2ee</code>). It guards hard against path traversal and non-<code>.app</code> targets: the resolved path must be a direct child of the install dir and an actual <code>.app</code> directory, so <code>--uninstall &quot;../../../Other&quot;</code> can never <code>rmSync</code> an arbitrary bundle. <code>parsePluginkitList()</code> / <code>listSafariExtensions()</code> back <code>--list</code>, parsing <code>pluginkit -mv</code> output and requiring an absolute path per line so malformed rows are skipped rather than surfaced as garbage.</p>
+<hr>
+<h2 id="verify"><a class="anchor" href="#verify" aria-hidden="true" tabindex="-1">#</a>Verify</h2>
+<p><code>verifyInSafari(bundleId)</code> (<code>verify.ts</code>) backs <code>--verify</code> (<code>33e9bce</code>). It nudges Safari to scan extensions (<code>open -a Safari</code>), then <strong>polls <code>pluginkit</code> for up to ~10s</strong>: registration lands asynchronously after Safari launches, so an immediate single query races it and flips the exit code spuriously. It reports two independent facts:</p>
+<ul>
+<li><strong>Registered</strong>: <code>bundleRegistered()</code> over the verbose <code>pluginkit -mAvvv</code> block.</li>
+<li><strong>Enabled</strong>: <code>parseEnabled()</code> over the <strong>compact</strong> <code>pluginkit -mv</code> listing. The enabled/disabled state is not in the verbose block; it lives in the <strong>flag (election) column</strong> at the start of each compact line. Per <code>man pluginkit</code>, <code>+</code>/<code>!</code> mean the user elected to use it → <code>true</code>, <code>-</code> means elected to ignore → <code>false</code>, and a blank/<code>=</code>/<code>?</code> column means no election recorded → <code>null</code> (not &quot;disabled&quot;). Older regexes that scanned the verbose block for <code>&quot;enabled&quot;=N</code> were dead on real output, and a bare <code>\bdisabled\b</code> scan false-flagged any extension whose path merely contained the word &quot;disabled&quot;.</li>
+</ul>
+<p>A <code>null</code> enabled state means &quot;registered, couldn&#39;t confirm enabled&quot;, best-effort, not failure. Covered by <code>test/verify.test.js</code>. See <a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a> for the full reinstall cycle.</p>
+<hr>
+<h2 id="iphone-and-ipad"><a class="anchor" href="#iphone-and-ipad" aria-hidden="true" tabindex="-1">#</a>iPhone and iPad</h2>
+<p><code>--platforms ios --install</code> puts the converted app on a physical device, and <code>--ipa</code> writes it to a file instead. Both build through <code>buildIosApp()</code> (<code>packager.ts</code>); the device side is <code>src/build/ios-device.ts</code>. With <code>--platforms ios</code> and neither flag the build stays the generic one described above, and <code>--platforms all</code> builds and installs the macOS app.</p>
+<h3 id="picking-the-device"><a class="anchor" href="#picking-the-device" aria-hidden="true" tabindex="-1">#</a>Picking the device</h3>
+<p>Before converting anything, the CLI runs <code>xcrun devicectl list devices --json-output &lt;tmp&gt;</code>, and <code>parseDeviceList()</code> keeps the physical iOS and iPadOS devices: <code>reality</code> must be <code>physical</code> (simulators say <code>simulated</code>) and <code>platform</code> must be <code>iOS</code> (an iPad reports <code>iOS</code> as well) or <code>iPadOS</code>. It reads devicectl&#39;s <code>properties</code> dictionary and falls back to the <code>hardwareProperties</code>, <code>deviceProperties</code> and <code>connectionProperties</code> fields that devicectl 651 marks deprecated, since those are all an older Xcode writes. A device counts as reachable when it is paired and its connection state is anything but <code>unavailable</code>. <code>disconnected</code> means no tunnel is up yet but devicectl can open one, which is how a phone on Wi-Fi looks. For every reachable device, <code>devicectl device info lockState</code> reports <code>passcodeRequired</code>, <code>true</code> while the device is locked.</p>
+<p><code>selectDevice()</code> then picks one. <code>--device</code> matches a name in any case, a UDID, or a CoreDevice identifier, exactly. Without it the pick is the one device that is paired, reachable and unlocked. None, several, or a named device that is locked or out of reach stops the run with exit <code>1</code> on a single <code>✗</code> line listing every paired device with its state, for example <code>&quot;iPhone 15 Pro&quot; (00008130-…, connected over Wi-Fi, locked)</code>. The Viaduct app shows a run&#39;s <code>✗</code> line as the reason it failed, so the whole explanation has to fit on that one line. A locked device is refused up front because devicectl can&#39;t mount the developer disk image on it, and the install would fail after the build with &quot;The operation failed because the device was still locked.&quot;</p>
+<h3 id="signing"><a class="anchor" href="#signing" aria-hidden="true" tabindex="-1">#</a>Signing</h3>
+<p>An iPhone or iPad installs only an app signed by a team whose provisioning profile lists the device, so the iOS build never falls back to ad-hoc. The team is detected as for macOS (<code>detectXcodeTeam</code>). When nothing is found the CLI exits <code>1</code> before converting, and a team that then fails to sign fails the build with the xcodebuild error and the Xcode → Settings → Accounts fix, with no ad-hoc retry. The signing flags are the macOS team-signing ones: <code>-allowProvisioningUpdates</code>, <code>CODE_SIGN_STYLE=Automatic</code>, <code>DEVELOPMENT_TEAM=&lt;id&gt;</code>, <code>CODE_SIGN_IDENTITY=Apple Development</code>.</p>
+<p>For an install the build first targets the device itself, <code>-destination id=&lt;udid&gt;</code> with <code>-allowProvisioningDeviceRegistration</code>, so Xcode registers the device with the team; a free team&#39;s profile lists only devices registered that way. xcodebuild only lists a device it already holds a connection to, though, and a phone devicectl reaches over Wi-Fi was missing from <code>xcodebuild -showdestinations</code> on Xcode 27.2, failing the build with &quot;Unable to find a destination matching the provided destination specifier&quot;. On that error the build is retried for <code>generic/platform=iOS</code>, and then the team&#39;s profile has to list the device already. A paid team&#39;s usually does; with a free team, open Xcode → Window → Devices and Simulators with the device connected once. The app comes out of <code>Build/Products/Release-iphoneos</code>.</p>
+<p>There is no option for choosing a keychain identity by name or SHA-1. Automatic signing picks the identity, and naming one would mean manual signing with a hand-picked profile, which <code>-allowProvisioningUpdates</code> no longer maintains.</p>
+<p>A free personal team&#39;s profile expires after about 7 days, after which the app stops launching. The run prints the same re-run reminder as the macOS path after every install and every signed <code>.ipa</code>.</p>
+<h3 id="installing-and-verifying"><a class="anchor" href="#installing-and-verifying" aria-hidden="true" tabindex="-1">#</a>Installing and verifying</h3>
+<p>After <code>verifyBuiltBundleId</code>, which already handles the flat iOS bundle layout, the app is moved next to the project (<code>&lt;output&gt;/&lt;App&gt;.app</code>) and installed with <code>xcrun devicectl device install app --device &lt;udid&gt; &lt;app&gt;</code>, which replaces an earlier install of the same bundle id. A failed install prints devicectl&#39;s error on one <code>✗</code> line, keeps the app, prints the <code>devicectl</code> command to retry with, and exits <code>1</code>. <code>devicectlError()</code> builds that line from the JSON: each <code>NSLocalizedDescription</code> down the <code>NSUnderlyingError</code> chain, then the innermost <code>NSLocalizedRecoverySuggestion</code>. The run prints <code>Installed on &quot;&lt;name&gt;&quot; (&lt;udid&gt;)</code>, never <code>Installed →</code> or <code>Installed:</code>, because the Viaduct app reads those two as a local app path to open.</p>
+<p><code>--verify</code> runs <code>devicectl device info apps --device &lt;udid&gt; --bundle-id &lt;id&gt;</code> and fails the run unless the app is listed. What is left happens on the device: Settings → Apps → Safari → Extensions, turn the extension on, and set its website access to Allow when it has content scripts, since Safari on iOS also defaults to Ask.</p>
+<h3 id="ipa-export"><a class="anchor" href="#ipa-export" aria-hidden="true" tabindex="-1">#</a>.ipa export</h3>
+<p><code>--ipa &lt;file.ipa&gt;</code> builds for <code>generic/platform=iOS</code> (or for <code>--device</code>, to register it) and <code>packageIpa()</code> moves the app into a <code>Payload/</code> directory inside DerivedData and zips it with <code>ditto -c -k --norsrc --noextattr --noacl --keepParent</code>. Those flags keep Finder info, quarantine and ACLs out of the archive, so it unpacks into a bundle <code>codesign --verify --deep --strict</code> accepts. A signed <code>.ipa</code> carries the development profile and installs on the devices that profile lists, from Finder or Apple Configurator. <code>--unsigned</code> builds with <code>CODE_SIGNING_ALLOWED=NO</code>, so the app has no signature and no embedded profile; it is for tools that sign it themselves, and no device installs it as it is. <code>--ipa</code> is a separate flag rather than an <code>-o</code> ending in <code>.ipa</code> because <code>-o</code> is the directory holding the project, the staged extension and the report.</p>
+<h3 id="cancelling-a-build-or-an-install"><a class="anchor" href="#cancelling-a-build-or-an-install" aria-hidden="true" tabindex="-1">#</a>Cancelling a build or an install</h3>
+<p><code>xcodebuild</code>, on both platforms, and every <code>devicectl</code> call run through <code>runKillable()</code> (<code>src/util.ts</code>) instead of <code>spawnSync</code>. A synchronous spawn blocks Node&#39;s event loop, so the <code>SIGTERM</code> the Viaduct app sends on Cancel waited until the build or install had finished by itself. Each child now starts <code>detached</code>, as the leader of its own process group, and a <code>SIGINT</code>, <code>SIGTERM</code> or <code>SIGHUP</code> to node is passed to the whole group by <code>stopChildren()</code> (<code>SIGKILL</code> after 5 s if it is ignored). Once the children have exited, the conversion cleans up and exits <code>130</code>. The DerivedData dir of an interrupted build and devicectl&#39;s JSON scratch dir are registered with <code>removeOnExit()</code>, because the code that normally deletes them is still awaiting the killed command when the process exits. Covered by <code>test/cancel-stops-xcodebuild.test.js</code> and <code>test/cancel-stops-devicectl.test.js</code>; device parsing and selection by <code>test/ios-device-list.test.js</code> and <code>test/ios-device-select.test.js</code>, and the flag rules by <code>test/ios-flag-validation.test.js</code>, all with stubbed tools, so no device or Xcode is needed.</p>
+<hr>
+<h2 id="temp-load"><a class="anchor" href="#temp-load" aria-hidden="true" tabindex="-1">#</a>Temp-load</h2>
+<p><code>writeTempLoadInstructions(stagedDir)</code> (<code>tempload.ts</code>) backs <code>--temp-load</code>: it <strong>stages only</strong>: no Xcode project, no build, no signing, and drops a <code>SAFARI_LOAD_INSTRUCTIONS.md</code> next to (not inside) the staged dir, so the doc doesn&#39;t pollute the folder Safari loads or a <code>--zip</code> archive. This targets Safari 18&#39;s Develop → <strong>&quot;Add Temporary Extension…&quot;</strong>, which loads an unpacked extension folder directly.</p>
+<p>It&#39;s the <strong>fastest iteration loop</strong>: no compile at all, with one catch: temporary extensions must be <strong>re-added after every Safari restart</strong> (and still need &quot;Allow Unsigned Extensions&quot;, which also resets each restart). Use it while iterating on the shim; switch to <code>--install --team</code> once you want persistence.</p>
+<hr>
+<h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
+<ul>
+<li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>, produces the staged payload this subsystem packages</li>
+<li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>, <code>--install</code>, <code>--team</code>, <code>--verify</code>, <code>--device</code>, <code>--ipa</code>, <code>--unsigned</code>, <code>--temp-load</code>, <code>--uninstall</code>, <code>--install-dir</code>, <code>--no-safari-restart</code>, <code>--ci</code></li>
+<li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>, the browser side of the native HTTP/CORS proxy</li>
+<li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>, the reinstall cycle and stale-cache pitfalls</li>
+<li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>, signing expiry and unsigned-toggle resets</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/cli-reference/"><small>Previous</small>CLI Reference</a>
+      <a class="pager-next" href="/viaduct-cli/docs/tested-extensions/"><small>Next</small>Tested Extensions</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Build-and-Install" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#requirements">Requirements</a></li><li><a href="#packaging">Packaging</a></li><li><a href="#bundle-identifier-patching">Bundle-identifier patching</a></li><li><a href="#native-messaging-handler-cors-proxy-and-downloads-writer">Native-messaging handler, CORS proxy, and downloads writer</a></li><li><a href="#signing-modes">Signing modes</a></li><li><a href="#install">Install</a></li><li><a href="#verify">Verify</a></li><li><a href="#iphone-and-ipad">iPhone and iPad</a></li><li><a href="#temp-load">Temp-load</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

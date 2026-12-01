@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tested Extensions · Lavaduct CLI docs</title>
+<meta name="description" content="Which real Chrome extensions have been converted with lavaduct and run in Firefox, and what was checked. A row gets a status only from something that ran…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/tested-extensions/">
+<meta property="og:title" content="Tested Extensions · Lavaduct CLI docs">
+<meta property="og:description" content="Which real Chrome extensions have been converted with lavaduct and run in Firefox, and what was checked. A row gets a status only from something that ran…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/tested-extensions/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tested Extensions · Lavaduct CLI docs","description":"Which real Chrome extensions have been converted with lavaduct and run in Firefox, and what was checked. A row gets a status only from something that ran…","url":"https://magicelklabs.com/lavaduct-cli/docs/tested-extensions/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Tested Extensions","item":"https://magicelklabs.com/lavaduct-cli/docs/tested-extensions/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/" aria-current="page">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Tested Extensions</p>
+    <article class="prose">
+      <h1>Tested Extensions</h1>
+<p>Which real Chrome extensions have been converted with lavaduct and run in Firefox, and what was checked. A row gets a status only from something that ran in Firefox; a clean <code>--analyze</code> or a successful build doesn&#39;t count.</p>
+<p>None of this is a promise. A new version of the extension, or of Firefox, can change any row. When something fails because Firefox can&#39;t do it at all, the row points at <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> instead of explaining it again.</p>
+<hr>
+<h2 id="contents"><a class="anchor" href="#contents" aria-hidden="true" tabindex="-1">#</a>Contents</h2>
+<ul>
+<li><a href="#how-to-read-a-status">How to read a status</a></li>
+<li><a href="#claude-in-chrome">Claude in Chrome</a></li>
+<li><a href="#the-46-extension-round-october-2026">The 46-extension round, October 2026</a></li>
+<li><a href="#the-18-extension-round-november-2026">The 18-extension round, November 2026</a></li>
+<li><a href="#the-overnight-round-november-2026">The overnight round, November 2026</a></li>
+<li><a href="#the-2026-11-14-round">The 2026-11-14 round</a></li>
+<li><a href="#analyzed-or-unpacked-not-run">Analyzed or unpacked, not run</a></li>
+<li><a href="#couldnt-be-downloaded">Couldn&#39;t be downloaded</a></li>
+<li><a href="#what-hasnt-been-tested">What hasn&#39;t been tested</a></li>
+<li><a href="#adding-a-result">Adding a result</a></li>
+</ul>
+<hr>
+<h2 id="how-to-read-a-status"><a class="anchor" href="#how-to-read-a-status" aria-hidden="true" tabindex="-1">#</a>How to read a status</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Works</strong></td>
+<td>Installed and enabled, its UI renders, and its main job was seen happening on a real page (a page restyled, ad hosts blocked). Errors left open are listed in the row.</td>
+</tr>
+<tr>
+<td><strong>Loads</strong></td>
+<td>Installed and enabled, its UI renders, and nothing unexplained turned up. Its main job sits behind an account, a keystroke or a page the run didn&#39;t visit, so nobody saw it work.</td>
+</tr>
+<tr>
+<td><strong>Open</strong></td>
+<td>Installed and enabled, but the run saw something nobody has explained: errors no one traced, or a page that came up nearly empty. The row says what.</td>
+</tr>
+<tr>
+<td><strong>Needs a grant</strong></td>
+<td>Works after a one-time step in Firefox that no converter can take for the user.</td>
+</tr>
+<tr>
+<td><strong>Blocked</strong></td>
+<td>Firefox lacks something the extension needs.</td>
+</tr>
+</tbody></table>
+</div>
+<p>&quot;Version&quot; is the version of the Chrome extension that was converted. &quot;Not recorded&quot; means nobody wrote it down.</p>
+<hr>
+<h2 id="claude-in-chrome"><a class="anchor" href="#claude-in-chrome" aria-hidden="true" tabindex="-1">#</a>Claude in Chrome</h2>
+<p>Claude in Chrome is the extension lavaduct was built against, and most of its Firefox-specific machinery exists because of it: the <code>chrome.debugger</code> emulation, the per-tab sidebar, the framed claude.ai panel, the enum objects and the move of temporary installs from WebDriver to the devtools server.</p>
+<p>Version 1.0.106 (Web Store ID <code>fcoeoabgfenejglbffodgkkbkcdhcgfn</code>), converted from the Web Store with <code>--debug</code> and loaded temporarily over the devtools server into headless release Firefox 160.0 on macOS, at lavaduct <code>fc77f0c</code>. Earlier rounds used 1.0.102 on release Firefox 158.0.1 and 159.0, and one frame reproduction used a headless Firefox 153. In the November 2026 hunt, 1.0.72 was also installed through the unsigned route into Nightly 162.0a1, where both native host manifests were registered for its add-on ID and removed again by <code>--uninstall</code>. Status: <strong>Works</strong>, with the gaps listed below the table.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>How it was checked</th>
+<th>Result</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Startup</td>
+<td><code>--debug</code> build loaded temporarily in headless Firefox, log read back</td>
+<td>The background crashed on <code>chrome.debugger.onEvent</code> until the emulation existed; clean afterwards</td>
+<td><code>c372485</code></td>
+</tr>
+<tr>
+<td>Side panel</td>
+<td>The real sidebar in headless Firefox</td>
+<td>The classic panel renders its sign-in screen. Claude declares no <code>side_panel</code>, so it needed a sidebar made from its <code>setOptions</code> page</td>
+<td><code>3207f90</code></td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td>The maintainer&#39;s own Firefox, real account</td>
+<td>Sign-in flagged the browser as a bot while temporary loads went through WebDriver BiDi. After they moved to the devtools server, the maintainer&#39;s screenshots show the panel signed in</td>
+<td><code>2f42a38</code></td>
+</tr>
+<tr>
+<td>claude.ai panel frame</td>
+<td>Reproduced headless, logged out</td>
+<td>Firefox refused the frame (<code>frame-ancestors</code> names the Chrome origin); afterwards it loads and posts its ready and auth messages</td>
+<td><code>c9265c8</code></td>
+</tr>
+<tr>
+<td>&quot;Can&#39;t reach the Claude extension&quot;</td>
+<td>Headless Firefox 159, signed-in state faked in storage</td>
+<td><code>RuleActionType</code> was undefined; afterwards the background answers the frame and creates its session rules</td>
+<td><code>5fa69a9</code></td>
+</tr>
+<tr>
+<td>Bridge WebSocket</td>
+<td>Live handshake to <code>wss://bridge.claudeusercontent.com</code></td>
+<td>403 for the <code>moz-extension:</code> origin; opens with the Chrome origin</td>
+<td><code>c372485</code></td>
+</tr>
+<tr>
+<td>claude.ai to add-on messaging</td>
+<td>Live on claude.ai, logged out</td>
+<td><code>ping</code> answered, and <code>oauth_redirect</code> reached the background&#39;s handler</td>
+<td><code>4964200</code></td>
+</tr>
+<tr>
+<td>&quot;Am I the worker?&quot;</td>
+<td>Live</td>
+<td>The background answers its own token check instead of messaging itself</td>
+<td><code>3207f90</code></td>
+</tr>
+<tr>
+<td>Native messaging</td>
+<td><code>sendNativeMessage</code> to both Anthropic hosts</td>
+<td>Both answered <code>pong</code>, also when started with Firefox&#39;s arguments</td>
+<td><code>b57f22f</code></td>
+</tr>
+<tr>
+<td>Browser tools</td>
+<td>Headless Firefox 160.0, the real 1.0.106 bundle driven over native messaging by a stand-in for Claude Code&#39;s host, against local pages</td>
+<td>Every tool that doesn&#39;t need Claude&#39;s model worked: <code>tabs_context_mcp</code> (it makes a Firefox tab group), <code>navigate</code> (URL, back and forward), every <code>computer</code> action (<code>screenshot</code>, <code>zoom</code>, <code>left_click</code> by coordinate and by ref, <code>double_click</code>, <code>right_click</code>, <code>triple_click</code>, <code>hover</code>, <code>left_click_drag</code>, <code>type</code>, <code>key</code>, <code>scroll</code>, <code>scroll_to</code>, <code>wait</code>), <code>read_page</code>, <code>form_input</code> (text, select, checkbox, range), <code>get_page_text</code>, <code>javascript_tool</code> (top-level <code>await</code>, a <code>return</code> statement, thrown and syntax errors), <code>read_console_messages</code>, <code>read_network_requests</code> (methods and statuses), <code>gif_creator</code> (record, stop, export as a download), <code>file_upload</code>, <code>upload_image</code>, <code>resize_window</code>, <code>tabs_create_mcp</code>, <code>tabs_close_mcp</code>, <code>shortcuts_list</code> and <code>browser_batch</code>. <code>confirm</code>, <code>alert</code> and <code>prompt</code> from a click were answered in the page. A <code>confirm</code> the page opened while loading showed Firefox&#39;s own dialog until <code>fc77f0c</code>. Earlier, on Firefox 159: &quot;No tab available&quot; when the sidebar came up from Firefox&#39;s menu or after a tab switch, until <code>332d83b</code></td>
+<td><code>332d83b</code>, <code>fc77f0c</code></td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>The maintainer&#39;s own Firefox</td>
+<td>Claude answered in the sidebar</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Not exercised against the real extension: <code>find</code>, which needs Claude&#39;s model and so a signed-in account; voice (only its DNR setup ran); sharing a GIF with claude.ai (only exporting it as a download ran); and the 1.0.106 claude.ai side panel frame (<code>CIC_IFRAME_*</code>), which needs a signed-in account and a server feature flag. Signed out, the sidebar shows the classic &quot;Log in&quot; panel. Driving Firefox from Claude Desktop or Claude Code beyond the stand-in host wasn&#39;t tried either. One difference from Chrome: a &quot;Leave site?&quot; check never blocks <code>navigate</code>, so unsaved input is lost without a warning (see <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> #5). The maintainer reported the extension working in their own Firefox after the October round; which tools were tried then isn&#39;t recorded. See <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> sections G, H and K for the behaviors behind each fix.</p>
+<hr>
+<h2 id="the-46-extension-round-october-2026"><a class="anchor" href="#the-46-extension-round-october-2026" aria-hidden="true" tabindex="-1">#</a>The 46-extension round, October 2026</h2>
+<p>Forty-eight popular extensions were picked from the Chrome Web Store, and 46 could be downloaded (see <a href="#couldnt-be-downloaded">below</a>). Each was converted straight from its Web Store URL and loaded temporarily, over Firefox&#39;s devtools server, into a fresh headless release Firefox 159.0 on a throwaway profile. For each one the run read the background console, opened the popup, options, sidebar and new-tab pages as tabs and took screenshots, and loaded a real page with and without the add-on: a YouTube video for the YouTube extensions, theverge.com for blockers and cookie tools, and a Wikipedia article for the rest.</p>
+<p>The fixes the round produced landed in <code>eeb2c63</code>, <code>a9d5aeb</code>, <code>09b12c0</code> and <code>4473416</code> and shipped in v0.1.0 (see <a href="/lavaduct-cli/docs/release-history/">Release History</a>). After them every extension installed and stayed enabled. Before them, DeepL and DuckDuckGo Privacy Essentials didn&#39;t install at all, AdBlock and Adblock Plus reset their settings and loaded no lists, and Bitwarden, LastPass, Grammarly and Stylus opened to a spinner or a blank popup.</p>
+<p>Keep these in mind when reading the rows:</p>
+<ul>
+<li>Popups were opened as tabs, so a popup&#39;s &quot;active tab&quot; was the popup itself. Errors like &quot;Missing host permission for the tab&quot; from a popup are artifacts of that.</li>
+<li>&quot;Fewer hosts&quot; counts the third-party hosts that loaded on the test page without the add-on and didn&#39;t load with it. For blockers that is the blocking. For cookie tools it is only consistent with consent being refused.</li>
+<li>The run&#39;s scripts, screenshots and logs were scratch files and weren&#39;t kept; the rows come from the round&#39;s written results.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1Password</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup shows only the logo, its normal state with no account; the welcome page renders</td>
+<td><code>clients</code> in the background (<code>4473416</code>); lodash&#39;s <code>Function(&quot;return this&quot;)</code> (<code>eeb2c63</code>)</td>
+</tr>
+<tr>
+<td>AdBlock</td>
+<td>6.51.0</td>
+<td><strong>Works</strong></td>
+<td>Popup and options render; 51 fewer hosts on theverge.com. Left open: 18 CSP errors from jQuery inline scripts on the options page</td>
+<td><code>data:</code> redirects and the static rule limit (<code>09b12c0</code>)</td>
+</tr>
+<tr>
+<td>Adblock Plus</td>
+<td>not recorded</td>
+<td><strong>Works</strong></td>
+<td>Popup without the reset banner; options render in their frame; 49 fewer hosts</td>
+<td>Same as AdBlock (<code>09b12c0</code>)</td>
+</tr>
+<tr>
+<td>Auto Tab Discard</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render, no errors</td>
+<td><code>storage.managed.get()</code> returning its defaults (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>Bitwarden</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Onboarding, then the login screen after Skip. One background error left, a message the background sends itself</td>
+<td>Webpack chunks ahead of the worker (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>ColorZilla</td>
+<td>4.1, from its welcome URL</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160 with the real popup over a page: the eyedropper injects into the page and a pick lands in its color history. The October errors were the popup opened as a tab, and a message sent before injection, as in Chrome</td>
+<td></td>
+</tr>
+<tr>
+<td>Consent-O-Matic</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; 25 fewer hosts</td>
+<td></td>
+</tr>
+<tr>
+<td>Cookie-Editor</td>
+<td>1.13.0</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160 through its background messages: list, create (host-only, domain, httpOnly, secure, every sameSite value, expiry), edit and delete, with <code>document.cookie</code> matching. The &quot;Promised response from onMessage listener went out of scope&quot; error is the extension&#39;s own: its <code>optionsChanged</code> handler returns <code>true</code> and never answers, and Chrome closes such a channel with an error too</td>
+<td></td>
+</tr>
+<tr>
+<td>Dark Reader</td>
+<td>4.9.134</td>
+<td><strong>Works</strong></td>
+<td>Popup and options render; the Wikipedia page turns dark. In November, 4.9.125 was installed through the unsigned route into Nightly 162 and stayed enabled across a restart with its settings and a marker in <code>storage.local</code> kept; it also ran temporarily in ESR 153.7, Developer Edition 161 and Nightly 162</td>
+<td></td>
+</tr>
+<tr>
+<td>DeepL</td>
+<td>1.107.0</td>
+<td><strong>Loads</strong></td>
+<td>Re-run in November on Firefox 160: popup, options and sidebar render and the background is clean. A first-run script and a font are missing from DeepL&#39;s own package</td>
+<td><code>chrome-extension://</code> pattern in <code>web_accessible_resources</code> (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>DuckDuckGo Privacy Essentials</td>
+<td>not recorded</td>
+<td><strong>Works</strong></td>
+<td>Popup and options render; 81 fewer hosts. Left open: 41 background errors, mostly &quot;tried to detect trackers before rules were loaded&quot;</td>
+<td>Remote search-engine icon (<code>a9d5aeb</code>); IPv6 in runtime rules (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>Enhancer for YouTube</td>
+<td>3.0.19</td>
+<td><strong>Open</strong></td>
+<td>Re-run in November on Firefox 160. Its isolated content scripts start with <code>window.wrappedJSObject || (...)</code>, a Firefox test, so in Firefox they do nothing and its player script never gets its preferences: no control bar, and videos stay paused because its <code>play()</code> override refuses playback until they arrive. That is the extension&#39;s own Firefox branch (its Firefox build is a different MV2 package; see <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>). With only that test bypassed, the control bar, loop, speed by wheel and buttons, volume booster, cinema mode, video filters and screenshot all worked on YouTube</td>
+<td>The page couldn&#39;t read the preferences either, until CustomEvent details were cloned for the page (<code>d0515d8</code>)</td>
+</tr>
+<tr>
+<td>Evernote Web Clipper</td>
+<td>7.44.0</td>
+<td><strong>Loads</strong></td>
+<td>Re-run in November on Firefox 160. The background never started: it boots from the worker&#39;s <code>install</code> and <code>activate</code> events. With those fired, options render and the button opens Evernote&#39;s sign-in. On 2026-11-14 it was one of 13 content-script-heavy extensions driven on Wikipedia with v0.1.3 and with the round&#39;s content-script built-ins (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J13), whose gate it trips; no new errors</td>
+<td>Worker install and activate (<code>e88cb75</code>)</td>
+</tr>
+<tr>
+<td>Ghostery</td>
+<td>10.6.12</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: onboarding; blocking (on bbc.com only <code>www.bbc.co.uk</code> loads besides the site); tracker stats in the badge and the popup&#39;s whotracks.me wheel; Never-Consent refused a cookie banner by itself; pause and resume add and remove the site&#39;s <code>allowAllRequests</code> rule. Pausing stored <code>paused: {}</code> and did nothing until <code>6639665</code>. Its popup counted 1 tracker blocked on bbc.com where it had blocked 11, until <code>f04756a</code> (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F24); re-run on 2026-11-14 it shows 12 blocked on bbc.com (the 11 blocked hosts plus a redirected Google Marketing Platform request) and 12 on theverge.com. The &quot;Invalid documentId&quot; warnings are injections into iframes&#39; transient <code>about:blank</code> documents, which Firefox has already replaced; its scriptlets and CSS still reach every committed frame (F25)</td>
+<td><code>webtransport</code> in runtime rules (<code>4473416</code>); its 91,719-rule tracking list and the static rule limit (<code>09b12c0</code>); getter values in storage (<code>6639665</code>); Chrome&#39;s names for blocked requests (<code>f04756a</code>)</td>
+</tr>
+<tr>
+<td>GoFullPage</td>
+<td>8.11</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: the real popup captured the page. The October errors came from the popup opened as a tab</td>
+<td></td>
+</tr>
+<tr>
+<td>Google Dictionary</td>
+<td>4.2.6</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160. Its worker loads mustache.js through Closure&#39;s safe importScripts behind <code>self instanceof WorkerGlobalScope</code>. Since <code>10f7338</code> the converter hoists it, and a popup lookup (&quot;serendipity&quot;) asks the API (200, with the Chrome-origin referer) and shows the definition; before, every lookup answered &quot;No definition found&quot; on &quot;Mustache is not defined&quot;. The options page&#39;s &quot;d is undefined&quot; on first install is its own migration race. The in-page double-click lookup goes through the same background handler but wasn&#39;t driven</td>
+<td>Referer header (<code>f7b0a2b</code>); indirect importScripts (<code>10f7338</code>)</td>
+</tr>
+<tr>
+<td>Google Docs Offline</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>No pages to open; background clean</td>
+<td><code>self.window = self</code> (<code>eeb2c63</code>); <code>author</code> object (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>Google Keep</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>No pages to open; background clean</td>
+<td><code>identity.AccountStatus</code> (<code>4473416</code>); <code>author</code> object (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>Google Translate</td>
+<td>2.0.18</td>
+<td><strong>Loads</strong></td>
+<td>Re-run in November on Firefox 160: the real popup renders and the background is clean; the October page errors were the popup opened as a tab</td>
+<td><code>author</code> object (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>Grammarly</td>
+<td>14.1343.0</td>
+<td><strong>Loads</strong></td>
+<td>Popup reads &quot;Grammarly is active&quot;, sidebar renders. Its background now runs far enough to log 16 errors: refused <code>eval</code>, probes for other extensions, 401s while signed out. Not compared with Chrome</td>
+<td><code>storage.session.setAccessLevel</code>, <code>window.chrome</code> in content scripts (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>I don&#39;t care about cookies</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; 48 fewer hosts</td>
+<td></td>
+</tr>
+<tr>
+<td>LastPass</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup shows the login form. Two CSP errors from jQuery&#39;s <code>globalEval</code> left</td>
+<td><code>webRequestBlocking</code> (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>Lighthouse</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; no background</td>
+<td></td>
+</tr>
+<tr>
+<td>Loom</td>
+<td>5.5.216</td>
+<td><strong>Loads</strong></td>
+<td>Re-run in November on Firefox 160. About 76 &quot;Receiving end does not exist&quot; were its background messaging itself, because it didn&#39;t recognize itself as the worker. The popup closes itself and opens Atlassian sign-up while signed out, as in Chrome. Its Atlassian Sans fonts (extension pages and in-page UI) and its camera and microphone permissions-check frame are built from <code>chrome-extension://${runtime.id}</code> inside templates; they load since <code>9c4dd64</code> (on 2026-11-14, 7 of 7 fonts loaded and the frame opened <code>html/permissionsCheck.html</code>). Recording itself wasn&#39;t tried. AMO won&#39;t sign it: it ships a text file over 5 MiB</td>
+<td><code>getManifest().background.service_worker</code> (<code>63b1c54</code>); self URLs in templates (<code>9c4dd64</code>)</td>
+</tr>
+<tr>
+<td>Momentum</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>New tab page renders</td>
+<td><code>self.registration</code> (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>Notion Web Clipper</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders</td>
+<td></td>
+</tr>
+<tr>
+<td>OneTab</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>Picture-in-Picture</td>
+<td>not recorded</td>
+<td><strong>Blocked</strong></td>
+<td>On YouTube: <code>enterpictureinpicture</code> is not a valid <code>MediaSessionAction</code>. Firefox gives pages no script API to start picture-in-picture</td>
+<td></td>
+</tr>
+<tr>
+<td>Privacy Badger</td>
+<td>2026.9.15.2</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: 10,663 seeded domains; with local learning on, five news sites taught it 70 new trackers; moving a slider to block adds a priority-40 dynamic block rule and the frame is blocked on reload; <code>navigator.globalPrivacyControl</code> is true and <code>doNotTrack</code> is &quot;1&quot;</td>
+<td><code>author</code> object (<code>a9d5aeb</code>)</td>
+</tr>
+<tr>
+<td>React Developer Tools</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; the devtools panel wasn&#39;t opened</td>
+<td></td>
+</tr>
+<tr>
+<td>Redux DevTools</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>Return YouTube Dislike</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; two fewer hosts on YouTube</td>
+<td></td>
+</tr>
+<tr>
+<td>Session Buddy</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Background clean. The first conversion logged refused <code>eval</code>s; which fix removed them isn&#39;t recorded</td>
+<td></td>
+</tr>
+<tr>
+<td>SponsorBlock</td>
+<td>6.1.6</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: segments, auto-skip, unskip, per-category settings, the submission UI, navigation between videos and export/import all work. The XrayWrapper error came from <code>json()</code> building its oEmbed answer in the page&#39;s realm; it&#39;s gone, and the popup&#39;s channel (ID and author) resolves</td>
+<td><code>json()</code> in the content script&#39;s realm (<code>e92b14c</code>)</td>
+</tr>
+<tr>
+<td>Stylus</td>
+<td>2.4.17</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: a style written in the editor applies to a local page with no flash before the first paint, and inside iframes; live preview updates the page before saving; backup export downloads. Installed through the unsigned route into Nightly 162 it stays enabled across a restart. In URL-less same-origin frames its content script logs <code>apply_parent.Symbol.for is not a function</code> on every Firefox tested (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J8)</td>
+<td>Service worker messaging, <code>clients</code>, Web Lock names, runtime rule filter (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>Tampermonkey</td>
+<td>5.5.1</td>
+<td><strong>Needs a grant</strong></td>
+<td>Popup and options render; user scripts run once the <code>userScripts</code> permission is granted in about:addons. In November, GM storage and style worked, and <code>GM_xmlhttpRequest</code> to an <code>http://</code> host was upgraded to https and failed until <code>84661ba</code>; afterwards a request from the background to <code>http://lavaduct.test</code> reaches the server over http. On 2026-11-14, with the user-script world&#39;s changes, <code>GM_xmlhttpRequest</code> and <code>GM.xmlHttpRequest</code> to <code>http://127.0.0.1</code> still answer 200 in <code>@sandbox raw</code> and <code>DOM</code>, as on v0.1.3. See <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></td>
+<td>User-script events and world (<code>4473416</code>); Chrome&#39;s default page CSP (<code>84661ba</code>)</td>
+</tr>
+<tr>
+<td>Todoist for Chrome</td>
+<td>12.21.10</td>
+<td><strong>Loads</strong></td>
+<td>Re-run in November on Firefox 160: the real popup shows Todoist&#39;s login in its frame. The <code>postMessage</code> refusals happen before the frame navigates, as in Chrome</td>
+<td></td>
+</tr>
+<tr>
+<td>uBlock Origin Lite</td>
+<td>2026.1110.1816</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: six default rulesets, 311,055 static rules available; CNN loads 35 hosts with filtering on and 71 with it off for the site; Complete mode for the site registers five content scripts and blocks three more hosts; per-site mode survives an add-on reload. Eight static <code>responseHeaders</code> rules and 26 regex rules using them are left out. Installed through the unsigned route into ESR 153.7 with 70,405 static rules, the limit pref raised, it stayed enabled across a restart</td>
+<td></td>
+</tr>
+<tr>
+<td>Unhook</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; eight fewer hosts on YouTube</td>
+<td></td>
+</tr>
+<tr>
+<td>Video Speed Controller</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>Vimium</td>
+<td>2.4.2</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: scrolling (<code>j</code>), link hints (<code>f</code>, and following one to its link), the Vomnibar (<code>o</code>, typing a URL and Enter), find (<code>/</code> then <code>n</code>) and tab commands (<code>t</code>, <code>yt</code>, <code>x</code>, <code>X</code>, <code>J</code>/<code>K</code>) all work. Before <code>28fdbcd</code> no key worked: its content scripts found no <code>storage.session</code>. One &quot;response is undefined&quot; error from <code>vimium_frontend.js</code> at startup, not traced</td>
+<td><code>storage.session</code> stand-in (<code>28fdbcd</code>)</td>
+</tr>
+<tr>
+<td>Volume Master</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders</td>
+<td><code>runtime.getContexts</code> with <code>OFFSCREEN_DOCUMENT</code> (<code>4473416</code>)</td>
+</tr>
+<tr>
+<td>Vue.js devtools</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders</td>
+<td></td>
+</tr>
+<tr>
+<td>Wappalyzer</td>
+<td>6.12.8</td>
+<td><strong>Works</strong></td>
+<td>Re-run in November on Firefox 160: wordpress.org (13 technologies), react.dev (12), allbirds.com (21), cloudflare.com (16), techcrunch.com (41); the badge count matches per tab, and header-based detections (Nginx, Cloudflare, HTTP/3) are there</td>
+<td></td>
+</tr>
+<tr>
+<td>Web Developer</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>WhatFont</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>No pages to open; background clean</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="the-18-extension-round-november-2026"><a class="anchor" href="#the-18-extension-round-november-2026" aria-hidden="true" tabindex="-1">#</a>The 18-extension round, November 2026</h2>
+<p>Part of the 2026-11-11 bug hunt. Eighteen Chrome Web Store extensions, picked to cover features the October round didn&#39;t (an offscreen document, a side panel, a DNR-heavy blocker, sandbox pages, ES-module workers, native messaging, identity, wasm), were converted with <code>--debug</code> and loaded temporarily over the devtools server into a fresh headless release Firefox 159.0.1 on macOS, one throwaway profile each. The run opened each add-on&#39;s popup, options, sidebar and override pages as tabs, opened the real sidebar, loaded a Wikipedia article, collected every console error naming the add-on, and read the <code>--debug</code> log back with <code>--logs</code> while Firefox ran. The same caveats as October apply: popups were opened as tabs, nothing behind a login was exercised, and no keystrokes, context-menu clicks or devtools panels were driven.</p>
+<p>The first pass ran v0.1.1 and found seven lavaduct bugs. They were fixed on the hunt&#39;s branches and shipped in v0.1.2 (see <a href="/lavaduct-cli/docs/release-history/">Release History</a>), and the affected extensions were converted and run again from the merged <code>main</code>. All 18 installed and stayed enabled both times. Rows the overnight round re-tested say so.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AdGuard AdBlocker</td>
+<td>5.5.4.58</td>
+<td><strong>Works</strong></td>
+<td>Its filtering engine first failed to start (&quot;Cannot be started&quot;). Re-run in November on Firefox 160: hosts that answered on four news sites, without and with AdGuard: speedtest.net 39 → 25, cnn.com 40 → 33, theverge.com 91 → 30, dailymail.co.uk 60 → 31; doubleclick, amazon-adsystem, googlesyndication, criteo and id5 are refused and the pages still load; generic element hiding applies. Its update check gets HTTP 400 because it sends the add-on&#39;s Firefox ID to AdGuard&#39;s backend. The options page&#39;s &quot;XML Parsing Error&quot; is its own deliberate parse of <code>&#39;&lt;&#39;</code>, which Firefox logs (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F23). Its statistics page and filtering log count only requests reported as <code>net::ERR_BLOCKED_BY_CLIENT</code>, so they missed DNR blocks until <code>f04756a</code> (F24): with 5.5.4.63 on 2026-11-14, after bbc.com and theverge.com its statistics counted 1 blocked request with v0.1.3 and 25 to 27 with the fix. The badge comes from its own rule matching and is unchanged</td>
+<td><code>extraHeaders</code> and <code>onErrorOccurred</code>&#39;s spec (<code>2156217</code>, <code>82860d9</code>); Chrome&#39;s names for blocked requests (<code>f04756a</code>)</td>
+</tr>
+<tr>
+<td>Angular DevTools</td>
+<td>1.22.1</td>
+<td><strong>Loads</strong></td>
+<td>Clean; the devtools panel wasn&#39;t opened</td>
+<td></td>
+</tr>
+<tr>
+<td>Awesome Screen Recorder</td>
+<td>4.4.44</td>
+<td><strong>Loads</strong></td>
+<td>15 page errors from a protocol-relative font URL in its own SVG, which fails in Chrome too</td>
+<td></td>
+</tr>
+<tr>
+<td>Dashlane</td>
+<td>6.2646.1</td>
+<td><strong>Loads</strong></td>
+<td>The background&#39;s <code>ApplicationRequestError</code> is its analytics calling a command (<code>getCommonAppSetting</code>) its own bundle doesn&#39;t have, traced in the overnight round. The popup shows Log in. Its vault posted files to <code>navigator.serviceWorker.controller</code> and threw while that was null</td>
+<td>Worker as <code>controller</code> (<code>197b19b</code>)</td>
+</tr>
+<tr>
+<td>Honey</td>
+<td>19.8.0</td>
+<td><strong>Loads</strong></td>
+<td>Clean apart from page errors the debug log used to file under its content script</td>
+<td>Debug log (<code>9c9dcdf</code>)</td>
+</tr>
+<tr>
+<td>Immersive Translate</td>
+<td>1.34.4</td>
+<td><strong>Works</strong></td>
+<td>Every context menu was refused: its Firefox branch, picked by user-agent sniffing, passes MV2&#39;s <code>browser_action</code> context to an MV3 add-on. Re-run in the overnight round: a German Wikipedia article translated bilingually through its <code>toggleTranslatePage</code> command (168 blocks, 243 after scrolling), the page menu&#39;s &quot;Translate to English&quot; shows, and side panel, popup and options render; same-origin frames translate too. <code>Promise resolved after context unloaded</code> is Firefox&#39;s own message when a frame unloads. Each new tab logs four frame-bridge timeouts from the web iframe in Firefox&#39;s own new tab page (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J10)</td>
+<td>Menu context (<code>8dc99c2</code>), Chrome origin on its own requests (<code>a2ec0f7</code>), <code>json()</code> realm (<code>e92b14c</code>)</td>
+</tr>
+<tr>
+<td>JSON Formatter</td>
+<td>0.10.2</td>
+<td><strong>Loads</strong></td>
+<td>Clean</td>
+<td></td>
+</tr>
+<tr>
+<td>KeePassXC-Browser</td>
+<td>1.10.4.1</td>
+<td><strong>Needs a grant</strong></td>
+<td>Can&#39;t reach its native app, which wasn&#39;t installed (see <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td>LanguageTool</td>
+<td>11.5.0</td>
+<td><strong>Loads</strong></td>
+<td>ES-module worker runs; one missing i18n key is the extension&#39;s own</td>
+<td></td>
+</tr>
+<tr>
+<td>Monica</td>
+<td>9.0.24</td>
+<td><strong>Loads</strong></td>
+<td>Slow signed-out startup: its content script answers the popup only after its own startup finishes, with 403s while signed out. Opened then, the popup closes itself and Monica&#39;s sidebar opens in the page at its sign-in screen; opened earlier, the popup asks to refresh the page. Its images are built as <code>chrome-extension://${runtime.id}/…</code> and load since <code>9c4dd64</code> (on 2026-11-14, 10 of 10 in the sidebar; none before). The analyzer&#39;s hardcoded-ID warning is about another extension&#39;s page it looks for (<code>chrome-extension://dahenjhk…/reader.html</code>), not its own</td>
+<td>Self URLs in templates (<code>9c4dd64</code>)</td>
+</tr>
+<tr>
+<td>Phantom</td>
+<td>26.38.1</td>
+<td><strong>Loads</strong></td>
+<td>Popup and sidebar redirect to onboarding without a wallet</td>
+<td></td>
+</tr>
+<tr>
+<td>Proton Pass</td>
+<td>1.43.0</td>
+<td><strong>Loads</strong></td>
+<td>Sign-in screen renders</td>
+<td></td>
+</tr>
+<tr>
+<td>Read Aloud</td>
+<td>2.28.1</td>
+<td><strong>Blocked</strong></td>
+<td><code>chrome.tts</code> doesn&#39;t exist in Firefox</td>
+<td></td>
+</tr>
+<tr>
+<td>Save to Google Drive</td>
+<td>3.0.9</td>
+<td><strong>Open</strong></td>
+<td>Its options page&#39;s <code>js/rpc.js.compiled</code> was refused by Firefox; after the fix it runs. <code>chrome.printerProvider</code> doesn&#39;t exist in Firefox</td>
+<td>Script file names (<code>7bc4f18</code>)</td>
+</tr>
+<tr>
+<td>Sider</td>
+<td>5.35.7</td>
+<td><strong>Loads</strong></td>
+<td><code>eval</code> probes refused by the MV3 CSP, as in Chrome; the sidebar renders. Installed through the unsigned route into ESR 153.7 in the overnight round, its pages lost the manifest CSP over a leftover <code>http://localhost:8097/</code> source and <code>WebAssembly.compile()</code> was blocked; after <code>3a32c9e</code> the same install keeps <code>script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;</code> and compiles wasm. It also went through the unsigned route into Developer Edition 161 and stayed across a restart</td>
+<td>Localhost CSP source removed (<code>3a32c9e</code>)</td>
+</tr>
+<tr>
+<td>Speechify</td>
+<td>14.14.0</td>
+<td><strong>Loads</strong></td>
+<td>Its offscreen document was never created, and about 2,000 &quot;Receiving end does not exist&quot; rejections filled the debug log. After the fixes the document is created; what remains is Chrome-only APIs (<code>chrome.system</code>, <code>navigator.userAgentData</code>)</td>
+<td><code>ContextType.OFFSCREEN_DOCUMENT</code> (<code>13ab7b0</code>), <code>permissions.contains</code> (<code>d809d50</code>), JSON messages (<code>39a4079</code>)</td>
+</tr>
+<tr>
+<td>Toggl Track</td>
+<td>4.11.26</td>
+<td><strong>Loads</strong></td>
+<td><code>notifications.onButtonClicked</code> isn&#39;t implemented in Firefox</td>
+<td></td>
+</tr>
+<tr>
+<td>Zotero Connector</td>
+<td>5.0.217</td>
+<td><strong>Works</strong></td>
+<td>Translator <code>eval</code> was refused in its sandbox page, and the page&#39;s polyfill threw <code>chrome is not defined</code>; after the fixes the sandbox page runs clean. In the overnight round, Embedded Metadata was detected on a page with <code>citation_*</code> tags (journalArticle). Without the desktop app a save shows Zotero&#39;s own &quot;Is Zotero Running?&quot; prompt offering the online library (account needed, not tested)</td>
+<td>Sandbox CSP (<code>4ab5141</code>), <code>chrome</code> in sandbox pages (<code>07b88a6</code>)</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="the-overnight-round-november-2026"><a class="anchor" href="#the-overnight-round-november-2026" aria-hidden="true" tabindex="-1">#</a>The overnight round, November 2026</h2>
+<p>The second half of the 2026-11-11 hunt ran overnight in parallel slices, each converting with <code>--debug</code> at lavaduct v0.1.2 plus its own fixes, and loading the add-on temporarily over the devtools server into headless release Firefox 160.0 on macOS, one throwaway profile per run, unless the row names another Firefox or route. Beyond the pages-as-tabs pass of the earlier rounds, the runs clicked the toolbar button through Firefox&#39;s own action code, so popups opened in their panel with the real active tab, right-clicked pages, selections and links and clicked the add-on&#39;s menu items, dispatched each keyboard command, typed omnibox keywords, and drove some extensions through their main job on real or local pages. The fixes are listed under v0.1.3 in <a href="/lavaduct-cli/docs/release-history/">Release History</a>. Rows of extensions the earlier rounds had already run were updated in place above; this table has the rest. A fix in the last column was re-run against the extension unless the row says otherwise.</p>
+<p>The manifest fuzz of the same night put 664 manifests through the conversion and into Firefox 160, ESR 153.7 and Nightly 162: the 52 Web Store packages in the corpus and the hunt&#39;s CRX cache (50 converted; two cached downloads were empty), and 612 Chrome-valid and invalid variations of every key in Chrome&#39;s manifest docs. The static rulesets of uBlock Origin Lite, AdBlock, Adblock Plus, AdGuard, Privacy Badger, Requestly and Immersive Translate were each enabled in turn, and Firefox accepted every rule lavaduct kept. Three inputs Chrome accepts were refused or mishandled by Firefox and are fixed (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> B13, B14, B15); every other refusal was of a manifest Chrome refuses too.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Augmented Steam</td>
+<td>5.0.0</td>
+<td><strong>Works</strong></td>
+<td>Store app pages get IsThereAnyDeal price history and lowest price, regional prices, HowLongToBeat, player counts and the extra links; community profiles get their link list, and badge pages their sort and view menus. Changing the currency to EUR shows converted prices after a reload. Wishlists weren&#39;t checked: the ones tried were private</td>
+<td></td>
+</tr>
+<tr>
+<td>axe DevTools</td>
+<td>4.140.0</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; the devtools panel wasn&#39;t opened</td>
+<td></td>
+</tr>
+<tr>
+<td>Browsec</td>
+<td>4.1.1</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders. Its servers&#39; checks were blocked by a CSP source Firefox drops, until <code>0ef0348</code>. Its Chrome build sets a PAC script through <code>proxy.settings</code>, which the shim now emulates; the popup asks to accept its Terms of Service before connecting, which the run didn&#39;t do. A PAC script in Browsec&#39;s own shape, set from its background, sent a page through a local proxy, honoured its <code>DIRECT</code> rules, failed over from an unreachable HTTPS proxy, and kept routing after the event page was stopped</td>
+<td>CSP wildcard port (<code>0ef0348</code>), <code>proxy.settings</code> (<code>d41cded</code>)</td>
+</tr>
+<tr>
+<td>Capital One Shopping</td>
+<td>0.1.1402</td>
+<td><strong>Loads</strong></td>
+<td>The module background stopped at <code>self.localStorage = …</code>, then at a <code>self.window = self</code> in a module it imports; it runs after both fixes</td>
+<td>Assignable storage globals (<code>78b1480</code>), window alias in imports (<code>5a74ca5</code>)</td>
+</tr>
+<tr>
+<td>Checker Plus for Gmail</td>
+<td>36.6</td>
+<td><strong>Open</strong></td>
+<td>Popup, options and sidebar render. Its user-agent-sniffed Firefox branch expects a script its Chrome manifest only loads in the offscreen document (<code>myOffscreenListener is not defined</code>); see <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></td>
+<td></td>
+</tr>
+<tr>
+<td>Chrome extension source viewer</td>
+<td>1.7.0</td>
+<td><strong>Loads</strong></td>
+<td><code>chrome.declarativeContent</code> was undefined in its <code>onInstalled</code> handler, so its button stayed enabled everywhere. With the emulation the button is enabled on a Web Store detail page and disabled on example.com, as in Chrome</td>
+<td><code>declarativeContent</code> (<code>e3ea558</code>)</td>
+</tr>
+<tr>
+<td>Chrome Remote Desktop</td>
+<td>2.1</td>
+<td><strong>Needs a grant</strong></td>
+<td>Background clean; its native host wasn&#39;t installed</td>
+<td></td>
+</tr>
+<tr>
+<td>Clockify</td>
+<td>2.13.0</td>
+<td><strong>Open</strong></td>
+<td>Popup renders and its shortcut was dispatched; 49 &quot;Receiving end does not exist&quot;, not traced</td>
+<td></td>
+</tr>
+<tr>
+<td>ColorPick Eyedropper</td>
+<td>0.0.3.3</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>Enpass</td>
+<td>not recorded</td>
+<td><strong>Needs a grant</strong></td>
+<td>Needs the Enpass desktop app</td>
+<td></td>
+</tr>
+<tr>
+<td>Extension Source Downloader</td>
+<td>0.1.5</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders</td>
+<td></td>
+</tr>
+<tr>
+<td>FireShot</td>
+<td>2.1.4.18</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; no capture taken</td>
+<td></td>
+</tr>
+<tr>
+<td>floccus</td>
+<td>5.13.0</td>
+<td><strong>Works</strong></td>
+<td>A WebDAV profile against a local server: the first sync uploads the folder as XBEL, and a remote rename and add and a local edit merge both ways</td>
+<td></td>
+</tr>
+<tr>
+<td>HARPA AI</td>
+<td>17.0.0</td>
+<td><strong>Loads</strong></td>
+<td>Sidebar renders. Its rule removing <code>X-Frame-Options</code> from its harpa.ai login frame was refused over its own ID until <code>fadaefb</code>; now it&#39;s accepted, and the context-menu items in its submenu run. <code>navigator.userAgentData</code> is Chrome-only</td>
+<td>DNR rule naming its own ID (<code>fadaefb</code>)</td>
+</tr>
+<tr>
+<td>Helperbird</td>
+<td>not recorded</td>
+<td><strong>Loads</strong></td>
+<td>Popup, options and sidebar render</td>
+<td></td>
+</tr>
+<tr>
+<td>Hola VPN</td>
+<td>1.261.958</td>
+<td><strong>Open</strong></td>
+<td>The background told itself apart by <code>location.pathname</code> being its worker script, then loaded its pages&#39; webpack chunks, which share the worker&#39;s chunk global, and ran UI code. After both fixes the background runs and the popup shows its home screen (location picker, Connect). Left: <code>be_set_pac_err</code> from its proxy settings, not re-run since the <code>proxy.settings</code> emulation, and a <code>tabs.sendMessage(-1, …)</code> that throws in Chrome too</td>
+<td>Background checks in hoisted files (<code>b945d78</code>), worker-only chunks (<code>805c18f</code>)</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>1.1769.0.0</td>
+<td><strong>Works</strong> on web pages; PDFs blocked</td>
+<td>The badge shows annotation counts (132 on web.hypothes.is), the action injects the sidebar, and 30 highlights anchor. A later sweep of <code>main</code> found the sidebar no longer injecting on any page: once <code>839aea3</code> gave its injected <code>boot.js</code> a <code>window.chrome</code>, it built a selector from <code>runtime.id</code> that Firefox&#39;s add-on ID breaks (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D9). With <code>aaea09f</code> the sidebar injects again on Firefox 160. A PDF opens in Firefox&#39;s own viewer, where no add-on may inject (&quot;Missing host permission for the tab&quot;); see <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></td>
+<td>Own-ID selectors (<code>aaea09f</code>)</td>
+</tr>
+<tr>
+<td>Infinity New Tab</td>
+<td>11.0.43</td>
+<td><strong>Loads</strong></td>
+<td>New tab and popup render</td>
+<td></td>
+</tr>
+<tr>
+<td>JSON Viewer</td>
+<td>1.0.3</td>
+<td><strong>Loads</strong></td>
+<td>Options render, clean</td>
+<td></td>
+</tr>
+<tr>
+<td>Keepa</td>
+<td>5.76</td>
+<td><strong>Works</strong></td>
+<td>On an Amazon product page the &quot;Keepa&quot; button opens the price-history box, the chart renders, and its range buttons redraw it. The box doesn&#39;t open by itself, and an empty tab opens on install: its Firefox branch waits for consent on a page only its AMO build ships (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>). Its options page is one line of text, in Chrome too</td>
+<td></td>
+</tr>
+<tr>
+<td>Language Reactor</td>
+<td>6.0.1</td>
+<td><strong>Works</strong></td>
+<td>On a TED talk on YouTube: subtitles in the player and the side list, a clicked word opens the dictionary, <code>d</code>/<code>a</code> step between subtitles, and auto-pause stops at the end of the sentence. Its sidebar is empty, as in Chrome: 6.0.1 never loads the file that fills it. The background&#39;s &quot;Could not establish connection&quot; is its own uncaught <code>tabs.sendMessage</code> to a tab with no listener, which Chrome reports the same way</td>
+<td></td>
+</tr>
+<tr>
+<td>Lightshot</td>
+<td>7.0.1</td>
+<td><strong>Loads</strong></td>
+<td><code>notifications.onButtonClicked</code> isn&#39;t implemented in Firefox</td>
+<td></td>
+</tr>
+<tr>
+<td>Mate Translate</td>
+<td>11.2.0</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; inline-handler CSP errors, as in Chrome</td>
+<td></td>
+</tr>
+<tr>
+<td>Merlin</td>
+<td>8.4.2</td>
+<td><strong>Loads</strong></td>
+<td>The toolbar button and its shortcut open the sidebar</td>
+<td></td>
+</tr>
+<tr>
+<td>MetaMask</td>
+<td>13.38.2</td>
+<td><strong>Loads</strong></td>
+<td>Onboarding up to &quot;Create a new wallet&quot;; on example.com <code>window.ethereum</code> answers <code>eth_chainId</code> (0x1) and <code>eth_accounts</code> ([]). Before the fixes the background never booted (it starts from its worker&#39;s <code>install</code> event and reads <code>self.serviceWorker.state</code> through an alias), a <code>--debug</code> build&#39;s content script threw on every warning, and Alt+Shift+M fired <code>onCommand</code> instead of opening the popup. The side panel stays on its spinner: its user-agent-sniffed Firefox path doesn&#39;t treat the side panel&#39;s port as UI (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td>Worker lifecycle (<code>e88cb75</code>), worker state (<code>e19fe9c</code>), debug console tee (<code>c805fe6</code>), reserved commands (<code>850e636</code>)</td>
+</tr>
+<tr>
+<td>NordPass</td>
+<td>7.12.15</td>
+<td><strong>Loads</strong></td>
+<td>The toolbar button opens its consent page</td>
+<td></td>
+</tr>
+<tr>
+<td>Octotree</td>
+<td>9.3.2</td>
+<td><strong>Loads</strong></td>
+<td>Clean; GitHub not visited</td>
+<td></td>
+</tr>
+<tr>
+<td>Poper Blocker</td>
+<td>8.12.2</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; two static rules with partial IPs dropped</td>
+<td></td>
+</tr>
+<tr>
+<td>Postman Interceptor</td>
+<td>3.2.1</td>
+<td><strong>Needs a grant</strong></td>
+<td>Popup renders; it looks for the Postman app on localhost and natively, absent</td>
+<td></td>
+</tr>
+<tr>
+<td>Rabby Wallet</td>
+<td>0.94.15</td>
+<td><strong>Blocked</strong></td>
+<td>Onboarding renders. Its content-script hardening can&#39;t freeze <code>Crypto</code> in Firefox, so the injected provider never gets answers (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>). Its security-engine rules weren&#39;t stored until <code>b058e85</code></td>
+<td>Storage values (<code>b058e85</code>)</td>
+</tr>
+<tr>
+<td>Raindrop.io</td>
+<td>6.8.2</td>
+<td><strong>Works</strong></td>
+<td>The context menu&#39;s save opens the popup at its add-bookmark page, shortcuts and the side panel command work, and omnibox <code>rd</code> opens its search; stops at login</td>
+<td></td>
+</tr>
+<tr>
+<td>Rakuten</td>
+<td>26.21.0</td>
+<td><strong>Loads</strong></td>
+<td>The toolbar button opens sign-up; clean</td>
+<td></td>
+</tr>
+<tr>
+<td>Refined GitHub</td>
+<td>26.11.6</td>
+<td><strong>Works</strong></td>
+<td>Signed out: features re-apply after every in-page navigation without duplicates, an options toggle survives a reload, and a granted Enterprise origin gets its content script. Token features need a sign-in</td>
+<td></td>
+</tr>
+<tr>
+<td>Requestly</td>
+<td>26.6.10</td>
+<td><strong>Works</strong></td>
+<td>A redirect rule and a request-header rule, saved in the web app&#39;s record format, became DNR rules and applied (example.com redirected; httpbin showed the header). Rules weren&#39;t created through app.requestly.io</td>
+<td></td>
+</tr>
+<tr>
+<td>Stands AdBlocker</td>
+<td>2.1.75</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; <code>declarativeNetRequest.getMatchedRules</code> is missing in Firefox</td>
+<td></td>
+</tr>
+<tr>
+<td>Surfingkeys</td>
+<td>1.19.3</td>
+<td><strong>Works</strong></td>
+<td>Hints, omnibar, help, tab commands, find, visual-mode copy and the vim editor all work, and remapped keys survive a reload. With <code>userScripts</code> granted, advanced-mode snippets register, load the add-on&#39;s <code>api.js</code> and run in pages, and a key a snippet maps (<code>api.mapkey</code>) fires; re-checked on 2026-11-14 with the user-script world&#39;s changes. One &quot;uncaught exception: Object { message }&quot; remains, before and after the fixes, not traced. Its PDF viewer is Chrome-only by its own check, so Firefox&#39;s viewer is used. Tab messages now also reach its user scripts, and Firefox logs a warning for each of its own frames they can&#39;t run in (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F31)</td>
+<td>Promise-only callbacks (<code>45d8ff5</code>), user-script import base (<code>6b80f0b</code>), CustomEvent detail copy (<code>d0515d8</code>)</td>
+</tr>
+<tr>
+<td>Tab Session Manager</td>
+<td>7.4.0</td>
+<td><strong>Works</strong></td>
+<td>A saved window of five tabs restores into a new window with all five, and a session survives a restart on the same profile. Restores opened empty windows until <code>37529a8</code>: its Firefox branch passed <code>cookieStoreId: &quot;firefox-default&quot;</code> to <code>tabs.create</code>, which Firefox refuses without <code>cookies</code></td>
+<td>Default cookie store (<code>37529a8</code>)</td>
+</tr>
+<tr>
+<td>Tabliss</td>
+<td>2.6.0</td>
+<td><strong>Loads</strong></td>
+<td>New tab renders</td>
+<td></td>
+</tr>
+<tr>
+<td>Tactiq</td>
+<td>3.1.7495</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render. Its <code>onInstalled</code> stopped at an unguarded <code>declarativeContent</code> call, which the emulation now answers; its action is enabled everywhere, as in Chrome, because it adds a rule with an empty matcher</td>
+<td><code>declarativeContent</code> (<code>e3ea558</code>)</td>
+</tr>
+<tr>
+<td>Tampermonkey BETA</td>
+<td>5.5.6237</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; <code>userScripts</code> wasn&#39;t granted in the run</td>
+<td></td>
+</tr>
+<tr>
+<td>Toby</td>
+<td>2.0.0.16</td>
+<td><strong>Loads</strong></td>
+<td>Popup, sidebar and new tab render; omnibox <code>to/</code> works</td>
+<td></td>
+</tr>
+<tr>
+<td>Total Adblock</td>
+<td>not recorded (CRX of 2026-11-11)</td>
+<td><strong>Loads</strong></td>
+<td>Its engines refused to start (&quot;called from a non-background context&quot;), then its Redux store took the page path in the background (&quot;store has not been created&quot;), then every rule in an <code>updateDynamicRules</code> call was lost over a <code>${chrome.runtime.id}*</code> domain. After the fixes its popup shows &quot;Ad Blocking is ON&quot;. Its Firefox branch also reads <code>contentSettings</code>, which Firefox doesn&#39;t have</td>
+<td>Background checks (<code>b945d78</code>, <code>5474479</code>), non-host DNR domains (<code>50da451</code>)</td>
+</tr>
+<tr>
+<td>TWP – Translate Web Pages (MV2, unpacked)</td>
+<td>10.1.1</td>
+<td><strong>Loads</strong></td>
+<td>Options render; the corpus copy lacks two scripts its pages load</td>
+<td></td>
+</tr>
+<tr>
+<td>uBlock Origin (MV2)</td>
+<td>1.71.0</td>
+<td><strong>Works</strong></td>
+<td>The dashboard loads 670,912 network filters; theverge.com dropped from 96 to 22 hosts. Its signed <code>.xpi</code> from AMO, as input, installs through the unsigned route into Nightly and is active; before <code>8ded232</code> its stale <code>META-INF</code> marked the signature broken</td>
+<td>Signature files left out (<code>8ded232</code>)</td>
+</tr>
+<tr>
+<td>Urban VPN Proxy</td>
+<td>5.12.6</td>
+<td><strong>Open</strong></td>
+<td>The popup says &quot;Registration error&quot;: its backend kept answering 429 &quot;Too many requests!&quot; to its anonymous registration, so connecting wasn&#39;t tried. Its Chrome build uses <code>proxy.settings</code>, which the shim now emulates</td>
+<td><code>proxy.settings</code> (<code>d41cded</code>), not re-run</td>
+</tr>
+<tr>
+<td>Video DownloadHelper</td>
+<td>10.7.1.2</td>
+<td><strong>Loads</strong></td>
+<td>Sidebar and popup render; shortcuts dispatched</td>
+<td></td>
+</tr>
+<tr>
+<td>Violentmonkey</td>
+<td>2.50.0</td>
+<td><strong>Needs a grant</strong></td>
+<td>With <code>userScripts</code> granted, <code>.user.js</code> install, GM storage, <code>GM_addStyle</code>, menu commands and <code>unsafeWindow</code> work and survive a restart. Its background stopped at a listener filter passed as <code>false</code> until <code>6cb88a9</code>. <code>GM_xmlhttpRequest</code> and <code>GM.xmlHttpRequest</code> answer in page and content mode since <code>b1520e4</code> and <code>adb3adf</code>; before, page mode never sent the request and content mode never got the answer (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F31, F32). <code>@run-at document-start</code> scripts run once the page has loaded (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td>Falsy listener filter (<code>6cb88a9</code>); USER_SCRIPT world CustomEvents and <code>cloneInto</code> (<code>b1520e4</code>); tab messages to user scripts (<code>adb3adf</code>)</td>
+</tr>
+<tr>
+<td>Web Scraper</td>
+<td>1.111.13</td>
+<td><strong>Works</strong></td>
+<td>Its Firefox branch read <code>chrome.browserAction</code>, which an MV3 add-on doesn&#39;t have, so the toolbar button did nothing; now it opens the sidebar. Devtools panel, sitemap import, data preview, a paginated scrape (21 rows) and CSV export work, and the webscraper.io page bridge answers <code>ping</code></td>
+<td><code>browserAction</code> alias (<code>c87e1db</code>)</td>
+</tr>
+<tr>
+<td>Windscribe</td>
+<td>not recorded</td>
+<td><strong>Open</strong></td>
+<td>Popup renders. Connecting sets a Chrome-shaped PAC config, which the shim now emulates; not re-run since</td>
+<td><code>proxy.settings</code> (<code>d41cded</code>), not re-run</td>
+</tr>
+<tr>
+<td>Wordtune</td>
+<td>9.20.0</td>
+<td><strong>Loads</strong></td>
+<td>Popup and sidebar render</td>
+<td></td>
+</tr>
+<tr>
+<td>Workona</td>
+<td>3.1.35</td>
+<td><strong>Works</strong></td>
+<td>Its shortcuts open its switcher, search and new-workspace views</td>
+<td></td>
+</tr>
+<tr>
+<td>ZeroOmega</td>
+<td>3.5.2</td>
+<td><strong>Needs a grant</strong></td>
+<td>Uses Firefox&#39;s own proxy API and asks for &quot;Run in Private Windows&quot;</td>
+<td></td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>1.9.17</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render</td>
+<td></td>
+</tr>
+<tr>
+<td>Zoom Scheduler</td>
+<td>1.9.13</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; needs a login</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Eleven extensions picked for this round couldn&#39;t be downloaded; they are listed <a href="#couldnt-be-downloaded">below</a>.</p>
+<hr>
+<h2 id="the-2026-11-14-round"><a class="anchor" href="#the-2026-11-14-round" aria-hidden="true" tabindex="-1">#</a>The 2026-11-14 round</h2>
+<p>A second hunt on 2026-11-14 worked from v0.1.3 (<code>324ac86</code>) in parallel slices, and three of them each took about fifteen popular Web Store extensions no earlier round had run: AI assistants and side panels; privacy and security tools, passwords, VPNs and shopping; and developer, accessibility, media and productivity tools. Each extension was converted from its Web Store URL with <code>--debug</code> at v0.1.3 plus its slice&#39;s fixes, and loaded temporarily over the devtools server into headless release Firefox 160.0 on macOS, one throwaway profile per run. The runs opened its pages, the real sidebar and the toolbar popup over a real page, clicked its page, selection and link menu items and dispatched its keyboard commands, then pushed its main job where that needed no account. The fixes are merged on <code>main</code> and listed under Unreleased in <a href="/lavaduct-cli/docs/release-history/">Release History</a>.</p>
+<p>Rows of the earlier rounds that this round re-ran say so. After the merge, 13 content-script-heavy extensions (tactiq, AdGuard, Immersive Translate, LanguageTool, Read Aloud and Speechify from the corpus, plus Language Reactor, Evernote, Grammarly, Dark Reader, Tampermonkey, Avast and McAfee from the Web Store) were driven once with v0.1.3 and once with a build carrying the content-script built-ins (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J13) on Wikipedia. Nothing got worse; Avast, McAfee and Speechify each lost errors.</p>
+<h3 id="ai-assistants-and-side-panels"><a class="anchor" href="#ai-assistants-and-side-panels" aria-hidden="true" tabindex="-1">#</a>AI assistants and side panels</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AIPRM for ChatGPT</td>
+<td>1.4.10.13</td>
+<td><strong>Loads</strong></td>
+<td>Background clean, omnibox keyword <code>aiprm</code> registered; its job is on chatgpt.com, which wasn&#39;t visited</td>
+<td></td>
+</tr>
+<tr>
+<td>Bardeen</td>
+<td>5.1.0</td>
+<td><strong>Loads</strong></td>
+<td>Its background&#39;s tab query threw over Chrome&#39;s <code>frozen</code> condition until <code>e9426e0</code>. Its engine never loaded (&quot;Engine is still loading&quot;): its worker chunks start with Sentry&#39;s debug-ID snippet and weren&#39;t listed until <code>e574bca</code>, and then its pages&#39; chunks, which share its chunk global and file names, overwrote its modules until <code>1986b1d</code>. Now the toolbar button and Alt+B open its login. The sidebar is its <code>debugger.html</code> state view, which it passes to <code>sidePanel.setOptions</code> from a debug helper, and lavaduct took for its panel. Firefox&#39;s warnings about content scripts blocked in that page came from the run opening it as a tab</td>
+<td><code>frozen</code> (<code>e9426e0</code>), Sentry chunks (<code>e574bca</code>), reachable chunks (<code>1986b1d</code>)</td>
+</tr>
+<tr>
+<td>Brisk Teaching</td>
+<td>1.0.436</td>
+<td><strong>Loads</strong></td>
+<td>Its content scripts died wrapping <code>console.error</code> until <code>ddd4019</code>, and its Datadog helper died on <code>chrome.runtime.onMessage.hasListeners</code> until <code>70ab179</code>. Driven again on Wikipedia with both fixes (the worker-imports branch after it merged <code>main</code>, <code>f296d60</code>, and again on <code>ad78774</code>), it logged no add-on errors. Its teaching features need a login. Whether Datadog then sends anything wasn&#39;t checked</td>
+<td>Console (<code>ddd4019</code>), <code>hasListeners</code> (<code>70ab179</code>), DOM prototype methods (<code>ad78774</code>)</td>
+</tr>
+<tr>
+<td>ChatHub</td>
+<td>4.2.3</td>
+<td><strong>Loads</strong></td>
+<td>Side panel renders in the sidebar; its <code>eval</code> is refused by the MV3 page CSP, as in Chrome</td>
+<td></td>
+</tr>
+<tr>
+<td>Compose AI</td>
+<td>2.2.2</td>
+<td><strong>Loads</strong></td>
+<td>The toolbar popup was blank: its store messaged its own Chrome ID. With <code>d2bf45a</code> it shows its per-site settings and trial limits on Wikipedia, and its logo and Inter fonts, built as <code>chrome-extension://${id}/assets/…</code> from its own Chrome ID, load since <code>7bc5062</code>. Its local model fails to download because WebGPU is blocklisted in the headless run</td>
+<td>Own Chrome ID messages (<code>d2bf45a</code>) and URLs (<code>7bc5062</code>)</td>
+</tr>
+<tr>
+<td>Eightify</td>
+<td>1.644</td>
+<td><strong>Loads</strong></td>
+<td>Toolbar popup renders; YouTube not visited</td>
+<td></td>
+</tr>
+<tr>
+<td>Fireflies</td>
+<td>6.9.0</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; <code>notifications.onButtonClicked</code> isn&#39;t implemented in Firefox</td>
+<td></td>
+</tr>
+<tr>
+<td>Glarity</td>
+<td>4.46.7</td>
+<td><strong>Loads</strong></td>
+<td>Options and sidebar render. What is left is its own, and the same in Chrome by its source: its sidebar loads an <code>arkose.js</code> its package doesn&#39;t ship, its background destructures a <code>lastInteract</code> it never stored (<code>Q is undefined</code>), and it messages every tab with no catch (&quot;Receiving end does not exist&quot;)</td>
+<td></td>
+</tr>
+<tr>
+<td>Jetwriter AI</td>
+<td>2026.11.14</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; its context-menu item runs on a page, a selection and a link; <code>eval</code> refused by the MV3 CSP, as in Chrome</td>
+<td></td>
+</tr>
+<tr>
+<td>Liner</td>
+<td>7.18.56</td>
+<td><strong>Loads</strong></td>
+<td>Its content script died at <code>window.localize()</code> until <code>36b195b</code>; now its highlighter and image tooltip are injected into Wikipedia. Its options open app.liner.com. Its <code>C is undefined</code> comes from its Ctrl+I command sending a message with no data, the same in Chrome by its source. Needs a login</td>
+<td>Content globals (<code>36b195b</code>)</td>
+</tr>
+<tr>
+<td>Magical</td>
+<td>3.119.1</td>
+<td><strong>Open</strong></td>
+<td>Its background stopped at &quot;Loaded in an unexpected context&quot;, a worker-path check through a parameter, until <code>c42d4e4</code>; now it opens its signup tab, its &quot;Create template&quot; selection menu item runs and its omnibox works. Sentry&#39;s patching of DOM prototypes in its content scripts threw <code>&quot;addEventListener&quot; is read-only</code> 7 and 9 times on google.com until <code>ad78774</code>, and none in 5 runs since (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> J15). Its &quot;Loading failed for the module&quot; errors appear only on google.com, from the short-lived frames Google creates and removes; a plain add-on without lavaduct that imports a module from <code>all_frames</code> content scripts logs the same on that page, while its top-frame import loads, so they are Firefox&#39;s. Its options page is blank (<code>__API_SERVER_URL is not defined</code> in its own <code>options-csp.js</code>), and templates need an account. The one thing left untraced: some runs, with and without <code>ad78774</code>, log &quot;Script terminated by timeout&quot; in Sentry&#39;s <code>_flushOutcomes</code></td>
+<td>Worker path through a parameter (<code>c42d4e4</code>), DOM prototype methods (<code>ad78774</code>)</td>
+</tr>
+<tr>
+<td>Otter.ai</td>
+<td>3.12.0</td>
+<td><strong>Loads</strong></td>
+<td>Background clean; recording needs a meeting and <code>tabCapture</code>, which Firefox lacks</td>
+<td></td>
+</tr>
+<tr>
+<td>ProWritingAid</td>
+<td>2.10.5517</td>
+<td><strong>Open</strong></td>
+<td>Side panel renders. Its popup is blank: <code>popup.html</code> loads a <code>common.js</code> its package doesn&#39;t ship</td>
+<td></td>
+</tr>
+<tr>
+<td>Superpower for ChatGPT</td>
+<td>8.5.6</td>
+<td><strong>Loads</strong></td>
+<td>Popup and side panel render; &quot;No access token&quot; until signed in</td>
+<td></td>
+</tr>
+<tr>
+<td>tl;dv</td>
+<td>2.28.1985</td>
+<td><strong>Loads</strong></td>
+<td>Background runs; <code>eval</code> refused by the MV3 CSP, as in Chrome; needs Google Meet</td>
+<td></td>
+</tr>
+<tr>
+<td>YouTube Summary with ChatGPT &amp; Claude</td>
+<td>2.4.1</td>
+<td><strong>Loads</strong></td>
+<td>Options render; YouTube not visited</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Web Store IDs: AIPRM <code>ojnbohmppadfgpejeebfnmnknjdlckgj</code>, Bardeen <code>ihhkmalpkhkoedlmcnilbbhhbhnicjga</code>, Brisk <code>pcblbflgdkdfdjpjifeppkljdnaekohj</code>, ChatHub <code>iaakpnchhognanibcahlpcplchdfmgma</code>, Compose AI <code>ddlbpiadoechcolndfeaonajmngmhblj</code>, Eightify <code>cdcpabkolgalpgeingbdcebojebfelgb</code>, Fireflies <code>meimoidfecamngeoanhnpdjjdcefoldn</code>, Glarity <code>cmnlolelipjlhfkhpohphpedmkfbobjc</code>, Jetwriter <code>pdnenlnelpdomajfejgapbdpmjkfpjkp</code>, Liner <code>bmhcbmnbenmcecpmpepghooflbehcack</code>, Magical <code>iibninhmiggehlcdolcilmhacighjamp</code>, Otter <code>bnmojkbbkkonlmlfgejehefjldooiedp</code>, ProWritingAid <code>npnbdojkgkbcdfdjlfdmplppdphlhhcf</code>, Superpower <code>amhmeenmapldpjdedekalnfifgnpfnkc</code>, tl;dv <code>lknmjhcajhfbbglglccadlfdjbaiifig</code>, YouTube Summary (Glasp) <code>nmmicjeknamkfloonkhhcjmomieiodli</code>.</p>
+<h3 id="privacy-security-passwords-vpn-and-shopping"><a class="anchor" href="#privacy-security-passwords-vpn-and-shopping" aria-hidden="true" tabindex="-1">#</a>Privacy, security, passwords, VPN and shopping</h3>
+<p>Link checkers were sent to AMTSO&#39;s phishing test page, blockers to cnn.com and dailymail.co.uk (the third-party hosts that answered, compared with a run without the add-on), and shopping tools to an Amazon product, macys.com and nike.com.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Malwarebytes Browser Guard</td>
+<td>3.3.10</td>
+<td><strong>Works</strong></td>
+<td>Ad and tracker hosts that answered on dailymail.co.uk fell from 2 to 0 and on cnn.com from 8 to 0; the dashboard popup renders and the &quot;Remove ads&quot; menu item is listed. AMTSO&#39;s phishing page isn&#39;t on its list and wasn&#39;t blocked. Its own bugs: a duplicate <code>mbbg_block_item_menu_item</code> (two <code>createContextMenu</code> calls race) and message names missing from its catalogs (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F33)</td>
+<td><code>setExtensionActionOptions</code> (<code>c5272d0</code>)</td>
+</tr>
+<tr>
+<td>Avast Online Security &amp; Privacy</td>
+<td>22.12.9</td>
+<td><strong>Works</strong></td>
+<td>AMTSO&#39;s phishing page is replaced by Avast&#39;s &quot;Hold on, this website isn&#39;t safe&quot; page. Its content script died on every page until <code>4628565</code>. Tracker counts fail: <code>declarativeNetRequest.getMatchedRules</code> is missing in Firefox (&quot;Fetch All Trackers failed&quot;; <a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td>Built-ins on <code>window</code> (<code>4628565</code>, <code>8a23ee6</code>)</td>
+</tr>
+<tr>
+<td>Norton Safe Web</td>
+<td>3.25.0.13</td>
+<td><strong>Works</strong></td>
+<td>AMTSO&#39;s phishing page redirects to Norton&#39;s &quot;Dangerous Web Page Blocked&quot; page. Its own bug: <code>settings.html</code> loads <code>content/scripts/NSSS_CS.js</code> and <code>NSSSDarkModeCS.js</code>, which its package doesn&#39;t have at that path</td>
+<td></td>
+</tr>
+<tr>
+<td>McAfee WebAdvisor</td>
+<td>8.2.0.1353</td>
+<td><strong>Works</strong></td>
+<td>AMTSO&#39;s phishing page is replaced by its &quot;Website status: Risky&quot; page. With v0.1.3 the background never started (&quot;Ce.messageDispatcher is null&quot;) and the page loaded unblocked</td>
+<td>Own Chrome origin and shipped manifest (<code>3570e02</code>)</td>
+</tr>
+<tr>
+<td>Authenticator</td>
+<td>8.0.1</td>
+<td><strong>Works</strong></td>
+<td>A TOTP account stored the way the add-on stores one shows in the popup with the RFC 6238 code for the current window</td>
+<td></td>
+</tr>
+<tr>
+<td>WebRTC Leak Prevent</td>
+<td>2.0.0</td>
+<td><strong>Works</strong></td>
+<td>On install <code>media.peerconnection.ice.default_address_only</code> and <code>no_host</code> became true (Chrome&#39;s <code>default_public_interface_only</code>); options page renders</td>
+<td></td>
+</tr>
+<tr>
+<td>Disconnect</td>
+<td>21.1.2</td>
+<td><strong>Works</strong></td>
+<td>Tracker hosts that answered on cnn.com and dailymail.co.uk fell to 0; <code>testMatchOutcome</code> matches doubleclick, facebook.net, google-analytics and scorecardresearch against its ruleset. &quot;Block ads on this website...&quot; fails in Chrome too: <code>assistant.js</code> isn&#39;t in its package</td>
+<td></td>
+</tr>
+<tr>
+<td>Coupert</td>
+<td>7.1.49</td>
+<td><strong>Works</strong></td>
+<td>On macys.com the popup lists &quot;1.5% Cash Back&quot; and &quot;30 Available Coupons&quot;; sidebar renders</td>
+<td></td>
+</tr>
+<tr>
+<td>The Camelizer</td>
+<td>3.0.16</td>
+<td><strong>Works</strong></td>
+<td>Shows the price chart for an Amazon product. The <code>executeScript</code> errors of a first pass came from the run opening its popup as a tab</td>
+<td></td>
+</tr>
+<tr>
+<td>RetailMeNot</td>
+<td>5.2.0</td>
+<td><strong>Open</strong></td>
+<td>Its dealfinder frame (<code>dealfinder.retailmenot.com/experience/app</code>) loads on macys.com inside a closed shadow root and its content script attaches to it, but the frame stays hidden (height 0) and the toolbar button shows nothing. Whether that is because its welcome flow wasn&#39;t completed, or for a Firefox reason, is open</td>
+<td></td>
+</tr>
+<tr>
+<td>FoxyProxy</td>
+<td>9.7</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; proxy routing not exercised. Commands fired on a fresh profile throw <code>pref.commands is undefined</code>, since no options are saved yet</td>
+<td></td>
+</tr>
+<tr>
+<td>RoboForm Password Manager</td>
+<td>10.0.2.0</td>
+<td><strong>Loads</strong></td>
+<td>Options render; autofill needs an account. <code>privacy.services.autofillAddressEnabled</code> is missing in Firefox, and the add-on catches it</td>
+<td></td>
+</tr>
+<tr>
+<td>Avira Password Manager</td>
+<td>2.21.0.5052</td>
+<td><strong>Loads</strong></td>
+<td>Background runs; needs an account. Firebase Messaging refuses to start (&quot;only available in a service worker&quot;, &quot;unsupported-browser&quot;), since Firefox gives add-ons no Push API (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>). Its code calls <code>hasListeners()</code> on <code>windows.onRemoved</code> and <code>history.onVisited</code>, which the shim adds since <code>70ab179</code>; not re-run with it</td>
+<td></td>
+</tr>
+<tr>
+<td>Proton VPN</td>
+<td>1.3.7</td>
+<td><strong>Loads</strong></td>
+<td>Toolbar button opens its onboarding tab; connecting needs an account</td>
+<td></td>
+</tr>
+<tr>
+<td>VeePN</td>
+<td>5.0.5</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders; connecting wasn&#39;t tried. The <code>eval</code> its schema library tries is refused by MV3&#39;s CSP in Chrome too</td>
+<td></td>
+</tr>
+<tr>
+<td>Touch VPN</td>
+<td>5.0.23</td>
+<td><strong>Open</strong></td>
+<td>Popup renders, but its Chrome build refuses Firefox itself: <code>generatePacScript</code> throws &quot;firefox not supported&quot; when its user-agent check reads Firefox. The vendor ships a separate Firefox add-on (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Web Store IDs: Malwarebytes <code>ihcjicgdanjaechkgeegckofjjedodee</code>, Avast <code>gomekmidlodglbbmalcneegieacbdmki</code>, Norton Safe Web <code>fnpbeacklnhmkkilekogeiekaglbmmka</code>, McAfee <code>fheoggkfdfchfphceeifdbepaooicaho</code>, Authenticator <code>bhghoamapcdpbohphigoooaddinpkbai</code>, WebRTC Leak Prevent <code>eiadekoaikejlgdbkbdfeijglgfdalml</code>, Disconnect <code>jeoacafpbcihiomhlakheieifhpjdfeo</code>, Coupert <code>mfidniedemcgceagapgdekdbmanojomk</code>, The Camelizer <code>ghnomdcacenbmilgjigehppbamfndblo</code>, RetailMeNot <code>jjfblogammkiefalfpafidabbnamoknm</code>, FoxyProxy <code>gcknhkkoolaabfmlnjonogaaifnjlfnp</code>, RoboForm <code>pnlccmojcmeohlpggmfnbbiapkmbliob</code>, Avira Password Manager <code>caljgklbbfbcjjanaijlacgncafpegll</code>, Proton VPN <code>jplgfhpmjnbigmhklmmbgecoobifkmpa</code>, VeePN <code>majdfhpaihoncoakbjgbdhglocklcgno</code>, Touch VPN <code>bihmplhobchoageeokmgbdihknkjbknd</code>.</p>
+<h3 id="developer-accessibility-media-and-productivity-tools"><a class="anchor" href="#developer-accessibility-media-and-productivity-tools" aria-hidden="true" tabindex="-1">#</a>Developer, accessibility, media and productivity tools</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Status</th>
+<th>What the round saw</th>
+<th>Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VisBug</td>
+<td>0.4.10</td>
+<td><strong>Works</strong></td>
+<td>A toolbar click injects its toolbar into a page. Its startup messages to the active tab reject when no toolbar is there yet, which is its own behavior</td>
+<td></td>
+</tr>
+<tr>
+<td>WAVE Evaluation Tool</td>
+<td>3.3.1.0</td>
+<td><strong>Works</strong></td>
+<td>Evaluates a Wikipedia page: its sidebar, error and alert counts, AIM score and icons over the page</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenDyslexic</td>
+<td>2026.7.29</td>
+<td><strong>Works</strong></td>
+<td>The popup toggle sets the page in OpenDyslexic</td>
+<td></td>
+</tr>
+<tr>
+<td>Turn Off the Lights</td>
+<td>4.7.1</td>
+<td><strong>Works</strong></td>
+<td>Dims the page. Some <code>desswnightmode*</code> message names are missing from its catalog (F33)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reader View</td>
+<td>0.9.0</td>
+<td><strong>Works</strong></td>
+<td>Opens the article in its reader page</td>
+<td></td>
+</tr>
+<tr>
+<td>User-Agent Switcher and Manager</td>
+<td>0.7.2</td>
+<td><strong>Works</strong></td>
+<td>Setting a Chrome user agent changes both the request header (a local echo server) and <code>navigator.userAgent</code>, on the echo page and Wikipedia. A script-created <code>about:blank</code> iframe keeps Firefox&#39;s</td>
+<td></td>
+</tr>
+<tr>
+<td>High Contrast</td>
+<td>1.0.0</td>
+<td><strong>Works</strong></td>
+<td>Inverts the page</td>
+<td></td>
+</tr>
+<tr>
+<td>CSS Peeper</td>
+<td>1.2.3</td>
+<td><strong>Loads</strong></td>
+<td>Side panel in the sidebar; the toolbar button injects its inspector and onboarding. Inspecting an element wasn&#39;t driven</td>
+<td></td>
+</tr>
+<tr>
+<td>Window Resizer</td>
+<td>2.7.0.2169</td>
+<td><strong>Loads</strong></td>
+<td>Popup renders its presets; no resize clicked</td>
+<td></td>
+</tr>
+<tr>
+<td>Apollo Client Devtools</td>
+<td>4.26.6</td>
+<td><strong>Loads</strong></td>
+<td>Installs clean; the devtools panel wasn&#39;t opened</td>
+<td></td>
+</tr>
+<tr>
+<td>LeechBlock NG</td>
+<td>1.8</td>
+<td><strong>Loads</strong></td>
+<td>Popup and options render; no block set driven</td>
+<td></td>
+</tr>
+<tr>
+<td>Tab Wrangler</td>
+<td>9.1.1</td>
+<td><strong>Loads</strong></td>
+<td>Dashboard renders; auto-close not waited for</td>
+<td></td>
+</tr>
+<tr>
+<td>Fonts Ninja</td>
+<td>9.0.5</td>
+<td><strong>Loads</strong></td>
+<td>The toolbar button injects its onboarding and font panel; hover inspection not driven</td>
+<td></td>
+</tr>
+<tr>
+<td>NaturalReader</td>
+<td>8.0.3</td>
+<td><strong>Open</strong></td>
+<td>Its background died on <code>n.g.window=self</code> until <code>b396dba</code>. The side panel renders and its reading icon is injected into the page. Left: two to five &quot;Receiving end does not exist&quot;, not traced; system voices need <code>chrome.tts</code>, which Firefox lacks; speech not tried</td>
+<td>Window through a bundler alias (<code>b396dba</code>)</td>
+</tr>
+<tr>
+<td>Image Downloader</td>
+<td>4.5.12</td>
+<td><strong>Works</strong></td>
+<td>Its sidebar lists a page&#39;s 145 images, and a download completes under Firefox&#39;s own filename. Downloading threw on the missing <code>downloads.onDeterminingFilename</code> until <code>6f4a845</code>; its folder and rename options don&#39;t apply (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F29)</td>
+<td><code>onDeterminingFilename</code> (<code>6f4a845</code>)</td>
+</tr>
+<tr>
+<td>BlockSite</td>
+<td>8.0.1</td>
+<td><strong>Open</strong></td>
+<td>Its background died on <code>e.window={}</code> until <code>b396dba</code>, and its install analytics on <code>management.getSelf().homepageUrl</code> until <code>4e4a005</code>; the popup renders. Blocking sits behind a data-sharing consent the run didn&#39;t accept, and <code>notifications.onButtonClicked</code> isn&#39;t implemented in Firefox</td>
+<td>Window through a bundler alias (<code>b396dba</code>), <code>homepageUrl</code> (<code>4e4a005</code>)</td>
+</tr>
+<tr>
+<td>StayFocusd</td>
+<td>4.6.25</td>
+<td><strong>Open</strong></td>
+<td>122 errors before. Its content scripts died on Bugsnag&#39;s console wrap and its bare <code>window.setTimeout</code>, and its background proxied every call to itself; all three are fixed, and the merged build shows none of them. Left: &quot;Promise resolved after context unloaded&quot;, 4 to 93 a run, not traced, and one &quot;Script terminated by timeout&quot; in <code>overlay.js</code>. Blocking sits behind a consent dialog the run didn&#39;t accept</td>
+<td>Console (<code>ddd4019</code>; <code>afacb5d</code> before the merge), window methods (<code>c5a65ce</code>), MV3 worker test (<code>ca799b8</code>)</td>
+</tr>
+<tr>
+<td>Screenity</td>
+<td>4.7.2</td>
+<td><strong>Blocked</strong></td>
+<td>Its setup page and in-page panel render, but recording needs <code>tabCapture</code> and <code>desktopCapture</code>, which Firefox lacks (<a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>)</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Web Store IDs: VisBug <code>cdockenadnadldjbbgcallicgledbeoc</code>, WAVE <code>jbbplnpkjmmeebjpijfedlgcdilocofh</code>, OpenDyslexic <code>cdnapgfjopgaggbmfgbiinmmbdcglnam</code>, Turn Off the Lights <code>bfbmjmiodbnnpllbbbfblcplfjjepjdn</code>, Reader View <code>ecabifbgmdmgdllomnfinbmaellmclnh</code>, User-Agent Switcher and Manager <code>bhchdcejhohfmigjafbampogmaanbfkg</code>, High Contrast <code>djcfdncoelnlbldjfhinnjlhdjlikmph</code>, CSS Peeper <code>mbnbehikldjhnfehhnaidhjhoofhpehk</code>, Window Resizer <code>kkelicaakdanhinjdeammmilcgefonfh</code>, Apollo Client Devtools <code>jdkknkkbebbapilgoeccciglkfbmbnfm</code>, LeechBlock NG <code>blaaajhemilngeeffpbfkdjjoefldkok</code>, Tab Wrangler <code>egnjhciaieeiiohknchakcodbpgjnchh</code>, Fonts Ninja <code>eljapbgkmlngdpckoiiibecpemleclhh</code>, NaturalReader <code>kohfgcgbkjodfcfkcackpagifgbcmimk</code>, Image Downloader <code>cnpniohnfphhjihaiiggeabnkjhpaldj</code>, BlockSite <code>eiimnmioipafcokbfikbljfdeojpcgbh</code>, StayFocusd <code>laankejkbhbdhmipfmgcngdelahlfoji</code>, Screenity <code>kbbdabhdfibnancpjfhlkhafgdilcnji</code>.</p>
+<p>Four extensions picked for this round couldn&#39;t be downloaded; they are listed <a href="#couldnt-be-downloaded">below</a>.</p>
+<hr>
+<h2 id="analyzed-or-unpacked-not-run"><a class="anchor" href="#analyzed-or-unpacked-not-run" aria-hidden="true" tabindex="-1">#</a>Analyzed or unpacked, not run</h2>
+<p>The maintainer keeps a local corpus of Chrome extension archives, shared with the Safari engine. It isn&#39;t in the repository: the README and <code>docs/design.md</code> say the large corpus stays local, and <code>.gitignore</code> excludes a <code>test extensions/</code> folder.</p>
+<ul>
+<li><code>--analyze --json</code> on the corpus copies of Dark Reader, MetaMask and Tampermonkey, and on <code>dark reader.crx</code>, found each convertible with nothing blocking. MetaMask has since run in Firefox (<a href="#the-overnight-round-november-2026">the overnight round</a>).</li>
+<li>26 corpus archives were extracted and repacked while the zip reader and writer were written (<code>bf53fd0</code>), and the output checked with <code>unzip -t</code>.</li>
+<li><code>test/input-extract.test.js</code> extracts <code>dark reader.crx</code> and <code>Lighthouse.zip</code> from the corpus when it&#39;s present, and checks the CRX&#39;s public key reaches the manifest. The path is hardcoded to the maintainer&#39;s machine, so the test skips everywhere else.</li>
+</ul>
+<hr>
+<h2 id="couldnt-be-downloaded"><a class="anchor" href="#couldnt-be-downloaded" aria-hidden="true" tabindex="-1">#</a>Couldn&#39;t be downloaded</h2>
+<p>Two of the 48 extensions picked for the October round, two picked for the 18-extension round, eleven picked overnight and four picked on 2026-11-14 never arrived from the Web Store:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Web Store ID</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JSON Viewer</td>
+<td><code>gbmdgpbipfallnflgajpaliibnhdgobh</code></td>
+<td>The CRX download endpoint answered 204 with no package. lavaduct reports this as the store declining the extension, which happens for delisted, region-blocked or policy-gated extensions</td>
+</tr>
+<tr>
+<td>MetaMask</td>
+<td><code>nkbihfbeogaebaoehlefnkodbbgdhbmn</code></td>
+<td><code>clients2.google.com/service/update2/crx</code> answered 404</td>
+</tr>
+<tr>
+<td>Perplexity, Pocket</td>
+<td>not recorded</td>
+<td>The store answered 204 with no package, November round</td>
+</tr>
+<tr>
+<td>ModHeader, EditThisCookie, Web Vitals, Nimbus, ZenMate, SmartUp Gestures</td>
+<td>not recorded</td>
+<td>The store answered 204, overnight round</td>
+</tr>
+<tr>
+<td>Read&amp;Write, Keeper</td>
+<td>not recorded</td>
+<td>Larger than the 100 MB download cap, overnight round; download the <code>.crx</code> yourself and pass the file</td>
+</tr>
+<tr>
+<td>QuillBot, Screencastify, MaxAI</td>
+<td>not recorded</td>
+<td>Google&#39;s CDN reset the connection, overnight round</td>
+</tr>
+<tr>
+<td>ClearURLs, Cookie AutoDelete, Guardio</td>
+<td>not recorded</td>
+<td>The store&#39;s CRX endpoint declined them, 2026-11-14 round</td>
+</tr>
+<tr>
+<td>Page Ruler Redux</td>
+<td><code>giejhjebcalaheckengmchjekofhhmal</code></td>
+<td>The store&#39;s CRX endpoint returned no package, 2026-11-14 round</td>
+</tr>
+</tbody></table>
+</div>
+<p>See <a href="/lavaduct-cli/docs/input-handling/">Input Handling</a> for how downloads work.</p>
+<hr>
+<h2 id="what-hasnt-been-tested"><a class="anchor" href="#what-hasnt-been-tested" aria-hidden="true" tabindex="-1">#</a>What hasn&#39;t been tested</h2>
+<p>Nearly every run above used release Firefox on macOS and loaded the add-on temporarily. In the overnight round, Nightly 162, Developer Edition 161 and ESR 153.7 ran real extensions headless, both temporarily and through the unsigned route (Dark Reader, Stylus, Claude, Sider, uBlock Origin Lite and a signed uBlock Origin <code>.xpi</code>), and the unsigned installs survived a restart with their settings. Beta 161 only ran a small probe add-on. Nothing has been signed by AMO, the prompt routes haven&#39;t been run against a visible Firefox that takes the <code>.xpi</code> over a forwarded command line, and no extension has run on Windows or Linux, where CI runs only fixtures (see <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>).</p>
+<p>Apart from Claude in Chrome, nothing behind a login was exercised either: 1Password, Bitwarden and LastPass stopped at their sign-in screens, and Grammarly ran signed out.</p>
+<hr>
+<h2 id="adding-a-result"><a class="anchor" href="#adding-a-result" aria-hidden="true" tabindex="-1">#</a>Adding a result</h2>
+<p>Record a result once you can say what you did and what happened, the way the rows above do. Note the extension&#39;s version, the Firefox version and channel, the OS, the install route and the lavaduct version.</p>
+<p>For a failure, open an issue at <a rel="noopener" href="https://github.com/magicelk235/Lavaduct/issues">magicelk235/Lavaduct</a> with the <code>CONVERSION_REPORT.md</code> from the output folder, and the <code>--logs</code> output of a <code>--debug</code> build if you can get it. <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a> explains how.</p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/amo-signing/"><small>Previous</small>AMO Signing</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/limitations-and-faq/"><small>Next</small>Limitations and FAQ</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Tested-Extensions" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#how-to-read-a-status">How to read a status</a></li><li><a href="#claude-in-chrome">Claude in Chrome</a></li><li><a href="#the-46-extension-round-october-2026">The 46-extension round, October 2026</a></li><li><a href="#the-18-extension-round-november-2026">The 18-extension round, November 2026</a></li><li><a href="#the-overnight-round-november-2026">The overnight round, November 2026</a></li><li><a href="#the-2026-11-14-round">The 2026-11-14 round</a></li><li><a href="#analyzed-or-unpacked-not-run">Analyzed or unpacked, not run</a></li><li><a href="#couldnt-be-downloaded">Couldn't be downloaded</a></li><li><a href="#what-hasnt-been-tested">What hasn't been tested</a></li><li><a href="#adding-a-result">Adding a result</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
