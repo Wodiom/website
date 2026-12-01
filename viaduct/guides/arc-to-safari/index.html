@@ -124,6 +124,9 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo.is-tracking .steps li .step__n { color:var(--mute); transition:color .3s var(--ease); }
 .demo.is-tracking .steps li.is-on, .demo.is-tracking .steps li.is-on strong { color:var(--ink); }
 .demo.is-tracking .steps li.is-on .step__n { color:var(--teal); }
+/* A guide with no recording shows a still in the same frame, beside the same
+   steps. Nothing pins it, so it sits in the flow like a ledger row. */
+.demo--still .demo__stage { padding-top:64px; padding-bottom:64px; }
 
 /* Screenshots sit in the product page's frame: a lipped surface, 6px of it
    showing round the image. */
@@ -197,6 +200,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (max-width:640px) {
   .demo__stage { grid-template-columns:1fr; grid-template-rows:none; grid-template-areas:"h" "f" "s"; padding-left:0; padding-right:0; }
   .demo__frame { justify-self:stretch; width:auto; margin-bottom:24px; }
+  .demo--still .demo__frame { max-width:360px; }
   .ways thead { display:none; }
   .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display:block; width:auto; }
   .ways tbody tr { padding:16px 0; border-top:1px solid var(--hair); }
@@ -338,11 +342,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     <details><summary>What about bookmarks and passwords?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Safari imports those directly only from Chrome and Firefox. Viaduct moves extensions, not browsing data.</p></details>
     <details><summary>What does Viaduct cost?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <p>The first 2 conversions are free, and Viaduct removes them after 7 days. A license is $19 once: it converts as many as you like and keeps them installed.</p></details>
+      <p>The first 2 conversions are free, and Viaduct removes them after 7 days. A license is $19 once: it converts as many as you like, keeps them installed and adds installs on your iPhone or iPad.</p></details>
   </div>
 </section>
 
-<nav class="more" aria-label="More guides">More guides: <a href="/viaduct/guides/safari-extension-7-day-limit/">The 7-day limit</a>, <a href="/viaduct/guides/chrome-extension-to-safari-converter/">Chrome to Safari converter</a>, <a href="/viaduct/guides/move-chrome-extensions-to-safari/">Move from Chrome</a>, <a href="/viaduct/extensions/chrome-extensions-in-safari/">Chrome extensions in Safari</a> and <a href="/viaduct/extensions/">guides for each extension</a>.</nav>
+<nav class="more" aria-label="More guides">More guides: <a href="/viaduct/guides/chrome-extensions-on-iphone-ipad/">Chrome extensions on iPhone</a>, <a href="/viaduct/guides/install-safari-extension-iphone-without-app-store/">Sideload on iPhone</a>, <a href="/viaduct/guides/iphone-extension-7-day-limit/">The 7-day limit on iPhone</a>, <a href="/viaduct/extensions/chrome-extensions-in-safari/">Chrome extensions in Safari</a> and <a href="/viaduct/extensions/">guides for each extension</a>.</nav>
 <div class="meta">
   <p>Updated <time datetime="2026-12-01">December 1, 2026</time></p>
   <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple or Google. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>

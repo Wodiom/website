@@ -124,6 +124,9 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo.is-tracking .steps li .step__n { color:var(--mute); transition:color .3s var(--ease); }
 .demo.is-tracking .steps li.is-on, .demo.is-tracking .steps li.is-on strong { color:var(--ink); }
 .demo.is-tracking .steps li.is-on .step__n { color:var(--teal); }
+/* A guide with no recording shows a still in the same frame, beside the same
+   steps. Nothing pins it, so it sits in the flow like a ledger row. */
+.demo--still .demo__stage { padding-top:64px; padding-bottom:64px; }
 
 /* Screenshots sit in the product page's frame: a lipped surface, 6px of it
    showing round the image. */
@@ -197,6 +200,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (max-width:640px) {
   .demo__stage { grid-template-columns:1fr; grid-template-rows:none; grid-template-areas:"h" "f" "s"; padding-left:0; padding-right:0; }
   .demo__frame { justify-self:stretch; width:auto; margin-bottom:24px; }
+  .demo--still .demo__frame { max-width:360px; }
   .ways thead { display:none; }
   .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display:block; width:auto; }
   .ways tbody tr { padding:16px 0; border-top:1px solid var(--hair); }

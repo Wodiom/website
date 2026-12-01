@@ -40,6 +40,8 @@ const STORE = (id) => `https://chromewebstore.google.com/detail/${id}`;
 // fix      = a Safari breakage Viaduct patches in this extension (media kit).
 // shot     = a screenshot of it running in Safari, encoded from the media kit.
 //            Either one gets the page a row of its own.
+// ios      = what's known to differ for it in Safari on iPhone and iPad. The
+//            page's iPhone row never says whether it was tried on one.
 // summary  = the meta description, where the composed one would leave out the
 //            fact that matters.
 // The page's icon is viaduct/assets/icons/<slug>.webp (128px, from the
@@ -119,7 +121,8 @@ const EXTENSIONS = [
   { slug: 'vimium', name: 'Vimium', id: 'dbepggeogbaibhgnhhndojpepiihcmeb',
     desc: 'Vim-style keyboard shortcuts for browsing', category: 'Productivity',
     limit: ["Safari doesn't let extensions read your history or bookmarks.",
-      "Converted by Viaduct, it can't search your Safari history or bookmarks from the Vomnibar."] },
+      "Converted by Viaduct, it can't search your Safari history or bookmarks from the Vomnibar."],
+    ios: 'It runs on keyboard shortcuts, so on an iPhone or iPad it needs a hardware keyboard.' },
   { slug: 'enhancer-for-youtube', name: 'Enhancer for YouTube', id: 'ponfpcnoihfmfllpaingbgckeeldkhle',
     desc: 'the extension that adds player controls, shortcuts and themes to YouTube', category: 'YouTube' },
   { slug: 'onetab', name: 'OneTab', id: 'chphlpgkkbolifaimnlloiipkdnihall',
@@ -130,17 +133,20 @@ const EXTENSIONS = [
     official: { label: 'React Developer Tools standalone app (npm)', url: 'https://github.com/facebook/react/tree/main/packages/react-devtools',
       note: "The React team's own way to debug React in Safari: run npx react-devtools and add its script tag to your page." },
     limit: ["React Developer Tools listens for an Elements panel event that Safari's Web Inspector doesn't have.",
-      'Converted by Viaduct, it installs, but its Components and Profiler tabs are unlikely to load.'] },
+      'Converted by Viaduct, it installs, but its Components and Profiler tabs are unlikely to load.'],
+    ios: 'Safari on iPhone and iPad has no developer tools panels, so its tabs have nowhere to open there.' },
   { slug: 'vue-devtools', name: 'Vue.js devtools', id: 'nhdogjmejiglipccpnnnanhbledajbpd',
     desc: "Vue's own inspector for components and state", category: 'Developer tools',
     official: { label: 'Vue DevTools Vite plugin (npm)', url: 'https://devtools.vuejs.org/guide/vite-plugin',
       note: "Vue's own option that needs no browser extension: the devtools open inside your app's page." },
     faq: { q: 'Does it work with Vue 2?',
-      a: "This version supports Vue 3 only. Vue's docs point Vue 2 projects to the older v6 extension." } },
+      a: "This version supports Vue 3 only. Vue's docs point Vue 2 projects to the older v6 extension." },
+    ios: 'Safari on iPhone and iPad has no developer tools panels, so its panel has nowhere to open there.' },
   { slug: 'redux-devtools', name: 'Redux DevTools', id: 'lmhkpmbekcpmknklioeibfkpmmfibljd',
     desc: 'the debugger for Redux state changes', category: 'Developer tools',
     official: { label: 'Redux DevTools remote (npm)', url: 'https://github.com/reduxjs/redux-devtools/tree/main/packages/redux-devtools-remote',
-      note: "Redux's own option for other browsers: your app sends its state to the Redux DevTools monitor." } },
+      note: "Redux's own option for other browsers: your app sends its state to the Redux DevTools monitor." },
+    ios: 'Safari on iPhone and iPad has no developer tools panels, so its panel has nowhere to open there.' },
   { slug: 'colorzilla', name: 'ColorZilla', id: 'bhlhnicpbhignbdhedgjhgdocnmhomnp',
     desc: 'the eyedropper and color picker for web pages', category: 'Developer tools' },
   { slug: 'google-translate', name: 'Google Translate', id: 'aapbdbdomjkkjkaonfhkkikfgjllcleb',
@@ -309,6 +315,9 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo.is-tracking .steps li .step__n { color:var(--mute); transition:color .3s var(--ease); }
 .demo.is-tracking .steps li.is-on, .demo.is-tracking .steps li.is-on strong { color:var(--ink); }
 .demo.is-tracking .steps li.is-on .step__n { color:var(--teal); }
+/* A guide with no recording shows a still in the same frame, beside the same
+   steps. Nothing pins it, so it sits in the flow like a ledger row. */
+.demo--still .demo__stage { padding-top:64px; padding-bottom:64px; }
 
 /* Screenshots sit in the product page's frame: a lipped surface, 6px of it
    showing round the image. */
@@ -382,6 +391,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (max-width:640px) {
   .demo__stage { grid-template-columns:1fr; grid-template-rows:none; grid-template-areas:"h" "f" "s"; padding-left:0; padding-right:0; }
   .demo__frame { justify-self:stretch; width:auto; margin-bottom:24px; }
+  .demo--still .demo__frame { max-width:360px; }
   .ways thead { display:none; }
   .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display:block; width:auto; }
   .ways tbody tr { padding:16px 0; border-top:1px solid var(--hair); }
@@ -438,6 +448,16 @@ const namesRow = (h2, links) => ledger(h2, `    <ul class="names">
 // Other guides, as one line rather than a section of their own.
 const moreLine = (links) => `
 <nav class="more" aria-label="More guides">More guides: ${andList(links.map(([name, href]) => `<a href="${href}">${esc(name)}</a>`))}.</nav>`;
+
+// A side-by-side table: each row's name, then one cell per column. Cells are
+// HTML; on phones each one is labelled with its column.
+const waysTable = (cls, corner, cols, rows) => `    <table class="ways ${cls}">
+      <thead><tr><th scope="col"><span class="sr">${corner}</span></th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([name, ...cells]) => `
+        <tr><th scope="row">${name}</th>${cells.map((c, i) => `<td data-label="${esc(cols[i])}">${c}</td>`).join('')}</tr>`).join('')}
+      </tbody>
+    </table>`;
+const VS_CSS = '.ways.vs thead th { width:37%; } .ways.vs thead th:first-child { width:26%; }';
 
 // The real recordings a demonstration can play, all from the media kit: the
 // Dark Reader install from the Chrome Web Store, the drop-and-convert of its
@@ -502,12 +522,44 @@ const demoAct = (heading, kind, steps, note) => {
 </section>`;
 };
 
+// Screenshots of Viaduct's device installs, for the guides with no recording
+// to show (2x captures from the app's UI tour).
+const SHOTS = {
+  sheet: { src: 'viaduct-device-install-dark.webp', w: 1120, h: 1520,
+    alt: "Viaduct's sheet for installing Raindrop.io on an iPhone or iPad, listing an iPhone 15 Pro connected by cable, a work iPhone connected over Wi-Fi and a locked iPad Air" },
+  devices: { src: 'viaduct-settings-devices-dark.webp', w: 1360, h: 1898,
+    alt: "Viaduct's Settings, Extensions: an iPhone 15 Pro ticked under Install every extension on, and under Momentum its version on that iPhone, renewing in 4 days" },
+};
+
+// The demonstration for a guide with no recording: the same steps beside a
+// framed screenshot (a SHOTS key). It has no data-demo, so the page loads
+// neither the scroll engine nor guide.js.
+const stillAct = (heading, shot, steps, note) => {
+  const s = SHOTS[shot];
+  return `
+<section class="demo demo--still" aria-labelledby="demo-h" style="--ar:${s.w} / ${s.h}">
+  <div class="demo__stage">
+    <h2 id="demo-h">${heading}</h2>
+    ${stepsList(steps)}
+    <figure class="frame demo__frame"><div class="demo__slot">
+      <img src="/viaduct/assets/${s.src}" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" decoding="async" />
+    </div>${note ? `<figcaption>${note}</figcaption>` : ''}</figure>
+  </div>
+</section>`;
+};
+
 // The first step of every demonstration, which the recordings don't show.
 const setupStep = (rest) => [`<strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> ${rest}`, null];
 
 // The price, said once, in the one place on each page a reader looks for it.
 const PRICE_FAQ = ['What does Viaduct cost?',
-  'The first 2 conversions are free, and Viaduct removes them after 7 days. A license is $19 once: it converts as many as you like and keeps them installed.'];
+  'The first 2 conversions are free, and Viaduct removes them after 7 days. A license is $19 once: it converts as many as you like, keeps them installed and adds installs on your iPhone or iPad.'];
+
+// Every extension page's row about iPhone and iPad: generic, plus what the
+// extension's limit and its `ios` note say differs there.
+const IPHONE_GUIDE = '/viaduct/guides/chrome-extensions-on-iphone-ipad/';
+const phoneRow = (x) => ledger('On iPhone and iPad', `    <p>With a license, Viaduct also installs ${esc(x.name)} in Safari on your iPhone or iPad, updates it there when the Mac copy updates, and signs it again before a free Apple ID's 7 days run out. Switch it on in the device's Settings › Apps › Safari › Extensions.${x.limit ? " What it can't do on the Mac, it can't do there either." : ''}${x.ios ? ` ${esc(x.ios)}` : ''}</p>
+    <p><a href="${IPHONE_GUIDE}">Chrome extensions on iPhone and iPad</a></p>`);
 
 // These pages run no inline JavaScript: the scripts are the first-party
 // /assets/footer.js, /assets/attribution.js, /assets/analytics.js and
@@ -728,6 +780,7 @@ ${demoAct('Install it', rec, steps, own || x.slug === 'dark-reader' ? ''
     : x.offStore ? "Recorded with Dark Reader's .crx. A .zip goes the same way." : 'Recorded with Dark Reader. Every store install goes the same way.')}${x.fix || x.shot ? `
 ${ledger(`${esc(x.name)} in Safari`, `${x.fix ? `    <p>${esc(x.fix)}</p>` : ''}${x.shot ? `
     <figure class="frame"><img src="${x.shot.src}" width="${x.shot.width}" height="${x.shot.height}" alt="${esc(x.shot.alt)}" loading="lazy" decoding="async" /></figure>` : ''}`)}` : ''}
+${phoneRow(x)}
 ${faqRow([
     ...(x.official ? [['Does its developer make one for Safari?', officialAnswer]] : []),
     ...(x.limit ? [["Why doesn't all of it work?", esc(x.limit[0])]] : []),
@@ -760,15 +813,21 @@ const APPLE_PACKAGER = 'https://developer.apple.com/documentation/safariservices
 const APPLE_COMPAT = 'https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility';
 const APPLE_RUNNING = 'https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension';
 const APPLE_ACCOUNT = 'https://developer.apple.com/help/account/basics/about-your-developer-account';
+const APPLE_IOS_EXT = 'https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6/ios';
+const KAGI_IOS = 'https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html';
 
 // Topic guides under /viaduct/guides/<slug>/: questions people search for that
 // aren't about one extension. Same sourcing rule as EXTENSIONS: Viaduct facts
 // from the app as it ships (../viaduct-app) and its media kit, never the CLI;
-// Safari and Apple facts from Apple's documentation, linked where they're used.
+// Safari and Apple facts from Apple's documentation, linked where they're used;
+// a competitor's from its own documentation, with the date it was checked.
 //
 // crumb    = the short name in the breadcrumb and in guide lists.
 // title    = the <title> when it should differ from h1 (the search phrase).
+// os       = the systems the guide is about, for its JSON-LD (default macOS).
 // demo     = [heading, recording (a VIDEOS key), steps, note]: the page's peak.
+// still    = [heading, screenshot (a SHOTS key), steps, note]: the peak for a
+//            guide no recording shows.
 // sections = [heading, HTML body] pairs after it, one ledger row each.
 // faqs     = [question, HTML answer] pairs.
 const { store: ST, drop: DR, batch: BA } = Object.fromEntries(Object.entries(VIDEOS).map(([k, v]) => [k, v.at]));
@@ -791,7 +850,7 @@ const GUIDES = [
       ['Safari forgets the setting', `
     <p>Without an Apple signature, an extension only loads while Allow unsigned extensions is on in Safari → Settings → Developer, and <a href="${APPLE_RUNNING}" rel="noopener">Apple's documentation</a> says that setting "resets when you quit Safari". Add Temporary Extension lasts even less: 24 hours, or until you quit.</p>`],
       ['A free Apple ID signs for 7 days', `
-    <p><a href="${APPLE_ACCOUNT}" rel="noopener">Apple's account help</a> gives a free Apple ID's personal team 10 app IDs and provisioning profiles that "expire 7 days from issuance". Apple writes that about installing apps on a device and doesn't say how it applies to Safari extensions on a Mac. If a converted extension ever stops loading, convert it again from Recently converted in Viaduct's window.</p>`],
+    <p><a href="${APPLE_ACCOUNT}" rel="noopener">Apple's account help</a> gives a free Apple ID's personal team 10 app IDs and provisioning profiles that "expire 7 days from issuance". Apple writes that about installing apps on a device and doesn't say how it applies to Safari extensions on a Mac. If a converted extension ever stops loading, convert it again from Recently converted in Viaduct's window. On an iPhone or iPad the 7 days do apply, and <a href="/viaduct/guides/iphone-extension-7-day-limit/">the iPhone guide</a> covers them.</p>`],
     ],
     faqs: [
       ['Xcode says I have no signing certificate',
@@ -887,7 +946,7 @@ const GUIDES = [
     crumb: "Apple's converter, compared",
     description: "Apple's safari-web-extension-converter gives you an Xcode project to build, sign and fix. Viaduct converts, signs and installs a Chrome extension in one go.",
     lede: "Apple's tool, now called safari-web-extension-packager, wraps an extension in an Xcode project. Building it, signing it and fixing what Safari runs differently is left to you.",
-    css: '.ways.vs thead th { width:37%; } .ways.vs thead th:first-child { width:26%; }',
+    css: VS_CSS,
     demo: ['Viaduct does all of it', 'drop', [
       setupStep('It walks you through installing Xcode (free) and signing in to it with any Apple ID.'),
       ["<strong>Drop the extension's folder on Viaduct.</strong> Or its .zip or .crx.", DR.drop],
@@ -899,19 +958,13 @@ const GUIDES = [
     <p>It comes with Xcode. Run it in Terminal on the extension's folder:</p>
     <pre><code>xcrun <span class="nw">safari-web-extension-packager</span> /path/to/extension</code></pre>
     <p>It used to be called <code>safari-web-extension-converter</code>. It creates an Xcode project with a Mac or iOS app that installs the extension, and warns about manifest keys Safari doesn't support, as <a href="${APPLE_PACKAGER}" rel="noopener">Apple's guide</a> explains.</p>`],
-      ['Side by side', `
-    <table class="ways vs">
-      <thead><tr><th scope="col"><span class="sr">Step</span></th><th scope="col">Apple's packager</th><th scope="col">Viaduct</th></tr></thead>
-      <tbody>${[
+      ['Side by side', waysTable('vs', 'Step', ["Apple's packager", 'Viaduct'], [
         ['Building', 'You open the project and build it in Xcode', 'Builds it with Xcode in the background'],
         ['Signing', 'You choose a team in Xcode', 'Signs with the Apple ID you added to Xcode'],
         ['APIs Safari handles differently', 'Warns about manifest keys and leaves the code as it is', 'Patches them while the extension runs'],
-        ['Platforms', 'Mac and iOS', 'Mac only'],
-        ['Sharing it', 'Yes, with an Apple Developer Program membership', 'No, it builds for your own Mac'],
-      ].map(([step, apple, viaduct]) => `
-        <tr><th scope="row">${esc(step)}</th><td data-label="Apple's packager">${esc(apple)}</td><td data-label="Viaduct">${esc(viaduct)}</td></tr>`).join('')}
-      </tbody>
-    </table>`],
+        ['Platforms', 'Mac and iOS', 'Mac, plus iPhone and iPad with a license'],
+        ['Sharing it', 'Yes, with an Apple Developer Program membership', 'No, it builds for your own Mac, iPhone and iPad'],
+      ].map((row) => row.map(esc)))],
     ],
     faqs: [
       ['Which one should I use?',
@@ -946,6 +999,134 @@ const GUIDES = [
       PRICE_FAQ,
     ],
   },
+  {
+    slug: 'chrome-extensions-on-iphone-ipad',
+    h1: 'How to use Chrome extensions on iPhone and iPad',
+    crumb: 'Chrome extensions on iPhone',
+    os: 'iOS, iPadOS',
+    css: '.ways.two thead th:first-child { width:30%; }',
+    description: 'Chrome for iPhone runs no extensions. Safari runs App Store ones, Orion loads some in beta, and Viaduct sends any Chrome extension from your Mac.',
+    lede: 'Chrome and Edge on iPhone and iPad run no extensions. Safari runs the ones that come with App Store apps, Orion loads some Chrome extensions in beta, and Viaduct puts any Chrome extension into Safari on your iPhone or iPad from your Mac.',
+    still: ['From your Mac', 'sheet', [
+      ['<strong>Convert the extension with <a href="/viaduct/">Viaduct</a> on your Mac.</strong> From the Chrome Web Store it takes one click. Installs on a device need a license.', null],
+      ['<strong>Connect the iPhone or iPad with a cable and tap Trust.</strong> Then turn on Developer Mode in its Settings › Privacy & Security and let it restart.', null],
+      ["<strong>Click the phone button next to the extension</strong> in Viaduct's Settings → Extensions, pick the device and click Install.", null],
+      ['<strong>On the device, switch it on</strong> in Settings › Apps › Safari › Extensions, and set its website access to Allow.', null],
+    ], 'Shown for Raindrop.io. The sheet lists every device paired with the Mac.'],
+    sections: [
+      ['What each browser runs', waysTable('two', 'Browser', ['Extensions on iPhone and iPad'], [
+        ['Chrome, Edge', 'None'],
+        ['Safari', `The ones that come with apps from the App Store, as <a href="${APPLE_IOS_EXT}" rel="noopener">Apple describes</a>`],
+        ['Orion', `Chrome and Firefox extensions in beta, inside Orion. <a href="${KAGI_IOS}" rel="noopener">Kagi says</a> fewer of them fully work than on a Mac`],
+        ['Safari, with Viaduct', 'Any Chrome extension, converted and signed on your Mac'],
+      ].map(([b, c]) => [esc(b), c]))],
+      ['What the phone needs', `
+    <p>It has to be paired with the Mac, have Developer Mode on, and be unlocked and in reach (by cable or on the same Wi-Fi) when Viaduct gets to it. If it's locked or away, Viaduct tries again later without asking you. You never open Xcode. With a free Apple ID, Apple allows 3 of these apps per device and signs each for 7 days, and Viaduct renews them before they run out: <a href="/viaduct/guides/iphone-extension-7-day-limit/">the 7-day limit on iPhone</a> explains it.</p>`],
+    ],
+    faqs: [
+      ['Can I install from the Chrome Web Store on the iPhone?',
+        "No. Safari on iPhone can't install from it, and Viaduct's Add to Safari button is on the Mac. Install there and the extension goes to the phone."],
+      ['Does what works on the Mac work on the phone?',
+        'Mostly. What an extension can\'t do in Safari on the Mac it can\'t do on an iPhone either, and Safari on iPhone and iPad has no developer tools panels. <a href="/viaduct/extensions/">Each extension\'s guide</a> notes what\'s known to differ.'],
+      ['Does removing it on the Mac remove it from the phone?', 'No. Delete its app on the iPhone or iPad yourself.'],
+      PRICE_FAQ,
+    ],
+  },
+  {
+    slug: 'install-safari-extension-iphone-without-app-store',
+    h1: 'Install a Safari extension on iPhone without the App Store',
+    title: 'Sideload a Safari extension on iPhone without the App Store',
+    crumb: 'Sideload on iPhone',
+    os: 'iOS, iPadOS',
+    description: 'Outside the App Store, a Safari extension has to be built, signed and installed on your iPhone or iPad with Xcode. Viaduct does all of it from your Mac.',
+    lede: "Safari on iPhone and iPad runs extensions that come inside apps, and the usual place to get those is the App Store. Anything else has to be built and signed for your device, then installed from a Mac. Viaduct does that for you.",
+    still: ['Sideload one', 'devices', [
+      ["<strong>Convert it with <a href=\"/viaduct/\">Viaduct</a> on your Mac.</strong> Start from its Chrome Web Store page, a .zip, a .crx or the extension's folder.", null],
+      ['<strong>Pair the device.</strong> Connect it with a cable, tap Trust, and turn on Developer Mode in Settings › Privacy & Security.', null],
+      ["<strong>Tick it under Install every extension on</strong> in Viaduct's Settings → Extensions. Everything you convert goes there, or use the phone button for one at a time.", null],
+      ['<strong>On the device, switch it on</strong> in Settings › Apps › Safari › Extensions.', null],
+    ], 'Momentum is on the iPhone and renews in 4 days. On the iPad, Developer Mode is off.'],
+    sections: [
+      ['Doing it by hand', `
+    <p>Apple's <code>safari-web-extension-packager</code> turns the extension into an Xcode project with an iOS app (<a href="${APPLE_PACKAGER}" rel="noopener">Apple's guide</a>). You build that app in Xcode, choose your Apple ID as the team and run it on the connected device. TestFlight is the other way in, and it needs an Apple Developer Program membership.</p>`],
+      ['The catch with a free Apple ID', `
+    <p><a href="${APPLE_ACCOUNT}" rel="noopener">Apple's account help</a> allows 3 apps per device and provisioning profiles that "expire 7 days from issuance", after which you rebuild and reinstall. Viaduct rebuilds and reinstalls on its own before the 7 days end, reusing the same app ID each time. <a href="/viaduct/guides/iphone-extension-7-day-limit/">The 7-day limit on iPhone</a> has the details.</p>`],
+    ],
+    faqs: [
+      ['Do I need a paid Apple developer account?',
+        'No. A free Apple ID signed in to Xcode works within those limits. A paid membership signs for a year and has no 3-app limit.'],
+      ['Does the iPhone need to be jailbroken?',
+        'No. The extension installs the way Xcode installs an app you are developing, which is why Developer Mode has to be on.'],
+      ['Do I have to open Xcode?', 'No. Viaduct needs it installed and signed in to your Apple ID, and runs it in the background.'],
+      PRICE_FAQ,
+    ],
+  },
+  {
+    slug: 'iphone-extension-7-day-limit',
+    h1: 'Why sideloaded extensions stop working on iPhone after 7 days',
+    crumb: 'The 7-day limit on iPhone',
+    os: 'iOS, iPadOS',
+    description: 'A free Apple ID signs apps on an iPhone or iPad for 7 days, 3 per device. Why a sideloaded Safari extension stops opening, and how Viaduct renews it.',
+    lede: 'An extension sideloaded with a free Apple ID comes inside an app that Apple signs for 7 days. When the 7 days run out the app stops opening, and the extension stops working until the app is signed again.',
+    still: ['Keep it renewed', 'devices', [
+      ["<strong>Install it on the device from Viaduct.</strong> Use the phone button next to the extension in Settings → Extensions.", null],
+      ['<strong>Leave Viaduct running.</strong> It opens at login and checks its devices once a day, then every hour once an install has under 2 days left.', null],
+      ["<strong>Have the device unlocked and in reach now and then.</strong> By cable or on the same Wi-Fi. If it isn't, Viaduct tries again an hour later.", null],
+      ['<strong>Check the date in Settings.</strong> Under each extension, every device shows the installed version and when it renews.', null],
+    ], 'Momentum renews on the iPhone in 4 days.'],
+    sections: [
+      ['Where the 7 days come from', `
+    <p>A free Apple ID gets a personal team in Xcode. <a href="${APPLE_ACCOUNT}" rel="noopener">Apple's account help</a> says its provisioning profiles "expire 7 days from issuance", that it can install 3 apps per device, and that its 10 app IDs expire after 7 days too. Viaduct renews with the same app ID each time, so renewals don't use up new ones.</p>`],
+      ['On a Mac it works differently', `
+    <p>On a Mac, the extension that keeps switching off is usually an unsigned one that Safari forgets each time it quits. That has its own guide, <a href="/viaduct/guides/safari-extension-7-day-limit/">why your Safari extension stops working after 7 days</a>. The 7 days on this page belong to the app on the device.</p>`],
+    ],
+    faqs: [
+      ['What if the phone is away for more than a week?',
+        "The extension stops working until Viaduct reaches the device again and renews it. Viaduct starts 2 days before the end, and notifies you if there's less than a day left and it still can't reach the device."],
+      ['Does a paid developer account avoid it?',
+        'Yes. An Apple Developer Program membership signs for a year, and Viaduct renews before that runs out too.'],
+      ['Why only 3 extensions per device?',
+        "Apple lets a free Apple ID install 3 apps per device this way, and each extension is one app. Viaduct tells you when a device is full."],
+      ["Is this the 7 days Viaduct's free plan mentions?",
+        "No. The free plan has no device installs at all. Installing on an iPhone or iPad needs a license, $19 once."],
+    ],
+  },
+  {
+    slug: 'viaduct-vs-orion-iphone',
+    h1: 'Viaduct vs Orion for Chrome extensions on iPhone',
+    title: 'Viaduct vs Orion: Chrome extensions on iPhone and iPad',
+    crumb: 'Viaduct vs Orion on iPhone',
+    os: 'iOS, iPadOS',
+    css: VS_CSS,
+    description: "Orion runs Chrome and Firefox extensions on the iPhone itself, free, in beta. Viaduct installs Chrome extensions in Safari from your Mac. How they compare.",
+    lede: "Orion, Kagi's browser, installs Chrome and Firefox extensions on the iPhone itself, for free, and runs them inside Orion. Viaduct converts Chrome extensions on your Mac and installs them in Safari on your iPhone or iPad.",
+    still: ['With Viaduct', 'sheet', [
+      ['<strong>Convert the extension in <a href="/viaduct/">Viaduct</a> on your Mac.</strong> With a license, it can go to your devices.', null],
+      ['<strong>Pick the iPhone or iPad and click Install.</strong> It has to be paired, with Developer Mode on.', null],
+      ['<strong>Switch it on in Safari</strong> from the device\'s Settings › Apps › Safari › Extensions.', null],
+    ]],
+    sections: [
+      ['Side by side', `${waysTable('vs', 'Question', ['Orion', 'Viaduct'], [
+        ['Where extensions run', 'In Orion', 'In Safari'],
+        ['Which ones', 'Chrome and Firefox extensions, from their stores or a file', 'Chrome extensions, from the Chrome Web Store, a .zip, a .crx or a folder'],
+        ['Installing', 'On the iPhone or iPad, from the store page', 'From your Mac, to a paired device'],
+        ['Needs a Mac', 'No', 'Yes, with Xcode (free)'],
+        ['Device setup', 'None', 'Developer Mode on. A free Apple ID allows 3 per device, each signed for 7 days at a time'],
+        ['Status', 'Beta. Kagi says fewer extensions fully work on iOS because of limits Apple sets', 'Released'],
+        ['Price', 'Free', '$19 once'],
+      ].map((row) => row.map(esc)))}
+    <p style="margin-top:20px">Orion's side comes from <a href="${KAGI_IOS}" rel="noopener">Kagi's own documentation</a>, checked on December 1, 2026.</p>`],
+      ['When Orion is the better pick', `
+    <p>If you don't have a Mac, Orion is the only one of the two you can use. It's also free, installs right on the phone with nothing to pair or renew, and runs Firefox add-ons as well. Pick Viaduct when you want to keep Safari as your browser on iPhone, or when an extension you need doesn't work in Orion yet.</p>`],
+    ],
+    faqs: [
+      ['Can I use both?', "Yes. They don't share anything: Orion's extensions stay in Orion, and Viaduct's go to Safari."],
+      ['Does Orion run Safari extensions?',
+        `No. <a href="${KAGI_IOS}" rel="noopener">Kagi's documentation</a> says Safari extensions can't be used in Orion or any other browser but Safari.`],
+      ['Do Chrome or Edge for iPhone run extensions?', 'No, neither runs any.'],
+      PRICE_FAQ,
+    ],
+  },
 ];
 
 const guideLinks = (gs) => gs.map((g) => [g.crumb, `/viaduct/guides/${g.slug}/`]);
@@ -970,7 +1151,7 @@ function guidePage(g) {
         dateModified: updated,
         author: ORG,
         publisher: ORG,
-        about: { '@type': 'SoftwareApplication', name: 'Safari', applicationCategory: 'BrowserApplication', operatingSystem: 'macOS' },
+        about: { '@type': 'SoftwareApplication', name: 'Safari', applicationCategory: 'BrowserApplication', operatingSystem: g.os || 'macOS' },
         mentions: { '@type': 'SoftwareApplication', '@id': `${SITE}/viaduct/#app`, name: 'Viaduct', url: `${SITE}/viaduct/` },
       },
       breadcrumbs([['Viaduct', `${SITE}/viaduct/`], [g.crumb]]),
@@ -984,13 +1165,13 @@ function guidePage(g) {
     imageAlt: `The Viaduct app window on macOS, which converts Chrome extensions for Safari. Guide: ${g.h1}`,
     jsonld,
     css: g.css,
-    demo: true,
+    demo: !!g.demo,
   }) + chrome(`${pageTop({
     crumbs: `<a href="/viaduct/">Viaduct</a> / ${esc(g.crumb)}`,
     h1: esc(g.h1),
     lede: esc(g.lede),
   })}
-${demoAct(...g.demo)}
+${g.demo ? demoAct(...g.demo) : stillAct(...g.still)}
 ${g.sections.map(([h, body]) => ledger(esc(h), body)).join('\n')}
 ${faqRow(g.faqs)}
 ${moreLine([
@@ -1060,12 +1241,7 @@ ${demoAct('With Viaduct', 'store', [
     ['<strong>Click Add to Safari.</strong> Viaduct downloads, converts and signs it.', ST.click],
     ["<strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.", ST.on],
   ])}
-${ledger('Three ways', `    <table class="ways three">
-      <thead><tr><th scope="col"><span class="sr">Way</span></th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-      <tbody>${ways.map(([way, ...cells]) => `
-        <tr><th scope="row">${esc(way)}</th>${cells.map((c, i) => `<td data-label="${esc(cols[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}
-      </tbody>
-    </table>
+${ledger('Three ways', `${waysTable('three', 'Way', cols, ways.map((row) => row.map(esc)))}
     <p style="margin-top:20px">Check for an official version first: <a href="/viaduct/extensions/">the extension list</a> shows which popular extensions have one. For Apple's packager, <a href="/viaduct/guides/safari-web-extension-converter-alternative/">the comparison</a> has the command.</p>`)}
 ${faqRow([
     ["What won't work in Safari?",
@@ -1073,7 +1249,7 @@ ${faqRow([
     ['Can Safari load an extension without an app?',
       "Only to test it. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip. Safari removes it after 24 hours or when you quit."],
     ['Does this work on iPhone or iPad?',
-      "Viaduct is Mac only. On iPhone and iPad, Safari extensions come inside apps, so you need the official version from the App Store, or Apple's packager and an Apple Developer Program membership to build one yourself."],
+      `Yes, with a license. Viaduct converts the extension on your Mac and installs it in Safari on your iPhone or iPad, then keeps it updated and signed. Chrome on iPhone runs no extensions. <a href="${IPHONE_GUIDE}">The iPhone guide</a> has the steps.`],
     PRICE_FAQ,
   ])}
 ${namesRow('Extensions', EXTENSIONS.map((x) => [x.name, `/viaduct/extensions/${x.slug}/`]))}
@@ -1135,7 +1311,7 @@ ${groups.map(([category, xs]) => ledger(esc(category), `    <table class="compat
 ${ledger('Guides', `    <ul class="names">
       ${guideLinks(GUIDES).map(([name, href]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('\n      ')}
     </ul>`, 'guides')}
-${ledger('Not on the list?', `    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. <a href="/viaduct/">See how Viaduct works</a>.</p>`)}`);
+${ledger('Not on the list?', `    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. With a license, each one can go to Safari on your iPhone or iPad too. <a href="/viaduct/">See how Viaduct works</a>.</p>`)}`);
 }
 
 // ── emit ──

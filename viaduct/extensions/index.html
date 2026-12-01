@@ -123,6 +123,9 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo.is-tracking .steps li .step__n { color:var(--mute); transition:color .3s var(--ease); }
 .demo.is-tracking .steps li.is-on, .demo.is-tracking .steps li.is-on strong { color:var(--ink); }
 .demo.is-tracking .steps li.is-on .step__n { color:var(--teal); }
+/* A guide with no recording shows a still in the same frame, beside the same
+   steps. Nothing pins it, so it sits in the flow like a ledger row. */
+.demo--still .demo__stage { padding-top:64px; padding-bottom:64px; }
 
 /* Screenshots sit in the product page's frame: a lipped surface, 6px of it
    showing round the image. */
@@ -196,6 +199,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (max-width:640px) {
   .demo__stage { grid-template-columns:1fr; grid-template-rows:none; grid-template-areas:"h" "f" "s"; padding-left:0; padding-right:0; }
   .demo__frame { justify-self:stretch; width:auto; margin-bottom:24px; }
+  .demo--still .demo__frame { max-width:360px; }
   .ways thead { display:none; }
   .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display:block; width:auto; }
   .ways tbody tr { padding:16px 0; border-top:1px solid var(--hair); }
@@ -236,7 +240,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
       },
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 36,
+        "numberOfItems": 40,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -453,6 +457,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
             "position": 36,
             "name": "Moving from Arc to Safari, extensions included",
             "url": "https://magicelklabs.com/viaduct/guides/arc-to-safari/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 37,
+            "name": "How to use Chrome extensions on iPhone and iPad",
+            "url": "https://magicelklabs.com/viaduct/guides/chrome-extensions-on-iphone-ipad/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 38,
+            "name": "Install a Safari extension on iPhone without the App Store",
+            "url": "https://magicelklabs.com/viaduct/guides/install-safari-extension-iphone-without-app-store/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 39,
+            "name": "Why sideloaded extensions stop working on iPhone after 7 days",
+            "url": "https://magicelklabs.com/viaduct/guides/iphone-extension-7-day-limit/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 40,
+            "name": "Viaduct vs Orion for Chrome extensions on iPhone",
+            "url": "https://magicelklabs.com/viaduct/guides/viaduct-vs-orion-iphone/"
           }
         ]
       }
@@ -725,6 +753,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
       <li><a href="/viaduct/guides/install-crx-file-mac/">Install a .crx file</a></li>
       <li><a href="/viaduct/guides/safari-web-extension-converter-alternative/">Apple's converter, compared</a></li>
       <li><a href="/viaduct/guides/arc-to-safari/">Arc to Safari</a></li>
+      <li><a href="/viaduct/guides/chrome-extensions-on-iphone-ipad/">Chrome extensions on iPhone</a></li>
+      <li><a href="/viaduct/guides/install-safari-extension-iphone-without-app-store/">Sideload on iPhone</a></li>
+      <li><a href="/viaduct/guides/iphone-extension-7-day-limit/">The 7-day limit on iPhone</a></li>
+      <li><a href="/viaduct/guides/viaduct-vs-orion-iphone/">Viaduct vs Orion on iPhone</a></li>
     </ul>
   </div>
 </section>
@@ -732,7 +764,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 <section class="row" aria-labelledby="not-on-the-list-h">
   <h2 id="not-on-the-list-h">Not on the list?</h2>
   <div class="row__body">
-    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. <a href="/viaduct/">See how Viaduct works</a>.</p>
+    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. With a license, each one can go to Safari on your iPhone or iPad too. <a href="/viaduct/">See how Viaduct works</a>.</p>
   </div>
 </section>
 <div class="meta">
