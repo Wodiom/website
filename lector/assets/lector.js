@@ -46,6 +46,15 @@
     new IntersectionObserver(function (es) { nav.classList.toggle('scrolled', !es[0].isIntersecting); }).observe(top);
   }
 
+  /* ---- Languages: the tablet is carved as it comes into view ---------------- */
+  var slab = document.getElementById('slab');
+  if (slab) {
+    if (reduce || !('IntersectionObserver' in window)) slab.classList.add('cut');
+    else new IntersectionObserver(function (es, io) {
+      if (es[0].isIntersecting) { slab.classList.add('cut'); io.disconnect(); }
+    }, { threshold: .45 }).observe(slab);
+  }
+
   /* ---- Headline: translated in place -----------------------------------------
      After a beat in Japanese, each line scrambles through glyphs from the
      scripts Lector reads and resolves into English from left to right. Every

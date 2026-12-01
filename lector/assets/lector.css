@@ -62,6 +62,7 @@ p { text-wrap: pretty; }
 /* Without the engine, everything it would reveal is simply there. */
 .no-js [data-sc-cue], .no-js [data-sc-in], .no-js [data-sc-stagger] > * { opacity: 1; transform: none; }
 .no-js [data-sc-reveal] { clip-path: none; }
+.no-js .slab__face p span { clip-path: none; }
 .no-js video[data-sc-scrub] { display: none; }
 
 .skip {
@@ -82,7 +83,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .wrap--2 { max-width: 672px; }
 .section { padding-block: clamp(80px, 9vw, 112px); }
 .section--surface { background: var(--surface); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-.rule-top { border-top: 1px solid var(--hair); }
+/* A chisel cut between acts, like the line across the icon's tablet: a dark
+   groove with lamplight on its lower lip. */
+.rule-top { border-top: 1px solid rgba(0, 0, 0, .7); box-shadow: inset 0 1px 0 rgba(255, 225, 196, .07); }
 .intro { max-width: 42rem; margin-bottom: 40px; }
 .intro p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; }
 
@@ -96,7 +99,8 @@ kbd {
   box-shadow: var(--lip);
 }
 .keys { display: inline-flex; gap: 4px; vertical-align: middle; }
-h2 .keys kbd { font-size: .62em; color: var(--red-text); }
+.keys kbd { color: var(--red-text); }
+h2 .keys kbd { font-size: .62em; }
 
 /* -------------------------------------------------------------- buttons -- */
 .btn-red, .btn-ghost {
@@ -145,7 +149,7 @@ html.glassy .nav-pill {
 }
 html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex: none; }
-.brand img { width: 23px; height: 28px; }
+.brand img { width: 22px; height: 28px; }
 .brand span { font-family: var(--sc-font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
 .nav-links { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
 .nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
@@ -255,7 +259,7 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
   width: clamp(4rem, 9vw, 6.5rem); height: clamp(4rem, 9vw, 6.5rem); padding: 0;
   border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1); border-bottom-width: 3px;
   font: 800 clamp(1.8rem, 4vw, 3rem)/1 var(--sc-font-display);
-  color: var(--ink); background: linear-gradient(180deg, var(--card), var(--surface));
+  color: var(--red-text); background: linear-gradient(180deg, var(--card), var(--surface));
   box-shadow: var(--lip), var(--sc-e2);
 }
 
@@ -279,18 +283,94 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .peak__copy p { margin: 16px 0 0; color: var(--ink); font-size: 16px; line-height: 1.65; }
 
 /* ---------------------------------------------------------------- layout -- */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px; }
-.fact { padding: 22px 0; border-top: 1px solid var(--hair); }
-.fact h3 { margin-bottom: 6px; }
-.fact p { margin: 0; font-size: 15px; line-height: 1.65; }
+/* A ledger: the fact on the left, the text before and after on the right. */
+.facts { margin-top: 24px; border-bottom: 1px solid var(--hair); }
+.fact { display: grid; grid-template-columns: 5fr 6fr; gap: 8px 40px; align-items: center; padding: 18px 0; border-top: 1px solid var(--hair); }
+.fact h3 { margin-bottom: 2px; font-size: 16px; }
+.fact p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.fact .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 17px; color: var(--body); }
+.ex > :last-child { color: var(--ink); }
+.ex-to { font-style: normal; color: var(--red-text); }
+.ex em { font-style: normal; font-weight: 600; color: var(--red-text); }
+.ex s { text-decoration-color: var(--red-text); color: var(--mute); }
+.ex-h { font-size: 19px; font-weight: 700; }
+.ex-btn { padding: 3px 14px; border-radius: 7px; font-size: 14.5px; font-weight: 500; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+/* The right edge the line is set against. */
+.ex-rtl { padding-right: 10px; border-right: 2px solid var(--red-text); }
+.ex rt { font-size: 11px; color: var(--red-text); }
+.ex kbd { font-size: 12px; color: var(--red-text); }
 
 /* ------------------------------------------------------------- languages -- */
+/* overflow-x: clip keeps the slab's lamp glow from widening the page on a
+   phone without turning the section into a scroller. */
+#languages { overflow-x: clip; }
+.lang-head { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 56px; align-items: center; margin-bottom: 64px; }
 .scripts { display: flex; flex-wrap: wrap; gap: .25em .9em; margin: 0 0 64px; font-size: clamp(1.45rem, 3.2vw, 2.25rem); line-height: 1.35; color: var(--ink); }
+.lang-head .scripts { margin-bottom: 0; }
 .scripts span { white-space: nowrap; }
+
+/* The icon's tablet, blank, under the hero's lamp. The face is a container so
+   the carved lines scale with the stone. */
+.slab { position: relative; aspect-ratio: 800 / 999; width: 100%; isolation: isolate; }
+.slab::before {
+  content: ""; position: absolute; inset: -18% -25%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 225, 196, .14), rgba(255, 225, 196, .04) 55%, transparent);
+}
+.slab > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slab__face { position: absolute; inset: 21% 11% 8% 11%; container-type: inline-size; display: grid; align-content: space-evenly; }
+/* Each line is cut into the stone with the icon's rose rubbed into the
+   groove (#engrave in the page draws the cut), between ruled lines like the
+   one on the tablet. The rules sit outside the filter so they stay grooves. */
+.slab__face p { position: relative; margin: 0; padding: 9px 6px 3px; }
+.slab__face p + p::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .85) 0 1px, rgba(0, 0, 0, .35) 1px 2px, rgba(255, 225, 196, .12) 2px 3px);
+}
+.slab__face span {
+  display: block; font: 800 7.6cqi/1.25 var(--sc-font-display); color: #D9A9A3; filter: url(#engrave);
+  clip-path: inset(0 100% 0 0);
+}
+.slab__face p:not(:lang(en)) span { font-family: var(--sc-font-text); font-weight: 650; }
+/* Cut in turn, in the direction each script is written. */
+.slab__face [dir="rtl"] span { clip-path: inset(0 0 0 100%); }
+.slab.cut .slab__face span { animation: carve .7s cubic-bezier(.3, .7, .2, 1) forwards; animation-delay: calc(var(--i) * .32s); }
+@keyframes carve { to { clip-path: inset(0 0 0 0); } }
 .row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--hair-soft); }
 .row:last-child { border-bottom: 1px solid var(--hair-soft); }
 .row b { font-family: var(--sc-font-display); font-size: 17px; font-weight: 700; color: var(--ink); }
 .row p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 62ch; }
+
+/* --------------------------------------------------------------- privacy --
+   The Mac drawn as a boundary. The four steps happen inside it; the three
+   wires below are the only things that cross its edge. */
+.mac {
+  position: relative; margin-top: 8px; padding: 30px 28px 24px;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--r-card); box-shadow: var(--lip);
+}
+.mac__label {
+  position: absolute; top: -12px; left: 20px; margin: 0; padding: 0 8px; background: var(--canvas);
+  font: 700 16px/24px var(--sc-font-display); letter-spacing: -0.01em; color: var(--ink);
+}
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.flow li { position: relative; padding: 0 20px; }
+.flow li:first-child { padding-left: 0; }
+/* The hand-off between steps. */
+.flow li + li::before { content: "→"; position: absolute; left: -7px; top: 1px; color: var(--red-text); font-size: 14px; }
+.flow__n { margin-right: 8px; font: 800 16px/1 var(--sc-font-display); color: var(--red-text); }
+.flow b { font: 700 16px/1.3 var(--sc-font-display); color: var(--ink); }
+.flow li > span:last-child { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+.wires { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* Each wire runs out through the Mac's edge; it draws in as it arrives. */
+.wires li { position: relative; padding-top: 40px; font-size: 14px; line-height: 1.5; }
+.wires li::before {
+  content: ""; position: absolute; top: 0; left: 20px; width: 1.5px; height: 30px;
+  background: repeating-linear-gradient(to bottom, rgba(229, 138, 130, .65) 0 4px, transparent 4px 8px);
+  transform-origin: top; transition: transform .6s cubic-bezier(.3, .7, .2, 1) .15s;
+}
+.wires li:not(.sc-in)::before { transform: scaleY(0); }
+.no-js .wires li::before { transform: none; }
+.wires li::after { content: ""; position: absolute; top: 27px; left: 17.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--red-text); }
+.wires b { margin-right: 6px; font: 700 15px/1.3 var(--sc-font-display); color: var(--ink); }
 
 /* --------------------------------------------------------------- pricing -- */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
@@ -310,8 +390,6 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .p-row.no::before { content: "–"; color: var(--mute); }
 .p-row b { color: var(--ink); font-weight: 600; }
 .faq details p a { color: var(--red-text); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.release { margin: 18px 0 -10px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--mute); font-variant-numeric: tabular-nums; }
-.release a { display: inline-block; padding-block: 10px; color: var(--red-text); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-block: 80px; }
@@ -348,6 +426,20 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 @media (max-width: 860px) {
   .plans { grid-template-columns: 1fr; }
   .unease .wrap { padding-left: 24px; }
+  .lang-head { grid-template-columns: 1fr; gap: 48px; }
+  .slab { width: min(100%, 360px); justify-self: center; }
+  /* The steps go two by two. */
+  .mac { padding: 28px 20px 20px; }
+  .flow { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .flow li, .flow li:first-child { padding: 0; }
+  .flow li + li::before { content: none; }
+  /* The wires run down one dashed rail, each joining it at a dot. */
+  .wires { grid-template-columns: 1fr; gap: 0; padding-top: 22px; }
+  .wires li { padding: 0 0 12px 40px; }
+  .wires li:not(:last-child) { background: repeating-linear-gradient(to bottom, rgba(229, 138, 130, .65) 0 4px, transparent 4px 8px) 20px 8px / 1.5px 100% no-repeat; }
+  .wires li::before { top: -22px; height: 30px; }
+  .wires li:not(:first-child)::before { content: none; }
+  .wires li::after { top: 7px; }
 }
 @media (max-width: 720px) {
   .nav { top: 10px; }
@@ -363,12 +455,8 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
   .slot.compare img { position: absolute; max-width: none; width: 142.857%; height: 128.205%; left: -21.429%; top: -11.538%; }
   .instead__line { gap: 16px; }
   .row { grid-template-columns: 1fr; gap: 6px; }
+  .fact { grid-template-columns: 1fr; padding: 16px 0; }
   .foot { justify-content: center; text-align: center; }
-}
-/* The version line won't fit one line here; the notes link takes its own. */
-@media (max-width: 369px) {
-  .release__sep { display: none; }
-  .release a { display: table; margin-inline: auto; }
 }
 /* Full bleed on a screen taller than 4:3, the newspaper would be cropped to a
    strip of the page, and a phone on its side leaves too little height for it.
@@ -403,5 +491,7 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
   .rise, .tl-in, .tl .hit { animation: none; }
   .peak__media .done { opacity: 1; }
   .drum li { transform: none; }
+  .slab .slab__face span, .slab.cut .slab__face span { clip-path: none; animation: none; }
   .btn-red, .btn-ghost { transition: none; }
+  .wires li::before { transition: none; }
 }

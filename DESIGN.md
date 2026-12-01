@@ -294,6 +294,11 @@ and the pages drive their bespoke moves from that in CSS.
 Lector: clips scrubbed by the wheel, the pinned example drum, the keycap
 pause. Its hero lamp is React Bits' LightRays ported to plain WebGL, and its
 headline arrives in Japanese and scrambles into English letter by letter.
+The Languages section shows the icon's tablet as a Rosetta stone
+(`lector-slab.webp`): "Read any screen" in six scripts, each line cut in turn
+in its reading direction when the stone comes into view, drawn as live text
+through the page's `#engrave` SVG filter. `.rule-top` is the same chisel cut
+between acts.
 Cabinet Grotesk is self-hosted there (`lector/assets/fonts/`). The demo clip
 right under the hero would otherwise download alongside the page, so
 `lector.js` holds its sources in `data-src` and `data-src-mobile`, which the
@@ -573,8 +578,9 @@ scripts that make its images.
 - `spyglass/assets/spyglass-appicon-dark-320.png` — Spyglass icon.
 - `viaduct/assets/viaduct-icon-dark.png` — Viaduct icon (256px, web).
 - `lector/assets/lector-appicon-dark-320.png` — Lector icon (favicon, touch
-  icon, manifest); `lector/assets/lector-mark.png` is the lectern alone, for
-  the nav pill.
+  icon, manifest), the Dark rendition of the app's `AppIcon.icon`;
+  `lector/assets/lector-mark.png` is the tablet alone, for the nav pill;
+  `lector/assets/lector-slab.webp` is the tablet with its carvings filled in.
 - `lavaduct/assets/lavaduct-appicon-dark-320.png` — Lavaduct icon (the
   824px body of the app's `app-icon.png`); `lavaduct-mark.png` is the arch
   alone (the `AppIcon.icon` glyph), for the nav pill, and

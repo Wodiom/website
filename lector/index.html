@@ -29,7 +29,7 @@
 <link rel="preload" href="./assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/lector.css?v=5">
+<link rel="stylesheet" href="./assets/lector.css?v=8">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
@@ -83,13 +83,32 @@
       <feBlend in="rg" in2="blue" mode="screen" result="output"/>
       <feGaussianBlur in="output" stdDeviation="0.7"/>
     </filter>
+    <!-- Lines cut into the stone in the Languages section: the shadow the
+         upper lip casts inside each groove, and the lamp on its lower wall. -->
+    <filter id="engrave" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dy="1.8" result="down"/>
+      <feOffset in="SourceAlpha" dy="-1.4" result="up"/>
+      <feComposite in="SourceAlpha" in2="down" operator="out" result="topWall"/>
+      <feGaussianBlur in="topWall" stdDeviation=".6" result="topWallSoft"/>
+      <feFlood flood-color="#000" flood-opacity="1"/>
+      <feComposite in2="topWallSoft" operator="in" result="lipShadow"/>
+      <feComposite in="SourceAlpha" in2="up" operator="out" result="lowWall"/>
+      <feGaussianBlur in="lowWall" stdDeviation=".35" result="lowWallSoft"/>
+      <feFlood flood-color="#F4C2B8" flood-opacity=".9"/>
+      <feComposite in2="lowWallSoft" operator="in" result="wallLight"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="lipShadow"/>
+        <feMergeNode in="wallLight"/>
+      </feMerge>
+    </filter>
   </defs>
 </svg>
 
 <header id="nav" class="nav">
   <nav class="nav-pill" aria-label="Primary">
     <a href="#top" class="brand" aria-label="Lector home">
-      <img src="./assets/lector-mark.png" width="23" height="28" alt="">
+      <img src="./assets/lector-mark.png" width="22" height="28" alt="">
       <span>Lector</span>
     </a>
     <div class="nav-links">
@@ -186,7 +205,7 @@
   <div data-sc-stage class="grab__stage">
     <div class="grab__copy" data-sc-cue="0 1 0 0">
       <h2><span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>2</kbd></span> copies it.</h2>
-      <p class="body">It opens macOS's own <span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd></span> crosshair. Drag a box, or press Space and click a window. The words light up, so you drag across the ones you want and press ⌘C. Lines that wrap come out as one paragraph.</p>
+      <p class="body">It opens macOS's own <span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd></span> crosshair. Drag a box, or press Space and click a window. The words light up, so you drag across the ones you want and press <span class="keys"><kbd>⌘</kbd><kbd>C</kbd></span>. Lines that wrap come out as one paragraph.</p>
     </div>
     <figure class="frame grab__frame">
       <div class="slot grab__slot">
@@ -254,38 +273,39 @@
       </div>
     </figure>
 
-    <div class="facts" data-sc-in data-sc-stagger="60">
+    <!-- One row per fact: the title, one line, and the text before and after. -->
+    <div class="facts" data-sc-in data-sc-stagger="50">
       <div class="fact">
-        <h3>Headings stay headings</h3>
-        <p class="body">Text of the same size comes out the same size, bold stays bold, and headings stay above the body text.</p>
+        <div><h3>Headings stay headings</h3><p class="body">Same size, same weight, same order.</p></div>
+        <p class="ex" aria-hidden="true"><b class="ex-h" lang="de">Einstellungen</b><i class="ex-to">→</i><b class="ex-h">Settings</b></p>
       </div>
       <div class="fact">
-        <h3>Buttons stay buttons</h3>
-        <p class="body">Labels are centered on their buttons, and neighboring text is translated together, so "Save" comes out as the button and not the verb "rescue".</p>
+        <div><h3>Buttons stay buttons</h3><p class="body">"Save" comes out as the button, not the verb "rescue".</p></div>
+        <p class="ex" aria-hidden="true"><span class="ex-btn" lang="it">Salva</span><i class="ex-to">→</i><span class="ex-btn">Save</span></p>
       </div>
       <div class="fact">
-        <h3>Right-to-left reads right</h3>
-        <p class="body">Into Hebrew or Arabic, a column of text keeps one shared right edge.</p>
+        <div><h3>Right-to-left reads right</h3><p class="body">Hebrew and Arabic lines share one right edge.</p></div>
+        <p class="ex" aria-hidden="true"><span>Move to Trash</span><i class="ex-to">→</i><span class="ex-rtl" lang="he" dir="rtl">העבר לפח</span></p>
       </div>
       <div class="fact">
-        <h3>Some things are left alone</h3>
-        <p class="body">Times, prices, keyboard shortcuts, code and web addresses stay as they are, and so does text already in your language.</p>
+        <div><h3>Some things are left alone</h3><p class="body">Times, prices, shortcuts, code and links.</p></div>
+        <p class="ex" aria-hidden="true"><span lang="fr">Prix <em>12,50 €</em></span><i class="ex-to">→</i><span>Price <em>12,50 €</em></span></p>
       </div>
       <div class="fact">
-        <h3>A language per paragraph</h3>
-        <p class="body">Each paragraph is translated from its own language, so a chat in three languages comes out as three translations.</p>
+        <div><h3>A language per paragraph</h3><p class="body">A chat in three languages comes out as three translations.</p></div>
+        <p class="ex" aria-hidden="true"><span><span lang="ja">今どこ？</span> <span lang="fr">J'arrive.</span></span><i class="ex-to">→</i><span>Where are you? On my way.</span></p>
       </div>
       <div class="fact">
-        <h3>Wrong guess? Press Tab</h3>
-        <p class="body">Lector tries the next likely language and remembers your choice for that app, so a Japanese game stays Japanese next time.</p>
+        <div><h3>Wrong guess? Press Tab</h3><p class="body">Lector tries the next language and remembers it for that app.</p></div>
+        <p class="ex" aria-hidden="true"><span><span lang="ja">手紙</span> toilet paper</span><kbd>Tab</kbd><span>letter</span></p>
       </div>
       <div class="fact">
-        <h3>A glossary per app</h3>
-        <p class="body">Keep a name as written, so a character called Cloud stays Cloud instead of becoming the weather.</p>
+        <div><h3>A glossary per app</h3><p class="body">Names stay as written.</p></div>
+        <p class="ex" aria-hidden="true"><span><em>Cloud</em></span><i class="ex-to">→</i><span><em>Cloud</em>, not <s lang="de">Wolke</s></span></p>
       </div>
       <div class="fact">
-        <h3>Look up a word</h3>
-        <p class="body">Right-click a word to see how it's read, what it means in your language and what your Mac's dictionaries say about it.</p>
+        <div><h3>Look up a word</h3><p class="body">Right-click for its reading, meaning and dictionary entry.</p></div>
+        <p class="ex" aria-hidden="true"><span lang="ja"><ruby>読<rt>よ</rt></ruby>む</span><i class="ex-to">→</i><span>to read</span></p>
       </div>
     </div>
   </div>
@@ -294,31 +314,45 @@
 <!-- LANGUAGES -->
 <section id="languages" class="section" data-sc-act="flow">
   <div class="wrap wrap--5">
-    <div class="intro" data-sc-in data-sc-stagger="70">
-      <h2>Reads the script that's there.</h2>
-      <p class="body">A page that mixes scripts is read line by line in each one, so Japanese next to English, or Hebrew next to Arabic, comes out whole.</p>
-    </div>
+    <div class="lang-head">
+      <div>
+        <div class="intro" data-sc-in data-sc-stagger="70">
+          <h2>Reads the script that's there.</h2>
+          <p class="body">A page that mixes scripts is read line by line in each one, so Japanese next to English, or Hebrew next to Arabic, comes out whole.</p>
+        </div>
 
-    <p class="scripts" data-sc-in aria-label="Some of the languages Lector reads">
-      <span lang="ja">日本語</span><span lang="zh-Hans">中文</span><span lang="ko">한국어</span><span lang="ru">Русский</span><span lang="uk">Українська</span><span lang="el">Ελληνικά</span><span lang="he">עברית</span><span lang="ar">العربية</span><span lang="fa">فارسی</span><span lang="ur">اردو</span><span lang="hi">हिन्दी</span><span lang="bn">বাংলা</span><span lang="ta">தமிழ்</span><span lang="th">ไทย</span><span lang="km">ខ្មែរ</span><span lang="ka">ქართული</span><span lang="hy">Հայերեն</span><span lang="am">አማርኛ</span><span lang="vi">Tiếng Việt</span><span lang="es">Español</span><span lang="de">Deutsch</span><span lang="fr">Français</span>
-    </p>
+        <p class="scripts" data-sc-in aria-label="Some of the languages Lector reads">
+          <span lang="ja">日本語</span><span lang="zh-Hans">中文</span><span lang="ko">한국어</span><span lang="ru">Русский</span><span lang="uk">Українська</span><span lang="el">Ελληνικά</span><span lang="he">עברית</span><span lang="ar">العربية</span><span lang="fa">فارسی</span><span lang="ur">اردو</span><span lang="hi">हिन्दी</span><span lang="bn">বাংলা</span><span lang="ta">தமிழ்</span><span lang="th">ไทย</span><span lang="km">ខ្មែរ</span><span lang="ka">ქართული</span><span lang="hy">Հայերեն</span><span lang="am">አማርኛ</span><span lang="vi">Tiếng Việt</span><span lang="es">Español</span><span lang="de">Deutsch</span><span lang="fr">Français</span>
+        </p>
+      </div>
+
+      <!-- The icon's tablet as a Rosetta stone: one line in six scripts, cut
+           in turn as it comes into view. -->
+      <div class="slab" id="slab" role="img" aria-label="A stone tablet carved with “Read any screen” in English, Hebrew, Arabic, Greek, Japanese and Thai.">
+        <img src="./assets/lector-slab.webp" width="800" height="999" alt="">
+        <div class="slab__face">
+          <p lang="en" style="--i: 0"><span>Read any screen.</span></p>
+          <p lang="he" dir="rtl" style="--i: 1"><span>קרא כל מסך.</span></p>
+          <p lang="ar" dir="rtl" style="--i: 2"><span>اقرأ أي شاشة.</span></p>
+          <p lang="el" style="--i: 3"><span>Διάβασε κάθε οθόνη.</span></p>
+          <p lang="ja" style="--i: 4"><span>どの画面も読める。</span></p>
+          <p lang="th" style="--i: 5"><span>อ่านได้ทุกหน้าจอ</span></p>
+        </div>
+      </div>
+    </div>
 
     <div class="rows" data-sc-in data-sc-stagger="70">
       <div class="row">
-        <b>Apple's Vision</b>
-        <p class="body">Latin, Cyrillic, Chinese, Japanese, Korean and the rest of Vision's set, including short labels such as menu items.</p>
+        <b>Reading</b>
+        <p class="body">Apple's Vision, plus a built-in reader for the scripts it can't read, like Hebrew, Arabic, Greek, Thai and Hindi.</p>
       </div>
       <div class="row">
-        <b>Bundled Tesseract</b>
-        <p class="body">The scripts Vision can't read: Hebrew with or without vowel points, Arabic, Persian, Urdu, the Indic scripts, Greek, Georgian, Armenian, Thai, Khmer and Ethiopic. Serbian is told apart from Russian, and Persian from Arabic, by their own letters.</p>
+        <b>Translating</b>
+        <p class="body">Apple's Translation, on your Mac.</p>
       </div>
       <div class="row">
-        <b>Two translators</b>
-        <p class="body">Apple's on-device Translation gives the best result at about a second per sentence. An offline Opus-MT pack drafts a full screen in about half a second, and Apple's translation replaces the draft as it arrives.</p>
-      </div>
-      <div class="row">
-        <b>Language packs</b>
-        <p class="body">100 to 250 MB each. Lector downloads one only for a language Apple's Translation doesn't cover, or for any language you translate if you turn on instant drafts in Settings.</p>
+        <b>Other languages</b>
+        <p class="body">For a language Apple doesn't translate, Lector downloads an offline pack of 100 to 250 MB.</p>
       </div>
     </div>
   </div>
@@ -327,9 +361,8 @@
 <!-- PRICING -->
 <section id="pricing" class="section section--surface" data-sc-act="flow">
   <div class="wrap wrap--5">
-    <div class="intro" data-sc-in data-sc-stagger="70">
+    <div class="intro" data-sc-in>
       <h2>Pay once for what you use.</h2>
-      <p class="body">Every plan reads and translates the same languages. Counts start over on the first of each month, and paid plans are one-time purchases with updates included.</p>
     </div>
 
     <div class="plans" data-sc-in data-sc-stagger="80">
@@ -359,40 +392,38 @@
         <div class="plan__rows">
           <div class="p-row"><span><b>Unlimited</b> grabs</span></div>
           <div class="p-row"><span><b>Unlimited</b> translations</span></div>
-          <div class="p-row"><span><b>Live translation</b> with ⌘⇧9, in beta</span></div>
+          <div class="p-row"><span><b>Live translation</b> with <span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>9</kbd></span>, in beta</span></div>
         </div>
         <a class="btn-red btn-block" href="https://buy.polar.sh/polar_cl_DRiORzR9dAEomeWXX9oMsMB5YfOMM0lEn58xm0dzoKs" data-polar-checkout data-polar-checkout-theme="dark">Buy Translate</a>
       </div>
     </div>
-    <p class="release" data-sc-in>Version 1.1.0 · <time datetime="2026-10-17">October 17, 2026</time><span class="release__sep"> · </span><a href="https://github.com/magicelk235/Lector/releases/tag/v1.1.0">Release notes</a></p>
   </div>
 </section>
 
 <!-- PRIVACY -->
 <section id="privacy" class="section" data-sc-act="flow">
-  <div class="wrap wrap--3">
+  <div class="wrap wrap--5">
     <div class="intro" data-sc-in data-sc-stagger="70">
       <h2>Your text never leaves the Mac.</h2>
       <p class="body">Reading and translating both happen on your Mac. There are no analytics.</p>
     </div>
-    <div class="rows" data-sc-in data-sc-stagger="70">
-      <div class="row">
-        <b>Only when you ask</b>
-        <p class="body">Lector captures the screen only when you press one of its shortcuts, using macOS's screenshot tool. The capture goes to a private temporary file that Lector reads and deletes straight away.</p>
-      </div>
-      <div class="row">
-        <b>Live stays in memory</b>
-        <p class="body">Live translation watches only the area you drew, only until you stop it, and never saves what it reads.</p>
-      </div>
-      <div class="row">
-        <b>Nothing kept</b>
-        <p class="body">Lector stores its settings, your license key, the day it first ran and this month's counts. It never stores the text.</p>
-      </div>
-      <div class="row">
-        <b>Three connections</b>
-        <p class="body">Language packs come from Hugging Face. A license key is checked with the store you bought it from when you enter it and at each launch, and keeps working for 30 days offline. If you allow it, Lector asks GitHub once a day whether there's an update.</p>
-      </div>
+
+    <!-- The Mac as a boundary: everything Lector does with your text runs
+         inside it, and only the three lines below it ever cross. -->
+    <div class="mac" data-sc-in>
+      <p class="mac__label">Your Mac</p>
+      <ol class="flow" data-sc-in data-sc-stagger="90">
+        <li><span class="flow__n">1</span><b>Shortcut</b><span>Only when you press one.</span></li>
+        <li><span class="flow__n">2</span><b>Screenshot</b><span>Deleted once it's read.</span></li>
+        <li><span class="flow__n">3</span><b>Read and translate</b><span>No server involved.</span></li>
+        <li><span class="flow__n">4</span><b>On screen</b><span>The text is never stored.</span></li>
+      </ol>
     </div>
+    <ul class="wires" data-sc-in data-sc-stagger="90" aria-label="Lector's only connections">
+      <li><b>Hugging Face</b><span>Language packs</span></li>
+      <li><b>Polar or Gumroad</b><span>License check</span></li>
+      <li><b>GitHub</b><span>Updates, if you allow it</span></li>
+    </ul>
   </div>
 </section>
 
@@ -458,7 +489,7 @@
 </noscript>
 
 <script src="./assets/scrollcraft.js?v=2"></script>
-<script src="./assets/lector.js?v=5"></script>
+<script src="./assets/lector.js?v=6"></script>
 <script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
 <script src="/assets/attribution.js"></script>
 </body>
