@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is Live Text Enough? Live Text vs Lector on Mac</title>
+<meta name="description" content="Live Text is free and built into macOS. Where it covers you (Photos, Preview, Safari, paused video) and where a screen OCR app like Lector does more.">
+<link rel="canonical" href="https://magicelklabs.com/lector/vs/live-text/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Is Live Text Enough? Live Text vs Lector on Mac">
+<meta property="og:description" content="Live Text is free and built into macOS. Where it covers you (Photos, Preview, Safari, paused video) and where a screen OCR app like Lector does more.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/vs/live-text/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is Live Text Enough? Live Text vs Lector on Mac">
+<meta name="twitter:description" content="Live Text is free and built into macOS. Where it covers you (Photos, Preview, Safari, paused video) and where a screen OCR app like Lector does more.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Live Text vs Lector",
+ "description": "Live Text is free and built into macOS. Where it covers you (Photos, Preview, Safari, paused video) and where a screen OCR app like Lector does more.",
+ "url": "https://magicelklabs.com/lector/vs/live-text/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/vs/live-text/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "vs Live Text",
+   "item": "https://magicelklabs.com/lector/vs/live-text/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Live Text enough for copying text on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For images in Photos, Preview and Safari, yes. For text in other apps, in games, or in scripts Apple doesn't read, you need a screen OCR tool."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't I select text in some apps with Live Text?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Live Text works only in apps that support it, and only on images. Text drawn by an app that doesn't support it can't be selected that way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lector replace Live Text?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It covers what Live Text can't reach. Live Text still has things Lector lacks, such as calling a phone number from a photo."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Live Text vs Lector</h1>
+<div class="answer"><p>For a photo or image open in Photos, Preview or Safari, or a paused video in Apple's apps, Live Text is enough and costs nothing. Lector is for text Live Text can't reach: buttons, menus, games and windows in any app, scripts that aren't on Apple's list such as Hebrew and Greek, and translation drawn over the original instead of in a popover.</p></div>
+</header>
+
+<section>
+<h2>What Live Text does well</h2>
+<p>Live Text is already on your Mac and needs no setup. In Photos, Preview and Safari you drag across text in a picture and copy it. Since macOS Ventura it also works on <a href="https://www.apple.com/newsroom/2022/06/macos-ventura-brings-powerful-productivity-tools-new-continuity-features-to-mac/">paused video frames</a>. It recognizes phone numbers, email addresses, street addresses and links, so you can call, write or open a map straight from a photo. Control-click a selection for Look Up and Translate.</p>
+<p>There's no monthly limit and no permission to grant, and it works on your whole photo library without capturing anything.</p>
+</section>
+<section>
+<h2>Where Live Text stops</h2>
+<p>Live Text works inside the apps that support it, on images. A greyed-out label in a settings window, a game menu, a chart in a desktop app, or a picture in an app that hasn't adopted Live Text gives you nothing to select. The workaround is a screenshot opened in Preview, which is a file and four steps for each snippet.</p>
+<p>Languages are the second limit. Apple's Live Text list leaves out Arabic, Hebrew, Persian, Urdu, Greek and Hindi. And Live Text's Translate shows the result in a popover, away from the picture, which is hard to follow on a page with many lines.</p>
+</section>
+<section>
+<h2>Side by side</h2>
+<p>Live Text's details come from Apple's documentation. Lector's come from its own page.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Lector</th><th scope="col">Live Text</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>Free plan (100 grabs, 10 translations a month); $9 or $15 once</td><td>Free, part of macOS</td></tr>
+<tr><th scope="row">Where it works</th><td>Any part of the screen, in any app</td><td>Images in apps that support it, such as Photos, Preview, Safari and Quick Look; paused video in Apple's apps</td></tr>
+<tr><th scope="row">How you start</th><td>⌘⇧2 to copy, ⌘⇧1 to translate, then drag a box</td><td>Hover over text in an image and drag</td></tr>
+<tr><th scope="row">Hebrew, Greek, Persian, Urdu</th><td>Yes</td><td>Not on Apple's list</td></tr>
+<tr><th scope="row">Translation</th><td>Painted over the original, same size and weight</td><td>Popover with the translated text</td></tr>
+<tr><th scope="row">Pick words from a capture</th><td>Yes</td><td>Yes, by selecting</td></tr>
+<tr><th scope="row">Call a number, open an address</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Permission needed</th><td>Screen Recording</td><td>None</td></tr>
+<tr><th scope="row">macOS</th><td>15 or later</td><td>Built in since macOS Monterey; video since Ventura</td></tr>
+</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://support.apple.com/guide/safari/interact-with-text-in-a-picture-ibrw20183ad7/mac">support.apple.com (Live Text in Safari)</a>, <a href="https://www.apple.com/macos/feature-availability/#live-text">apple.com/macos/feature-availability</a> and <a href="https://www.apple.com/newsroom/2022/06/macos-ventura-brings-powerful-productivity-tools-new-continuity-features-to-mac/">Apple Newsroom (macOS Ventura)</a>.</p>
+</section>
+<section>
+<h2>Where Live Text is the better pick</h2>
+<p>If your text is mostly in photos and screenshots you open anyway, and in a language on Apple's list, stay with Live Text. It's already there, it turns phone numbers and addresses into actions, which Lector doesn't, and it doesn't need Screen Recording access. Translating a menu photo from a trip is a Live Text job.</p>
+</section>
+<section>
+<h2>Where Lector earns its place</h2>
+<p>Lector is worth it when you keep hitting Live Text's edges: copying from apps that won't let you select, translating an app or a game that's in another language, or reading Hebrew, Arabic, Persian or Greek. <kbd>⌘⇧2</kbd> works on whatever is on screen, and <kbd>⌘⇧1</kbd> rewrites each paragraph in your language where it sits, keeping headings above body text and labels centred on buttons. The <a href="/lector/guides/translate-text-on-screen-mac/">screen translation guide</a> shows it on a German settings window.</p>
+<p>Lector doesn't replace Live Text on your Mac; the two work side by side. If you're comparing paid screen OCR apps instead, see <a href="/lector/vs/textsniper/">Lector vs TextSniper</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Is Live Text enough for copying text on a Mac?</summary><div><p>For images in Photos, Preview and Safari, yes. For text in other apps, in games, or in scripts Apple doesn't read, you need a screen OCR tool.</p></div></details>
+<details><summary>Why can't I select text in some apps with Live Text?</summary><div><p>Live Text works only in apps that support it, and only on images. Text drawn by an app that doesn't support it can't be selected that way.</p></div></details>
+<details><summary>Does Lector replace Live Text?</summary><div><p>It covers what Live Text can't reach. Live Text still has things Lector lacks, such as calling a phone number from a photo.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/vs/textsniper/"><span>vs TextSniper</span><small>Comparison</small></a></li>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-video-mac/"><span>Copy text from a video</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

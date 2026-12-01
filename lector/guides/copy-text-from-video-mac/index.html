@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copy Text From a Paused Video on Mac (YouTube Too)</title>
+<meta name="description" content="Pause the frame, then copy the slide, the code or the subtitle. Live Text in QuickTime Player and Safari, and what works for YouTube in Chrome or other players.">
+<link rel="canonical" href="https://magicelklabs.com/lector/guides/copy-text-from-video-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Copy Text From a Paused Video on Mac (YouTube Too)">
+<meta property="og:description" content="Pause the frame, then copy the slide, the code or the subtitle. Live Text in QuickTime Player and Safari, and what works for YouTube in Chrome or other players.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/guides/copy-text-from-video-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copy Text From a Paused Video on Mac (YouTube Too)">
+<meta name="twitter:description" content="Pause the frame, then copy the slide, the code or the subtitle. Live Text in QuickTime Player and Safari, and what works for YouTube in Chrome or other players.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to copy text from a video on a Mac",
+ "description": "Pause the frame, then copy the slide, the code or the subtitle. Live Text in QuickTime Player and Safari, and what works for YouTube in Chrome or other players.",
+ "url": "https://magicelklabs.com/lector/guides/copy-text-from-video-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/guides/copy-text-from-video-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Copy text from a video",
+   "item": "https://magicelklabs.com/lector/guides/copy-text-from-video-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I copy text from a YouTube video without pausing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can capture a playing video, but text that's moving or fading reads badly. Pausing on a clear frame gives a much better result with any tool."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Live Text work on videos in Chrome?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apple documents Live Text in its own apps. If a paused frame in Chrome has nothing to select, use a screenshot or a screen OCR app instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many grabs does a video session use in Lector?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One per capture that finds text. The free plan has 100 grabs a month. The Text plan ($9 once) makes grabs unlimited."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to copy text from a video on a Mac</h1>
+<div class="answer"><p>Pause on the frame that shows the text. In Apple's own apps, such as QuickTime Player and Safari, Live Text lets you drag across text in a paused frame and copy it (macOS Ventura or later). Many other players and browsers don't support Live Text, so there you take a screenshot of the frame and copy from it in Preview, or press <kbd>⌘⇧2</kbd> in a screen OCR app like Lector, which reads whatever the window shows.</p></div>
+</header>
+
+<section>
+<h2>Live Text on a paused frame</h2>
+<p>Apple <a href="https://www.apple.com/newsroom/2022/06/macos-ventura-brings-powerful-productivity-tools-new-continuity-features-to-mac/">added paused video frames to Live Text in macOS Ventura</a>. In a player that supports it:</p>
+<ol>
+<li>Pause where the text is on screen. If the player has a full-screen mode, use it first: larger text reads more accurately.</li>
+<li>Move the pointer over the text and drag to select it.</li>
+<li>Press <kbd>⌘C</kbd>, or Control-click for Copy, Look Up and Translate.</li>
+</ol>
+<p>Pick the frame carefully. Slides that animate in, a lower-third that's still fading, or motion blur on a fast pan all give worse results than a frame where the text has settled.</p>
+</section>
+<section>
+<h2>YouTube in Chrome, VLC, and video calls</h2>
+<p>Live Text only works where the app supports it. A YouTube video in Chrome, a file in a third-party player, or a slide someone is sharing on a call may give you nothing to select. The free route is a screenshot:</p>
+<ol>
+<li>Pause the video and make it full screen.</li>
+<li>Press <kbd>⌘⇧4</kbd> and drag over the slide or the caption.</li>
+<li>Open the screenshot from the Desktop in Preview, select the text and copy it.</li>
+</ol>
+<p>A video call won't wait for you to pause, so capture as soon as the slide appears. For a recorded talk, YouTube often has a transcript: open the description and look for Show transcript. That gets you the spoken words, but not what's written on the slides.</p>
+</section>
+<section>
+<h2>Copy from any player with Lector</h2>
+<p>Lector reads the screen, so it doesn't matter which app is playing the video. Pause, press <kbd>⌘⇧2</kbd>, and drag a box around the text.</p>
+<p>A few cases where that helps:</p>
+<ul>
+<li><strong>A reference on a lecture slide.</strong> Drag over the whole slide. The words light up, and you drag across just the citation and press <kbd>⌘C</kbd>.</li>
+<li><strong>A link in a lower-third.</strong> If you capture only that one line, it goes straight to the clipboard with no extra step.</li>
+<li><strong>A paragraph on a slide that wraps across four lines.</strong> Lector joins wrapped lines into one paragraph, so it pastes as a sentence instead of four fragments.</li>
+<li><strong>A subtitle in a language you don't read.</strong> Press <kbd>⌘⇧1</kbd> instead, and the translation is drawn over the subtitle at the same size. <kbd>Space</kbd> flips back to the original. Or grab with <kbd>⌘⇧2</kbd> first and press <kbd>Tab</kbd> to translate what you grabbed.</li>
+</ul>
+<p>For terminal commands or code in a tutorial, capture one line at a time. Code reads less reliably than prose with any OCR tool, so check the result before you run it.</p>
+</section>
+<section>
+<h2>Video that won't capture</h2>
+<p>Some streaming services block screen capture, and macOS then records a black frame where the video was. When that happens no screen-reading app can see the text, Lector included, because there's nothing in the capture to read. If <kbd>⌘⇧4</kbd> gives you a black rectangle, that's the reason.</p>
+<p>Fast subtitles are the other problem. Lector reads one frame per shortcut, so pause on each line you want. Pausing is also the reliable way to keep a subtitle on screen long enough to read its translation.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I copy text from a YouTube video without pausing?</summary><div><p>You can capture a playing video, but text that's moving or fading reads badly. Pausing on a clear frame gives a much better result with any tool.</p></div></details>
+<details><summary>Does Live Text work on videos in Chrome?</summary><div><p>Apple documents Live Text in its own apps. If a paused frame in Chrome has nothing to select, use a screenshot or a screen OCR app instead.</p></div></details>
+<details><summary>How many grabs does a video session use in Lector?</summary><div><p>One per capture that finds text. The free plan has 100 grabs a month. The Text plan ($9 once) makes grabs unlimited.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-games-mac/"><span>Translate games</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/google-lens-mac/"><span>Google Lens for Mac</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

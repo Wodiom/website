@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Playing a Japanese Game on Mac? Translate Its Text</title>
+<meta name="description" content="Textractor is Windows only, so on a Mac you translate games by reading the screen. How to translate menus and dialogue, keep names straight, and where OCR fails.">
+<link rel="canonical" href="https://magicelklabs.com/lector/guides/translate-games-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Playing a Japanese Game on Mac? Translate Its Text">
+<meta property="og:description" content="Textractor is Windows only, so on a Mac you translate games by reading the screen. How to translate menus and dialogue, keep names straight, and where OCR fails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/guides/translate-games-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playing a Japanese Game on Mac? Translate Its Text">
+<meta name="twitter:description" content="Textractor is Windows only, so on a Mac you translate games by reading the screen. How to translate menus and dialogue, keep names straight, and where OCR fails.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to translate game text on a Mac",
+ "description": "Textractor is Windows only, so on a Mac you translate games by reading the screen. How to translate menus and dialogue, keep names straight, and where OCR fails.",
+ "url": "https://magicelklabs.com/lector/guides/translate-games-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/guides/translate-games-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Translate games",
+   "item": "https://magicelklabs.com/lector/guides/translate-games-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does it translate automatically as the dialogue advances?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each ⌘⇧1 translates once. The Translate plan includes a live translation mode (⌘⇧9) that is still in beta: it can misread stylized fonts and miss lines that are on screen for less than about a second."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it work with Steam games or games in CrossOver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lector reads what's on screen, so how the game runs doesn't matter, as long as macOS can capture the window."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which plan suits a long game?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free plan has 10 translations a month and Text has 30. For a story-heavy game, Translate ($15 once) is the one with unlimited translations."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to translate game text on a Mac</h1>
+<div class="answer"><p>Textractor, the usual tool for pulling text out of visual novels, is Windows only, so on a Mac you translate a game by reading the screen. The free way is to point Google Lens on your phone at the monitor, or to screenshot the dialogue and use Live Text in Preview. Lector does it on the Mac itself: press <kbd>⌘⇧1</kbd> over the dialogue box or menu, and the translation is drawn over the original text.</p></div>
+</header>
+<figure class="shot"><video poster="/lector/assets/lector-demo-poster.webp" width="1728" height="1080" muted loop playsinline controls preload="none" aria-label="A Japanese RPG menu and dialogue box on a Mac, translated into English in place by Lector."><source src="/lector/assets/lector-demo-m.mp4" media="(max-width: 700px)"><source src="/lector/assets/lector-demo.mp4"></video><figcaption>A Japanese RPG menu, translated in place with ⌘⇧1.</figcaption></figure>
+<section>
+<h2>Check the free options first</h2>
+<p>Before anything else, look at the game's language settings and its store page. Some releases include an English text option that's easy to miss.</p>
+<p>If there isn't one, two free routes work on any game:</p>
+<ul>
+<li><strong>Your phone.</strong> Google Lens in the Google app translates whatever the camera sees. It's fine for a menu you'll read once, and tiring for a 40-hour story.</li>
+<li><strong>Screenshot and Live Text.</strong> Press <kbd>⌘⇧4</kbd>, open the screenshot in Preview, select the Japanese with Live Text, Control-click and choose Translate. Live Text reads Japanese and Chinese, so this works, but it's several steps per line of dialogue.</li>
+</ul>
+</section>
+<section>
+<h2>Translate a menu or a dialogue box in place</h2>
+<p>With Lector running, press <kbd>⌘⇧1</kbd> and drag a box around the dialogue box. Or press Space and click the game's window to translate everything in it at once. The English replaces the Japanese inside each box, at the same size, and numbers such as HP 248 / 310 stay as they are.</p>
+<p>Press <kbd>Space</kbd> to see the Japanese again, and <kbd>Esc</kbd> or a click outside to go back to playing. Lector only captures when you press the shortcut, so it doesn't take anything from the game while you play. It reads pixels, so it works the same whether the game is native, runs through a compatibility layer or sits in an emulator window.</p>
+</section>
+<section>
+<h2>Teach it the game</h2>
+<p>Games are hard for language detection: a menu full of two-character kanji labels could be Japanese or Chinese. If Lector guesses wrong, press <kbd>Tab</kbd> to try the next likely language. It remembers your choice for that app, so a Japanese game stays Japanese next time. The remembered language only decides text Lector can't tell for itself, like a short label or kanji with no kana.</p>
+<p>Names are the other problem. A character called Cloud can come out as weather. Right-click the name in the original (press <kbd>Space</kbd> over a translation to see it) and choose Keep as Written, or Always Translate As… to give it one spelling. Each game gets its own glossary, listed under Settings › Glossary. Lector also offers to keep names that keep turning up (press <kbd>N</kbd>), but that works best in languages written with capitals and rarely finds Japanese names, so for a Japanese game add the main cast yourself.</p>
+</section>
+<section>
+<h2>Learning Japanese while you play</h2>
+<p>Right-click a word over a translation or a grab and choose Look Up. A small window shows the reading (kana over kanji), the translation into your language and what your Mac's dictionaries say. Select several words on one line first to look them up together. Look Up doesn't count as a translation, so it doesn't use up the free plan's 10 translations a month.</p>
+</section>
+<section>
+<h2>Where it struggles</h2>
+<p>Be realistic about OCR on games. Heavily stylized fonts sometimes read badly or not at all, and that shows up as an odd translation. Vertical Japanese doesn't read reliably, which rules out most manga-style text boxes. Things that help: play in a larger window, turn up the in-game text size if there's an option, and capture just the text box rather than the whole scene.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does it translate automatically as the dialogue advances?</summary><div><p>Each <kbd>⌘⇧1</kbd> translates once. The Translate plan includes a live translation mode (<kbd>⌘⇧9</kbd>) that is still in beta: it can misread stylized fonts and miss lines that are on screen for less than about a second.</p></div></details>
+<details><summary>Will it work with Steam games or games in CrossOver?</summary><div><p>Lector reads what's on screen, so how the game runs doesn't matter, as long as macOS can capture the window.</p></div></details>
+<details><summary>Which plan suits a long game?</summary><div><p>The free plan has 10 translations a month and Text has 30. For a story-heavy game, Translate ($15 once) is the one with unlimited translations.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/google-lens-mac/"><span>Google Lens for Mac</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-video-mac/"><span>Copy text from a video</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

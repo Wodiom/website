@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hebrew OCR on a Mac, With or Without Niqqud</title>
+<meta name="description" content="Live Text can't read Hebrew. How to copy Hebrew text from an image, a scan or the screen on a Mac, keep right-to-left order, and translate Hebrew in place.">
+<link rel="canonical" href="https://magicelklabs.com/lector/guides/hebrew-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Hebrew OCR on a Mac, With or Without Niqqud">
+<meta property="og:description" content="Live Text can't read Hebrew. How to copy Hebrew text from an image, a scan or the screen on a Mac, keep right-to-left order, and translate Hebrew in place.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/guides/hebrew-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hebrew OCR on a Mac, With or Without Niqqud">
+<meta name="twitter:description" content="Live Text can't read Hebrew. How to copy Hebrew text from an image, a scan or the screen on a Mac, keep right-to-left order, and translate Hebrew in place.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Hebrew OCR on a Mac",
+ "description": "Live Text can't read Hebrew. How to copy Hebrew text from an image, a scan or the screen on a Mac, keep right-to-left order, and translate Hebrew in place.",
+ "url": "https://magicelklabs.com/lector/guides/hebrew-ocr-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/guides/hebrew-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Hebrew OCR",
+   "item": "https://magicelklabs.com/lector/guides/hebrew-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text read Hebrew?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Hebrew isn't on Apple's Live Text language list, on the Mac or on iPhone."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I translate Hebrew on my Mac for free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if you can select the text: Control-click it and choose Translate. For Hebrew inside an image, use Google Drive's OCR first, or Lector's free plan, which includes 10 translations a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Lector read a page with both Hebrew and Arabic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A page that mixes scripts is read line by line in each one."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Hebrew OCR on a Mac</h1>
+<div class="answer"><p>macOS has no built-in way to read Hebrew out of an image: Hebrew isn't on Apple's Live Text list. For a file, Google Drive's Open with Google Docs reads Hebrew for free. For Hebrew on screen, such as a scanned page, a video or an app, Lector reads it with or without niqqud, pastes it in the right order, and can translate it in place.</p></div>
+</header>
+
+<section>
+<h2>What macOS does with Hebrew</h2>
+<p>Apple's Live Text languages (listed on its <a href="https://www.apple.com/macos/feature-availability/#live-text">feature-availability page</a>) don't include Hebrew, so drag-selecting Hebrew in a photo in Preview or Photos gets you nothing usable. Apps built on Apple's recognizer inherit the gap: neither TextSniper's language list nor Text Lens's includes Hebrew.</p>
+<p>Translation is a different story. Apple's system-wide Translation supports Hebrew, so Hebrew text you <em>can</em> select, on a web page or in an email, can be translated with Control-click › Translate. The missing piece is only getting Hebrew out of pixels.</p>
+</section>
+<section>
+<h2>Free OCR for Hebrew files</h2>
+<p>If you have the file, Google Drive reads Hebrew:</p>
+<ol>
+<li>Upload the image or PDF to Google Drive.</li>
+<li>Right-click it and choose Open with › Google Docs.</li>
+<li>Google Docs opens a new document with the text it read.</li>
+</ol>
+<p>Per <a href="https://support.google.com/drive/answer/176692?hl=en">Google's help page</a>, the file should be 2 MB or less with text at least 10 pixels high, and lists, tables and columns usually don't survive. That's fine for a letter or an article, and weak for a two-column siddur page. For whole scanned books, document OCR apps that handle Hebrew exist; check their Hebrew support on the vendor's own page before you buy.</p>
+</section>
+<section>
+<h2>Copy Hebrew from the screen with Lector</h2>
+<p>Lector bundles Tesseract for the scripts Apple's recognizer skips, and Hebrew is one of them. Press <kbd>⌘⇧2</kbd>, drag a box over the Hebrew, and pick the words you want.</p>
+<ul>
+<li><strong>Niqqud.</strong> Lector reads Hebrew with or without vowel points, so a children's book, a pointed prayer text and a newspaper all work.</li>
+<li><strong>Order.</strong> Words come out right to left, which is also the order Hebrew is stored in, so the text pastes correctly into a Hebrew document. Blocks of text that sit side by side are ordered right to left as well.</li>
+<li><strong>Mixed lines.</strong> A Hebrew sentence with "iPhone 15" in the middle is read line by line in each script, and the English part isn't duplicated.</li>
+<li><strong>Hebrew next to Arabic.</strong> Each line is read in its own script, so a bilingual sign or a page that quotes both comes out whole.</li>
+</ul>
+<p>Nothing leaves the Mac. That matters for a scanned ID or a bank letter you'd rather not upload to an online OCR site.</p>
+</section>
+<section>
+<h2>Translating from Hebrew, and into Hebrew</h2>
+<p>Press <kbd>⌘⇧1</kbd> over a Hebrew news page, a government form or an Israeli app, and the translation is drawn over each paragraph in your language. <kbd>Space</kbd> flips back to the Hebrew.</p>
+<p>The other direction works too. Translating an English page into Hebrew, Lector keeps one shared right edge for each column, so the result reads like a Hebrew page instead of English text flipped over. On a Mac set up for Israel, Hebrew is offered near the top of the Translate Into list.</p>
+<p>Right-click a word and choose Look Up to see its translation and what your Mac's dictionaries say. Look Up shows no romanization for Hebrew, because one written without vowels wouldn't tell you how to say the word.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>Handwritten Hebrew doesn't read reliably, so a handwritten note or a cursive letter is a job for a person. Decorative display fonts can misread. As with any OCR, larger and sharper text reads better: zoom a scan to full size before you capture it.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text read Hebrew?</summary><div><p>No. Hebrew isn't on Apple's Live Text language list, on the Mac or on iPhone.</p></div></details>
+<details><summary>Can I translate Hebrew on my Mac for free?</summary><div><p>Yes, if you can select the text: Control-click it and choose Translate. For Hebrew inside an image, use Google Drive's OCR first, or Lector's free plan, which includes 10 translations a month.</p></div></details>
+<details><summary>Can Lector read a page with both Hebrew and Arabic?</summary><div><p>Yes. A page that mixes scripts is read line by line in each one.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-video-mac/"><span>Copy text from a video</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

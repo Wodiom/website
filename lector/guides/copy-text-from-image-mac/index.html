@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Copy Text From an Image on a Mac</title>
+<meta name="description" content="Copy text out of a screenshot, photo or any part of your Mac's screen. Start with Live Text in Preview and Photos, then what to do when it can't reach the text.">
+<link rel="canonical" href="https://magicelklabs.com/lector/guides/copy-text-from-image-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="How to Copy Text From an Image on a Mac">
+<meta property="og:description" content="Copy text out of a screenshot, photo or any part of your Mac's screen. Start with Live Text in Preview and Photos, then what to do when it can't reach the text.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/guides/copy-text-from-image-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Copy Text From an Image on a Mac">
+<meta name="twitter:description" content="Copy text out of a screenshot, photo or any part of your Mac's screen. Start with Live Text in Preview and Photos, then what to do when it can't reach the text.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to copy text from an image or a screenshot on a Mac",
+ "description": "Copy text out of a screenshot, photo or any part of your Mac's screen. Start with Live Text in Preview and Photos, then what to do when it can't reach the text.",
+ "url": "https://magicelklabs.com/lector/guides/copy-text-from-image-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/guides/copy-text-from-image-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Copy text from an image",
+   "item": "https://magicelklabs.com/lector/guides/copy-text-from-image-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I copy text from a screenshot without saving the screenshot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with the built-in tools: Live Text needs an image open in an app. Lector reads the capture from a temporary file and deletes it straight away, so nothing lands on your Desktop."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Lector ask for Screen Recording?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reading text off the screen needs that permission. macOS asks you to relaunch the app after you allow it. Lector doesn't need Accessibility."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on Intel Macs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lector needs macOS 15 or later and runs on Apple Silicon and Intel Macs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What counts as a grab on the free plan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A grab counts once text is found, so an empty capture doesn't use one. The free plan has 100 a month, and the count starts over on the 1st."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to copy text from an image or a screenshot on a Mac</h1>
+<div class="answer"><p>If the image is open in Preview, Photos or Safari, macOS already does it: hold the pointer over the text, drag to select it, then press <kbd>⌘C</kbd>. That's Live Text. For text it can't reach, such as a button, a game menu or a window that won't let you select anything, take a screenshot and open it in Preview, or use a screen OCR app like Lector, which copies from any part of the screen with one shortcut.</p></div>
+</header>
+<figure class="shot"><video poster="/lector/assets/lector-grab-poster.webp" width="1555" height="1080" muted loop playsinline controls preload="none" aria-label="A scanned cookbook page on a Mac. Lector lights up its words and copies the ones dragged across."><source src="/lector/assets/lector-grab-m.mp4" media="(max-width: 700px)"><source src="/lector/assets/lector-grab.mp4"></video><figcaption>Lector on a scanned cookbook page: press ⌘⇧2, drag over the text, pick the words you want.</figcaption></figure>
+<section>
+<h2>Copy text from an image with Live Text</h2>
+<p>Live Text is part of macOS and costs nothing. Apple documents it in <a href="https://support.apple.com/guide/photos/live-text-interact-a-photo-pht6bc6bd5f5/mac">Photos</a>, <a href="https://support.apple.com/guide/preview/interact-with-text-in-a-photo-prvw625a5b2c/mac">Preview</a> and <a href="https://support.apple.com/guide/safari/interact-with-text-in-a-picture-ibrw20183ad7/mac">Safari</a>, and it also works in Quick Look.</p>
+<ol>
+<li>Open the image in one of those apps. For a file in Finder, select it and press Space to open Quick Look.</li>
+<li>Move the pointer over the text.</li>
+<li>Drag across the words you want.</li>
+<li>Press <kbd>⌘C</kbd>, or Control-click the selection and choose Copy Text (Copy in Safari).</li>
+</ol>
+<p>The same Control-click menu offers Look Up and Translate, and phone numbers, addresses and links become clickable. Live Text reads only the languages on Apple's list, which leaves out Arabic, Hebrew, Greek and Hindi among others. The <a href="/lector/guides/live-text-languages/">Live Text languages guide</a> has the full list.</p>
+</section>
+<section>
+<h2>When the text isn't in an image file</h2>
+<p>Plenty of text on a Mac is drawn on screen without being selectable: labels in a settings window, an error dialog, a slide in a screen share, a photo inside an app that doesn't support Live Text. The free workaround is to turn it into an image first.</p>
+<ol>
+<li>Press <kbd>⌘⇧4</kbd> and drag a box around the text. macOS saves a screenshot to the Desktop.</li>
+<li>Open the screenshot in Preview.</li>
+<li>Select the text with Live Text and copy it.</li>
+<li>Delete the screenshot when you're done, or your Desktop fills up with them.</li>
+</ol>
+<p>This works, but it's four steps and a file for every snippet. If you do it a few times a week, a screen OCR app saves the round trip.</p>
+</section>
+<section>
+<h2>Copy from any part of the screen with one shortcut</h2>
+<p>Lector sits in the menu bar. Press <kbd>⌘⇧2</kbd> and you get the same crosshair as <kbd>⌘⇧4</kbd>. Drag a box around the text, or press Space and click a window to take the whole window.</p>
+<ul>
+<li>A single line goes straight to the clipboard. Paste it and you're done.</li>
+<li>With more than one line, the words light up. Drag across the ones you want and press <kbd>⌘C</kbd>. <kbd>⌘A</kbd> selects everything, and a double-click picks a whole line.</li>
+<li>Lines that wrap are copied as one paragraph, so you don't paste a column of broken lines into your notes.</li>
+<li><kbd>Esc</kbd> or a click outside cancels.</li>
+</ul>
+<p>Picking words out of a capture is the part that saves the most time. You can drag over a whole receipt and copy only the order number, instead of pasting everything and deleting what you didn't want. If the text is in another language, press <kbd>Tab</kbd> and Lector translates what you grabbed in place, without capturing it again.</p>
+<p>Nothing is saved. Lector captures only when you press a shortcut, using macOS's own screenshot tool, and the capture goes to a private temporary file that it reads and deletes straight away. The free plan covers 100 grabs a month.</p>
+</section>
+<section>
+<h2>Other apps that do this</h2>
+<p>Several Mac apps copy text off the screen, and the right one depends on what else you need.</p>
+<ul>
+<li><a href="https://textsniper.app/">TextSniper</a> is the long-running paid option ($7.99 for one Mac on its site). It also reads QR codes and barcodes and can speak text aloud. See <a href="/lector/vs/textsniper/">Lector vs TextSniper</a>.</li>
+<li><a href="https://sindresorhus.com/text-lens">Text Lens</a> ($6, macOS 26 or later) can read an image file or the clipboard, and keeps tables as tab-separated text.</li>
+<li>CleanShot X includes text recognition as one feature of a larger screenshot and recording app.</li>
+</ul>
+<p>These all use Apple's text recognizer, so they read the same languages Live Text does. Lector adds a bundled Tesseract for the scripts Apple skips, and translation drawn over the original. It only reads what's on screen, though: it doesn't open image files or read QR codes. If you're unsure whether you need an app at all, <a href="/lector/vs/live-text/">Live Text vs Lector</a> covers where the built-in tool is enough.</p>
+</section>
+<section>
+<h2>If the copied text comes out wrong</h2>
+<p>OCR reads pixels, so bigger and sharper text reads better. Zoom the page or the image before you capture, and capture only the area you need, so a nearby logo or a sidebar doesn't end up in the result. Handwriting and vertical Japanese don't read reliably in Lector, and heavily stylized fonts sometimes come out wrong. For those, retyping a short phrase is often faster than fixing a bad reading.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I copy text from a screenshot without saving the screenshot?</summary><div><p>Not with the built-in tools: Live Text needs an image open in an app. Lector reads the capture from a temporary file and deletes it straight away, so nothing lands on your Desktop.</p></div></details>
+<details><summary>Why does Lector ask for Screen Recording?</summary><div><p>Reading text off the screen needs that permission. macOS asks you to relaunch the app after you allow it. Lector doesn't need Accessibility.</p></div></details>
+<details><summary>Does it work on Intel Macs?</summary><div><p>Lector needs macOS 15 or later and runs on Apple Silicon and Intel Macs.</p></div></details>
+<details><summary>What counts as a grab on the free plan?</summary><div><p>A grab counts once text is found, so an empty capture doesn't use one. The free plan has 100 a month, and the count starts over on the 1st.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/copy-text-from-video-mac/"><span>Copy text from a video</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-games-mac/"><span>Translate games</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

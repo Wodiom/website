@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Translate Text on Your Mac Screen, in Any App</title>
+<meta name="description" content="Translate a screenshot, a photo or an app's menus on a Mac. Apple's built-in Translate and Live Text come first, then how to translate text you can't select.">
+<link rel="canonical" href="https://magicelklabs.com/lector/guides/translate-text-on-screen-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Translate Text on Your Mac Screen, in Any App">
+<meta property="og:description" content="Translate a screenshot, a photo or an app's menus on a Mac. Apple's built-in Translate and Live Text come first, then how to translate text you can't select.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lector/guides/translate-text-on-screen-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanese Wikipedia on a Mac, with Lector's English translation painted over the article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Translate Text on Your Mac Screen, in Any App">
+<meta name="twitter:description" content="Translate a screenshot, a photo or an app's menus on a Mac. Apple's built-in Translate and Live Text come first, then how to translate text you can't select.">
+<meta name="twitter:image" content="https://magicelklabs.com/lector/assets/lector-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to translate text on your screen on a Mac",
+ "description": "Translate a screenshot, a photo or an app's menus on a Mac. Apple's built-in Translate and Live Text come first, then how to translate text you can't select.",
+ "url": "https://magicelklabs.com/lector/guides/translate-text-on-screen-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lector/guides/translate-text-on-screen-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lector/assets/lector-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://magicelklabs.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Translate text on screen",
+   "item": "https://magicelklabs.com/lector/guides/translate-text-on-screen-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Lector send my text to a translation server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Reading and translating both happen on your Mac. The only downloads are language packs from Hugging Face, and captured text is never stored or sent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many translations do I get for free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "10 a month on the free plan, 30 on Text ($9 once) and unlimited on Translate ($15 once). A translation counts when it starts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I translate a whole web page this way?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a web page, Safari's built-in page translation is quicker when it supports the language. Use ⌘⇧1 for text inside images on the page, or for languages Safari doesn't translate."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to translate text on your screen on a Mac</h1>
+<div class="answer"><p>If you can select the text, select it, Control-click and choose Translate: macOS shows the translation in a small popover. If the text is in an image open in Preview, Photos or Safari, select it with Live Text first and do the same. For text you can't select at all, such as a settings window in German or a screenshot someone sent you, Lector's <kbd>⌘⇧1</kbd> paints the translation over the original, in place.</p></div>
+</header>
+<figure class="shot"><video poster="/lector/assets/lector-translate-poster.webp" width="1555" height="1080" muted loop playsinline controls preload="none" aria-label="A French newspaper article on a Mac. Lector paints the English translation over it, keeping the headline above the body text."><source src="/lector/assets/lector-translate-m.mp4" media="(max-width: 700px)"><source src="/lector/assets/lector-translate.mp4"></video><figcaption>A French article translated in place with ⌘⇧1.</figcaption></figure>
+<section>
+<h2>Selectable text: Apple's Translate</h2>
+<p>Apple's guide <a href="https://support.apple.com/guide/mac-help/translate-text-on-mac-mchldd8b3c15/mac">Translate text on Mac</a> covers this. Select the text in almost any app, Control-click, choose Translate, and pick a language. For a whole web page, Safari can translate the page itself in the languages it supports.</p>
+<p>Languages you use often can be downloaded so translation works offline, under System Settings › General › Language &amp; Region › Translation Languages.</p>
+</section>
+<section>
+<h2>Text inside an image or a screenshot</h2>
+<p>Open the image in Preview or Photos, drag across the text with Live Text, Control-click and choose Translate. A screenshot works the same way once it's open in Preview.</p>
+<p>Two lists limit this route. Live Text has to be able to read the script, and Apple's translator has to support the language pair. Hebrew is a good example: Apple translates it, but Live Text can't read it out of an image, so the chain breaks at the first step. The result also comes back in a popover, away from the picture, so you lose which line was which on a busy page.</p>
+</section>
+<section>
+<h2>Text you can't select at all</h2>
+<p>This is where Lector comes in. Say an app opens its settings in German, like the Archive Utility window below. Press <kbd>⌘⇧1</kbd>, then press Space and click the window (or drag a box around part of it). Each label is replaced in place by its English translation, and the window still looks like a settings window.</p>
+<p>The translation keeps the original's look as far as it can:</p>
+<ul>
+<li>Each paragraph is covered in its own background colour and rewritten in a matching text colour.</li>
+<li>Text of the same size comes out the same size, bold stays bold, and headings stay above body text.</li>
+<li>Labels stay centred on their buttons. Neighbouring text is translated together, so "Save" comes out as the button and not the verb "rescue".</li>
+<li>Times, prices, keyboard shortcuts, code and web addresses stay as they are, and so does text already in your language.</li>
+<li>Each paragraph is translated from its own language, so a chat in three languages comes out as three translations.</li>
+</ul>
+<p>Press <kbd>Space</kbd> to switch between the translation and the original. Drag across words and press <kbd>⌘C</kbd> to copy part of it, or press <kbd>⌘C</kbd> with nothing selected to copy all of it. If Lector guesses the language wrong, <kbd>Tab</kbd> tries the next likely one and Lector remembers your choice for that app.</p>
+<figure class="shot"><img src="/lector/assets/lector-settings-en.webp" width="1600" height="1000" alt="macOS Archive Utility's settings window, originally in German, with every label translated to English in place." loading="lazy" decoding="async"><figcaption>Archive Utility's German settings, translated in place. The bar under the capture says German to English.</figcaption></figure>
+</section>
+<section>
+<h2>Picking the language you translate into</h2>
+<p>Choose it from the menu bar (Translate Into) or in Settings › Translation. The list puts the likeliest first: the language you use now, the ones you've translated into lately, and your Mac's languages and region. Chinese is offered as both Simplified and Traditional.</p>
+</section>
+<section>
+<h2>Where the translation comes from</h2>
+<p>Everything runs on your Mac. Lector uses Apple's on-device Translation, which gives the better result at about a second per sentence. An offline Opus-MT language pack drafts a full screen in about half a second, and Apple's translation replaces the draft as it arrives. Packs are 100 to 250 MB, and Lector downloads one on its own only for a language Apple's Translation doesn't cover. Offline translation between two languages that aren't English goes through English, which loses some nuance. When a language could only be translated by the rough many-language pack (Persian, for example), the bar under the capture says so.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Lector send my text to a translation server?</summary><div><p>No. Reading and translating both happen on your Mac. The only downloads are language packs from Hugging Face, and captured text is never stored or sent.</p></div></details>
+<details><summary>How many translations do I get for free?</summary><div><p>10 a month on the free plan, 30 on Text ($9 once) and unlimited on Translate ($15 once). A translation counts when it starts.</p></div></details>
+<details><summary>Can I translate a whole web page this way?</summary><div><p>For a web page, Safari's built-in page translation is quicker when it supports the language. Use <kbd>⌘⇧1</kbd> for text inside images on the page, or for languages Safari doesn't translate.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/translate-games-mac/"><span>Translate games</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/google-lens-mac/"><span>Google Lens for Mac</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-video-mac/"><span>Copy text from a video</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/magicelk235/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/magicelk235/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
