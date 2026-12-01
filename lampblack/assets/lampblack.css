@@ -1,0 +1,326 @@
+/* Lampblack, in the Wodiom house style: a near-black canvas tinted
+   toward the lamp's bronze, a surface ladder, hairlines and a lip on every
+   raised edge, Cabinet Grotesk display over the system face. There is no
+   colour accent: the app icons carry all the colour, so the one highlight is
+   the wool white of Lampblack's own tile. The scroll engine owns every
+   [data-sc-*] selector; everything here is the page's own markup. */
+
+:root {
+  color-scheme: dark;
+  --canvas: #0B0A08;  --surface: #131110;  --elevated: #1B1816;  --card: #231F1C;
+  --ink: #EDE6D8;     --body: #B4AA9B;     --mute: #8F8678;
+  --wool: #EDE6D8;    --wool-lit: #F7F2E8; --wool-press: #D6CBB6; --on-wool: #14110D;
+  --floor: #15120F;
+  --hair: rgba(237, 230, 216, .085); --hair-soft: rgba(237, 230, 216, .05);
+  --lip: inset 0 1px 0 rgba(237, 230, 216, .06);
+  --r-card: 12px; --r-pill: 12px;
+  --accent: var(--wool);
+
+  /* The engine's tokens, mapped onto the house ones. */
+  --sc-canvas: var(--canvas); --sc-surface: var(--surface);
+  --sc-ink: var(--ink); --sc-ink-soft: var(--body);
+  --sc-accent: var(--wool); --sc-accent-ink: var(--on-wool);
+  --sc-hairline: var(--hair);
+  --sc-font-display: "Cabinet Grotesk", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sc-font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --sc-track-tight: -0.025em;
+  --sc-shadow-color: 36 30% 2%;
+  --sc-r-md: var(--r-card);
+  --sc-z-chrome: 60;
+}
+
+/* Every section opens with at least 80px of its own padding, which clears the
+   nav, so an anchor lands the section's top edge on the top of the screen.
+   Landing lower would leave the tail of the section above showing. */
+html { scroll-padding-top: 0; }
+body { color: var(--body); }
+h1, h2, h3 { color: var(--ink); margin: 0; }
+h1, h2 {
+  font-family: var(--sc-font-display); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance;
+}
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+p { text-wrap: pretty; }
+.body { color: var(--body); }
+.sc-grain { opacity: 0.035; }
+
+/* Without the engine, everything it would reveal is simply there. */
+.no-js [data-sc-in], .no-js [data-sc-stagger] > * { opacity: 1; transform: none; }
+
+.skip {
+  position: fixed; top: 12px; left: 12px; z-index: 70;
+  padding: 8px 16px; background: var(--ink); color: var(--canvas);
+  border-radius: 999px; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--wool); outline-offset: 3px; border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- layout -- */
+/* One column for the whole page, as wide as the nav pill, so every section
+   starts on the pill's left edge. The FAQ is the one narrow, centred block. */
+.wrap { width: min(100% - 48px, 1024px); margin-inline: auto; }
+.wrap--2 { width: min(100% - 48px, 672px); }
+.section { padding-block: clamp(80px, 9vw, 112px); }
+.section--surface { background: var(--surface); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.intro { max-width: 42rem; margin-bottom: 48px; }
+.intro p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; }
+
+/* -------------------------------------------------------------- buttons -- */
+.btn-wool, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 600; text-decoration: none; white-space: nowrap; border: 0; cursor: pointer;
+  font-family: inherit; line-height: 1.2; border-radius: var(--r-pill);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s;
+}
+.btn-wool { background: var(--wool); color: var(--on-wool); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn-ghost { background: rgba(237, 230, 216, .05); color: var(--ink); border: 1px solid rgba(237, 230, 216, .13); box-shadow: var(--lip); }
+.btn-sm { font-size: 13.5px; padding: 7px 14px; }
+.btn-lg { font-size: 15px; padding: 12px 24px; }
+.btn-block { width: 100%; font-size: 16px; padding: 14px; }
+/* The ghost button's border adds a pixel all round; take it back so the two sit level. */
+.btn-ghost.btn-sm { padding: 6px 13px; }
+.btn-ghost.btn-lg { padding: 11px 23px; }
+.btn-ghost.btn-block { padding: 13px; }
+/* Touch screens keep :hover after a tap, which would leave a button lifted. */
+@media (hover: hover) {
+  .btn-wool:hover { background: var(--wool-lit); transform: translateY(-1px); }
+  .btn-ghost:hover { background: rgba(237, 230, 216, .09); border-color: rgba(237, 230, 216, .22); transform: translateY(-1px); }
+}
+.btn-wool:active { background: var(--wool-press); transform: translateY(0) scale(.99); }
+.btn-ghost:active { transform: translateY(0) scale(.99); }
+
+/* ------------------------------------------------------------------- nav -- */
+.nav { position: fixed; top: 12px; inset-inline: 0; z-index: var(--sc-z-chrome); padding-inline: 12px; }
+.nav-pill {
+  position: relative; max-width: 1024px; margin-inline: auto; height: 54px;
+  padding: 0 10px 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(19, 17, 16, .55); border: 1px solid rgba(237, 230, 216, .09);
+  border-radius: 16px; box-shadow: var(--lip);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  transition: background .3s, border-color .3s;
+}
+.nav.scrolled .nav-pill { background: rgba(19, 17, 16, .82); border-color: rgba(237, 230, 216, .13); }
+.glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+html.glassy .nav-pill {
+  background: rgba(19, 17, 16, .30);
+  backdrop-filter: url(#nav-glass) blur(9px) saturate(1.25);
+  box-shadow: inset 0 0 1px 0 rgba(255, 255, 255, .20), inset 0 0 7px 2px rgba(255, 255, 255, .06), var(--lip);
+}
+html.glassy .nav.scrolled .nav-pill { background: rgba(19, 17, 16, .58); }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex: none; }
+.brand img { width: 28px; height: 28px; }
+.brand span { font-family: var(--sc-font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.nav-links { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+.nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 6px; }
+
+/* ------------------------------------------------------------------ hero --
+   A desktop. The copy holds the upper left and the Dock sits on the bottom edge
+   where a Dock sits. The ground lightens toward it, so the shelf has a floor
+   to stand on. */
+.hero { --tile: clamp(42px, 5.9vw, 92px); --crest: 1.75; }
+.hero__stage {
+  display: grid; align-content: center;
+  padding: 104px 24px calc(var(--tile) * var(--crest) + 56px);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--canvas) 40%, var(--floor) 100%);
+  border-bottom: 1px solid var(--hair);
+}
+.hero__copy { position: relative; z-index: 1; width: 100%; max-width: 1024px; margin-inline: auto; }
+.hero h1 { display: grid; font-size: clamp(2.5rem, 6.2vw, 5rem); margin-bottom: 28px; }
+/* Both headlines share one cell. The script marks the hero `turned` once the
+   last bright tile has, and the second line takes the first one's place. */
+.h1-was, .h1-now { grid-area: 1 / 1; }
+.h1-was { transition: opacity .28s cubic-bezier(.25, 1, .5, 1); }
+.h1-now {
+  opacity: 0; transform: translateY(.16em);
+  transition: opacity .32s cubic-bezier(.25, 1, .5, 1), transform .32s cubic-bezier(.25, 1, .5, 1);
+}
+.hero.turned .h1-was { opacity: 0; }
+.hero.turned .h1-now {
+  opacity: 1; transform: none;
+  transition: opacity .5s cubic-bezier(.22, 1, .36, 1) .14s, transform .7s cubic-bezier(.22, 1, .36, 1) .14s;
+}
+.hero__lede { max-width: 34rem; margin: 0 0 32px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.6; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Above-the-fold entrances run once at load. */
+.rise { animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--rise-delay, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.no-js .rise { animation: none; }
+
+/* The Dock. Tiles and shelf are moved by lampblack.js with transforms only:
+   each tile scales from its foot and slides sideways by the room its
+   neighbours took, and the shelf stretches to hold them. */
+.dock {
+  position: absolute; z-index: 2; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+  margin-left: calc((var(--tile) * var(--n, 14) + var(--pad, 16px)) / -2);
+  padding: 5px 8px;
+}
+.dock__shelf {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: rgba(35, 31, 28, .92); border: 1px solid rgba(237, 230, 216, .12);
+  box-shadow: var(--lip), 0 22px 44px -20px rgba(0, 0, 0, .8);
+  will-change: transform;
+}
+.dock__row { position: relative; display: flex; align-items: flex-end; }
+.tile { position: relative; flex: none; width: var(--tile); height: var(--tile); transform-origin: 50% 100%; will-change: transform; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Every tile starts with its light icon and its dark one lies over it. When
+   the tile is marked the two cross-dissolve: one fades out exactly as the
+   other fades in, and plus-lighter adds them so the pair stays solid all the
+   way through. The light icon's corners are a touch fuller than the dark
+   one's, so it must not outlast the fade or they show as a pale rim. */
+.tile img { transition: opacity .26s cubic-bezier(.25, 1, .5, 1); }
+.tile .now { opacity: 0; mix-blend-mode: plus-lighter; }
+.tile.is-dark .now { opacity: 1; }
+.tile.is-dark img:not(.now) { opacity: 0; }
+.no-js .hero h1 { display: block; }
+.no-js .h1-was, .no-js .h1-now { display: block; opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------------- how -- */
+/* Tall enough to hold the screen while the icon is taken apart. The rig tips
+   past its own box; clip it rather than let a phone scroll sideways. */
+.how { overflow-x: clip; min-height: min(92svh, 880px); display: grid; align-items: center; }
+.how__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 56px; }
+.apart { margin: 0; justify-self: center; width: min(100%, 420px); aspect-ratio: 1; perspective: 1400px; }
+.apart__rig { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+.apart__rig img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform, opacity; }
+.apart__plate, .apart__dark { opacity: 0; }
+.no-js .apart__light, .no-js .apart__logo { opacity: 0; }
+.no-js .apart__dark { opacity: 1; }
+
+/* ------------------------------------------------------------------- app -- */
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; filter: drop-shadow(0 28px 44px rgba(0, 0, 0, .55)); }
+/* The window settles into place rather than rising like the text around it. */
+.shot[data-sc-in]:not(.sc-in) { transform: scale(.972); }
+.shot[data-sc-in] { transform-origin: 50% 70%; transition-duration: 900ms; }
+
+/* What happens to an applied icon over time, as three small sequences made of
+   the renders the Dock uses, then three one-line notes. */
+.keeps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: clamp(48px, 6vw, 72px); }
+.keep { margin: 0; }
+.keep__fig {
+  display: flex; align-items: flex-start; justify-content: center; gap: 10px;
+  padding: 30px 12px 22px; border-radius: var(--r-card);
+  background: var(--canvas); border: 1px solid var(--hair); box-shadow: var(--lip);
+}
+.keep__state { display: grid; justify-items: center; gap: 10px; font-size: 12.5px; line-height: 1.2; color: var(--mute); white-space: nowrap; }
+.keep__state img { width: 68px; height: 68px; }
+/* Level with the middle of the icons, not of the icon and its label. */
+.keep__arrow { flex: none; width: 18px; height: 18px; margin-top: 25px; fill: none; stroke: var(--mute); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.keep figcaption { padding-top: 18px; }
+.keep h3 { font-family: var(--sc-font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+.keep p { margin: 0; font-size: 15px; line-height: 1.55; }
+/* One slim bar under each figure's column, a few words each. */
+.notes { list-style: none; margin: clamp(28px, 3.5vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.notes li {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 16px; border-radius: var(--r-card); border: 1px solid var(--hair);
+  font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink);
+}
+.notes svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--mute); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ------------------------------------------------------------------- faq -- */
+.section--faq { padding-block: 80px; }
+.faq__title { font-size: clamp(1.7rem, 4vw, 2.4rem); padding-top: 40px; margin-bottom: 48px; border-top: 1px solid var(--hair); }
+.faq details + details { border-top: 1px solid var(--hair); }
+/* The padding sits on the summary, not the details around it, so the whole
+   row takes the tap and not only the line of text. */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; list-style: none; cursor: pointer; font-weight: 600; font-size: 16px; color: var(--ink); }
+.faq details[open] summary { padding-bottom: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.chev { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.faq details[open] .chev { transform: rotate(180deg); }
+.faq details p { margin: 0 0 20px; font-size: 15px; line-height: 1.65; }
+.marks { margin: 40px 0 0; font-size: 13px; color: var(--mute); }
+
+/* --------------------------------------------------------------- pricing -- */
+/* One price, so one card, centred under its heading. */
+.pricing { display: grid; justify-items: center; gap: 40px; }
+.pricing h2 { text-align: center; }
+.plan { display: flex; flex-direction: column; width: min(100%, 420px); padding: 30px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); }
+.plan h3 { font-family: var(--sc-font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 18px; }
+.price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 22px; }
+.price-num { font-family: var(--sc-font-display); font-weight: 800; font-size: 48px; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
+.price-note { font-size: 14px; color: var(--mute); }
+.plan__rows { list-style: none; margin: 0 0 28px; padding: 0; }
+.p-row { display: flex; gap: 11px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hair-soft); font-size: 15px; line-height: 1.5; color: var(--body); }
+.p-row:first-child { border-top: 0; }
+.p-row::before { content: "✓"; flex: none; font-size: 13px; color: var(--wool); }
+.p-row b { color: var(--ink); font-weight: 600; }
+.plan .btn-block + .btn-block { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- footer -- */
+.foot { border-top: 1px solid var(--hair); padding: 40px 24px 56px; font-size: 14px; color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; max-width: 1080px; margin-inline: auto; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.foot a { color: var(--mute); text-decoration: none; font-weight: 500; }
+.foot p { margin: 0; }
+
+/* ------------------------------------------------------------ responsive -- */
+/* Three sequences across need 304px each. Below that each one sits beside its
+   caption. */
+@media (max-width: 1010px) {
+  .keeps { grid-template-columns: 1fr; gap: 28px; }
+  .keep { display: grid; grid-template-columns: minmax(0, 320px) 1fr; align-items: center; gap: 24px; }
+  .keep figcaption { padding-top: 0; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero { --crest: 1.6; }
+  .how__grid { grid-template-columns: 1fr; gap: 40px; }
+  .apart { width: min(84%, 320px); }
+  .notes { grid-template-columns: 1fr; gap: 10px; }
+  .notes li { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  /* A phone's Dock holds seven. */
+  .tile--wide { display: none; }
+  .hero { --tile: min(11.4vw, 60px); --crest: 1.5; }
+  .dock { --n: 7; --pad: 12px; padding: 4px 6px; }
+  .dock__shelf { border-radius: 16px; }
+}
+@media (max-width: 720px) {
+  .nav { top: 10px; }
+  .nav-pill { height: 50px; }
+  .nav-download { display: none; }
+  .hero__stage { padding-top: 88px; }
+  .hero h1 { font-size: clamp(2rem, 9.4vw, 2.9rem); margin-bottom: 20px; }
+  .hero__lede { margin-bottom: 28px; }
+  .shot img { filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .5)); }
+  .keep { display: block; }
+  .keep figcaption { padding-top: 16px; }
+  .keep__fig { gap: 6px; padding-inline: 8px; }
+  .keep__state { font-size: 11.5px; }
+  .keep__state img { width: 56px; height: 56px; }
+  .keep__arrow { margin-top: 19px; }
+  .foot { justify-content: center; text-align: center; }
+}
+/* A phone on its side: the copy tightens so the Dock still has its room. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { --tile: 40px; --crest: 1.4; }
+  .hero__stage { padding-top: 76px; }
+  .hero h1 { font-size: 1.9rem; margin-bottom: 10px; }
+  .hero__lede { font-size: 15px; line-height: 1.5; margin-bottom: 14px; max-width: 30rem; }
+}
+
+/* The nav's logo and buttons are smaller than a fingertip; widen what
+   catches the tap without changing how they look. */
+@media (pointer: coarse) {
+  .brand, .nav-actions a { position: relative; }
+  .brand::after, .nav-actions a::after { content: ""; position: absolute; inset: -8px; }
+}
+
+/* ------------------------------------------------------- reduced motion -- */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .btn-wool, .btn-ghost { transition: none; }
+  .h1-now { transform: none; }
+  .shot[data-sc-in]:not(.sc-in) { transform: none; }
+}

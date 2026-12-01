@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://buy.polar.sh https://polar.sh https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lampblack: dark icons for the Mac apps macOS leaves bright</title>
+<meta name="description" content="Lampblack finds the apps macOS still shows with a bright icon in the Dark style and gives each one its own logo on macOS's dark plate, without changing the app. $7, one time.">
+<link rel="canonical" href="https://magicelklabs.com/lampblack/">
+<meta name="theme-color" content="#0B0A08">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="./assets/lampblack-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="manifest" href="/lampblack/assets/lampblack.webmanifest">
+<meta property="og:title" content="Lampblack: dark icons for the Mac apps macOS leaves bright">
+<meta property="og:description" content="macOS darkens most app icons in the Dark style and leaves some bright. Lampblack makes a dark icon for each one it left.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magicelklabs.com/lampblack/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Mac Dock partway through the change: Google Drive and the icons to its right are dark, Proton VPN and Canva are still bright. Above it, the line Dark icons for the apps that never got one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lampblack: dark icons for the Mac apps macOS leaves bright">
+<meta name="twitter:description" content="macOS darkens most app icons in the Dark style and leaves some bright. Lampblack makes a dark icon for each one it left.">
+<meta name="twitter:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
+<link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
+<link rel="stylesheet" href="./assets/lampblack.css?v=1">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://magicelklabs.com/lampblack/#app",
+  "name": "Lampblack",
+  "operatingSystem": "macOS 26 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Lampblack is a Mac app that finds the installed apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo, without changing the app.",
+  "url": "https://magicelklabs.com/lampblack/",
+  "image": "https://magicelklabs.com/lampblack/assets/lampblack-og.jpg",
+  "downloadUrl": "https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg",
+  "publisher": { "@type": "Organization", "@id": "https://magicelklabs.com/#organization", "name": "Wodiom", "url": "https://magicelklabs.com/" },
+  "offers": { "@type": "Offer", "price": "7", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_th4kDJJIfZ661RC6SSHvNZRziZE95NQiOhc260Z0vv6" }
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+<!-- Opens the Polar checkout links marked data-polar-checkout in an overlay on this page. Without it they open Polar's own page. -->
+<script defer data-auto-init src="/assets/polar-checkout-0.6.0.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<!-- The nav's glass displacement map. Chromium only; everyone else gets the plain blur. -->
+<svg class="glass-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="nav-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="nav-glass-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="-92" xChannelSelector="R" yChannelSelector="G" result="dRed"/>
+      <feColorMatrix in="dRed" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="-88" xChannelSelector="R" yChannelSelector="G" result="dGreen"/>
+      <feColorMatrix in="dGreen" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="-84" xChannelSelector="R" yChannelSelector="G" result="dBlue"/>
+      <feColorMatrix in="dBlue" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+      <feBlend in="red" in2="green" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="blue" mode="screen" result="output"/>
+      <feGaussianBlur in="output" stdDeviation="0.7"/>
+    </filter>
+  </defs>
+</svg>
+
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="Lampblack home">
+      <img src="./assets/lampblack-mark.png" width="28" height="28" alt="">
+      <span>Lampblack</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">The app</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn-ghost btn-sm nav-download">Download</a>
+      <a href="#pricing" class="btn-wool btn-sm">Buy</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: a desktop whose Dock starts in the light icon style. Scrolling runs
+     the Dock's magnification out to the right, and every icon macOS has a dark
+     version for takes it: the Dark icon style coming on. The bright tiles are
+     the apps it leaves light. The wave then comes back and turns those, which
+     is Lampblack's part, and the headline changes with the last one
+     (lampblack.js). The stage is the page's only pin. -->
+<section id="top" class="hero" data-sc-act="pin" data-sc-span="3.8">
+  <div data-sc-stage class="hero__stage">
+    <div class="hero__copy">
+      <h1>
+        <span class="h1-was">Some icons never went dark.</span>
+        <span class="h1-now">Now the whole Dock is dark.</span>
+      </h1>
+      <p class="hero__lede rise" style="--rise-delay: .12s">macOS darkens most app icons in the Dark style and leaves some bright. Lampblack gives each of those a dark icon made from its own logo.</p>
+      <div class="hero__actions rise" style="--rise-delay: .2s">
+        <a href="#pricing" class="btn-wool btn-lg">Buy for $7</a>
+        <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn-ghost btn-lg">Download</a>
+      </div>
+    </div>
+
+    <div class="dock rise" id="dock" style="--rise-delay: .3s" role="img" aria-label="A Mac Dock with light icons. As the page scrolls the Mac switches to the Dark icon style: most icons go dark, and Proton VPN, Canva, Google Drive, Blockbench and Zoom stay bright until Lampblack gives each of them a dark icon.">
+      <div class="dock__shelf"></div>
+      <div class="dock__row">
+        <span class="tile">
+          <img src="./assets/dock/finder-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/finder.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile">
+          <img src="./assets/dock/lampblack-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/lampblack.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--wide">
+          <img src="./assets/dock/chrome-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/chrome.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--bright">
+          <img src="./assets/dock/proton-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/proton.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--wide">
+          <img src="./assets/dock/notes-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/notes.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--bright tile--wide">
+          <img src="./assets/dock/canva-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/canva.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile">
+          <img src="./assets/dock/calendar-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/calendar.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--bright">
+          <img src="./assets/dock/drive-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/drive.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--wide">
+          <img src="./assets/dock/vscode-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/vscode.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--bright tile--wide">
+          <img src="./assets/dock/blockbench-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/blockbench.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile">
+          <img src="./assets/dock/music-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/music.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--bright">
+          <img src="./assets/dock/zoom-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/zoom.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--wide">
+          <img src="./assets/dock/photos-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/photos.webp" width="224" height="224" alt="">
+        </span>
+        <span class="tile tile--wide">
+          <img src="./assets/dock/lector-before.webp" width="224" height="224" alt="">
+          <img class="now" src="./assets/dock/lector.webp" width="224" height="224" alt="">
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW: one icon comes apart as it crosses the screen. The pieces are the
+     generator's own: the icon as macOS draws it, the logo it lifts off, and
+     the plate captured from the system. -->
+<section id="how" class="section how" data-sc-act="flow">
+  <div class="wrap how__grid">
+    <div class="how__copy" data-sc-in data-sc-stagger="70">
+      <h2>Its own logo, on&nbsp;macOS's own&nbsp;plate.</h2>
+    </div>
+    <figure class="apart" id="apart" role="img" aria-label="Google Drive's icon taken apart: its logo lifts off the white tile and comes to rest on macOS's dark plate.">
+      <div class="apart__rig">
+        <img class="apart__plate" src="./assets/how/plate.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+        <img class="apart__light" src="./assets/how/drive-tile.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+        <img class="apart__logo" src="./assets/how/drive-logo.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+        <img class="apart__dark" src="./assets/how/drive-dark.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- THE APP: its Ready list, then what applying an icon does and doesn't touch -->
+<section id="features" class="section section--surface" data-sc-act="flow">
+  <div class="wrap">
+    <div class="intro" data-sc-in data-sc-stagger="70">
+      <h2>You choose the apps.</h2>
+      <p class="body">Lampblack lists the apps macOS leaves bright and shows the icon each one has now beside the one it would get. Nothing changes until you press Apply.</p>
+    </div>
+    <figure class="shot" data-sc-in>
+      <picture>
+        <source media="(max-width: 720px)" srcset="./assets/lampblack-window-m.webp" width="1280" height="840">
+        <img src="./assets/lampblack-window.webp" width="1760" height="841" alt="Lampblack's Ready list: Blockbench, Canva, Charles, DBeaver, Google Drive and HEY, each with its current icon, the dark icon it would get and a ticked checkbox, above an Apply to 6 Apps button." loading="lazy" decoding="async">
+      </picture>
+    </figure>
+    <div class="keeps" data-sc-in data-sc-stagger="70">
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/dock/canva-before.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Default</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          <span class="keep__state"><img src="./assets/dock/canva.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Dark</span>
+        </div>
+        <figcaption>
+          <h3>Only in the Dark style</h3>
+          <p class="body">In any other icon style, every app shows its own.</p>
+        </figcaption>
+      </figure>
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/dock/zoom.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Applied</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/dock/zoom-before.webp" width="224" height="224" alt="" loading="lazy" decoding="async">App updates</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/dock/zoom.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Put back</span>
+        </div>
+        <figcaption>
+          <h3>Kept through updates</h3>
+          <p class="body">An update drops a custom icon. Lampblack puts it back.</p>
+        </figcaption>
+      </figure>
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/dock/blockbench.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Lampblack's</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/dock/blockbench-before.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Its own</span>
+        </div>
+        <figcaption>
+          <h3>Revert any of it</h3>
+          <p class="body">One app or all of them.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <ul class="notes" data-sc-in>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Nothing in the app is edited</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>No AI, no network</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>New apps too, if you like</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRICING: one price, so one card under its heading -->
+<section id="pricing" class="section" data-sc-act="flow" aria-labelledby="pricing-h">
+  <div class="wrap pricing">
+    <h2 id="pricing-h" data-sc-in>Seven dollars, once.</h2>
+    <div class="plan" data-sc-in>
+      <h3>Lampblack</h3>
+      <p class="price"><span class="price-num">$7</span><span class="price-note">one time</span></p>
+      <ul class="plan__rows">
+        <li class="p-row">Every app that needs a dark icon</li>
+        <li class="p-row"><span>Works on <b>3 Macs</b></span></li>
+        <li class="p-row">Updates itself</li>
+        <li class="p-row">No subscription</li>
+      </ul>
+      <a href="https://buy.polar.sh/polar_cl_th4kDJJIfZ661RC6SSHvNZRziZE95NQiOhc260Z0vv6" data-product="Lampblack" class="btn-wool btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Lampblack</a>
+      <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn-ghost btn-block">Download</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section section--faq" data-sc-act="flow">
+  <div class="wrap wrap--2">
+    <h2 class="faq__title">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Which Macs does it run on?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Lampblack needs macOS 26 or later, on Apple Silicon or Intel.</p>
+      </details>
+      <details>
+        <summary>Doesn't macOS make icons dark by itself?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">For most apps, yes. Since macOS 26 the system makes its own dark version of many icons that ship without one. It leaves others bright, and those are the apps Lampblack lists.</p>
+      </details>
+      <details>
+        <summary>How many Macs does a license cover?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Three. To move it, choose Remove License in Lampblack's Settings on the Mac you're leaving, or free that Mac in Polar's customer portal.</p>
+      </details>
+      <details>
+        <summary>Is there a free trial?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">No. Lampblack asks for a license key the first time you open it and changes nothing without one.</p>
+      </details>
+      <details>
+        <summary>Why does it ask for Full Disk Access?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">macOS stops a background helper from writing into a notarized app, a custom icon included, unless the app it belongs to has Full Disk Access. Lampblack uses it only to set icons.</p>
+      </details>
+      <details>
+        <summary>Why does it install a helper?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Many apps belong to the system rather than to your account, so setting their icon takes administrator rights. You allow the helper once in System Settings › Login Items.</p>
+      </details>
+      <details>
+        <summary>Does it keep running?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Yes, in the background from login, with no Dock icon and no menu bar item. That's how it swaps icons when you change the icon style and puts one back after an update.</p>
+      </details>
+      <details>
+        <summary>Will the Dock restart?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Once, when an icon changes for an app that's in the Dock. The Dock doesn't pick up a new custom icon any other way.</p>
+      </details>
+      <details>
+        <summary>Which apps does it skip?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Apple's own apps, apps with a dark icon of their own, apps macOS already darkens by itself, and apps where you set a custom icon yourself. You can include those last ones from the Custom Icons list.</p>
+      </details>
+      <details>
+        <summary>What if an icon comes out wrong?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Lampblack leaves the ones it isn't sure about unticked and says why. Anything already applied can be reverted from the Applied list.</p>
+      </details>
+      <details>
+        <summary>Does it work with the Clear and Tinted styles?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Lampblack's icons are for the Dark style. In Clear and Tinted it takes them off, and macOS gives each app's own icon the glass or the tint, as it does for every app.</p>
+      </details>
+      <details>
+        <summary>How does it update?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Lampblack asks once whether it may check for updates. After that it checks every day and installs a new version in the background. You can turn that off in Settings.</p>
+      </details>
+    </div>
+    <p class="marks">App names and icons are trademarks of their respective owners.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<noscript>
+  <footer class="foot">
+    <nav aria-label="Legal and contact">
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./security.html">Security</a>
+      <a href="./license.html">License</a>
+      <a href="mailto:support@wodiom.com">Contact</a>
+      <a href="https://github.com/Wodiom/Lampblack">Source</a>
+      <a href="/spyglass/">Spyglass</a>
+      <a href="/viaduct/">Viaduct</a>
+      <a href="/lavaduct/">Lavaduct</a>
+      <a href="/lector/">Lector</a>
+    </nav>
+    <p><a href="/">Wodiom</a> · Lampblack</p>
+  </footer>
+</noscript>
+
+<script src="./assets/scrollcraft.js?v=1"></script>
+<script src="./assets/lampblack.js?v=1"></script>
+<script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

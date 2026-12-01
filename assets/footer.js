@@ -57,6 +57,13 @@
       cover: "/assets/lector-cover.webp",
       alt: "The Lector cover: Japanese Wikipedia on a Mac with Lector's English translation painted over the article",
       line: "Press a shortcut and the text on your screen is copied, or translated in place, on your Mac."
+    },
+    {
+      name: "Lampblack",
+      href: "/lampblack/",
+      cover: "/assets/lampblack-cover.webp",
+      alt: "The Lampblack cover: Dark icons for the apps that never got one, over a Dock where Google Drive's icon has gone dark",
+      line: "Give a dark icon to the apps macOS leaves bright in the Dark icon style."
     }
   ];
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://magicelklabs.com/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://magicelklabs.com/about/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://magicelklabs.com/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://magicelklabs.com/about/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://magicelklabs.com/spyglass/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/spyglass/privacy.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/spyglass/terms.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -22,6 +22,11 @@
   <url><loc>https://magicelklabs.com/lector/terms.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/lector/license.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/lector/security.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://magicelklabs.com/lampblack/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://magicelklabs.com/lampblack/privacy.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://magicelklabs.com/lampblack/terms.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://magicelklabs.com/lampblack/license.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://magicelklabs.com/lampblack/security.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://magicelklabs.com/viaduct/extensions/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/viaduct/extensions/chrome-extensions-in-safari/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://magicelklabs.com/viaduct/extensions/claude-in-chrome/</loc><lastmod>2026-11-29</lastmod></url>

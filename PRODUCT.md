@@ -8,10 +8,10 @@ zero build step except `viaduct/extensions/build.js`.
 
 ## Register
 
-Brand / marketing. Design IS the product here: the site must sell $9–$29
+Brand / marketing. Design IS the product here: the site must sell $7–$29
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
-four product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`), 29 SEO extension guides
+five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
 + hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages.
 
 ## Audience
@@ -19,8 +19,9 @@ four product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`), 29 SEO
 Mac users who care how software looks and feels; developers and power users
 (Viaduct, and Spyglass's format previews), Google Drive users on macOS
 (Spyglass's Drive plan), people who keep hitting text on their Mac's screen
-they can't select or read (Lector), and Firefox users on Windows, Linux or
-macOS who need a Chrome-only extension (Lavaduct).
+they can't select or read (Lector), Firefox users on Windows, Linux or
+macOS who need a Chrome-only extension (Lavaduct), and people who use the
+Dark icon style and have a few icons in the Dock that stay bright (Lampblack).
 
 ## Conversion paths
 
@@ -41,6 +42,12 @@ macOS who need a Chrome-only extension (Lavaduct).
   Mixed ($29, `Lavaduct Mixed`, also unlocks Viaduct) as the quieter row under
   it. Nav and hero Buy links go to `/lavaduct/#pricing`. Viaduct's Firefox and
   Mixed keys and Gumroad Viaduct Pro keys unlock Lavaduct.
+- Lampblack: free download from GitHub (`Wodiom/Lampblack`, the DMG at
+  `/releases/latest/download/Lampblack.dmg`) and one Polar checkout link as
+  Polar's embedded checkout, set up as Lector's: $7 once,
+  `data-product="Lampblack"`, on the one price card. There is no trial; the app
+  asks for the key before it changes an icon. Nav and hero Buy links go to
+  `/lampblack/#pricing`.
 - Spyglass: free GitHub download (every format free for 7 days); Get Pro
   ($12 once) and Get Drive ($4/month, 7-day trial) each open their own Polar
   checkout link as Polar's embedded checkout, set up the same way as Lector's

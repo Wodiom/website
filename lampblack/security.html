@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Policy — Lampblack</title>
+<meta name="description" content="Lampblack security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<link rel="icon" type="image/png" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="canonical" href="https://magicelklabs.com/lampblack/security.html">
+<link rel="apple-touch-icon" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="manifest" href="/lampblack/assets/lampblack.webmanifest">
+<meta name="theme-color" content="#0B0A08">
+<meta property="og:title" content="Security Policy — Lampblack">
+<meta property="og:description" content="Lampblack security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lampblack/security.html">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Mac Dock partway through the change: Google Drive and the icons to its right are dark, Visual Studio Code and Canva are still bright. Above it, the line Dark icons for the apps that never got one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security Policy — Lampblack">
+<meta name="twitter:description" content="Lampblack security policy. How to report a vulnerability privately, what to expect, and what is in scope.">
+<meta name="twitter:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<style>
+/* Lampblack tokens, as in assets/lampblack.css. footer.js styles itself with --hair/--mute/--ink and hovers in --accent. */
+:root{color-scheme:dark;--canvas:#0B0A08;--surface:#131110;--elevated:#1B1816;--card:#231F1C;--ink:#EDE6D8;--body:#B4AA9B;--mute:#8F8678;--hair:rgba(237,230,216,.085);--wool:#EDE6D8;--wool-lit:#F7F2E8;--wool-press:#D6CBB6;--on-wool:#14110D;--lip:inset 0 1px 0 rgba(237,230,216,.06);--accent:var(--wool)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;background:var(--canvas);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--wool);color:var(--on-wool)}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(48px,8vh,96px) 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.back{display:inline-block;color:var(--wool);text-decoration:none;font-size:15px;font-weight:600}
+.back:hover{text-decoration:underline}
+.actions{display:flex;align-items:center;gap:8px}
+.btn,.btn-ghost{display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;line-height:1.4;padding:7px 14px;border-radius:12px;text-decoration:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
+.btn{background:var(--wool);color:var(--on-wool);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:hover{background:var(--wool-lit);transform:translateY(-1px)}
+.btn-ghost{background:rgba(237,230,216,.05);color:var(--ink);border:1px solid rgba(237,230,216,.13);box-shadow:var(--lip)}
+.btn-ghost:hover{background:rgba(237,230,216,.09);border-color:rgba(237,230,216,.22);transform:translateY(-1px)}
+.btn:active{background:var(--wool-press);transform:translateY(0) scale(.99)}
+.btn-ghost:active{transform:translateY(0) scale(.99)}
+a:focus-visible{outline:2px solid var(--wool);outline-offset:3px;border-radius:6px}
+h1{font-family:"Cabinet Grotesk",sans-serif;font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.updated{color:var(--mute);font-size:15px;margin:0 0 36px}
+h2{font-family:"Cabinet Grotesk",sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:36px 0 10px}
+p,li{color:var(--body)}
+strong{color:var(--ink);font-weight:600}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:8px}
+code{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--hair);color:var(--wool);padding:1px 6px;border-radius:4px;font-size:.86em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--hair);box-shadow:var(--lip);border-radius:10px;padding:20px;overflow-x:auto;font-size:13px;line-height:1.6;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--wool);text-underline-offset:2px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Security Policy — Lampblack","description":"Lampblack security policy. How to report a vulnerability privately, what to expect, and what is in scope.","url":"https://magicelklabs.com/lampblack/security.html","inLanguage":"en","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://magicelklabs.com/"}}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="./">← Lampblack</a>
+    <nav class="actions" aria-label="Get Lampblack">
+      <a class="btn-ghost" href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg">Download</a>
+      <a class="btn" href="./#pricing">Buy</a>
+    </nav>
+  </header>
+
+  <h1>Security Policy</h1>
+  <p class="updated">Last updated: November 30, 2026</p>
+
+  <h2>Supported versions</h2>
+  <p>
+    Lampblack is a rolling release. Only the latest published version gets
+    security fixes. Lampblack updates itself once you've allowed it to check
+    for updates; if you're on an older version, update before reporting.
+  </p>
+
+  <h2>Reporting a vulnerability</h2>
+  <p><strong>Please don't open a public GitHub issue for a security vulnerability.</strong> Report it privately by email to <a href="mailto:support@wodiom.com?subject=SECURITY%3A%20lampblack">support@wodiom.com</a> with the subject line <code>SECURITY: lampblack</code>.</p>
+  <p>Please include:</p>
+  <ul>
+    <li>What the vulnerability is and what an attacker could do with it.</li>
+    <li>Steps to reproduce, with a proof of concept if you have one.</li>
+    <li>Your Lampblack version, your macOS version, and your Mac's architecture.</li>
+  </ul>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li>An acknowledgement within 5 business days, then an assessment.</li>
+    <li>If the issue is confirmed, a timeline for the fix. Most fixes ship in the next release.</li>
+    <li>Credit in the release notes, unless you'd rather stay anonymous.</li>
+  </ul>
+  <p>Please allow a reasonable window for a fix to ship before you disclose anything publicly.</p>
+
+  <h2>Scope</h2>
+  <p>
+    Lampblack is an unsandboxed Mac app, built with the hardened runtime,
+    signed with a Developer ID, notarized, and distributed directly rather than
+    through the App Store. It updates itself with Sparkle from GitHub Releases.
+    Updates are signed with Lampblack's update key, and once you've allowed
+    update checks they install in the background.
+  </p>
+  <p>
+    Lampblack comes with a helper that runs as root. It is a launch daemon
+    inside the app, which you approve once in System Settings › Login Items,
+    and it keeps running. The app talks to it over XPC, and each side checks
+    the other's code signature: a certificate issued by Apple, our team ID, and
+    the exact identifier (<code>com.wodiom.lampblack</code> for the app,
+    <code>com.wodiom.lampblack.helper</code> for the helper).
+  </p>
+  <p>
+    The helper only sets and removes custom icons. It accepts a real
+    <code>.app</code> folder, not a link, that sits directly in
+    <code>/Applications</code> or a user's <code>~/Applications</code>, or one
+    folder below, and icon data that parses as an icns file. In that app it
+    writes one hidden <code>Icon</code> file and sets the custom icon flag. It
+    keeps its records, the icons it applied and any custom icon it replaced in
+    <code>/Library/Application Support/Lampblack/</code>, and it watches the
+    Applications folders to put an icon back after an app updates.
+  </p>
+  <p>
+    Lampblack holds Full Disk Access, which macOS requires before anything can
+    set a custom icon on a notarized app. The grant covers the helper too.
+    Lampblack uses it only to set icons.
+  </p>
+  <p>
+    The app starts at login and stays running in the background. It reads the
+    icons of the apps in the Applications folders, runs macOS's
+    <code>assetutil</code> on their asset catalogs, and restarts the Dock after
+    an icon changes for an app that's in it. It sends your license key to Polar
+    over HTTPS and keeps it in a file in your Library folder, not in the
+    keychain.
+  </p>
+  <p>These are in scope:</p>
+  <ul>
+    <li>The helper and its XPC interface, and anything that lets another process use it to write files as root.</li>
+    <li>The helper's checks on which apps and which icon data it accepts, including a path or link that gets it to write outside an app in the Applications folders.</li>
+    <li>Abuse of Lampblack's Full Disk Access by another app, through Lampblack or its helper.</li>
+    <li>An app whose icon or asset catalog is crafted to crash Lampblack or its helper, or to run code in them, when they read it.</li>
+    <li>The helper's records and the icon files it writes, including who owns them and who can change them.</li>
+    <li>The update path from GitHub, and the checks on what gets installed.</li>
+    <li>Where the license key is stored, and how it's sent to Polar.</li>
+  </ul>
+  <p>
+    Bugs in macOS or Sparkle themselves belong upstream; tell us as well if
+    Lampblack ships an affected version.
+  </p>
+
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lampblack" data-links-only="1" data-links="Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
+<noscript>
+  <footer style="border-top:1px solid var(--hair);padding:40px 0 56px;font-size:14px;color:var(--mute)">
+    <div style="max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px">
+      <span style="font-family:'Cabinet Grotesk','Inter',sans-serif;font-size:16px;color:var(--ink)"><a href="/" style="color:inherit;text-decoration:none">Wodiom</a> · Lampblack</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./privacy.html" style="color:var(--mute);font-weight:500;text-decoration:none">Privacy</a>
+        <a href="./terms.html" style="color:var(--mute);font-weight:500;text-decoration:none">Terms</a>
+        <a href="./security.html" style="color:var(--mute);font-weight:500;text-decoration:none">Security</a>
+        <a href="./license.html" style="color:var(--mute);font-weight:500;text-decoration:none">License</a>
+        <a href="mailto:support@wodiom.com" style="color:var(--mute);font-weight:500;text-decoration:none">Contact</a>
+        <a href="https://github.com/Wodiom/Lampblack" style="color:var(--mute);font-weight:500;text-decoration:none">Source</a>
+      </div>
+    </div>
+  </footer>
+</noscript>
+
+</div>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

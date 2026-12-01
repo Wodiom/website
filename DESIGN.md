@@ -17,7 +17,7 @@ that still carry it (the domain, the GitHub account, the Polar purchases
 page, the npm packages) are real addresses and change only when the thing
 they point at moves.
 
-Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lavaduct**, **Lector**.
+Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lavaduct**, **Lector**, **Lampblack**.
 
 ## Typography
 
@@ -67,6 +67,9 @@ brass `#B8945F` with `#EDC371` for brass text, Lector
 text (the accent itself is 4.4:1 on the canvas) and vellum `#F8EAD2` ink.
 Lavaduct `#0F0907` (brown-black, toward the icon's ember tile) under lava
 `#EF7A3B`, the app's own dark-mode primary, with `#1F0A05` text on it.
+Lampblack `#0B0A08` (soot, tinted toward the lamp's bronze) under wool-white
+`#EDE6D8`, which is its ink, its buttons and its only highlight. It has no
+colour accent: the app icons on the page carry the colour.
 
 Lavaduct's page has a temperature. `--heat` on the root is 1 except in the
 restart act, where `lavaduct.js` lowers it to 0 while Firefox is closed and
@@ -499,6 +502,32 @@ Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
   columns, the line and the note beside the list.
 - Compatibility, Your Firefox, pricing and the FAQ enter with `data-sc-in`.
 
+Lampblack: the page's own behaviour is in `lampblack/assets/lampblack.{css,js}`.
+
+- **The Dock (`#top`, pinned, span 3.8, the peak):** the page's only pin.
+  `lampblack.js` turns scroll progress into the pointer's place along a Dock
+  of real icon renders and draws macOS's magnification around it: each tile
+  scales from its foot on a cosine bell, slides sideways by the room its
+  neighbours took, and the shelf stretches to hold them. Transforms only. The
+  pointer crosses twice. Every tile holds its light icon and its dark one. On
+  the way out (the Dark style coming on) each tile that isn't `tile--bright`
+  gets `is-dark` as the crest reaches it; on the way back, which gets more
+  scroll, the bright ones do, and that pass is Lampblack. The headline changes
+  when the last tile has turned. `--tile` and `--crest` on `.hero` set the
+  sizes; the Dock has to fit the viewport at full swell, so check a narrow
+  window after changing either.
+- **The icon that comes apart (`#apart`, scroll-linked, no pin):** four images
+  of Google Drive's icon: the tile with its logo painted out, the logo,
+  macOS's dark plate and the finished dark icon. As the figure rises to
+  mid-screen the rig tips back, the logo lifts, the white tile slides away,
+  the plate rises under the logo and the rig turns to face the reader. With
+  reduced motion it is one still.
+- The app window, the three icon sequences under it (`.keep`) and the price
+  card enter with `data-sc-in`; the FAQ has no entrance.
+- `scroll-padding-top` is 0 on this page: every section opens with at least
+  80px of its own padding, and landing `#how` 86px low left the Dock showing
+  behind the nav.
+
 Videos pause off-screen and gain controls (no autoplay/loop) under reduced
 motion. Hover stays 1–2px lifts; no other decorative loops beyond the WebGL
 hero fields.
@@ -542,6 +571,19 @@ Translation + offline Opus-MT packs). Free: 100 grabs and 10 translations a
 month. Text $9 one-time (unlimited grabs, 30 translations/month). Translate
 $15 one-time (unlimited, plus live translation in beta). Upgrade $6. macOS 15+.
 
+**Lampblack** — Dark icons for the apps macOS leaves bright in the Dark icon
+style. It lifts the logo off the app's icon and sets it on the plate macOS
+draws under every dark icon; a white logo takes the colour of the tile it
+came from. The Ready list shows each app's icon beside the one it would get,
+and nothing changes until Apply. The icon is a Finder custom icon, so the app
+itself isn't edited; it shows only in the Dark style, is put back after an app
+update, and can be reverted for one app or all. New apps can get one as they
+are installed. Made on the Mac, no AI and no network. $7 one-time, 3 Macs, no
+trial: the app asks for the key before it changes an icon. Needs Full Disk
+Access. macOS 26+. No media kit yet: facts come from the app repo
+(Wodiom/Lampblack), and its `website/` folder holds the page's brief and the
+scripts that make its images.
+
 ## Assets
 
 - `spyglass/assets/spyglass-appicon-dark-320.png` — Spyglass icon.
@@ -570,9 +612,31 @@ $15 one-time (unlimited, plus live translation in beta). Upgrade $6. macOS 15+.
   phones. `lavaduct-store-card.webp` (848×166, rounded alpha) is the card the
   button became during a real install of the same page, cut from a frame of
   that run.
+- `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, as
+  macOS draws it in the Dark style; `lampblack-mark.png` is the lamp and its
+  smoke alone (the logo layer the app's own generator lifts), for the nav
+  pill, and `assets/lampblack-tool.webp` the same glyph at 280px for the
+  studio sheet.
+- Every Lampblack image is a render or a capture, written by
+  `website/tools/assets.py` in the app repo from `lampblack-cli layers`
+  output; nothing is drawn. `lampblack/assets/dock/<slug>-before.webp` and
+  `<slug>.webp` (224px) are each Dock app before and after the wave: for a
+  bright app, what macOS shows at Dock size (256px) and Lampblack's icon; for
+  the rest, the light icon and the dark one macOS draws. `how/*.webp` (720px)
+  are Google Drive's icon in pieces. `lampblack-window.webp` (1760×841) is the
+  app's Ready list captured from a focused 880×420pt window, and `-m`
+  (1280×840) the same list at 640pt with the sidebar hidden, for phones.
+  `lampblack-og.jpg` and `assets/lampblack-cover.webp` are one 1200×630 card
+  (`website/tools/og.sh` there).
+- Only show an app as staying bright after a stub of it, rendered at Dock
+  size, comes out light and `lampblack-cli scan` lists it under "Needs a dark
+  icon". macOS darkens many icons by itself (Slack, Visual Studio Code), some
+  of them only below 1024px. The tiles are named `-before`, not after the
+  icon style, so the dark-only check in this repo's notes stays quiet.
 - `assets/spyglass-cover.webp`, `assets/viaduct-cover.webp`,
-  `assets/lavaduct-cover.webp` and `assets/lector-cover.webp` (1200×630) are the covers in the "More from Wodiom" strip, encoded from the media-kit social cards
-  with `cwebp -q 86`. A new app needs one at the same size.
+  `assets/lavaduct-cover.webp`, `assets/lector-cover.webp` and
+  `assets/lampblack-cover.webp` (1200×630) are the covers in the "More from Wodiom" strip, encoded from the media-kit social cards
+  with `cwebp -q 86` (Lampblack's from its own card page). A new app needs one at the same size.
 - **The mark** is a folding rule opened into a W: four slotted sections on
   three pins, with a square cap cut off each free end. The brand files (kept
   outside this repo) are a trace of a bitmap. What ships here is the same W

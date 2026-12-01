@@ -1458,6 +1458,8 @@ const urls = [
   ...LEGAL.map((p) => `${SITE}/lavaduct/${p}.html`),
   `${SITE}/lector/`,
   ...LEGAL.map((p) => `${SITE}/lector/${p}.html`),
+  `${SITE}/lampblack/`,
+  ...LEGAL.map((p) => `${SITE}/lampblack/${p}.html`),
   `${SITE}/viaduct/extensions/`,
   `${SITE}/viaduct/extensions/${GENERAL.slug}/`,
   ...EXTENSIONS.map((x) => `${SITE}/viaduct/extensions/${x.slug}/`),

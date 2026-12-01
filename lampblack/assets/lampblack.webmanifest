@@ -1,0 +1,17 @@
+{
+  "name": "Lampblack",
+  "short_name": "Lampblack",
+  "description": "Dark icons for the Mac apps that don't have one.",
+  "start_url": "/lampblack/",
+  "scope": "/lampblack/",
+  "display": "browser",
+  "theme_color": "#0B0A08",
+  "background_color": "#0B0A08",
+  "icons": [
+    {
+      "src": "/lampblack/assets/lampblack-appicon-dark-320.png",
+      "type": "image/png",
+      "sizes": "320x320"
+    }
+  ]
+}
