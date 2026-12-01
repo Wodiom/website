@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyzer · Viaduct CLI docs</title>
+<meta name="description" content="The analyzer is viaduct's compatibility engine. Before (or instead of) converting a Chrome extension, it scans the manifest and every JS/CSS/HTML file for…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/analyzer/">
+<meta property="og:title" content="Analyzer · Viaduct CLI docs">
+<meta property="og:description" content="The analyzer is viaduct's compatibility engine. Before (or instead of) converting a Chrome extension, it scans the manifest and every JS/CSS/HTML file for…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/analyzer/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Analyzer · Viaduct CLI docs","description":"The analyzer is viaduct's compatibility engine. Before (or instead of) converting a Chrome extension, it scans the manifest and every JS/CSS/HTML file for…","url":"https://magicelklabs.com/viaduct-cli/docs/analyzer/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Analyzer","item":"https://magicelklabs.com/viaduct-cli/docs/analyzer/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/" aria-current="page">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Analyzer</p>
+    <article class="prose">
+      <h1>Analyzer</h1>
+<p>The <strong>analyzer</strong> is viaduct&#39;s compatibility engine. Before (or instead of) converting a Chrome extension, it scans the manifest and every JS/CSS/HTML file for things Safari does differently, and produces a list of typed <strong>issues</strong>: an error/warning/info verdict, a human report (<code>CONVERSION_REPORT.md</code>), and a machine-readable JSON payload. It runs automatically inside every conversion and standalone via <code>--analyze</code>.</p>
+<p>It lives in two functions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>File</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>analyzeManifest(m)</code></td>
+<td><code>src/manifest/manifest.ts</code></td>
+<td>The parsed <code>manifest.json</code>, permissions, CSP, version, commands, content-script config. Returns <code>{ issues, permissionsToRemove }</code>.</td>
+</tr>
+<tr>
+<td><code>scanExtension(extPath, manifest, platforms)</code></td>
+<td><code>src/analyze/analyze.ts</code></td>
+<td>The files on disk, walks the package once and greps source for unsupported <code>chrome.*</code> calls, hardcoded URLs, icons, <code>_locales</code>, etc. Returns <code>Issue[]</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--analyze</code> (in <code>cli.ts</code> → <code>analyzeOnly</code>) runs both and concatenates: <code>[...mIssues, ...scanExtension(...)]</code>.</p>
+<p>See <strong><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong> for the boundary: the analyzer only <em>reports</em>; <code>transformManifest</code> is what actually rewrites the manifest. <code>--analyze</code> previews those rewrites (via <code>summarizeManifestChanges</code>) without writing anything.</p>
+<hr>
+<h2 id="the-issue-model"><a class="anchor" href="#the-issue-model" aria-hidden="true" tabindex="-1">#</a>The issue model</h2>
+<p>Every finding is an <code>Issue</code> (<code>src/types.ts</code>):</p>
+<div class="code"><pre><code class="language-ts">type Severity = &quot;error&quot; | &quot;warning&quot; | &quot;info&quot;;
+
+interface Issue {
+  severity: Severity;
+  category: string;   // &quot;api&quot; | &quot;manifest&quot; | &quot;permission&quot; | &quot;icons&quot; | &quot;i18n&quot; | &quot;ui&quot; | &quot;background&quot; | ...
+  message: string;    // what's wrong, in author-facing terms
+  file?: string;      // &quot;manifest.json&quot; or a source path relative to the extension root
+  line?: number;      // 1-based, for source hits
+  fix?: string;       // the remediation shown after the message
+  autoFixed?: boolean; // the converter handles this itself → non-blocking
+  shimmed?: boolean;   // Safari rejects it, but the runtime shim emulates it → still works
+}</code></pre></div>
+<h3 id="severity-and-the-blocking-gate"><a class="anchor" href="#severity-and-the-blocking-gate" aria-hidden="true" tabindex="-1">#</a>Severity and the blocking gate</h3>
+<p>The three levels are not just cosmetic, <strong><code>error</code> blocks conversion.</strong> The gate is a single function used everywhere so the terminal verdict, the Markdown report, and the process exit code can never disagree (<code>src/analyze/report.ts</code>):</p>
+<div class="code"><pre><code class="language-ts">export function countBlocking(issues, strict = false): number {
+  return issues.filter(
+    (i) =&gt; !i.autoFixed &amp;&amp; (i.severity === &quot;error&quot; || (strict &amp;&amp; i.severity === &quot;warning&quot;))
+  ).length;
+}</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Blocks conversion?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>error</code></td>
+<td>Safari (or the App Store, or the Xcode build) will reject the extension outright.</td>
+<td><strong>Yes</strong>: conversion aborts unless <code>--force</code>. An <code>autoFixed</code> error does not block.</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>A feature degrades or misbehaves, but the extension still installs and loads.</td>
+<td>No (unless <code>--strict</code>, which promotes warnings to blocking for CI).</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>FYI, or something the converter already handled.</td>
+<td>No.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Because <code>error</code> aborts the whole run, mis-classifying a &quot;degrades but still works&quot; case as <code>error</code> doesn&#39;t just flag one feature, <strong>it kills the entire extension</strong>. This is the single most important design constraint in the analyzer, and it&#39;s why blocking <code>webRequest</code> is a <code>warning</code>, not an <code>error</code>:</p>
+<blockquote>
+<p>Blocking <code>webRequest</code> can&#39;t block in Safari, but the listener still registers and fires as an observer, and every <em>other</em> feature of the extension keeps working. Flagging it as <code>error</code> aborted conversion for essentially every ad-blocker, password manager, and VPN. Downgrading to <code>warning</code> lets the extension install; the network-blocking feature degrades and DNR migration is the real fix. <em>(<code>aa89a20</code>)</em></p>
+</blockquote>
+<h3 id="auto-fixed-and-shimmed-the-tags-users-see"><a class="anchor" href="#auto-fixed-and-shimmed-the-tags-users-see" aria-hidden="true" tabindex="-1">#</a><code>[auto-fixed]</code> and <code>[shimmed]</code>, the tags users see</h3>
+<p>Two booleans give the author reassurance instead of alarm, and surface as badges in the report:</p>
+<ul>
+<li><strong><code>[auto-fixed]</code></strong>: the manifest rewrite handles it. The finding exists so you <em>know</em> it happened (e.g. an MV2 persistent background set to <code>persistent: false</code>, a dropped <code>key</code>/<code>update_url</code>, a version clamped to Apple&#39;s limits). <code>autoFixed</code> also removes the issue from the blocking count.</li>
+<li><strong><code>[shimmed]</code></strong>: Safari rejects the API/permission, but the <strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong> emulates it, so the call won&#39;t throw. Shown as <code>_(shimmed, handled at runtime)_</code> in Markdown. <em>(<code>30509f8</code>)</em></li>
+</ul>
+<p>The two counts are <strong>disjoint</strong>: a shimmed issue is never also counted as auto-fixed, and the <code>[shimmed]</code> badge wins when both could apply:</p>
+<div class="code"><pre><code class="language-ts">if (i.shimmed) shimmed++;
+else if (i.autoFixed) autoFixed++;</code></pre></div>
+<p>Both <code>printIssues</code> and the JSON payload carry separate <code>autoFixed</code> / <code>shimmed</code> totals.</p>
+<hr>
+<h2 id="what-gets-checked"><a class="anchor" href="#what-gets-checked" aria-hidden="true" tabindex="-1">#</a>What gets checked</h2>
+<p>The analyzer&#39;s checks fall into manifest-level (<code>analyzeManifest</code>) and source-level (<code>scanExtension</code> / <code>scanJsContent</code>). The source scan reads each file exactly once; several &quot;one note is enough&quot; checks (favicon, hardcoded <code>chrome-extension://</code>, <code>chrome://settings</code>) fire at most once per extension.</p>
+<h3 id="master-table"><a class="anchor" href="#master-table" aria-hidden="true" tabindex="-1">#</a>Master table</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check (real function)</th>
+<th>Sev</th>
+<th>Safari reason</th>
+<th>Remediation</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unsupported <code>chrome.*</code> API</strong> (<code>scanJsContent</code>, from <code>UNSUPPORTED_APIS</code>)</td>
+<td>per-API (<code>error</code>/<code>warning</code>/<code>info</code>)</td>
+<td>API absent or behaves differently in Safari WebKit.</td>
+<td>Per-API <code>fix</code> from compat-data; some are <code>shimmed</code>.</td>
+<td><code>24424b4</code>, <code>744822b</code></td>
+</tr>
+<tr>
+<td><strong>Hardcoded <code>chrome-extension://&lt;id&gt;/</code> URL</strong> (<code>HARDCODED_EXT_URL_RE</code>, JS/CSS/HTML)</td>
+<td><code>warning</code></td>
+<td>Safari assigns a random per-install origin; a baked-in 32-char id never resolves (resource 404s).</td>
+<td>Build URLs with <code>chrome.runtime.getURL(path)</code>.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Non-PNG declared icon</strong> (<code>scanExtension</code> icon loop)</td>
+<td><code>warning</code></td>
+<td>Safari&#39;s toolbar/store pipeline only renders PNG; <code>.svg</code>/<code>.webp</code>/<code>.jpg</code> shows a blank glyph and the App Store rejects it.</td>
+<td>Convert to PNG, update the manifest path.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Missing declared icon</strong> (icon loop)</td>
+<td><code>error</code></td>
+<td>File referenced in <code>icons</code>/<code>default_icon</code> isn&#39;t in the package → Safari fails to load the extension.</td>
+<td>Add the file or remove the reference.</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong>Missing manifest-referenced file</strong> (content scripts, background, popup, options, devtools, sandbox)</td>
+<td><code>error</code></td>
+<td>Safari silently drops the missing script/page.</td>
+<td>Add the file or remove the reference.</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong><code>content_scripts[].world:&quot;MAIN&quot;</code></strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Supported only on Safari 18.4+; on older versions the script silently doesn&#39;t run and never has <code>chrome.*</code> access.</td>
+<td>Provide an ISOLATED-world fallback or feature-detect.</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong>Missing App Store description</strong> (<code>analyzeManifest</code>)</td>
+<td><code>info</code></td>
+<td>The App Store requires a description for submission; Safari shows it in Settings → Extensions.</td>
+<td>Add a short <code>description</code>.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Keyboard shortcut: no primary modifier</strong> (<code>analyzeCommands</code>)</td>
+<td><code>warning</code></td>
+<td>A chord with no <code>Ctrl</code>/<code>Command</code>/<code>Alt</code> (Shift-only counts as none) is silently dropped, the command gets no shortcut.</td>
+<td>Use e.g. <code>Command+Shift+Y</code>.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Keyboard shortcut: ChromeOS-only modifier (<code>Search</code>)</strong> (<code>analyzeCommands</code>)</td>
+<td><code>warning</code></td>
+<td>Safari recognizes <code>Ctrl</code>/<code>Command</code>/<code>Alt</code>/<code>Option</code>/<code>MacCtrl</code>/<code>Shift</code> only; ChromeOS&#39;s <code>Search</code> has no equivalent.</td>
+<td>Use a Safari-supported modifier.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>&gt;4 commands with a shortcut</strong> (<code>analyzeCommands</code>)</td>
+<td><code>warning</code> <code>[auto-fixed]</code></td>
+<td>Safari rejects the whole manifest on a 5th <code>suggested_key</code>; the transform strips the default chord from the extras.</td>
+<td>Extras still bindable in Safari → Settings → Extensions.</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong><code>_locales</code> present, no <code>default_locale</code></strong> (<code>scanExtension</code>)</td>
+<td><code>error</code></td>
+<td>Chrome <em>and</em> Safari reject the load.</td>
+<td>Add <code>default_locale</code>.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong><code>default_locale</code> has no / invalid <code>messages.json</code></strong> (<code>scanExtension</code>)</td>
+<td><code>error</code></td>
+<td>Opaque load failure.</td>
+<td>Create/fix the default locale&#39;s <code>messages.json</code>.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong>Unresolvable <code>__MSG_*__</code> in <code>name</code>/<code>description</code></strong> (<code>scanExtension</code>, strict resolver)</td>
+<td><code>error</code></td>
+<td>Chrome localizes manifest fields from <code>default_locale</code> <strong>only</strong>; an unresolved key renders the literal <code>__MSG_appName__</code> as the name, and the App Store rejects a placeholder name.</td>
+<td>Add the key to the default locale, or use a plain string.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong>URL match pattern left in <code>permissions</code> (MV3)</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Legal MV2, but under MV3 a host pattern in <code>permissions</code> is silently ignored, grants no host access.</td>
+<td>Move it to <code>host_permissions</code>.</td>
+<td><code>0d9e8e4</code>, <code>1156251</code></td>
+</tr>
+<tr>
+<td><strong>Invalid content-script <code>matches</code> pattern</strong> (<code>analyzeManifest</code>)</td>
+<td><code>error</code></td>
+<td>Safari drops the <em>entire</em> content script for one bad pattern.</td>
+<td>Correct or remove the pattern.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Invalid <code>host_permissions</code> pattern</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code> <code>[auto-fixed]</code></td>
+<td>Chrome-only schemes (<code>ws://</code>/<code>wss://</code>) can&#39;t be granted; Safari gives no host access. Transform drops the bad entry; the rest still apply.</td>
+<td>(handled)</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong>Missing / non-numeric / out-of-range <code>version</code></strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code> / <code>info</code> (<code>[auto-fixed]</code> when truncated/clamped)</td>
+<td>Apple&#39;s <code>CFBundleShortVersionString</code> needs ≤3 dot-separated integers each ≤65535; a suffix like <code>-rc1</code> fails the Xcode build. Missing version fails the build.</td>
+<td>Use a numeric dotted version (<code>1.2.3</code>).</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Native messaging, <code>connectNative</code>/<code>sendNativeMessage</code></strong> (source, from <code>UNSUPPORTED_APIS</code>)</td>
+<td><code>info</code> <code>[shimmed]</code></td>
+<td>No native-messaging-hosts manifest in Safari; the container app runs a loopback broker that launches the Chrome host and relays stdio. The extension starts the container app when it needs it (<a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>).</td>
+<td>Install the companion host app.</td>
+<td><code>a9c2e80</code>, <code>86b9f20</code></td>
+</tr>
+<tr>
+<td><strong><code>nativeMessaging</code> permission</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Surfaced from the permission too, native calls hide in minified bundles the source scan attributes imprecisely.</td>
+<td>Route to the app&#39;s <code>SafariWebExtensionHandler</code>.</td>
+<td><code>a9c2e80</code></td>
+</tr>
+<tr>
+<td><strong><code>navigator.userAgent</code> Chrome-version sniff</strong> (<code>UA_CHROME_SNIFF_RE</code>)</td>
+<td><code>warning</code></td>
+<td>Safari&#39;s UA has no <code>Chrome/</code> token; the version capture returns null and the dependent feature dies. The shim spoofs a token only in content scripts on http(s) pages, popup/options/background sniffs stay truthful and still fail.</td>
+<td>Remove the UA dependency.</td>
+<td><code>a534d69</code></td>
+</tr>
+<tr>
+<td><strong>Blocking <code>webRequest</code> (per-file)</strong> (<code>BLOCKING_WEBREQUEST_RE</code> + <code>&quot;blocking&quot;</code> literal)</td>
+<td><code>warning</code> <code>[shimmed]</code></td>
+<td>Safari ignores the blocking return; listeners still fire as observers. The extension loads; the network-modifying feature degrades.</td>
+<td>Migrate to <code>declarativeNetRequest</code>.</td>
+<td><code>aa89a20</code></td>
+</tr>
+<tr>
+<td><strong>Blocking-<code>webRequest</code> content blocker (class-level)</strong> (<code>scanExtension</code>)</td>
+<td><code>error</code></td>
+<td>For an ad/tracker blocker, blocking <strong>is</strong> the product, an extension that installs but blocks nothing is a misleading failure. Gated narrowly: needs <code>webRequestBlocking</code> + a broad host (<code>&lt;all_urls&gt;</code> / scheme wildcard) and no DNR, so password managers don&#39;t trip it.</td>
+<td>Convert the extension&#39;s DNR build instead (e.g. uBO Lite).</td>
+<td><code>dbe3442</code></td>
+</tr>
+<tr>
+<td><strong>Hardcoded <code>chrome://extensions/shortcuts</code> or <code>chrome://settings</code> link</strong> (<code>CHROME_SETTINGS_URL_RE</code>)</td>
+<td><code>warning</code></td>
+<td>No such page in Safari; the navigation errors. The shim swallows it, but the author still needs their own &quot;edit in Safari → Settings → Extensions&quot; affordance.</td>
+<td>Show the settings hint instead of linking the <code>chrome://</code> page.</td>
+<td><code>f74597a</code></td>
+</tr>
+<tr>
+<td><strong><code>chrome://favicon</code> / <code>_favicon</code> access</strong> (<code>FAVICON_RE</code>)</td>
+<td><code>warning</code></td>
+<td>No Safari equivalent.</td>
+<td>Fetch favicons directly, or drop the favicon UI.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong>CSP <code>&#39;unsafe-eval&#39;</code></strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Safari rejects <code>eval</code> in extension contexts regardless (<code>&#39;wasm-unsafe-eval&#39;</code> is fine and not flagged).</td>
+<td>Remove <code>eval()</code>/<code>new Function</code>.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>CSP remote <code>script-src</code> origin</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Safari forbids remote script in extension pages; App Store review rejects it.</td>
+<td>Bundle the script locally.</td>
+<td><code>24424b4</code>, <code>1156251</code></td>
+</tr>
+<tr>
+<td><strong><code>background.type:&quot;module&quot;</code> (MV3)</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code> <code>[auto-fixed]</code></td>
+<td>Causes silent popup failures on Safari/TestFlight. Stripped unless <code>--keep-module</code>.</td>
+<td>(handled)</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong><code>web_accessible_resources</code> <code>use_dynamic_url</code></strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code> <code>[auto-fixed]</code></td>
+<td>Chrome-only; <code>getURL()</code> returns an unservable URL and the resource silently fails to load.</td>
+<td>(handled, flag cleared)</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+<tr>
+<td><strong><code>externally_connectable.ids</code></strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>ID-based connections don&#39;t resolve in Safari.</td>
+<td>Use <code>matches</code> for web-page messaging.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong><code>chrome_url_overrides</code> (newtab / other)</strong> (<code>analyzeManifest</code>)</td>
+<td><code>warning</code></td>
+<td>Inconsistent/unsupported per platform.</td>
+<td>Test on macOS/iOS or drop it.</td>
+<td><code>24424b4</code></td>
+</tr>
+<tr>
+<td><strong>Background <code>setTimeout</code>/<code>setInterval</code></strong> (<code>scanJsContent</code>, background files)</td>
+<td><code>warning</code></td>
+<td>Unreliable in suspended Safari background contexts.</td>
+<td>Use <code>chrome.alarms</code>; persist to <code>storage.local</code>.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong><code>importScripts()</code> in the MV3 service worker</strong> (<code>scanJsContent</code>)</td>
+<td><code>info</code> (static) / <code>warning</code> (dynamic)</td>
+<td>The SW becomes a module background page where <code>importScripts</code> is undefined; static literals are hoisted into <code>background.html</code>, dynamic args can&#39;t be. (Webpack chunk loaders are recognized and stay <code>info</code>.)</td>
+<td>Replace dynamic <code>importScripts(expr)</code> with static ES imports.</td>
+<td><code>744822b</code></td>
+</tr>
+<tr>
+<td><strong><code>tabs.connect</code> (Safari 18 port bug)</strong> (<code>CONNECT_RE</code>)</td>
+<td><code>warning</code></td>
+<td>Safari 18 breaks iframe ↔ content-script ports.</td>
+<td>Use <code>contentWindow.postMessage</code> + <code>runtime.sendMessage</code>.</td>
+<td>,</td>
+</tr>
+<tr>
+<td><strong><code>storage</code> permission</strong> (<code>analyzeManifest</code>)</td>
+<td><code>info</code></td>
+<td><code>storage.sync</code> doesn&#39;t sync across iCloud devices (maps to local).</td>
+<td>Implement custom cloud sync if needed.</td>
+<td>,</td>
+</tr>
+<tr>
+<td><strong>iOS/iPadOS target caveats</strong> (<code>scanExtension</code>, when <code>platforms</code> includes iOS)</td>
+<td><code>info</code></td>
+<td>Responsive UI required; some APIs (<code>contextMenus</code>, <code>notifications</code>, <code>downloads</code>, <code>cookies</code>) are gated; App Store distribution only.</td>
+<td>Feature-detect per platform; test on iOS.</td>
+<td><code>0d9e8e4</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="no-false-positive-guard"><a class="anchor" href="#no-false-positive-guard" aria-hidden="true" tabindex="-1">#</a>No-false-positive guard</h3>
+<p>Over-flagging is as harmful as under-flagging, a spurious <code>error</code> aborts a perfectly convertible extension. The scanner is deliberately conservative about what counts as a real hit (<code>2cc6c34</code>):</p>
+<ul>
+<li><strong>Blocking <code>webRequest</code></strong> requires the literal quoted <code>&quot;blocking&quot;</code> token in the <code>extraInfoSpec</code>, not the bare word (which appears in comments, CSS classes, and unrelated identifiers).</li>
+<li><strong>Hardcoded extension URLs</strong> match only the exact 32-char <code>[a-p]{32}</code> id form, so <code>chrome-extension://</code> joined with a variable isn&#39;t flagged.</li>
+<li><strong>Icon format</strong> is sniffed off the <em>basename</em>, so a dot in a directory name (<code>assets.v2/icon48</code>) isn&#39;t read as a bogus extension.</li>
+<li><strong>Native <code>importScripts</code></strong> checks run only against the manifest-declared service worker; <code>importScripts</code> in a genuine web worker keeps working in Safari and is left alone. Args are extracted with the same balanced-paren scan the converter uses, so webpack&#39;s <code>importScripts(o.p+o.u(t))</code> isn&#39;t truncated at the first inner <code>)</code>.</li>
+<li><strong>A more specific API hit</strong> (<code>chrome.identity.launchWebAuthFlow</code>) subsumes the generic namespace hit (<code>chrome.identity</code>) so you don&#39;t see the duplicate.</li>
+<li>The scan skips its own output dir (<code>staged_extension</code>), <code>node_modules</code>, <code>.git</code>, and <code>__MACOSX</code>.</li>
+</ul>
+<p>The scan walks the <strong>raw</strong> manifest and source, <em>before</em> the converter injects its own shim/polyfill/bridge scripts, so those injected files never produce false &quot;unsupported API&quot; hits.</p>
+<hr>
+<h2 id="output---analyze---json---report"><a class="anchor" href="#output---analyze---json---report" aria-hidden="true" tabindex="-1">#</a>Output: <code>--analyze</code>, <code>--json</code>, <code>--report</code></h2>
+<p><code>--analyze</code> runs the analyzer standalone (no conversion, no Xcode project) and returns exit code <code>1</code> when there are blocking issues, <code>0</code> otherwise, the same gate a real conversion uses. <code>--strict</code> promotes warnings to blocking. See <strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong> for all flags.</p>
+<h3 id="terminal---analyze"><a class="anchor" href="#terminal---analyze" aria-hidden="true" tabindex="-1">#</a>Terminal (<code>--analyze</code>)</h3>
+<p><code>printIssues</code> groups findings <code>error → warning → info</code>, prints each with its <code>[category]</code>, location, <code>[shimmed]</code>/<code>[auto-fixed]</code> badge, message, and <code>fix</code>, then a tally line and the verdict:</p>
+<div class="code"><pre><code>Convertible: no blocking issues.
+3 blocking issue(s) (--strict: warnings count as blocking).</code></pre></div>
+<p>Below the issues it also previews the manifest rewrites the converter <em>would</em> apply (from <code>summarizeManifestChanges</code>).</p>
+<h3 id="json---analyze---json"><a class="anchor" href="#json---analyze---json" aria-hidden="true" tabindex="-1">#</a>JSON (<code>--analyze --json</code>)</h3>
+<p>A single object per extension (batch + <code>--json</code> is rejected, one extension at a time for parseable output). The <code>convertible</code> field <strong>matches the real conversion gate exactly</strong>: <code>blocking === 0</code>, where <code>blocking</code> already excludes <code>autoFixed</code> issues, so a CI consumer can trust it. Built in <code>cli.ts</code> → <code>analyzeOnly</code>. Only these fields exist:</p>
+<div class="code"><pre><code class="language-json">{
+  &quot;name&quot;: &quot;My Extension&quot;,
+  &quot;appName&quot;: &quot;MyExtension&quot;,
+  &quot;bundleId&quot;: &quot;com.viaduct.MyExtension&quot;,
+  &quot;version&quot;: &quot;1.2.3&quot;,
+  &quot;manifestVersion&quot;: 3,
+  &quot;platforms&quot;: &quot;all&quot;,
+  &quot;counts&quot;: { &quot;error&quot;: 0, &quot;warning&quot;: 2, &quot;info&quot;: 3 },
+  &quot;autoFixed&quot;: 2,
+  &quot;shimmed&quot;: 1,
+  &quot;blocking&quot;: 0,
+  &quot;convertible&quot;: true,
+  &quot;removedPermissions&quot;: [&quot;idle&quot;, &quot;contextMenus&quot;],
+  &quot;manifestChanges&quot;: [
+    &quot;Version `1.2` → `1.2.0` (Apple format).&quot;,
+    &quot;Background made non-persistent (MV2 → Safari).&quot;
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;category&quot;: &quot;api&quot;,
+      &quot;message&quot;: &quot;Blocking webRequest detected; Safari ignores the blocking return...&quot;,
+      &quot;file&quot;: &quot;background.js&quot;,
+      &quot;line&quot;: 42,
+      &quot;fix&quot;: &quot;Migrate the blocking rules to declarativeNetRequest rulesets...&quot;,
+      &quot;shimmed&quot;: true
+    }
+  ]
+}</code></pre></div>
+<p>On a corrupt archive or missing manifest, JSON mode still emits parseable output rather than a stack trace: <code>{ &quot;error&quot;: &quot;&lt;message&gt;&quot;, &quot;convertible&quot;: false }</code>.</p>
+<p><code>appName</code> is the extension name with spaces and punctuation other than <code>-</code>/<code>_</code> removed (<code>deriveAppName</code>), and <code>bundleId</code> is the default <code>defaultBundleId</code> gives that name.</p>
+<h3 id="report-file---report-file"><a class="anchor" href="#report-file---report-file" aria-hidden="true" tabindex="-1">#</a>Report file (<code>--report &lt;file&gt;</code>)</h3>
+<p>Writes the report to disk. With <code>--json</code> it writes the JSON payload; otherwise it writes the Markdown report (<code>buildReportMarkdown</code>), the same document <code>writeReportFile</code> drops as <strong><code>CONVERSION_REPORT.md</code></strong> next to a real conversion&#39;s output, so the issue list survives past terminal scrollback (useful for CI logs / handoff). The Markdown report leads with a <code>Status:</code> line, per-severity counts, a <strong>Removed permissions</strong> section, a <strong>Manifest changes</strong> section, then the grouped issues with <code>_(shimmed …)_</code> / <code>_(auto-fixed)_</code> tags.</p>
+<hr>
+<h2 id="related"><a class="anchor" href="#related" aria-hidden="true" tabindex="-1">#</a>Related</h2>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong>: the counterpart that actually applies the rewrites the analyzer previews.</li>
+<li><strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>: what backs every <code>[shimmed]</code> finding (UA spoof, native-messaging broker, storage sync→local, dead-navigation swallowing).</li>
+<li><strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>: the underlying WebKit/Safari behaviors these checks defend against (per-install origin, <code>world:&quot;MAIN&quot;</code> on 18.4+, Safari 18 port bug, PNG-only icons).</li>
+<li><strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong>: <code>--analyze</code>, <code>--json</code>, <code>--report</code>, <code>--strict</code>, <code>--force</code>.</li>
+<li><strong><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong>: what can&#39;t be shimmed at all (blocking <code>webRequest</code> network blocking, favicon access).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/manifest-transform/"><small>Previous</small>Manifest Transform</a>
+      <a class="pager-next" href="/viaduct-cli/docs/runtime-shim/"><small>Next</small>Runtime Shim</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Analyzer" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-issue-model">The issue model</a></li><li><a href="#what-gets-checked">What gets checked</a></li><li><a href="#output---analyze---json---report">Output: --analyze, --json, --report</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

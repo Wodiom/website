@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OAuth Bridge · Lavaduct CLI docs</title>
+<meta name="description" content="Chrome extensions have two ways of signing people in that a conversion has to care about. Some call chrome.identity: getAuthToken for a Google account,…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/oauth-bridge/">
+<meta property="og:title" content="OAuth Bridge · Lavaduct CLI docs">
+<meta property="og:description" content="Chrome extensions have two ways of signing people in that a conversion has to care about. Some call chrome.identity: getAuthToken for a Google account,…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/oauth-bridge/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"OAuth Bridge · Lavaduct CLI docs","description":"Chrome extensions have two ways of signing people in that a conversion has to care about. Some call chrome.identity: getAuthToken for a Google account,…","url":"https://magicelklabs.com/lavaduct-cli/docs/oauth-bridge/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"OAuth Bridge","item":"https://magicelklabs.com/lavaduct-cli/docs/oauth-bridge/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/" aria-current="page">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>OAuth Bridge</p>
+    <article class="prose">
+      <h1>OAuth Bridge</h1>
+<p>Chrome extensions have two ways of signing people in that a conversion has to care about. Some call <code>chrome.identity</code>: <code>getAuthToken</code> for a Google account, <code>launchWebAuthFlow</code> for any OAuth provider. Others let their own web service talk to them. The service&#39;s site is listed in the manifest&#39;s <code>externally_connectable</code>, and after the login its page calls <code>chrome.runtime.sendMessage(&lt;extension id&gt;, …)</code> to hand the result to the extension. Firefox implements part of the first and none of the second.</p>
+<p>lavaduct covers them in two places:</p>
+<ul>
+<li>The <code>chrome.identity</code> members Firefox lacks are part of the <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> (<code>installIdentity</code> in <code>src/runtime/firefox-compat-shim.js</code>, <code>d8947c5</code>).</li>
+<li>The page bridge, which carries <code>externally_connectable</code> messages, is <code>applyOAuthBridge</code> in <code>src/runtime/oauth-bridge.ts</code> plus three templates in <code>src/templates/</code> (<code>4964200</code>).</li>
+</ul>
+<p>The module keeps its name from viaduct-cli, where the bridge also rebuilt <code>chrome.identity</code> in a polyfill of its own. <code>4964200</code> deleted that polyfill when it rewrote the bridge for Firefox, so <code>oauth-bridge.ts</code> does no OAuth itself; its flag is still <code>--no-oauth-bridge</code>. Both halves depend on the extension&#39;s Chrome ID, which has its own section below.</p>
+<h2 id="what-cant-work"><a class="anchor" href="#what-cant-work" aria-hidden="true" tabindex="-1">#</a>What can&#39;t work</h2>
+<p>No converter can change what an OAuth provider accepts. A client is registered with the provider against fixed redirect URIs, and for a Chrome extension those name the Chrome extension: <code>https://&lt;chrome id&gt;.chromiumapp.org/</code> for <code>launchWebAuthFlow</code>, or a page of the extension such as <code>chrome-extension://&lt;chrome id&gt;/oauth_callback.html</code>.</p>
+<ul>
+<li>Firefox&#39;s <code>launchWebAuthFlow</code> completes on Firefox&#39;s own redirect address, the one <code>identity.getRedirectURL()</code> returns (<code>https://&lt;hash&gt;.extensions.allizom.org/</code>), not on Chrome&#39;s <code>chromiumapp.org</code> one. A provider that has only the Chrome address registered refuses the flow until the extension&#39;s developer registers Firefox&#39;s. The analyzer says so wherever the code calls <code>chrome.identity.launchWebAuthFlow</code>.</li>
+<li><code>getAuthToken</code> goes through Firefox&#39;s loopback redirect for Google, <code>http://127.0.0.1/mozoauth2/&lt;hash&gt;</code>. Firefox completes that flow, but Google refuses the loopback for a Chrome extension&#39;s OAuth client (<code>invalid_request</code>), and refuses <code>getRedirectURL()</code>&#39;s address too (<code>redirect_uri_mismatch</code>). With the client in the manifest&#39;s <code>oauth2</code>, Google sign-in doesn&#39;t complete: the window shows Google&#39;s error page and the call fails once it&#39;s closed. It works only for a client that allows the loopback redirect. There is no browser account behind it either, so <code>onSignInChanged</code> never fires and <code>getAccounts</code> doesn&#39;t exist.</li>
+<li>A <code>chrome-extension://&lt;chrome id&gt;/…</code> redirect URI in the code stays exactly as written (<a href="/lavaduct-cli/docs/input-handling/">Input Handling</a>), because the provider compares it with what was registered, and a rewritten one fails as &quot;Redirect URI … is not supported by client&quot;. If the provider then sends the browser to that address, the login ends on a page Firefox can&#39;t load: Firefox has no <code>chrome-extension:</code> scheme, and nothing in lavaduct catches the navigation. Such a login completes only when the provider&#39;s page hands the result to the extension by message, which is what the page bridge carries.</li>
+<li>A page on a bridged site can send messages but can&#39;t open a port. <code>runtime.connect</code> from the page returns an inert port that never connects, and <code>onConnectExternal</code> never hears from web pages.</li>
+<li>Without a Chrome ID (an unpacked or zipped extension with no <code>key</code> in its manifest), the page bridge can&#39;t tell messages for this extension from messages for another, sites the add-on frames aren&#39;t looked after, and no Chrome origin can be given to the add-on&#39;s backends.</li>
+<li><code>externally_connectable.ids</code> names Chrome extension IDs, which other add-ons don&#39;t have in Firefox. Firefox has no <code>externally_connectable</code>, so the shim filters the senders itself: the add-on&#39;s <code>onMessageExternal</code> and <code>onConnectExternal</code> listeners hear only the senders <code>ids</code> lists, none without <code>ids</code> and all for <code>&quot;*&quot;</code>, and a lavaduct-converted sender matches by the Chrome ID its add-on ID starts with (<code>b6b4b0c</code>, <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> E10). A native Firefox build of a listed extension has another ID and is refused. The analyzer&#39;s warning says so (<code>1c577a3</code>); under <code>--no-shim</code> it warns instead that any add-on may message this one.</li>
+</ul>
+<p><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> collects the rest of what conversion can&#39;t fix.</p>
+<h2 id="chromeidentity"><a class="anchor" href="#chromeidentity" aria-hidden="true" tabindex="-1">#</a>chrome.identity</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>In Firefox</th>
+<th>Kind</th>
+<th>What lavaduct does</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getRedirectURL</code></td>
+<td>Yes</td>
+<td></td>
+<td>Nothing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>launchWebAuthFlow</code></td>
+<td>Yes</td>
+<td></td>
+<td>Nothing</td>
+<td></td>
+</tr>
+<tr>
+<td><code>getAuthToken</code></td>
+<td>No</td>
+<td>backfill</td>
+<td>Google&#39;s token flow over <code>launchWebAuthFlow</code></td>
+<td><code>d8947c5</code></td>
+</tr>
+<tr>
+<td><code>removeCachedAuthToken</code>, <code>clearAllCachedAuthTokens</code></td>
+<td>No</td>
+<td>backfill</td>
+<td>Edit the shim&#39;s token cache</td>
+<td><code>d8947c5</code></td>
+</tr>
+<tr>
+<td><code>getProfileUserInfo</code></td>
+<td>No</td>
+<td>backfill</td>
+<td>Google&#39;s userinfo endpoint, with a cached token</td>
+<td><code>d8947c5</code></td>
+</tr>
+<tr>
+<td><code>onSignInChanged</code></td>
+<td>No</td>
+<td>backfill</td>
+<td>An event that never fires, so adding a listener doesn&#39;t throw</td>
+<td><code>d8947c5</code></td>
+</tr>
+<tr>
+<td><code>AccountStatus</code></td>
+<td>No</td>
+<td>backfill</td>
+<td>Chrome&#39;s enum object, <code>{ SYNC, ANY }</code></td>
+<td><code>4473416</code></td>
+</tr>
+<tr>
+<td><code>getAccounts</code></td>
+<td>No</td>
+<td></td>
+<td>Nothing; the analyzer notes that Firefox has no list of signed-in browser accounts</td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>The methods and the event go in only where <code>identity.launchWebAuthFlow</code> exists, and <code>AccountStatus</code> wherever <code>identity</code> does, which in both cases means the extension pages and background of an add-on with the <code>identity</code> permission. Each is defined only where Firefox has nothing of that name.</p>
+<h3 id="how-getauthtoken-gets-a-token"><a class="anchor" href="#how-getauthtoken-gets-a-token" aria-hidden="true" tabindex="-1">#</a>How getAuthToken gets a token</h3>
+<ol>
+<li>The OAuth client comes from the manifest&#39;s <code>oauth2</code>. Firefox&#39;s <code>getManifest()</code> leaves out keys it doesn&#39;t know, <code>oauth2</code> among them, so when it&#39;s missing there the shim fetches the packaged <code>manifest.json</code>, where the conversion leaves the key alone. Without a <code>client_id</code> the call rejects with Chrome&#39;s <code>Invalid OAuth2 Client ID.</code></li>
+<li>The scopes are the call&#39;s <code>scopes</code>, or the manifest&#39;s. Sorted and joined, they key the cache. A cached token is returned while it has more than a minute left, and overlapping calls for the same scopes and the same <code>interactive</code> share one flow. An interactive call made while a silent one is running starts its own flow, which can open the sign-in window the silent one can&#39;t (<code>81463d2</code>).</li>
+<li>The flow is Google&#39;s implicit grant: <code>https://accounts.google.com/o/oauth2/v2/auth</code> with the client ID, <code>response_type=token</code>, the loopback redirect, the scopes and <code>include_granted_scopes=true</code>, plus <code>prompt=none</code> unless <code>interactive</code> is true and <code>login_hint</code> when <code>account.id</code> is given. <code>launchWebAuthFlow</code> runs it with the same <code>interactive</code>.</li>
+<li>The token is read from the redirect&#39;s fragment, or from its query when the fragment has neither a token nor an error. An <code>error</code> rejects as <code>OAuth2 request failed: &lt;error&gt; (&lt;description&gt;)</code>. The granted scopes come from the redirect&#39;s <code>scope</code>, and the token lasts <code>expires_in</code> seconds, or an hour when that is missing.</li>
+<li>A promise caller gets <code>{ token, grantedScopes }</code>. A callback gets <code>(token, grantedScopes)</code> as two arguments, as Chrome passes them, and on failure it runs with <code>runtime.lastError</code> set only while the callback runs.</li>
+</ol>
+<p>The loopback address is <code>http://127.0.0.1/mozoauth2/</code> followed by the first label of <code>getRedirectURL()</code>&#39;s host. Firefox&#39;s <code>launchWebAuthFlow</code> accepts it because the auth URL names it in <code>redirect_uri</code>, and intercepts it with nothing listening on port 80 (measured in Firefox 160, <code>test/firefox-identity-loopback.test.js</code>, <code>59baf42</code>). Google refuses it for Chrome extension clients (<code>invalid_request</code>, measured in November 2026 for the clients of four corpus extensions); see <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> F2. The shim&#39;s comment says so since <code>c866e4f</code>.</p>
+<p>Tokens are cached in <code>storage.session</code> under <code>__identityShimTokens</code>. The cache outlives the event page, the way Chrome&#39;s outlives its service worker, and the background and the extension&#39;s pages share it. Every call reads it fresh, and updates go through a queue so two flows finishing together don&#39;t drop each other&#39;s token. Without <code>storage.session</code> the cache lives in memory, one per context.</p>
+<p><code>removeCachedAuthToken({ token })</code> deletes every entry holding that token, and <code>clearAllCachedAuthTokens()</code> empties the cache.</p>
+<p><code>getProfileUserInfo()</code> looks for a live cached token whose scopes include <code>email</code>, <code>openid</code>, <code>profile</code>, or a <code>userinfo.email</code> or <code>userinfo.profile</code> scope, and asks <code>https://www.googleapis.com/oauth2/v3/userinfo</code> with it. It returns <code>{ email, id }</code> from Google&#39;s <code>email</code> and <code>sub</code>, or empty strings when there is no such token or the request fails. Chrome wants the <code>identity.email</code> permission for the email; Firefox doesn&#39;t know that permission, so the conversion drops it and the report marks it shimmed.</p>
+<h2 id="the-extensions-chrome-id"><a class="anchor" href="#the-extensions-chrome-id" aria-hidden="true" tabindex="-1">#</a>The extension&#39;s Chrome ID</h2>
+<h3 id="deriving-it"><a class="anchor" href="#deriving-it" aria-hidden="true" tabindex="-1">#</a>Deriving it</h3>
+<p><code>deriveChromeId(manifest)</code> in <code>oauth-bridge.ts</code> follows Chrome&#39;s rule: decode the manifest&#39;s base64 <code>key</code> (a DER public key), hash it with SHA-256, keep the first 16 bytes, and write each 4-bit half as a letter from <code>a</code> to <code>p</code>. It returns <code>undefined</code> for a manifest without a key, or with a key that decodes to nothing. <code>Buffer.from(…, &quot;base64&quot;)</code> never throws, so that length check is the guard against a malformed key (<code>18321aa</code>, from viaduct-cli).</p>
+<p>Web Store manifests ship without <code>key</code>, but the CRX they come in carries the public key. For a <code>.crx</code> input, and a Web Store download is one, the extractor reads the key from the header and writes it into <code>manifest.json</code> when the manifest has none: inline in a CRX2, and in a CRX3 the <code>AsymmetricKeyProof</code> whose hash matches the signed <code>crx_id</code> (<a href="/lavaduct-cli/docs/input-handling/">Input Handling</a>). A <code>.zip</code> or an unpacked directory has a Chrome ID only if its manifest has a <code>key</code>.</p>
+<p><code>load()</code> in <code>convert.ts</code> derives the ID once, from the source manifest. <code>transformManifest</code> returns a copy without <code>key</code>, and everything after it works on that copy, so the ID is passed down instead of being derived again.</p>
+<h3 id="what-uses-it"><a class="anchor" href="#what-uses-it" aria-hidden="true" tabindex="-1">#</a>What uses it</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consumer</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deriveAddonId</code> (<code>src/sign/addon-id.ts</code>)</td>
+<td>The stem of the default add-on ID</td>
+</tr>
+<tr>
+<td>The page bridge (<code>lavaduct-page-bridge.js</code>)</td>
+<td>Telling messages for this extension from messages for another</td>
+</tr>
+<tr>
+<td><code>framedSites</code>, <code>frame-grants-bg.js</code>, <code>frame-view-page.js</code></td>
+<td>The Chrome origin a framed site allows and checks for</td>
+</tr>
+<tr>
+<td>Shim <code>CONFIG.extensionId</code></td>
+<td>Recognizing <code>chrome-extension://&lt;id&gt;/_favicon/</code> URLs, and the <code>Origin</code> set on requests to the add-on&#39;s backends</td>
+</tr>
+<tr>
+<td><code>registerNativeHosts</code> (<code>src/firefox/native-hosts.ts</code>)</td>
+<td>Finding Chrome host manifests whose <code>allowed_origins</code> name <code>chrome-extension://&lt;id&gt;/</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="the-add-on-id"><a class="anchor" href="#the-add-on-id" aria-hidden="true" tabindex="-1">#</a>The add-on ID</h3>
+<p>Firefox identifies an add-on by <code>browser_specific_settings.gecko.id</code>, and on AMO an ID belongs to whoever submits it first. Without <code>--addon-id</code>, <code>deriveAddonId</code> builds <code>&lt;chrome id&gt;.&lt;salt&gt;@lavaduct</code> (<code>1167358</code>). The salt is 8 hex digits created once per user in the state directory (<code>addon-id-salt.json</code>, published with a hard link so two first runs can&#39;t hand out different salts or read a half-written file). The same user always gets the same ID for the same extension, so a new conversion updates the installed add-on and keeps its data, and two users converting the same extension never collide on AMO. A local input without a Chrome ID gets a stem built the way Chrome builds an ID, but from the extension&#39;s name instead of a key: the first 128 bits of its SHA-256, written with <code>a</code> to <code>p</code>. An ID longer than 80 characters, or one AMO wouldn&#39;t accept, is an error that points at <code>--addon-id</code>. The <code>@lavaduct</code> suffix comes from <code>ADDON_ID_SUFFIX</code> in <code>src/name.ts</code> and can&#39;t change once add-ons are signed with it. <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> covers the rest.</p>
+<h3 id="runtimeid-in-firefox"><a class="anchor" href="#runtimeid-in-firefox" aria-hidden="true" tabindex="-1">#</a>runtime.id in Firefox</h3>
+<p>In Firefox <code>runtime.id</code> is that gecko ID, and the host of every extension page is a random per-install UUID. Neither is the Chrome ID, which is why the bridge and the frame code have it baked in at conversion rather than reading anything at runtime. The page bridge doesn&#39;t put <code>chrome.runtime.id</code> on web pages either, since Chrome exposes no extension ID to them.</p>
+<h2 id="the-page-bridge"><a class="anchor" href="#the-page-bridge" aria-hidden="true" tabindex="-1">#</a>The page bridge</h2>
+<p>Chrome gives every page on a site listed in <code>externally_connectable.matches</code>, in any frame, <code>chrome.runtime.sendMessage(&lt;extension id&gt;, message, callback)</code>, and delivers the message to the extension&#39;s <code>runtime.onMessageExternal</code> listeners. Firefox ignores the key, with a warning, and gives web pages no <code>chrome.runtime</code> at all. A login page that hands its result over this way has no one to hand it to.</p>
+<h3 id="when-it-is-wired"><a class="anchor" href="#when-it-is-wired" aria-hidden="true" tabindex="-1">#</a>When it is wired</h3>
+<p><code>buildAddon</code> calls <code>applyOAuthBridge(stageDir, manifest, chromeId)</code> after the manifest transform and the DNR step and before <code>wireBackground</code>, unless <code>--no-oauth-bridge</code> is set. It does nothing without a non-empty <code>externally_connectable.matches</code>. With matches but no background (no <code>service_worker</code>, <code>scripts</code> or <code>page</code>), it stages nothing and reports <code>Page bridge skipped: the extension has no background to receive messages from externally_connectable pages.</code></p>
+<h3 id="what-it-changes"><a class="anchor" href="#what-it-changes" aria-hidden="true" tabindex="-1">#</a>What it changes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Three files staged</td>
+<td><code>lavaduct-page-bridge.js</code>, <code>lavaduct-page-bridge-cs.js</code> and <code>lavaduct-page-bridge-bg.js</code>, with the Chrome ID and the channel filled in</td>
+</tr>
+<tr>
+<td>Two <code>content_scripts</code> entries, put first</td>
+<td>The relay, then the page-world script with <code>world: &quot;MAIN&quot;</code>, both with <code>run_at: &quot;document_start&quot;</code> and <code>all_frames: true</code>, on <code>externally_connectable.matches</code> adapted for Firefox (see below)</td>
+</tr>
+<tr>
+<td>The receiver loaded ahead of the background code</td>
+<td>See <a href="#loading-the-receiver-first">Loading the receiver first</a></td>
+</tr>
+<tr>
+<td><code>externally_connectable</code> removed</td>
+<td>Firefox only warns about it, and the bridge replaces it</td>
+</tr>
+<tr>
+<td>For framed sites only</td>
+<td><code>webRequest</code>, <code>webRequestBlocking</code>, <code>declarativeNetRequestWithHostAccess</code> and host access to each site (<a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>)</td>
+</tr>
+</tbody></table>
+</div>
+<p>Chrome parses <code>externally_connectable.matches</code> with every scheme allowed and accepts a port wildcard, so <code>http://localhost:*/*</code> and <code>chrome://newtab/*</code> are valid there. In <code>content_scripts</code>, one pattern Firefox&#39;s grammar refuses makes it refuse the whole add-on. <code>bridgedMatches</code> drops a port wildcard&#39;s port, which in Firefox matches every port, and leaves out any other pattern <code>matchPatternError</code> rejects, with a note naming it. When nothing is left, the bridge is skipped with <code>Page bridge skipped: Firefox refuses every externally_connectable pattern as a content-script match: …</code> (<code>4eac6af</code>). A concrete port (<code>http://localhost:3000/*</code>) is kept as written; Firefox never matches it, but dropping the port would let every local port message the add-on.</p>
+<p>Running it again changes nothing. The content-script entries are skipped when any entry already lists the page script, and the receiver goes in only where it isn&#39;t already.</p>
+<h3 id="the-three-scripts"><a class="anchor" href="#the-three-scripts" aria-hidden="true" tabindex="-1">#</a>The three scripts</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Runs in</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lavaduct-page-bridge.js</code></td>
+<td>The page&#39;s own world (<code>world: &quot;MAIN&quot;</code>)</td>
+<td>Provides <code>chrome.runtime.sendMessage</code> and passes each message to the relay</td>
+</tr>
+<tr>
+<td><code>lavaduct-page-bridge-cs.js</code></td>
+<td>Isolated content-script world</td>
+<td>Carries each request to the background over a port and hands the answer back to the page</td>
+</tr>
+<tr>
+<td><code>lavaduct-page-bridge-bg.js</code></td>
+<td>Background, before the add-on&#39;s own code</td>
+<td>Captures the add-on&#39;s <code>onMessageExternal</code> listeners and feeds them what the relay brings</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="a-message-from-the-page"><a class="anchor" href="#a-message-from-the-page" aria-hidden="true" tabindex="-1">#</a>A message from the page</h3>
+<figure class="diagram"><img src="/lavaduct-cli/docs/_diagrams/26c71eb88fe2.svg" width="1612" height="495" alt="Sequence diagram: Page script; Relay; Receiver; onMessageExternal listeners; CustomEvent request (reqId, message as JSON); runtime.connect, name __pageBridge, then the payload; listener(payload, sender, sendResponse); sendResponse(value), true, or a promise; the reply on the same port; CustomEvent response (reqId, response or error); resolves the promise or runs the callback." loading="lazy" decoding="async"></figure>
+<h3 id="dom-events-between-the-page-and-the-relay"><a class="anchor" href="#dom-events-between-the-page-and-the-relay" aria-hidden="true" tabindex="-1">#</a>DOM events between the page and the relay</h3>
+<p>The page script and the relay talk through <code>CustomEvent</code>s on <code>window</code> whose <code>detail</code> is a JSON string, named <code>__pageBridge:&lt;channel&gt;:request</code> and <code>__pageBridge:&lt;channel&gt;:response</code>. Unlike <code>window.postMessage</code>, no other frame can dispatch them. And in Firefox a message posted by a content script arrives with no <code>source</code> and an empty <code>origin</code>, so it couldn&#39;t be checked anyway (<code>4964200</code>).</p>
+<h3 id="one-port-per-request"><a class="anchor" href="#one-port-per-request" aria-hidden="true" tabindex="-1">#</a>One port per request</h3>
+<p>The relay opens a <code>runtime.connect({ name: &quot;__pageBridge&quot; })</code> port for each request instead of using <code>runtime.sendMessage</code>. In Firefox the first <code>onMessage</code> listener to return a promise answers a message, and an extension&#39;s async listeners return one for every message, so a <code>sendMessage</code> relay would get their <code>undefined</code> instead of the real answer. The receiver ignores ports with any other name, so the extension&#39;s own ports are untouched.</p>
+<p>In Chrome a web page&#39;s message never reaches <code>runtime.onConnect</code>, so an extension&#39;s <code>onConnect</code> listener may take every port for itself: keep one per tab, or disconnect a name it doesn&#39;t know. In Firefox the relay&#39;s port reached them, and a listener that turned it away cost the page its answer (&quot;The extension closed the connection without answering.&quot;). The receiver wraps <code>onConnect.addListener</code> so the extension&#39;s listeners never see a <code>__pageBridge</code> port; <code>removeListener</code> and <code>hasListener</code> take the extension&#39;s own functions, and if the event&#39;s methods can&#39;t be replaced a forwarding event takes its place (<code>449b3aa</code>).</p>
+<h3 id="json-messages"><a class="anchor" href="#json-messages" aria-hidden="true" tabindex="-1">#</a>JSON messages</h3>
+<p>Messages cross as JSON, as Chrome serializes external messages too. A message that can&#39;t be serialized rejects in the page with <code>Message could not be serialized: …</code>. The receiver sends the answer through <code>JSON.stringify</code> before posting it, because Firefox&#39;s <code>port.postMessage</code> structured-clones and throws on a function where Chrome&#39;s JSON drops it; functions and <code>undefined</code> members drop out and <code>toJSON</code> applies. An answer JSON can&#39;t hold (a cycle, a <code>BigInt</code>) comes back as an error at once instead of a 30-second timeout (<code>3c66dfd</code>).</p>
+<h3 id="telling-extensions-apart"><a class="anchor" href="#telling-extensions-apart" aria-hidden="true" tabindex="-1">#</a>Telling extensions apart</h3>
+<p>The Chrome ID is baked into the page script. A <code>sendMessage</code> addressed to another ID goes to whichever converted add-on bridged the page before this one, and when there is none it fails the way Chrome&#39;s does when no such extension is installed: <code>Could not establish connection. Receiving end does not exist.</code> The add-on never hears it.</p>
+<p>Several converted add-ons can bridge the same page. Each has its own channel, the first 16 hex digits of a SHA-256 over the Chrome ID, the extension&#39;s name and its matches, derived rather than random so the packed add-on comes out the same on every run. They share one state object on the page&#39;s <code>chrome.runtime</code>. Without a Chrome ID the page script takes every message, whatever extension it is addressed to, including messages meant for another converted add-on that bridged the page earlier.</p>
+<h3 id="callbacks-lasterror-and-timeouts"><a class="anchor" href="#callbacks-lasterror-and-timeouts" aria-hidden="true" tabindex="-1">#</a>Callbacks, lastError and timeouts</h3>
+<p><code>sendMessage</code> takes both of Chrome&#39;s shapes, <code>(extensionId, message[, options][, callback])</code> and <code>(message[, callback])</code>, and returns a promise when there is no callback. Where the page has no <code>runtime.lastError</code>, the bridge defines a getter that is set only while a callback runs, as Chrome&#39;s is. Chrome keeps a page&#39;s message open for as long as a listener holds an answer, and a sign-in the user finishes in another window can take minutes. The relay acknowledges each request at once and then waits for the answer or for the port to close, so the page&#39;s own 31-second deadline only covers a request no relay picked up. While a listener holds an answer, the background calls <code>runtime.getPlatformInfo()</code> every 20 seconds, because Firefox suspends an idle event page after 30 seconds even with the relay&#39;s port open (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> E11). Until <code>a6f7155</code> the relay gave up after 30 seconds and the page after 31.</p>
+<h3 id="the-sender-the-listeners-see"><a class="anchor" href="#the-sender-the-listeners-see" aria-hidden="true" tabindex="-1">#</a>The sender the listeners see</h3>
+<p>The receiver hands listeners what Chrome reports for a message from a web page, built from the relay port&#39;s sender: <code>url</code>, <code>origin</code>, <code>tab</code>, <code>frameId</code>, and <code>documentId</code> when Firefox provides one. There is no extension <code>id</code>.</p>
+<h3 id="answering-like-chrome"><a class="anchor" href="#answering-like-chrome" aria-hidden="true" tabindex="-1">#</a>Answering like Chrome</h3>
+<p>A listener answers with <code>sendResponse</code>, keeps the channel open by returning <code>true</code>, or returns a promise. If none of them will answer, the page gets <code>undefined</code> at once instead of waiting out a timeout. A promise that rejects answers <code>undefined</code>. A listener that throws is logged with <code>console.error</code>, and the others still run.</p>
+<h3 id="loading-the-receiver-first"><a class="anchor" href="#loading-the-receiver-first" aria-hidden="true" tabindex="-1">#</a>Loading the receiver first</h3>
+<p>The receiver has to run before the extension&#39;s background code, because it captures listeners as the extension adds them. It replaces <code>onMessageExternal.addListener</code> and <code>removeListener</code> with versions that record the function and still register it with Firefox, so genuine messages from other add-ons keep arriving. If the event&#39;s methods can&#39;t be replaced, it puts a forwarding event in place of <code>runtime.onMessageExternal</code>. A guard (<code>__pageBridgeReceiver</code>) keeps a second evaluation from wrapping again. The worker and page paths come from the untrusted manifest, so <code>wireReceiver</code> resolves them with <code>resolveInside</code> and never writes to one that leads out of the staged directory (<code>e5f3c9b</code>). <code>wireReceiver</code> puts the receiver first for each kind of background:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Background</th>
+<th>How the receiver goes in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Classic service worker</td>
+<td><code>importScripts(&quot;/lavaduct-page-bridge-bg.js&quot;);</code> after the worker&#39;s directive prologue, which <code>wireBackground</code> then hoists like any other target, giving <code>[shim, receiver, …, worker]</code>. Code placed ahead of <code>&quot;use strict&quot;</code> would turn the directive into a plain expression and cost the worker its strict mode (<code>directivePrologueEnd</code>). A <code>&quot;use strict&quot;</code> without a semicolon still ends the prologue when a comment follows it on the same or the next line (<code>319a6ea</code>)</td>
+</tr>
+<tr>
+<td>Module service worker</td>
+<td>An <code>import</code> of the receiver at the top of the worker, as a path relative to the worker&#39;s directory (<code>import &quot;./lavaduct-page-bridge-bg.js&quot;;</code> for a worker at the root, <code>&quot;../lavaduct-page-bridge-bg.js&quot;</code> one level down); a module&#39;s imports run before its body</td>
+</tr>
+<tr>
+<td><code>background.scripts</code></td>
+<td>Right after the shim, or first when the shim isn&#39;t there yet (<code>wireBackground</code> puts the shim ahead of it later)</td>
+</tr>
+<tr>
+<td><code>background.page</code></td>
+<td><code>&lt;script src=&quot;/lavaduct-page-bridge-bg.js&quot;&gt;&lt;/script&gt;</code> at the top of <code>&lt;head&gt;</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="every-frame-relay-first"><a class="anchor" href="#every-frame-relay-first" aria-hidden="true" tabindex="-1">#</a>Every frame, relay first</h3>
+<p>Chrome gives <code>chrome.runtime</code> to every frame on a matched origin, so both entries use <code>all_frames: true</code>. The relay comes first because in a frame of the add-on&#39;s own page it hands the page script the add-on&#39;s origin before any of the page&#39;s scripts run (<code>c9265c8</code>; until then both entries ran in the top frame only, page script first). The page-world entry needs Firefox 128 or later, the first release that runs <code>world: &quot;MAIN&quot;</code> content scripts; lavaduct&#39;s default minimum, 153, is well above that.</p>
+<p>The bridge&#39;s two entries are added after the manifest transform has put the shim into the add-on&#39;s content scripts, so neither carries the shim.</p>
+<h3 id="sites-the-add-on-frames"><a class="anchor" href="#sites-the-add-on-frames" aria-hidden="true" tabindex="-1">#</a>Sites the add-on frames</h3>
+<p>When the Chrome ID is known and the add-on&#39;s own pages frame a bridged site, <code>applyOAuthBridge</code> also splices in the frame code: <code>frame-grants-bg.js</code> lets the frame load where the site&#39;s <code>frame-ancestors</code> names the Chrome origin, and <code>frame-view-cs.js</code> with <code>frame-view-page.js</code> show the framed page its parent as <code>chrome-extension://&lt;id&gt;</code>. The conversion adds the permissions that needs and prints a line naming each site and what it relaxes for that frame: only the site&#39;s <code>frame-ancestors</code> (plus the add-on), <code>object-src</code> and <code>base-uri</code> are kept. <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> has the details.</p>
+<h2 id="what-the-report-says"><a class="anchor" href="#what-the-report-says" aria-hidden="true" tabindex="-1">#</a>What the report says</h2>
+<ul>
+<li>The analysis lists <code>externally_connectable.matches</code> as a shimmed info issue: Firefox doesn&#39;t support the key, the page bridge relays the sites&#39; <code>runtime.sendMessage</code> calls, and a port from <code>runtime.connect</code> never connects (<code>src/manifest/manifest.ts</code>).</li>
+<li><code>externally_connectable.ids</code> with real IDs is a warning.</li>
+<li>The conversion prints <code>Page bridge wired for externally_connectable pages: &lt;matches&gt;</code>, and for framed sites a second line naming each host and what is relaxed.</li>
+</ul>
+<h2 id="turning-it-off"><a class="anchor" href="#turning-it-off" aria-hidden="true" tabindex="-1">#</a>Turning it off</h2>
+<p><code>--no-oauth-bridge</code> (<code>oauthBridge: false</code>) skips <code>applyOAuthBridge</code>: no bridge files, no content-script entries, no frame grants. <code>externally_connectable</code> then stays in the manifest, where Firefox ignores it. The <code>chrome.identity</code> backfills belong to the shim and stay; only <code>--no-shim</code> removes them. See <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
+<h2 id="tests"><a class="anchor" href="#tests" aria-hidden="true" tabindex="-1">#</a>Tests</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it pins</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>oauth-bridge.test.js</code></td>
+<td>Wiring for each kind of background, idempotency, permissions for framed sites, and the message path in <code>node:vm</code>: answers, promises, an async <code>onMessage</code> listener that can&#39;t swallow the answer, the extension&#39;s own ports untouched, messages for other IDs</td>
+</tr>
+<tr>
+<td><code>frame-grants.test.js</code></td>
+<td>Frame grants and frame view</td>
+</tr>
+<tr>
+<td><code>firefox-framed-site.test.js</code></td>
+<td>The bridge and the frame code in a real headless Firefox (skips without one)</td>
+</tr>
+<tr>
+<td><code>shim-identity.test.js</code></td>
+<td><code>getAuthToken</code>, the cache, callbacks, <code>getProfileUserInfo</code>, and no <code>identity</code> without the permission</td>
+</tr>
+<tr>
+<td><code>firefox-identity-loopback.test.js</code></td>
+<td>In Firefox, the loopback flow end to end against a stand-in provider: the token through the flow window, then a silent call from the cache</td>
+</tr>
+<tr>
+<td><code>addon-id-derive.test.js</code></td>
+<td><code>deriveAddonId</code></td>
+</tr>
+<tr>
+<td><code>input-extract.test.js</code></td>
+<td>The public key a CRX gains on extraction</td>
+</tr>
+<tr>
+<td><code>input-stage.test.js</code></td>
+<td>A concrete <code>chrome-extension://&lt;id&gt;/</code> redirect URI left alone</td>
+</tr>
+<tr>
+<td><code>oauth-bridge-firefox-match-patterns.test.js</code></td>
+<td>Port wildcards and Chrome-only schemes in <code>externally_connectable.matches</code> become patterns Firefox accepts, checked by a real install</td>
+</tr>
+<tr>
+<td><code>oauth-bridge-directive-comment.test.js</code></td>
+<td>A semicolon-less <code>&quot;use strict&quot;</code> followed by a comment stays the worker&#39;s first statement</td>
+</tr>
+<tr>
+<td><code>oauth-bridge-background-outside-stage.test.js</code></td>
+<td>A background path leading out of the staged directory is never written to</td>
+</tr>
+<tr>
+<td><code>page-bridge-json-response.test.js</code></td>
+<td>An answer holding a function reaches the page without it; one JSON can&#39;t hold fails at once</td>
+</tr>
+<tr>
+<td><code>firefox-page-bridge-onconnect.test.js</code></td>
+<td>The extension&#39;s <code>onConnect</code> listeners never see the relay&#39;s ports, in a sandbox and in a real Firefox</td>
+</tr>
+</tbody></table>
+</div>
+<p>No unit test checks <code>deriveChromeId</code> against a known extension ID; <code>firefox-framed-site.test.js</code> only uses it to build its fixture.</p>
+<h2 id="where-the-docs-and-the-code-disagree"><a class="anchor" href="#where-the-docs-and-the-code-disagree" aria-hidden="true" tabindex="-1">#</a>Where the docs and the code disagree</h2>
+<p>The README&#39;s description of the bridge matches the code: it carries <code>runtime.sendMessage</code>, and a port from <code>runtime.connect</code> never connects. Three things in the source are out of step:</p>
+<ul>
+<li><code>ShimConfig.extensionId</code> in <code>src/runtime/shim.ts</code> documents only the favicon use; the shim also uses the ID for the <code>Origin</code> it sets on requests to the add-on&#39;s backends.</li>
+<li><code>debug-ring.js</code> turns on the page bridge&#39;s logging only where the shim runs. The page script runs in the page&#39;s world and the relay&#39;s entry carries no shim, so neither logs in a <code>--debug</code> build unless one of the add-on&#39;s own content scripts brings the shim into the same frame (<a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>).</li>
+<li>The analysis reports <code>externally_connectable.matches</code> as relayed by the page bridge even under <code>--no-oauth-bridge</code>, because the manifest analysis (<code>issuesOf</code> in <code>convert.ts</code>) never sees that option.</li>
+</ul>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true" tabindex="-1">#</a>Related pages</h2>
+<ul>
+<li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>: the <code>chrome.identity</code> backfills in context, the frame grants and frame view, and the debug log.</li>
+<li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>: add-on IDs and the salt.</li>
+<li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a>: recovering the public key from a CRX, and the <code>chrome-extension:</code> rewrites that leave redirect URIs alone.</li>
+<li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>: what else happens to <code>externally_connectable</code>, permissions and content scripts.</li>
+<li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>: what conversion can&#39;t fix.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/runtime-shim/"><small>Previous</small>Runtime Shim</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/firefox-quirks/"><small>Next</small>Firefox Quirks</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/OAuth-Bridge" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-cant-work">What can't work</a></li><li><a href="#chromeidentity">chrome.identity</a></li><li><a href="#the-extensions-chrome-id">The extension's Chrome ID</a></li><li><a href="#the-page-bridge">The page bridge</a></li><li><a href="#what-the-report-says">What the report says</a></li><li><a href="#turning-it-off">Turning it off</a></li><li><a href="#tests">Tests</a></li><li><a href="#where-the-docs-and-the-code-disagree">Where the docs and the code disagree</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

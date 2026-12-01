@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="no-js p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavaduct CLI: port a Chrome extension to Firefox from your terminal</title>
+<meta name="description" content="Lavaduct CLI turns a Chrome extension into a Firefox add-on in one command, reports what Firefox handles differently, and installs it. For Windows, Linux and macOS. Free on npm.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/">
+<meta property="og:title" content="Lavaduct CLI: port a Chrome extension to Firefox">
+<meta property="og:description" content="One command converts the extension, reports what Firefox handles differently, and installs the add-on.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lavaduct CLI: port a Chrome extension to Firefox">
+<meta name="twitter:description" content="One command converts the extension, reports what Firefox handles differently, and installs the add-on.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://magicelklabs.com/lavaduct-cli/#app",
+  "name": "Lavaduct CLI",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "url": "https://magicelklabs.com/lavaduct-cli/",
+  "downloadUrl": "https://www.npmjs.com/package/@wodiom/lavaduct",
+  "installUrl": "https://www.npmjs.com/package/@wodiom/lavaduct",
+  "description": "One command converts the extension, reports what Firefox handles differently, and installs the add-on.",
+  "softwareVersion": "0.1.6",
+  "softwareRequirements": "Node.js 22.13 or newer, and Firefox",
+  "license": "https://github.com/magicelk235/Lavaduct/blob/main/LICENSE",
+  "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://magicelklabs.com/#organization",
+    "name": "Wodiom",
+    "url": "https://magicelklabs.com/"
+  },
+  "sameAs": [
+    "https://github.com/magicelk235/Lavaduct",
+    "https://www.npmjs.com/package/@wodiom/lavaduct"
+  ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="landing">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: the Lavaduct arch redrawn in type, one <text> per row, drawn in
+     row by row on load. Generated from the app icon's geometry and mirrored
+     so both legs match glyph for glyph (DESIGN.md, Assets); cli.css colours it. -->
+<section id="top" class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="label">Lavaduct CLI</p>
+      <h1>Port your Chrome extension to <span class="accent">Firefox</span>.</h1>
+      <p class="hero__lede">One command converts it, tells you what Firefox handles differently, and installs the add-on.</p>
+      <div class="install" data-copy="npm i -g @wodiom/lavaduct">
+        <code><span class="install__prompt" aria-hidden="true">$</span> npm i -g @wodiom/lavaduct</code>
+        <button type="button" class="install__copy" aria-label="Copy the install command">Copy</button>
+      </div>
+      <div class="hero__actions">
+        <a href="/lavaduct-cli/docs/" class="btn-accent btn-lg">Start using</a>
+        <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-lg">GitHub</a>
+      </div>
+    </div>
+    <div class="hero__mark">
+<svg class="arch" viewBox="0 0 403 403" aria-hidden="true" focusable="false">
+<text x="0" y="14.3" style="--r:0"><tspan class="t3">/@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\</tspan></text>
+<text x="0" y="31.1" style="--r:1"><tspan class="t2"> %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% </tspan></text>
+<text x="0" y="47.9" style="--r:2"><tspan class="t2"> %</tspan><tspan class="t1">++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan class="t2">% </tspan></text>
+<text x="0" y="64.7" style="--r:3">  <tspan class="t2">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="81.5" style="--r:4">  <tspan class="t2">%%%%%%%%%%%%%%%%</tspan><tspan class="t3">@@@@@@@@@@@@</tspan><tspan class="t2">%%%%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="98.3" style="--r:5">  <tspan class="t2">%%%%%%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">++++++++++++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="115.1" style="--r:6">  <tspan class="t2">%%%%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+++-        -+++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%%%%%  </tspan></text>
+<text x="0" y="131.9" style="--r:7">  <tspan class="t2">%%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++              +++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%%%  </tspan></text>
+<text x="0" y="148.7" style="--r:8">  <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++/                \++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%%  </tspan></text>
+<text x="0" y="165.5" style="--r:9"> <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++/                  \++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%% </tspan></text>
+<text x="0" y="182.3" style="--r:10"> <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++                    ++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%% </tspan></text>
+<text x="0" y="199.1" style="--r:11"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+|                    |+</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="215.9" style="--r:12"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+|                    |+</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="232.7" style="--r:13"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="249.5" style="--r:14"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="266.3" style="--r:15"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="283.1" style="--r:16"> <tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="299.9" style="--r:17"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="316.7" style="--r:18"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="333.5" style="--r:19"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="350.3" style="--r:20"><tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%</tspan></text>
+<text x="0" y="367.1" style="--r:21"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+<text x="0" y="383.9" style="--r:22"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+<text x="0" y="400.7" style="--r:23"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+</svg>
+    </div>
+  </div>
+</section>
+
+<!-- THE SHOWCASE: real output, captured from lavaduct 0.1.6 analyzing Dark
+     Reader's Web Store package. It passes --addon-id because the default ID
+     carries a salt kept on the machine that ran it. -->
+<section id="demo" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>See what breaks before you ship.</h2>
+      <p><code>--analyze</code> reads the whole extension and lists every API, permission and manifest key Firefox treats differently, with the fix. Here it is on Dark Reader.</p>
+    </div>
+    <div class="term" data-term>
+      <pre class="term__body" id="term-lavaduct" tabindex="0" aria-label="lavaduct analyzing Dark Reader"><span class="ln tm-cmd"><span class="tm-prompt">$</span> <span class="tm-typed">lavaduct dark-reader.zip --addon-id dark-reader@example.com --analyze</span></span>
+<span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+<span class="ln"><span class="tm-mute">› Dark Reader (MV3)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-warn">WARN (6)</span></span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[permission]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    Unsupported permission "fontSettings" will be removed; Firefox doesn't have it.</span>
+<span class="ln">    Firefox exposes no font settings to add-ons.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[permission]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    Optional permission "contextMenus" moves to permissions: Firefox grants it at install without a prompt and ignores it in optional_permissions.</span>
+<span class="ln">    permissions.request() for "contextMenus" throws in Firefox; it is already granted, so check it with permissions.contains() first.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> background/index.js:5176</span>
+<span class="ln">    Link to "chrome://protected"; Firefox add-ons can't open chrome:// pages, so this navigation fails.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> For keyboard shortcuts call chrome.commands.openShortcutSettings() (Firefox 137+); otherwise tell users where the setting lives in Firefox instead of linking the chrome:// page.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[background]</span> background/index.js:919</span>
+<span class="ln">    setTimeout/setInterval are unreliable in Firefox's background event page, which unloads when idle and drops pending timers.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Use chrome.alarms for scheduled work; persist state to storage.local.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> inject/index.js:8141</span>
+<span class="ln">    chrome.dom doesn't exist in Firefox, so code that uses it throws.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> In content scripts Firefox offers element.openOrClosedShadowRoot() directly.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> ui/popup/index.js:1535</span>
+<span class="ln">    chrome.fontSettings doesn't exist in Firefox, so code that uses it throws.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Firefox exposes no font settings to add-ons.</span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-info">INFO (4)</span></span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    key (Chrome's packing key) means nothing to Firefox; removing it.</span>
+<span class="ln">    The add-on's identity comes from browser_specific_settings.gecko.id.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    update_url points at Chrome's update service; removing it.</span>
+<span class="ln">    Firefox updates the add-on from AMO, or from browser_specific_settings.gecko.update_url when it is self-hosted.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    minimum_chrome_version means nothing to Firefox; removing it (gecko.strict_min_version takes its place).</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[background]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    Firefox has no extension service workers; background.service_worker "background/index.js" runs as a background script (an event page) instead.</span>
+<span class="ln">    Event pages have a DOM and a window, so code that tests for a worker context may take a different branch.</span>
+<span class="ln"></span>
+<span class="ln"><b>6 warnings · 4 info (6 auto-fixed)</b></span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-ok">Convertible: no blocking issues.</span></span>
+<span class="ln"></span>
+<span class="ln"><b>Manifest changes the converter would apply (8)</b></span>
+<span class="ln">  <span class="tm-dot">•</span> Dropped `update_url` (Chrome-only).</span>
+<span class="ln">  <span class="tm-dot">•</span> Dropped `key` (Chrome-only).</span>
+<span class="ln">  <span class="tm-dot">•</span> Dropped `minimum_chrome_version` (Chrome-only).</span>
+<span class="ln">  <span class="tm-dot">•</span> Moved `contextMenus` from `optional_permissions` to `permissions` (Firefox only grants it at install).</span>
+<span class="ln">  <span class="tm-dot">•</span> Removed permission(s): `fontSettings`.</span>
+<span class="ln">  <span class="tm-dot">•</span> Set `browser_specific_settings.gecko`: id `dark-reader@example.com`, strict_min_version `153.0`.</span>
+<span class="ln">  <span class="tm-dot">•</span> Converted `background.service_worker` into `background.scripts` (Firefox event page).</span>
+<span class="ln">  <span class="tm-dot">•</span> Added `lavaduct-compat-shim.js` ahead of the content scripts.</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Built for extension developers.</h2>
+      <p>Every option below is in the docs, with recipes.</p>
+    </div>
+    <ol class="ledger">
+      <li>
+        <span class="ledger__n">01</span>
+        <h3>Any input</h3>
+        <div class="ledger__body">
+          <p>A <code>.zip</code>, a <code>.crx</code>, an unpacked folder or a Chrome Web Store link. Pass several and they convert in one run.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/input-handling/">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">02</span>
+        <h3>Reports with fixes</h3>
+        <div class="ledger__body">
+          <p><code>--analyze</code> converts nothing and previews every manifest change. Add <code>--json</code> for tooling or <code>--report &lt;file&gt;</code> to keep it.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/analyzer/">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">03</span>
+        <h3>A gate for CI</h3>
+        <div class="ledger__body">
+          <p><code>--strict</code> exits 1 on any warning. <code>--headless</code> loads the add-on into a Firefox with no window, then quits, as a load check.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/cli-reference/#exit-codes">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">04</span>
+        <h3>Three ways in</h3>
+        <div class="ledger__body">
+          <p><code>--sign amo</code> gets the add-on signed by Mozilla. Developer Edition, Nightly and ESR take it unsigned, and any Firefox can load it temporarily.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/install-and-profiles/#choosing-the-route">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">05</span>
+        <h3>Every Firefox</h3>
+        <div class="ledger__body">
+          <p><code>--firefox</code> picks release, Beta, Nightly, ESR, Developer Edition or a path, snap and Flatpak included. <code>--profile</code> picks the profile.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/install-and-profiles/#finding-firefox">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">06</span>
+        <h3>Native apps</h3>
+        <div class="ledger__body">
+          <p><code>--install</code> registers the add-on with the desktop apps its Chrome version talks to, by extending their Firefox host manifests.</p>
+          <p class="ledger__docs"><a href="/lavaduct-cli/docs/install-and-profiles/#native-messaging-hosts">Docs</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="requirements" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>What it needs.</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="specs">
+        <tbody>
+          <tr><th scope="row">Command</th><td><code>lavaduct ext.zip</code></td></tr>
+          <tr><th scope="row">You get</th><td>A Firefox add-on (<code>.xpi</code>), signed by Mozilla or installed straight into Firefox</td></tr>
+          <tr><th scope="row">Runs on</th><td>macOS, Windows, Linux</td></tr>
+          <tr><th scope="row">Needs</th><td>Node.js 22.13 or newer, and Firefox</td></tr>
+          <tr><th scope="row">Upgrading</th><td>From <code>viaduct --browser firefox</code>, run <code>lavaduct</code> with the same flags, minus <code>--browser</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="app-line">Rather click than type? The <a href="/lavaduct/">Lavaduct app</a> converts from a store link and keeps add-ons installed after Firefox quits. Converting for Safari? Use <a href="/viaduct-cli/">Viaduct CLI</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

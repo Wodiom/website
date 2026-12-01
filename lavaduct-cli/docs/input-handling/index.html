@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Input Handling · Lavaduct CLI docs</title>
+<meta name="description" content="Before lavaduct can rewrite a manifest it needs the extension on disk as a plain folder with manifest.json at its root. Getting there is the job of…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/input-handling/">
+<meta property="og:title" content="Input Handling · Lavaduct CLI docs">
+<meta property="og:description" content="Before lavaduct can rewrite a manifest it needs the extension on disk as a plain folder with manifest.json at its root. Getting there is the job of…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/input-handling/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Input Handling · Lavaduct CLI docs","description":"Before lavaduct can rewrite a manifest it needs the extension on disk as a plain folder with manifest.json at its root. Getting there is the job of…","url":"https://magicelklabs.com/lavaduct-cli/docs/input-handling/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Input Handling","item":"https://magicelklabs.com/lavaduct-cli/docs/input-handling/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/" aria-current="page">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Input Handling</p>
+    <article class="prose">
+      <h1>Input Handling</h1>
+<p>Before lavaduct can rewrite a manifest it needs the extension on disk as a plain folder with <code>manifest.json</code> at its root. Getting there is the job of <code>src/input/</code> and of lavaduct&#39;s own zip code in <code>src/zip/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>File</th>
+<th>Entry point</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Download</td>
+<td><code>input/download.ts</code></td>
+<td><code>downloadExtension()</code></td>
+<td>Turn a Chrome Web Store link or a direct <code>.crx</code>/<code>.zip</code> link into a local archive.</td>
+</tr>
+<tr>
+<td>Extract</td>
+<td><code>input/extract.ts</code></td>
+<td><code>extractExtension()</code></td>
+<td>Unpack a CRX or ZIP (or take a directory as is), find the folder that holds <code>manifest.json</code>, recover the Chrome public key from a CRX.</td>
+</tr>
+<tr>
+<td>Unzip</td>
+<td><code>zip/read.ts</code></td>
+<td><code>extractZip()</code>, <code>readZipEntry()</code>, <code>listZip()</code></td>
+<td>Read ZIP archives with nothing but <code>node:zlib</code>, refusing entries that would land outside the target folder.</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td><code>input/stage.ts</code></td>
+<td><code>stageExtension()</code></td>
+<td>Copy the extension into a fresh <code>staged_extension/</code>, leaving out development files but never a file the manifest points at.</td>
+</tr>
+<tr>
+<td>Rewrite</td>
+<td><code>input/stage.ts</code></td>
+<td><code>applySourceRewrites()</code>, <code>stripDanglingSourcemaps()</code></td>
+<td>Patch Chrome-specific idioms in the staged scripts.</td>
+</tr>
+<tr>
+<td>Icons</td>
+<td><code>input/icons.ts</code></td>
+<td><code>synthesizePlaceholderIcons()</code></td>
+<td>Write a placeholder PNG set when the extension declares no icons.</td>
+</tr>
+<tr>
+<td>Pack</td>
+<td><code>zip/write.ts</code></td>
+<td><code>zipDirectory()</code></td>
+<td>Pack the staged folder into a byte-for-byte reproducible <code>.xpi</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The order in which these run, and what happens between them, is on <a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>. The manifest rewrite that follows staging is on <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</p>
+<h2 id="where-this-code-came-from"><a class="anchor" href="#where-this-code-came-from" aria-hidden="true" tabindex="-1">#</a>Where this code came from</h2>
+<p>The input modules were copied in <code>18321aa</code> from viaduct-cli, which held the Safari converter then and holds it again since viaduct 3.0 (it was published as aqueduct from 1.18.1 to 1.18.3), and ported to Firefox in <code>bf53fd0</code>. The biggest change in the port is extraction: viaduct-cli shells out to <code>ditto</code> and <code>unzip</code>, which are macOS tools, and lavaduct has to run on Windows and Linux with no runtime dependencies. <code>bf53fd0</code> replaced both with the reader and writer in <code>src/zip/</code>, built on <code>node:zlib</code> (<code>inflateRawSync</code>, <code>deflateRawSync</code> and <code>crc32</code>). <code>docs/design.md</code> notes the cost: fixes made to the copied modules in viaduct (CRX parsing, Web Store download) have to be ported by hand, and the other way round.</p>
+<p>The port also dropped viaduct-cli&#39;s <code>xattr -cr</code> pass and its post-extraction <code>assertNoPathEscape()</code> walk. Nothing in lavaduct code-signs the tree, so extended attributes don&#39;t matter, and the zip reader now refuses dangerous entries before writing anything (see <a href="#hardening-what-exists">Hardening</a>).</p>
+<hr>
+<h2 id="download-inputdownloadts"><a class="anchor" href="#download-inputdownloadts" aria-hidden="true" tabindex="-1">#</a>Download (<code>input/download.ts</code>)</h2>
+<p><code>cli.ts</code> sends any input matching <code>isUrl()</code> (<code>^https?://</code>) to <code>downloadExtension(url, scratchDir)</code>, with a fresh <code>lavaduct-dl-*</code> temp directory as scratch (<code>cli.ts</code>, the input loop in <code>main</code>). The function returns the path of the saved archive, which then goes through <code>extractExtension()</code> like any local file.</p>
+<h3 id="accepted-urls"><a class="anchor" href="#accepted-urls" aria-hidden="true" tabindex="-1">#</a>Accepted URLs</h3>
+<ul>
+<li>A Chrome Web Store detail page. <code>extractStoreId()</code> accepts the hosts <code>chromewebstore.google.com</code> and the legacy <code>chrome.google.com</code> (<code>/webstore/detail/...</code>) and takes the last path segment that matches <code>EXT_ID_RE = /^[a-p]{32}$/</code>. Chrome IDs use the letters a to p only, and store URLs put the ID last.</li>
+<li>Anything else over <code>http://</code> or <code>https://</code>, fetched as is.</li>
+</ul>
+<p>A URL that looks like a store page but carries no ID fails right away with the expected <code>https://chromewebstore.google.com/detail/&lt;name&gt;/&lt;id&gt;</code> shape, instead of downloading an HTML page and failing later in the extractor.</p>
+<h3 id="the-store-endpoint"><a class="anchor" href="#the-store-endpoint" aria-hidden="true" tabindex="-1">#</a>The store endpoint</h3>
+<p><code>crxEndpoint(id, prodversion)</code> builds Google&#39;s update endpoint, which redirects to the real CRX:</p>
+<div class="code"><pre><code>https://clients2.google.com/service/update2/crx
+  ?response=redirect&amp;acceptformat=crx2,crx3&amp;prodversion=&lt;version&gt;
+  &amp;x=&lt;urlencoded &quot;id=&lt;id&gt;&amp;installsource=ondemand&amp;uc&quot;&gt;</code></pre></div>
+<p>The endpoint compares <code>prodversion</code> against the extension&#39;s <code>minimum_chrome_version</code>. When the claimed Chrome is too old it answers 204 with an empty body, not an error. Chrome majors ship every few weeks, so any fixed value eventually goes stale. <code>storeEndpoints()</code> therefore returns two URLs: first <code>CRX_PRODVERSION</code> (<code>&quot;138.0&quot;</code>, overridable with <code>LAVADUCT_CRX_PRODVERSION</code>), then <code>CRX_PRODVERSION_MAX</code> (<code>&quot;9999.0&quot;</code>), a version no extension can gate past. <code>downloadFromStore()</code> stops at the first body of at least 4 bytes. When both come back empty, the error says the listing is probably delisted, region-blocked or policy-gated and asks for a local <code>.crx</code> instead. All of this is inherited from viaduct-cli (<code>18321aa</code>); <code>bf53fd0</code> only renamed the environment variable through <code>ENV_PREFIX</code>.</p>
+<h3 id="the-fetcher"><a class="anchor" href="#the-fetcher" aria-hidden="true" tabindex="-1">#</a>The fetcher</h3>
+<p><code>httpGet()</code> treats both endpoints as untrusted:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Guard</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Size cap</td>
+<td><code>MAX_BYTES</code> = 100 MB</td>
+<td>The response is destroyed as soon as the running total passes it.</td>
+</tr>
+<tr>
+<td>Idle timeout</td>
+<td><code>TIMEOUT_MS</code> = 60 s</td>
+<td>No data at all for a minute.</td>
+</tr>
+<tr>
+<td>Wall-clock deadline</td>
+<td><code>TOTAL_TIMEOUT_MS</code> = 5 min</td>
+<td>A server that drips a few bytes a minute never trips the idle timeout. The deadline is passed down the redirect chain as <code>deadlineAt</code>, so five redirects can&#39;t stretch it to six times the limit. Equal idle and total values made the 100 MB cap unreachable below about 1.7 MB/s, hence the gap.</td>
+</tr>
+<tr>
+<td>Redirect limit</td>
+<td><code>MAX_REDIRECTS</code> = 5</td>
+<td>Missing or unparseable <code>Location</code> headers fail too.</td>
+</tr>
+<tr>
+<td>Redirect scheme</td>
+<td><code>https:</code> only</td>
+<td>A redirect can&#39;t move the fetch to <code>http://</code> or another scheme to reach an internal host.</td>
+</tr>
+<tr>
+<td>Settle once</td>
+<td><code>settled</code> flag</td>
+<td>A size-cap reject and a buffered <code>end</code> can&#39;t both fire.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The first request may use plain <code>http://</code>, because <code>isUrl()</code> allows it. <code>httpGet()</code> picks <code>node:http</code> or <code>node:https</code> by protocol, since <code>https.get</code> throws synchronously on an <code>http:</code> URL.</p>
+<p><code>inferKind()</code> decides what was downloaded from the magic bytes (<code>Cr24</code> for CRX, <code>PK\x03\x04</code> for ZIP). If neither matches and the response looks like HTML (a <code>text/html</code> content type or a leading <code>&lt;</code>), it fails with a message saying so, rather than trusting a <code>.crx</code> or <code>.zip</code> suffix on the URL. Store downloads pass an empty URL, so only the bytes count there. The file is saved as <code>download.crx</code> or <code>download.zip</code>.</p>
+<p>A connection that fails on every address the host resolves to ends in Node&#39;s happy-eyeballs <code>AggregateError</code>, whose message is empty, so the CLI used to print a bare <code>✗</code>. The error now names each address&#39;s reason and the URL: <code>connect ECONNREFUSED ::1:…; connect ECONNREFUSED 127.0.0.1:… fetching …</code> (<code>d825fff</code>, <code>test/input-download-connect-error.test.js</code>). Read&amp;Write (129 MB) and Keeper are over the 100 MB cap; download their <code>.crx</code> yourself and pass the file.</p>
+<hr>
+<h2 id="extract-inputextractts"><a class="anchor" href="#extract-inputextractts" aria-hidden="true" tabindex="-1">#</a>Extract (<code>input/extract.ts</code>)</h2>
+<p><code>extractExtension(inputPath, scratchDir)</code> returns the extension root: the folder that holds <code>manifest.json</code>.</p>
+<p>A directory input is used in place. The function only resolves its root and never copies or modifies it, since it is the user&#39;s own tree. Everything downstream reads it, and staging copies out of it.</p>
+<h3 id="archive-type"><a class="anchor" href="#archive-type" aria-hidden="true" tabindex="-1">#</a>Archive type</h3>
+<p><code>sniffArchiveKind()</code> reads the first four bytes. <code>Cr24</code> means CRX and <code>PK\x03\x04</code> means ZIP, whatever the file is called, so a CRX renamed to <code>.zip</code> and a zip-based <code>.xpi</code> both work. The suffix (<code>.crx</code>, <code>.zip</code>, <code>.xpi</code>) is only a fallback when the bytes match neither, and anything else fails with <code>not a CRX or ZIP archive (or a directory)</code>.</p>
+<h3 id="crx-parsing"><a class="anchor" href="#crx-parsing" aria-hidden="true" tabindex="-1">#</a>CRX parsing</h3>
+<p><code>crxToZip()</code> validates the magic and reads the format version at offset 4:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Header layout</th>
+<th>ZIP starts at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CRX2</td>
+<td>magic(4) version(4) pubKeyLen(4) sigLen(4)</td>
+<td><code>16 + pubKeyLen + sigLen</code></td>
+</tr>
+<tr>
+<td>CRX3</td>
+<td>magic(4) version(4) headerLen(4), then a <code>CrxFileHeader</code> protobuf</td>
+<td><code>12 + headerLen</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Each length is checked against the buffer. A header that fills the whole file is rejected with a CRX-specific message, because a 0-byte payload would otherwise surface later as a vague zip error.</p>
+<h3 id="recovering-the-chrome-id"><a class="anchor" href="#recovering-the-chrome-id" aria-hidden="true" tabindex="-1">#</a>Recovering the Chrome ID</h3>
+<p>Chrome Web Store manifests ship without a <code>key</code>, so the Chrome ID can&#39;t be computed from the manifest alone. The CRX carries the public key, and <code>crxPublicKeyBase64()</code> digs it out:</p>
+<ul>
+<li>CRX2 stores the key right after the 16-byte header.</li>
+<li>CRX3 needs a small protobuf walk. <code>signed_header_data</code> (field 10000) holds the 16-byte <code>crx_id</code> (field 1), and the header lists one or more <code>AsymmetricKeyProof</code>s (fields 2 and 3). The function returns the proof key whose SHA-256, cut to 16 bytes, equals <code>crx_id</code>. If the header has no <code>signed_header_data</code>, it returns the first proof key it finds.</li>
+</ul>
+<p><code>extractExtension()</code> writes the recovered key into the extracted <code>manifest.json</code> when the manifest has none. It parses with the lenient <code>parseJsonc()</code> (BOM, comments, trailing commas), because strict <code>JSON.parse</code> would throw on a hand-edited Chrome manifest and lose the key. The file is written back as plain JSON. This edit only touches the scratch extraction, never a user&#39;s directory.</p>
+<p>The key matters downstream. <code>deriveChromeId()</code> (<code>runtime/oauth-bridge.ts</code>) hashes it into the Chrome ID, which feeds the derived add-on ID (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>), the extension origin the shim reports, and the frame grants of the <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>. <code>transformManifest()</code> deletes <code>key</code> from the output afterwards.</p>
+<p>The CRX signatures themselves are never verified. lavaduct trusts the archive it was given.</p>
+<h3 id="finding-the-root"><a class="anchor" href="#finding-the-root" aria-hidden="true" tabindex="-1">#</a>Finding the root</h3>
+<p><code>resolveExtensionRoot()</code> handles archives that don&#39;t put <code>manifest.json</code> at the top:</p>
+<ol>
+<li>The folder has <code>manifest.json</code>: use it.</li>
+<li>It has exactly one subfolder (ignoring <code>__MACOSX</code> and <code>.DS_Store</code>) and that subfolder has a manifest: descend. This is the usual &quot;zip wraps everything in one folder&quot; case.</li>
+<li>Exactly one of several subfolders has a manifest: descend. This covers repo-style layouts such as Chrome&#39;s native-messaging sample, with <code>extension/</code> next to <code>host/</code> and a README.</li>
+<li>The only subfolder holds no manifest itself: apply rules 1 to 3 inside it, at most two levels down. GitHub&#39;s &quot;Download ZIP&quot; wraps a repo in <code>&lt;repo&gt;-&lt;branch&gt;/</code>, so a repo-style layout arrives one level deeper than it does as a directory (<code>4b6bf8e</code>).</li>
+</ol>
+<p>Two or more subfolders with manifests is ambiguous, so the resolver stays put. <code>loadManifest()</code> then fails with <code>No manifest.json found in &lt;dir&gt;</code> and lists up to twelve of the entries it did find, which usually shows at once that the archive held a source tarball, a saved web page or a nested archive.</p>
+<hr>
+<h2 id="the-zip-reader-zipreadts"><a class="anchor" href="#the-zip-reader-zipreadts" aria-hidden="true" tabindex="-1">#</a>The zip reader (<code>zip/read.ts</code>)</h2>
+<p><code>bf53fd0</code> added the reader. It works on a whole archive in memory (<code>readFileSync</code>, or the CRX payload slice).</p>
+<p>How it reads an archive:</p>
+<ul>
+<li><code>findEocd()</code> searches backwards for the end-of-central-directory record over the 64 KiB comment window. It prefers a match whose comment length runs exactly to the end of the file, since the signature bytes can also show up inside a comment.</li>
+<li>Zip64 is supported: the zip64 locator and end record, and the zip64 extra field (<code>0x0001</code>) for sizes and offsets that overflow 32 bits. A 64-bit value above <code>Number.MAX_SAFE_INTEGER</code> is an error.</li>
+<li>Names without the UTF-8 flag (bit 11) are read as UTF-8 when they are valid UTF-8, else as code page 437, which is what Windows&#39; built-in zipper writes (<code>6edea6d</code>).</li>
+<li>Offsets are trusted as written first. Firefox&#39;s <code>omni.ja</code> keeps its central directory at the very front of the file and says so in the record, and <code>firefox/appconstants.ts</code> reads <code>AppConstants.sys.mjs</code> out of it with <code>readZipEntry()</code>. If the written offset doesn&#39;t point at a central directory, the reader assumes bytes were prepended to the archive (a stub or container header), computes the shift from where the directory must end, and applies it to every local header offset. A zip64 end record whose written offset is wrong is looked for where it must sit, right before its locator, and the central directory always ends at that record (<code>7e71dc2</code>).</li>
+<li>Sizes come from the central directory, not the local header, because entries written with a data descriptor (flag bit 3) have zeros there.</li>
+<li>Only stored (0) and deflate (8) entries are read. Encrypted entries (flag bit 0) are refused.</li>
+<li>After inflating, the output length must equal the declared size and the CRC-32 must match, or the entry is reported as corrupt rather than written.</li>
+</ul>
+<h3 id="hardening-what-exists"><a class="anchor" href="#hardening-what-exists" aria-hidden="true" tabindex="-1">#</a>Hardening: what exists</h3>
+<p><code>extractZip()</code> validates every entry name before it writes a single file, so a rejected archive leaves nothing behind (tested in <code>test/zip-read.test.js</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Guard</th>
+<th>Where</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Absolute paths</td>
+<td><code>safeSegments()</code></td>
+<td><code>/x</code> and drive-letter names (<code>C:...</code>) are refused as zip-slip. Backslashes count as separators.</td>
+</tr>
+<tr>
+<td>Parent traversal</td>
+<td><code>safeSegments()</code></td>
+<td>Any <code>..</code> segment is refused. <code>.</code> and empty segments are dropped.</td>
+</tr>
+<tr>
+<td>NUL bytes</td>
+<td><code>safeSegments()</code></td>
+<td>A name containing <code>\0</code> is refused.</td>
+</tr>
+<tr>
+<td>File and folder clash</td>
+<td><code>extractZip()</code></td>
+<td>A path used both as a file and as a folder (<code>a</code> and <code>a/b.js</code>) is refused before anything is written, naming both entries (<code>67aef37</code>).</td>
+</tr>
+<tr>
+<td>Containment</td>
+<td><code>extractZip()</code></td>
+<td>The joined target must still start with the extraction root plus a separator.</td>
+</tr>
+<tr>
+<td>Symlink entries</td>
+<td><code>extractZip()</code></td>
+<td>An entry whose Unix mode (high 16 bits of the external attributes) is <code>S_IFLNK</code> is refused, so no link can be planted and followed later.</td>
+</tr>
+<tr>
+<td>Inflate cap</td>
+<td><code>entryData()</code></td>
+<td><code>inflateRawSync</code> gets <code>maxOutputLength</code> equal to the declared size, so a lying header can&#39;t inflate past what it claims.</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td><code>entryData()</code></td>
+<td>Size mismatch and CRC mismatch are errors.</td>
+</tr>
+<tr>
+<td>Bounds</td>
+<td>throughout</td>
+<td>Truncated headers, damaged central directory entries and data running past the buffer are errors, not out-of-range reads.</td>
+</tr>
+<tr>
+<td>Download cap</td>
+<td><code>download.ts</code></td>
+<td>100 MB and the timeouts above, for URL inputs only.</td>
+</tr>
+<tr>
+<td>Entry count</td>
+<td><code>extractZip()</code></td>
+<td>More than 65,535 entries is refused before anything is written: the <code>.xpi</code> writer can&#39;t pack more without zip64 (<code>9e57b04</code>).</td>
+</tr>
+<tr>
+<td>Declared total</td>
+<td><code>extractZip()</code></td>
+<td>More than 2 GiB declared across all entries is refused before anything is written (<code>9e57b04</code>).</td>
+</tr>
+<tr>
+<td>Overlapping entries</td>
+<td><code>extractZip()</code></td>
+<td>Entries whose data ranges overlap, several names over one deflate stream, are refused. That is how small archives expand to petabytes, and a real archive never does it (<code>9e57b04</code>, <code>test/zip-read-resource-caps.test.js</code>).</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="hardening-what-does-not-exist"><a class="anchor" href="#hardening-what-does-not-exist" aria-hidden="true" tabindex="-1">#</a>Hardening: what does not exist</h3>
+<p>None of the following is guarded against, which matters if you feed lavaduct archives you don&#39;t trust:</p>
+<ul>
+<li>No per-entry size limit beyond the declared size and the 2 GiB total. An archive that honestly declares close to 2 GiB is still extracted.</li>
+<li>No size limit on local input files. The download cap applies to URLs only; a local <code>.crx</code> or <code>.zip</code> is read whole into memory.</li>
+<li>Duplicate names are not detected. When two entries share a name, the later one silently overwrites the earlier file (and <code>readZipEntry()</code> returns the last match). A name used both as a file and as a folder is caught (see above).</li>
+<li>Names that differ only in case are not detected. On case-insensitive file systems (macOS and Windows defaults) they collapse into one file.</li>
+<li>Windows-specific name hazards are not filtered: reserved device names (<code>CON</code>, <code>NUL</code>), trailing dots and spaces, and <code>:</code> inside a name, which NTFS reads as an alternate data stream. Only a leading drive letter is caught.</li>
+<li>The local header&#39;s file name is never compared with the central directory&#39;s.</li>
+<li>No CRX signature check (see above).</li>
+<li>A directory input gets no symlink check at extraction. Staging drops symlinks (below), and the <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a>&#39;s file walk skips a symlink whose target lies outside the input, since staging never ships one (<code>a431c47</code>, <code>test/analyze-symlink-outside-input.test.js</code>). A symlink that stays inside the input is still scanned.</li>
+</ul>
+<hr>
+<h2 id="the-zip-writer-zipwritets"><a class="anchor" href="#the-zip-writer-zipwritets" aria-hidden="true" tabindex="-1">#</a>The zip writer (<code>zip/write.ts</code>)</h2>
+<p><code>zipDirectory(srcDir, outPath)</code> packs the staged folder into the <code>.xpi</code> (<code>convert.ts</code>, the <code>pack()</code> helper; <code>--zip</code> copies the same file to a <code>.zip</code>). The output depends only on file paths and contents, so packing the same tree twice gives identical bytes. That matters for AMO signing, where the cache in <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> decides whether a version changed.</p>
+<ul>
+<li>Files are collected recursively and sorted by path. Symlinks are skipped (<code>lstatSync</code>), and the output file is skipped if it sits inside the source tree.</li>
+<li>No directory entries and no permissions: the &quot;made by&quot; field says MS-DOS, so no Unix mode is implied.</li>
+<li>Every entry gets the DOS timestamp 1980-01-01 00:00.</li>
+<li>Each file is deflated at level 9, or stored when deflating doesn&#39;t make it smaller.</li>
+<li>The UTF-8 flag (bit 11) is set only for names with non-ASCII characters.</li>
+<li>No zip64 output: more than 65,535 files, or any offset or size reaching 4 GB, is an error.</li>
+</ul>
+<hr>
+<h2 id="stage-inputstagets"><a class="anchor" href="#stage-inputstagets" aria-hidden="true" tabindex="-1">#</a>Stage (<code>input/stage.ts</code>)</h2>
+<p><code>stageExtension(sourceDir, stageDir, keep)</code> deletes and recreates <code>stageDir</code>, then copies the extension into it. In a conversion <code>stageDir</code> is <code>&lt;output&gt;/staged_extension</code>, which is kept because the temporary install route loads the add-on from it in place. <code>--analyze</code> stages into the scratch directory instead and throws it away.</p>
+<h3 id="what-is-left-out"><a class="anchor" href="#what-is-left-out" aria-hidden="true" tabindex="-1">#</a>What is left out</h3>
+<p><code>shouldExclude()</code> drops a path when any of its segments matches:</p>
+<ul>
+<li>exact names (<code>EXCLUDE_EXACT</code>): <code>.DS_Store</code>, <code>__MACOSX</code>, <code>.git</code>, <code>.gitignore</code>, <code>.github</code>, <code>.svn</code>, <code>node_modules</code>, <code>_metadata</code> (Web Store signing data), <code>package.json</code>, <code>package-lock.json</code>, <code>yarn.lock</code>, <code>pnpm-lock.yaml</code>, <code>tsconfig.json</code>, <code>.npmrc</code>, <code>.vscode</code>, <code>.idea</code> and <code>mozilla-recommendation.json</code> (a Recommended add-on&#39;s AMO badge, which addons-linter refuses as <code>RESERVED_FILENAME</code>);</li>
+<li>suffixes (<code>EXCLUDE_SUFFIX</code>): <code>.map</code>, <code>.ts</code>, <code>.tsx</code>, <code>.md</code>, <code>.log</code>, <code>.pem</code>;</li>
+<li>doc files (<code>EXCLUDE_DOC_RE</code>): <code>README</code>, <code>CHANGELOG</code> or <code>LICENSE</code>, bare or with a <code>.txt</code>, <code>.md</code>, <code>.markdown</code>, <code>.rst</code> or <code>.adoc</code> extension;</li>
+<li>tool dotfiles (<code>EXCLUDE_DOTFILE</code>): names starting with <code>.eslint</code> or <code>.prettier</code>, and <code>.env</code> and <code>.env.*</code> files (<code>ENV_FILE_RE</code>);</li>
+<li>at the package root only, <code>META-INF/</code>, a signed <code>.xpi</code>&#39;s signature, which covers files and an add-on ID the conversion changes.</li>
+</ul>
+<p>A folder input used to ship Chrome&#39;s packing key, <code>.env</code> secrets and npm tokens in the <code>.xpi</code>, and upload them to AMO (<code>7246548</code>). A signed <code>.xpi</code> input kept its stale signature and the badge file (<code>8ded232</code>); on Nightly with signatures off the stale <code>META-INF</code> only marks the add-on&#39;s signature broken (signedState -2 instead of 0), and it still installs.</p>
+<p>Checking every segment, not just the basename, is what keeps <code>_metadata/junk.js</code> out. The doc pattern is anchored on purpose: <code>license.js</code>, <code>changelog.html</code> or <code>READMExporter.js</code> are runtime files and must ship.</p>
+<h3 id="what-is-always-kept"><a class="anchor" href="#what-is-always-kept" aria-hidden="true" tabindex="-1">#</a>What is always kept</h3>
+<p><code>keep</code> comes from <code>collectReferencedPaths()</code> in <code>manifest/manifest.ts</code>. It lists every file the manifest declares as a runtime asset: content-script <code>js</code> and <code>css</code>, <code>background.scripts</code>, <code>service_worker</code> and <code>page</code>, popups and icons of <code>action</code>, <code>browser_action</code> and <code>page_action</code>, top-level <code>icons</code>, <code>options_page</code>, <code>options_ui.page</code>, <code>devtools_page</code>, <code>chrome_url_overrides</code>, <code>sandbox.pages</code>, DNR <code>rule_resources</code> paths, <code>side_panel.default_path</code>, <code>sidebar_action.default_panel</code>, <code>storage.managed_schema</code>, and <code>web_accessible_resources</code> in all three shapes (MV2 strings, MV3 objects, and a bare string). Entries with <code>*</code> are skipped, and <code>#fragment</code> or <code>?query</code> suffixes are cut off so the real file is kept.</p>
+<p>A kept path is copied even if its name matches an exclusion rule, and an excluded directory is still entered when a kept path lives inside it. Without that, a web-accessible <code>LICENSE.txt</code> or a <code>.map</code> a page fetches would 404 in Firefox.</p>
+<h3 id="after-staging"><a class="anchor" href="#after-staging" aria-hidden="true" tabindex="-1">#</a>After staging</h3>
+<p><code>buildAddon()</code> then makes the locale folder Firefox-readable: <code>removeUnreadableLocales</code> drops each <code>_locales</code> subfolder without a catalog Chrome can parse, except the default locale&#39;s, and <code>normalizeLocaleCatalogs</code> rewrites as plain JSON each catalog Firefox can&#39;t read and Chrome can (<code>eb3cb66</code>, <code>2b15e7c</code>; <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> B17, B18). After the manifest transform, <code>matchManifestPathCase</code> respells each manifest path the way its file is named on disk, because a packed add-on looks files up by exact name (<code>31559d6</code>, B20). After <code>wireBackground</code>, <code>rewriteHoistedBackgroundChecks</code> corrects the worker&#39;s &quot;am I the background&quot; checks in its own script and, as a flag test, in the files it hoisted (<code>b945d78</code>, <code>5474479</code>; <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> A9).</p>
+<p>The manifest names only entry points, so after copying <code>stageLoadedAssets()</code> follows what the staged pages, stylesheets and scripts actually load: <code>src</code> and <code>href</code> attributes, <code>url()</code> and <code>@import</code>, <code>importScripts</code>, relative <code>import</code> specifiers, and string arguments to <code>getURL</code> and <code>Worker</code>. Any in-package file staging left out is copied back, recursively, so a popup&#39;s <code>&lt;script src=&quot;node_modules/jquery/…&quot;&gt;</code> or a worker&#39;s <code>importScripts</code> into an excluded folder still loads. A relative reference is tried against the referencing file and against the package root. A word in a comment, or a <code>sourceMappingURL</code> comment, rescues nothing (<code>4272f98</code>).</p>
+<h3 id="symlinks"><a class="anchor" href="#symlinks" aria-hidden="true" tabindex="-1">#</a>Symlinks</h3>
+<p>The tree is copied from the source folder&#39;s realpath, so a symlinked extension folder (<code>./dist</code> pointing at <code>build/out</code>) stages as a copy of what it points at; <code>cpSync</code> would otherwise copy the root itself as a link and fail with <code>EEXIST</code> (<code>a75f720</code>). The <code>cpSync</code> filter drops every symlink inside the tree. <code>cpSync</code> copies links verbatim, so a link like <code>evil.txt -&gt; /etc/hosts</code> would ship as a dangling absolute link that leaks the build machine&#39;s layout. An <code>lstat</code> failure also excludes the entry rather than aborting the copy.</p>
+<p>Symlinked assets are common in pnpm and monorepo builds, so a second pass handles kept paths only: it resolves the link with <code>realpathSync</code> and copies the target&#39;s bytes, provided the target is a regular file inside the source tree. The containment check compares against the realpath of the root (<code>realRoot</code>), because on macOS temp folders live under <code>/tmp</code>, a link to <code>/private/tmp</code>, and a plain prefix check would reject every in-tree target. A kept path that escapes, vanishes or fails to copy is returned in the <code>dropped</code> list, and <code>buildAddon()</code> warns: <code>Manifest-referenced asset not staged (broken/external symlink or copy error): &lt;path&gt;. It will 404 in Firefox.</code></p>
+<p>All of the staging logic above came over from viaduct-cli in <code>18321aa</code>.</p>
+<hr>
+<h2 id="source-rewrites"><a class="anchor" href="#source-rewrites" aria-hidden="true" tabindex="-1">#</a>Source rewrites</h2>
+<p><code>applySourceRewrites(stageDir, manifest, chromeId)</code> runs right after staging and before the shim is written, because the shim carries <code>chrome-extension://</code> strings on purpose. Pass 0 renames files; every other pass is a literal regex substitution over the staged <code>.js</code> and <code>.mjs</code> files (<code>walkScripts()</code>, which skips <code>node_modules</code> and <code>__MACOSX</code>), not a parser. <code>buildAddon()</code> logs each pass that changed something as <code>&lt;name&gt; in &lt;n&gt; file(s)</code>.</p>
+<p>The order matters: pass 0 runs first so the others see the new names, the two <code>runtime.id</code> passes and the self-page pass have to see <code>chrome-extension://</code> before or around the scheme swap, and pass 5 runs after them so their plainer forms win.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pass</th>
+<th>What it changes</th>
+<th>Why Firefox needs it</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>renameNonJsScripts</code></td>
+<td>MV3 only. Each file loaded as a script whose name doesn&#39;t end in <code>.js</code>, <code>.mjs</code> or <code>.jsm</code> gets a copy named <code>&lt;name&gt;.js</code>, and these references are rewritten: the manifest&#39;s <code>content_scripts</code> js, <code>background.scripts</code> and <code>service_worker</code>; <code>&lt;script src&gt;</code> with no type or a JavaScript or module type (keeping a <code>?query</code> or <code>#fragment</code>); literal arguments to <code>importScripts</code>, <code>new Worker</code> and <code>new SharedWorker</code>, inside <code>new URL(&quot;…&quot;, import.meta.url)</code> too; relative <code>import</code> specifiers other than <code>.json</code> and <code>.css</code> modules. Scripts found this way are followed in turn. The original is deleted unless its name still appears somewhere. Left alone: <code>scripting.executeScript({ files })</code>, which a regex can&#39;t tell from <code>insertCSS({ files })</code>, paths built at runtime, bare module specifiers, and a script whose <code>&lt;name&gt;.js</code> already exists.</td>
+<td>Firefox runs a <code>moz-extension:</code> file as a script in an MV3 add-on only when its name maps to JavaScript in its MIME table, and refuses anything else (&quot;blocked because the file extension is not allowed&quot;). Save to Google Drive&#39;s options page loads <code>js/rpc.js.compiled</code>.</td>
+<td><code>7bc4f18</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>rewriteRuntimeIdUrlMatchers</code></td>
+<td><code>new RegExp(chrome.runtime.id + &quot;/popup.html&quot;)</code> becomes <code>new RegExp(&quot;/popup.html&quot;)</code>, only when the literal starts with <code>/</code>.</td>
+<td>In Firefox <code>runtime.id</code> is the gecko add-on ID while page URLs carry a per-install UUID, so ports from popups never match (Grammarly hangs on &quot;starting...&quot;).</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>rewriteExtensionOriginFromRuntimeId</code></td>
+<td><code>`chrome-extension://${x.runtime.id}`</code> and <code>&quot;chrome-extension://&quot; + x.runtime.id</code> become <code>new URL(x.runtime.getURL(&quot;/&quot;)).origin</code>. Origin-only literals, plain-dotted <code>runtime.id</code> only. When the Chrome ID is known and the origin is the value of a quoted referer header (a headers object, <code>headers.set</code>/<code>append</code>, <code>setRequestHeader</code>), it becomes <code>chrome-extension://&lt;chromeId&gt;</code> instead (<code>EXT_ORIGIN_HEADER_RE</code>).</td>
+<td>Same mismatch, origin form. MetaMask&#39;s popup times out waiting for <code>BACKGROUND_INITIALIZED</code>. A referrer-restricted API key accepts only the Chrome origin (Google Dictionary, <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D8).</td>
+<td><code>18321aa</code>; header <code>f7b0a2b</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>rewriteChromeSchemeLiterals</code></td>
+<td><code>chrome-extension:</code> becomes <code>moz-extension:</code>, except before a concrete host (<code>chrome-extension://&lt;id&gt;</code> or <code>${...}</code>).</td>
+<td>Bundles compare sender URLs against their own scheme; every such check is false in Firefox. Concrete-host URLs are often OAuth <code>redirect_uri</code>s registered with the provider, so they stay. A <code>${...}</code> host is checked at runtime by pass 5 instead.</td>
+<td><code>18321aa</code>, <code>bf53fd0</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>rewriteSelfPageExtensionUrls</code></td>
+<td>A template literal that is entirely <code>`chrome-extension://${chrome.runtime.id}/page.html`</code> (or the <code>@@extension_id</code> message) becomes <code>chrome.runtime.getURL(</code>page.html<code>)</code>.</td>
+<td>Self-page navigations would open a dead tab (Salesforce Inspector).</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>rewriteSelfUrlHosts</code></td>
+<td>Every remaining <code>chrome-extension://${X}</code> in a template literal, wherever it sits in the template, becomes <code>${(h =&gt; …)((X))}</code>. When the URL is built, that gives the add-on&#39;s <code>moz-extension://&lt;uuid&gt;</code> origin if <code>X</code> is its <code>runtime.id</code> or its own UUID host; any other value, or a context without the extension API, gives back exactly <code>chrome-extension://${X}</code>. <code>X</code> is evaluated where it was written, so <code>this</code>, <code>await</code> and side effects stay the same, and an interpolation over 400 characters is left alone. When the Chrome ID is known and the add-on&#39;s code contains it, the check also accepts that ID where the URL&#39;s static path names a packaged file (or a folder other than the root, before a computed rest), and a string or template literal that starts with <code>chrome-extension://&lt;own id&gt;/&lt;packaged file&gt;</code> is rewritten the same way; the start is found by <code>literalStarts()</code> in <code>src/runtime/shim.ts</code>.</td>
+<td>URLs inside larger templates, and hosts held in an alias or a field, were never rewritten: Loom&#39;s <code>@font-face</code> <code>url()</code>s and permissions-check frame, Monica&#39;s <code>&lt;img&gt;</code>s, Compose AI&#39;s logo built from its Chrome ID. The value check keeps a probe for another extension (Grammarly&#39;s <code>thirdPartyExtensionsData[e].MSStoreId</code>) and a Chrome-ID redirect URI for a page the package doesn&#39;t ship (Claude in Chrome&#39;s <code>oauth_callback.html</code>) as written (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D3).</td>
+<td><code>9c4dd64</code>; own Chrome ID <code>7bc5062</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>rewriteExtensionIdPlaceholderUrls</code></td>
+<td><code>chrome-extension://__MSG_@@extension_id__/...</code> gets the <code>moz-extension:</code> scheme, in <code>.js</code>, <code>.mjs</code>, <code>.css</code>, <code>.html</code> and <code>.htm</code>.</td>
+<td>Firefox fills in the UUID but keeps the scheme, so every font and image behind such a URL fails (Cloaked lost 18 webfonts). A placeholder host can&#39;t be an OAuth redirect.</td>
+<td><code>18321aa</code>, <code>bf53fd0</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>rewriteBackgroundContextChecks</code></td>
+<td><code>typeof window === &quot;undefined&quot;</code> tests that return or select a background-ish literal become <code>true</code>, in background files only.</td>
+<td>Firefox runs the worker as an event page, which has a <code>window</code>, so the bundle decides it is a content script (Cloaked&#39;s login click is dropped).</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>rewriteWorkerWindowAlias</code></td>
+<td><code>self.window = self</code> is removed from background files of a service-worker extension, and from the modules a module worker imports by relative static import. Any other <code>&lt;receiver&gt;.window =</code> there becomes <code>(&lt;receiver&gt;===globalThis?{}:&lt;receiver&gt;).window =</code>. After <code>wireBackground</code>, <code>rewriteHoistedWindowAssignments</code> does the same in the hoisted <code>importScripts</code> targets.</td>
+<td><code>window</code> is a getter-only accessor in the event page; the assignment throws in strict code and ends the script. Bundlers make it through their own name for the global (BlockSite&#39;s webpack 4 module parameter, NaturalReader&#39;s <code>__webpack_require__.g</code>).</td>
+<td><code>eeb2c63</code>; imports <code>5a74ca5</code>; any receiver and hoisted targets <code>b396dba</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>guardAncestorOriginsAccess</code></td>
+<td><code>location.ancestorOrigins[0].includes(x)</code> becomes <code>(location.ancestorOrigins[0] || &quot;&quot;).includes(x)</code>. A chain that continues a call or an index (<code>frames[0].location.ancestorOrigins[0]…</code>) is left alone, because wrapping from its <code>.</code> produced a syntax error (<code>bd349f7</code>).</td>
+<td>Firefox popups are top-level, so the list is empty and the call throws at module top level (blank Salesforce Inspector Reloaded popup). The match is found from the <code>[0]</code> end and walked back, because a receiver-first pattern was quadratic on Floccus&#39;s inlined data.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>rewriteFunctionGlobalLookups</code></td>
+<td><code>Function(&quot;return this&quot;)()</code> becomes <code>globalThis</code>.</td>
+<td>In a Firefox content script <code>self</code> is an Xray, so lodash and webpack fall through to <code>Function()</code>, which the content-script CSP refuses (1Password&#39;s autofill died on it).</td>
+<td><code>eeb2c63</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>bf53fd0</code> dropped the Safari-only passes viaduct-cli has (<code>inlineImmutableEnums</code>, <code>guardGeckoSettingsAccess</code>, <code>idempotentContentScriptGlobals</code>, <code>guardContentScriptReruns</code>, <code>guardLocaleTailMessage</code>, <code>rewriteNativeMessagingCalls</code>).</p>
+<p>README drift: the README says &quot;<code>chrome-extension://</code> URLs in the sources become <code>moz-extension://</code>&quot;. That holds for bare scheme literals and <code>@@extension_id</code> URLs. Concrete-host URLs are deliberately left alone (pass 3), origin and self-page forms become <code>getURL()</code> expressions instead (passes 2 and 4), and a <code>${...}</code> host or the add-on&#39;s own Chrome ID becomes the add-on&#39;s origin only when a runtime check says it is the add-on&#39;s own (pass 5).</p>
+<p>At the end of the build, <code>stripDanglingSourcemaps()</code> removes <code>//# sourceMappingURL=</code> comments that point at a local map file that is no longer there (staging drops <code>.map</code> unless the manifest references it). Inline <code>data:</code> maps, remote URLs and maps that shipped are kept; a leading <code>/</code> resolves against the package root, and a <code>?query</code> or <code>#fragment</code> is ignored when looking for the file (<code>a655a31</code>). Firefox&#39;s devtools would otherwise report a missing source map on every load.</p>
+<p>The deeper Firefox behaviors behind these passes are on <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a>.</p>
+<hr>
+<h2 id="icons-inputiconsts"><a class="anchor" href="#icons-inputiconsts" aria-hidden="true" tabindex="-1">#</a>Icons (<code>input/icons.ts</code>)</h2>
+<p><code>synthesizePlaceholderIcons(stageDir, manifest, appName)</code> runs near the end of <code>buildAddon()</code>, on the transformed manifest. Firefox shows a generic puzzle-piece glyph for an add-on without icons, so lavaduct writes a solid-color set to make the build recognizable.</p>
+<p>It does nothing when <code>manifest.icons</code> has any entry, or when <code>action</code> or <code>browser_action</code> has a non-empty <code>default_icon</code> (MV3 allows icons declared only there). Since <code>b1e5190</code> the analyzer claims placeholder icons only when this step will write them. Otherwise:</p>
+<ol>
+<li><code>colorFor(appName)</code> hashes the name to a hue and converts HSL (saturation 0.55, lightness 0.5) to RGB, so the color is stable across runs and visible on light and dark toolbars.</li>
+<li><code>solidPng()</code> builds a truecolor PNG by hand: signature, <code>IHDR</code> (8-bit, color type 2), an <code>IDAT</code> of deflated scanlines, <code>IEND</code>, with CRCs from a local CRC-32 table.</li>
+<li>Sizes 48, 128, 256 and 512 are written to the staging root as <code>icon-&lt;size&gt;.png</code>. A name the extension already ships gets <code>-&lt;n&gt;</code> appended (<code>icon-128-2.png</code>), so a file the popup displays is never overwritten (<code>731da1a</code>).</li>
+<li><code>manifest.icons</code> is set to the new files, and an existing <code>action</code>, <code>browser_action</code> or <code>page_action</code>, and the sidebar made from <code>side_panel</code>, get the same set as <code>default_icon</code> (page action and sidebar since <code>91fc132</code>).</li>
+</ol>
+<p>The function came over from viaduct-cli and was retargeted at Firefox in <code>bf53fd0</code>.</p>
+<hr>
+<h3 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true" tabindex="-1">#</a>Related pages</h3>
+<p><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> · <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a> · <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> · <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> · <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/limitations-and-faq/"><small>Previous</small>Limitations and FAQ</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/manifest-transform/"><small>Next</small>Manifest Transform</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Input-Handling" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#where-this-code-came-from">Where this code came from</a></li><li><a href="#download-inputdownloadts">Download (input/download.ts)</a></li><li><a href="#extract-inputextractts">Extract (input/extract.ts)</a></li><li><a href="#the-zip-reader-zipreadts">The zip reader (zip/read.ts)</a></li><li><a href="#the-zip-writer-zipwritets">The zip writer (zip/write.ts)</a></li><li><a href="#stage-inputstagets">Stage (input/stage.ts)</a></li><li><a href="#source-rewrites">Source rewrites</a></li><li><a href="#icons-inputiconsts">Icons (input/icons.ts)</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

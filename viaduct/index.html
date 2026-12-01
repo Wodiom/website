@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="en" class="no-js" data-browser="safari">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://buy.polar.sh https://polar.sh https://www.googletagmanager.com https://td.doubleclick.net">
-<script src="/viaduct/assets/browser.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Viaduct: run Chrome extensions in Safari and Firefox on your Mac</title>
-<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension, or a Firefox add-on that stays installed. One click, and you never open a terminal.">
+<title>Viaduct: run Chrome extensions in Safari on your Mac</title>
+<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension. One click, and you never open a terminal.">
 <link rel="canonical" href="https://magicelklabs.com/viaduct/">
-<meta property="og:title" content="Viaduct: run Chrome extensions in Safari and Firefox">
-<meta property="og:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari or Firefox for you.">
+<meta property="og:title" content="Viaduct: run Chrome extensions in Safari">
+<meta property="og:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari for you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://magicelklabs.com/viaduct/">
 <meta property="og:site_name" content="Wodiom">
@@ -18,10 +17,10 @@
 <meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Run any Chrome extension, now native in Safari, beside the Viaduct app window with its drop zone ready.">
+<meta property="og:image:alt" content="The words Leave Chrome. Keep your extensions. under a wall of Chrome extension icons.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Viaduct: run Chrome extensions in Safari and Firefox">
-<meta name="twitter:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari or Firefox for you.">
+<meta name="twitter:title" content="Viaduct: run Chrome extensions in Safari">
+<meta name="twitter:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari for you.">
 <meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
 <meta name="theme-color" content="#070908">
 <meta name="color-scheme" content="dark">
@@ -32,8 +31,8 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=26">
-<link rel="stylesheet" href="./assets/nav.css?v=6">
+<link rel="stylesheet" href="./assets/viaduct.css?v=27">
+<link rel="stylesheet" href="./assets/nav.css?v=7">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
 {
@@ -45,7 +44,7 @@
   "operatingSystem": "macOS 13.0 or later",
   "url": "https://magicelklabs.com/viaduct/",
   "downloadUrl": "https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg",
-  "description": "Viaduct converts any Chrome extension into a native Safari Web Extension, or a Firefox add-on that stays installed. One click, and you never open a terminal.",
+  "description": "Viaduct converts any Chrome extension into a native Safari Web Extension. One click, and you never open a terminal.",
   "softwareVersion": "1.4.0",
   "datePublished": "2026-06-25",
   "dateModified": "2026-10-17",
@@ -56,8 +55,7 @@
   "offers": [
     { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "url": "https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" },
     { "@type": "Offer", "name": "Viaduct Safari", "price": "19", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" },
-    { "@type": "Offer", "name": "Viaduct Firefox", "price": "19", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_kYYElpaU4pmRWDwI5KJAtcbd6epjDwG5HcHZE08b7gp" },
-    { "@type": "Offer", "name": "Viaduct Mixed", "price": "29", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" }
+    { "@type": "Offer", "name": "Viaduct and Lavaduct (Mixed)", "price": "29", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" }
   ]
 }
 </script>
@@ -81,6 +79,7 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="/viaduct-cli/">CLI</a>
     </div>
     <div class="nav-actions">
       <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-sm nav-download">Download</a>
@@ -97,8 +96,8 @@
 <section id="top" class="hero">
   <canvas class="rays" id="hero-rays" aria-hidden="true"></canvas>
   <div class="hero__inner">
-    <h1 class="rise">Run Chrome extensions<br class="br-wide"> in <button type="button" class="hero-pick" data-pick="safari">Safari</button> and <button type="button" class="hero-pick" data-pick="firefox">Firefox</button>.</h1>
-    <p class="hero__lede rise" style="--rise-delay:.12s">Pick a Chrome extension and Viaduct gets it working in your browser.</p>
+    <h1 class="rise">Run Chrome extensions<br class="br-wide"> <span class="nowrap">in <span class="teal">Safari.</span></span></h1>
+    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension. You never have to open a terminal.</p>
     <div class="hero__actions rise" style="--rise-delay:.2s">
       <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-lg">Download</a>
       <a href="#pricing" class="btn-teal btn-lg">Buy</a>
@@ -106,21 +105,19 @@
   </div>
 </section>
 
-<!-- THE PEAK: the real Web Store listing as Safari and Firefox both get it:
-     the store serves the two the same page, so one capture stands for both.
-     The nag is dismissed, the install button lifts out of the page, its word
-     rolls from Chrome to the visitor's browser while the teal band floods in
-     behind it, and it settles back into its slot. Then the "Switch to
-     Chrome" banner goes and the listing moves up into its place, the way the
-     page lays out without it. The button is drawn in markup over the space
-     the capture left empty, so it can change; everything else is the
-     capture, cut into planes. -->
-<section id="how" class="flip" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="flip-h" data-ff data-ff-aria-labelledby="flip-h-ff">
+<!-- THE PEAK: the real Web Store listing as Safari gets it. The nag is
+     dismissed, the install button lifts out of the page, its word rolls from
+     Chrome to Safari while the teal band floods in behind it, and it settles
+     back into its slot. Then the "Switch to Chrome" banner goes and the
+     listing moves up into its place, the way the page lays out without it.
+     The button is drawn in markup over the space the capture left empty, so
+     it can change; everything else is the capture, cut into planes. -->
+<section id="how" class="flip" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="flip-h">
   <div data-sc-stage class="flip__stage">
     <div class="flip__band" aria-hidden="true"></div>
     <div class="flip__layout">
       <figure class="flip__shot" id="flip-shot">
-        <div class="flip__page" role="img" aria-label="The Dark Reader listing on the Chrome Web Store, opened in Safari. A banner across it reads: Switch to Chrome to install extensions and themes." data-ff data-ff-aria-label="The Dark Reader listing on the Chrome Web Store, opened in Firefox. A banner across it reads: Switch to Chrome to install extensions and themes.">
+        <div class="flip__page" role="img" aria-label="The Dark Reader listing on the Chrome Web Store, opened in Safari. A banner across it reads: Switch to Chrome to install extensions and themes.">
           <img class="flip__body" src="./assets/viaduct-store-body.webp" width="2800" height="936" alt="">
           <img class="flip__top" src="./assets/viaduct-store-top.webp" width="2800" height="224" alt="">
           <img class="flip__banner" src="./assets/viaduct-store-banner.webp" width="2800" height="256" alt="">
@@ -128,16 +125,14 @@
         </div>
         <img class="flip__nag" src="./assets/viaduct-store-nag.webp" width="696" height="437" alt="A pop-up on the same page: Switch to Chrome? Google recommends using Chrome when using extensions and themes.">
         <span class="flip__btn" id="flip-btn" aria-hidden="true">
-          <span class="flip__btn-in">Add to <span class="roll"><span class="roll__from">Chrome</span><span class="roll__to" data-for="safari">Safari</span><span class="roll__to" data-for="firefox">Firefox</span></span></span>
+          <span class="flip__btn-in">Add to <span class="roll"><span class="roll__from">Chrome</span><span class="roll__to">Safari</span></span></span>
         </span>
       </figure>
       <div class="flip__words">
-        <p class="flip__lede" data-sc-cue="0 0.3 0"><span data-for="safari">In Safari,</span><span data-for="firefox">In Firefox,</span> every listing in the Chrome Web Store ends in a button you can't press.</p>
+        <p class="flip__lede" data-sc-cue="0 0.3 0">In Safari, every listing in the Chrome Web Store ends in a button you can't press.</p>
         <div class="flip__copy" data-sc-cue="0.58 1 0.1 0.03">
-          <h2 id="flip-h" data-sc-kinetic="lines" data-for="safari">“Add to Chrome” becomes “Add to Safari.”</h2>
-          <h2 id="flip-h-ff" data-sc-kinetic="lines" data-for="firefox">“Add to Chrome” becomes “Add to Firefox.”</h2>
-          <p data-for="safari">With Viaduct's Safari extension on, the button points at Safari instead. Click it once and Viaduct does the rest.</p>
-          <p data-for="firefox">With Viaduct's store button on in Firefox, the button points at Firefox instead. Click it once and Viaduct does the rest.</p>
+          <h2 id="flip-h" data-sc-kinetic="lines">“Add to Chrome” becomes “Add to Safari.”</h2>
+          <p>With Viaduct's Safari extension on, the button points at Safari instead. Click it once and Viaduct does the rest.</p>
         </div>
       </div>
     </div>
@@ -145,36 +140,27 @@
 </section>
 
 <!-- The same button, clicked: the media kit's recording of installing Dark
-     Reader from the store, one made in Safari and one in Firefox, scrubbed
-     by the wheel. Each version loads only its own clip and stills, and has
-     its own captions timed to its recording. The clips hold their first and
-     last frames a little longer (see DESIGN.md) so the click lands as the
-     stage pins and the popup opens just before it lets go. -->
+     Reader from the store in Safari, scrubbed by the wheel. The clip holds
+     its first and last frames a little longer (see DESIGN.md) so the click
+     lands as the stage pins and the popup opens just before it lets go. -->
 <section class="install" data-sc-act="scrub" data-sc-span="3" aria-labelledby="install-h">
   <div data-sc-stage class="install__stage">
     <div class="install__copy">
-      <h2 id="install-h"><span data-for="safari">One click, and it's in Safari.</span><span data-for="firefox">One click, and it's in Firefox.</span></h2>
+      <h2 id="install-h">One click, and it's in Safari.</h2>
       <div class="install__caps">
-        <p data-for="safari" data-sc-cue="0 0.58 0 0.06">Viaduct fetches the extension, converts it and signs it, right there on the store page.</p>
-        <p data-for="safari" data-sc-cue="0.54 0.88 0.06 0.06">Switch it on once in Safari's settings, like any other extension.</p>
-        <p data-for="safari" data-sc-cue="0.85 1 0.05 0.03">Dark Reader is in the toolbar, running inside Safari.</p>
-        <p data-for="firefox" data-sc-cue="0 0.5 0 0.06">Viaduct fetches the extension and converts it, right there on the store page.</p>
-        <p data-for="firefox" data-sc-cue="0.46 0.7 0.06 0.06">There's nothing to switch on. Firefox has already loaded it.</p>
-        <p data-for="firefox" data-sc-cue="0.67 1 0.05 0.03">Dark Reader opens from Firefox's Extensions button.</p>
+        <p data-sc-cue="0 0.58 0 0.06">Viaduct fetches the extension, converts it and signs it, right there on the store page.</p>
+        <p data-sc-cue="0.54 0.88 0.06 0.06">Switch it on once in Safari's settings, like any other extension.</p>
+        <p data-sc-cue="0.85 1 0.05 0.03">Dark Reader is in the toolbar, running inside Safari.</p>
       </div>
     </div>
     <figure class="frame install__frame">
       <div class="slot install__slot">
         <!-- With reduced motion the clip never loads, so the still is the outcome rather than the click. -->
-        <picture data-for="safari">
+        <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="./assets/viaduct-install-end.webp" width="1440" height="810">
-          <img class="sc-stage__poster" src="./assets/viaduct-install-poster.webp" width="1440" height="810" alt="" loading="lazy">
+          <img class="sc-stage__poster" src="./assets/viaduct-install-poster.webp" width="1440" height="810" alt="">
         </picture>
-        <picture data-for="firefox">
-          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/viaduct-install-firefox-end.webp" width="1440" height="810">
-          <img class="sc-stage__poster" src="./assets/viaduct-install-firefox-poster.webp" width="1440" height="810" alt="" loading="lazy">
-        </picture>
-        <video data-sc-scrub data-sc-src="./assets/viaduct-install.mp4" data-sc-src-mobile="./assets/viaduct-install-m.mp4" muted playsinline preload="none" width="1440" height="810" aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar." data-ff data-ff-data-sc-src="./assets/viaduct-install-firefox.mp4" data-ff-data-sc-src-mobile="./assets/viaduct-install-firefox-m.mp4" data-ff-aria-label="Screen recording in Firefox: Add to Firefox is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct converts and installs it, and Dark Reader's popup opens from Firefox's Extensions button."></video>
+        <video data-sc-scrub data-sc-src="./assets/viaduct-install.mp4" data-sc-src-mobile="./assets/viaduct-install-m.mp4" muted playsinline preload="none" width="1440" height="810" aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar."></video>
       </div>
     </figure>
   </div>
@@ -182,94 +168,44 @@
 
 <!-- COMPATIBILITY: each way a converted extension breaks, struck out and
      answered as its row comes into view. Dark Reader, the same extension the
-     page has followed so far, is the first row. The Firefox version shows what
-     keeps working instead: the restart chart, then one card per fix. -->
+     page has followed so far, is the first row. -->
 <section class="compat section" aria-labelledby="compat-h">
   <div class="wrap compat__grid">
     <div class="compat__head">
       <div class="compat__sticky" data-sc-in data-sc-stagger="70">
-        <h2 id="compat-h"><span data-for="safari">Converting isn't the hard part. Working is.</span><span data-for="firefox">Quit Firefox. Your extensions stay.</span></h2>
-        <p data-for="safari">Safari implements dozens of <code>chrome.*</code> APIs differently, or not at all, so a converted extension installs fine and then quietly stops working. Viaduct ships a runtime layer that patches the gaps.</p>
-        <p data-for="firefox">Firefox removes any add-on Mozilla didn't sign the moment it quits. Viaduct loads yours again every time Firefox opens, settings and all, and fills in the parts of <code>chrome.*</code> Firefox doesn't have.</p>
-        <p class="stat" data-for="safari"><span class="stat__num" data-sc-count="0 60" data-sc-count-ms="1300">60</span><span class="stat__plus">+</span></p>
-        <p class="stat__cap" data-for="safari"><code>chrome.*</code> namespaces the runtime layer normalizes, so your extension keeps working after the move.</p>
+        <h2 id="compat-h">Converting isn't the hard part. Working is.</h2>
+        <p>Safari implements dozens of <code>chrome.*</code> APIs differently, or not at all, so a converted extension installs fine and then quietly stops working. Viaduct ships a runtime layer that patches the gaps.</p>
+        <p class="stat"><span class="stat__num" data-sc-count="0 60" data-sc-count-ms="1300">60</span><span class="stat__plus">+</span></p>
+        <p class="stat__cap"><code>chrome.*</code> namespaces the runtime layer normalizes, so your extension keeps working after the move.</p>
       </div>
     </div>
-    <div class="fixes" data-for="safari">
-      <div class="fix" data-sc-in data-for="safari">
+    <div class="fixes">
+      <div class="fix" data-sc-in>
         <b>Dark Reader</b>
         <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Popup buttons go dead. Background ports route by an extension id that Safari reports differently.</span></p>
         <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct rewrites the id so the popup reaches the background.</p>
       </div>
-      <div class="fix" data-sc-in data-for="safari">
+      <div class="fix" data-sc-in>
         <b>Grammarly</b>
         <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Its own bundled resources fail to load. Safari's resource server is case sensitive.</span></p>
         <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct normalizes the casing.</p>
       </div>
-      <div class="fix" data-sc-in data-for="safari">
+      <div class="fix" data-sc-in>
         <b>Service workers</b>
         <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Safari omits <code>onInstalled</code> and parts of <code>self.registration</code>, so the worker throws at load.</span></p>
         <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct backfills what's missing.</p>
       </div>
-      <div class="fix" data-sc-in data-for="safari">
+      <div class="fix" data-sc-in>
         <b>Frozen namespaces</b>
         <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Safari exposes <code>chrome.*</code> as immutable native objects, so extensions that patch them crash at startup.</span></p>
         <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct makes them writable again.</p>
-      </div>
-    </div>
-    <div class="ffw" data-for="firefox">
-      <figure class="restart" data-sc-in role="img" aria-label="Five days of opening Firefox. On its own, Firefox has Dark Reader, Tampermonkey, Adblock Plus and Grammarly on Monday and none of them after that. With Viaduct, all four are there every day.">
-        <div class="restart__row restart__row--days" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-        <div class="restart__row restart__row--alone" aria-hidden="true">
-          <b>Firefox alone</b>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb tb--gone" style="--d:0"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb tb--gone" style="--d:1"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb tb--gone" style="--d:2"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb tb--gone" style="--d:3"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-        </div>
-        <div class="restart__row restart__row--kept" aria-hidden="true">
-          <b>With Viaduct</b>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-          <span class="tb"><img src="./assets/icons/dark-reader.webp" alt=""><img src="./assets/icons/tampermonkey.webp" alt=""><img src="./assets/icons/adblock-plus.webp" alt=""><img src="./assets/icons/grammarly.webp" alt=""></span>
-        </div>
-      </figure>
-      <div class="works works--wide" data-sc-in>
-        <img src="./assets/icons/adblock-plus.webp" alt="" width="40" height="40">
-        <div>
-          <h3>Adblock Plus loads all of EasyList.</h3>
-          <p>Firefox caps an add-on at 30,000 blocking rules. Viaduct raises the cap to Chrome's.</p>
-          <div class="meter" role="img" aria-label="56,000 rules loaded, past Firefox's limit of 30,000.">
-            <span class="meter__bar"></span>
-            <span class="meter__cap"><i>Firefox's limit, 30,000</i></span>
-            <span class="meter__val">56,000 rules</span>
-          </div>
-        </div>
-      </div>
-      <div class="works" data-sc-in>
-        <img src="./assets/icons/tampermonkey.webp" alt="" width="40" height="40">
-        <h3>Tampermonkey runs your scripts.</h3>
-        <p>Viaduct sets <code>chrome.runtime.id</code> before any user script loads.</p>
-      </div>
-      <div class="works" data-sc-in>
-        <img src="./assets/icons/grammarly.webp" alt="" width="40" height="40">
-        <h3>Grammarly starts up.</h3>
-        <p>Viaduct answers the <code>storage.session</code> call Firefox doesn't have.</p>
-      </div>
-      <div class="works" data-sc-in>
-        <img src="./assets/icons/claude-in-chrome.webp" alt="" width="40" height="40">
-        <h3>Claude opens in the sidebar.</h3>
-        <p>Chrome's side panel becomes Firefox's own.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- THE REEL: Dark Reader was one extension; these are 22 more, each
-     recorded going from the Chrome Web Store into Safari and into Firefox (the clips their
+     recorded going from the Chrome Web Store into Safari (the clips their
      guides play). The frame plays them back to back; the icons under it mark
      the one playing and jump to any other. Without the script each icon is a
      link to its guide. -->
@@ -277,12 +213,11 @@
   <div class="wrap wrap--4">
     <div class="reel__head" data-sc-in data-sc-stagger="70">
       <h2 id="reel-h">Not just Dark Reader.</h2>
-      <p><span data-for="safari">Twenty-two more, each recorded going from the Chrome Web Store into Safari.</span><span data-for="firefox">Twenty-two more, each recorded going from the Chrome Web Store into Firefox.</span></p>
+      <p>Twenty-two more, each recorded going from the Chrome Web Store into Safari.</p>
     </div>
     <figure class="frame reel__frame" data-sc-in>
       <div class="slot reel__slot">
-        <video id="reel-video" data-dir="./assets/install/" data-in="Safari" muted playsinline preload="none" width="1440" height="810" aria-label="Screen recording in Safari: Add to Safari is clicked on the Tampermonkey listing in the Chrome Web Store, and Viaduct builds, signs and installs it." data-ff data-ff-data-dir="./assets/install/firefox/" data-ff-data-in="Firefox" data-ff-aria-label="Screen recording in Firefox: Add to Firefox is clicked on the Tampermonkey listing in the Chrome Web Store, and Viaduct converts and installs it."></video>
-        <noscript><img src="./assets/install/tampermonkey-poster.webp" width="1440" height="810" alt="The Tampermonkey listing in the Chrome Web Store, open in Safari"></noscript>
+        <video id="reel-video" muted playsinline preload="none" width="1440" height="810" poster="./assets/install/tampermonkey-poster.webp" aria-label="Screen recording in Safari: Add to Safari is clicked on the Tampermonkey listing in the Chrome Web Store, and Viaduct builds, signs and installs it."></video>
       </div>
     </figure>
     <div class="reel__strip" data-sc-in>
@@ -326,63 +261,51 @@
       <div class="feat" data-sc-in>
         <span class="feat__num">01</span>
         <div>
-          <h3 data-for="safari">Keeps Safari's battery life</h3>
-          <h3 data-for="firefox">One browser, not two</h3>
-          <p data-for="safari">Converted extensions run inside Safari's native engine, not a second Chromium process running in the background. Faster, and far easier on your battery.</p>
-          <p data-for="firefox">Converted extensions run inside Firefox itself, so Chrome doesn't have to stay open in the background for the sake of one extension.</p>
+          <h3>Keeps Safari's battery life</h3>
+          <p>Converted extensions run inside Safari's native engine, not a second Chromium process running in the background. Faster, and far easier on your battery.</p>
           <div class="eng" role="img" aria-label="Browser engines running: two if you keep Chrome for the extension, one with Viaduct">
             <div class="eng__cell"><p class="eng__num">2</p><p class="eng__cap">engines running if you keep Chrome around for one extension</p></div>
-            <div class="eng__cell"><p class="eng__num teal">1</p><p class="eng__cap">with Viaduct. The extension lives inside <span data-for="safari">Safari</span><span data-for="firefox">Firefox</span></p></div>
+            <div class="eng__cell"><p class="eng__num teal">1</p><p class="eng__cap">with Viaduct. The extension lives inside Safari</p></div>
           </div>
         </div>
       </div>
       <div class="feat" data-sc-in>
         <span class="feat__num">02</span>
         <div>
-          <h3 data-for="safari">In Firefox too</h3>
-          <h3 data-for="firefox">In Safari too</h3>
-          <p data-for="safari">Pick Firefox above the drop zone and the extension becomes a Firefox add-on that stays installed when Firefox quits, with its settings. On the Chrome Web Store, Add to Firefox does the same from the listing.</p>
-          <p data-for="firefox">Pick Safari above the drop zone and the extension becomes a native Safari Web Extension, signed on your Mac with Xcode. A Mixed license covers both browsers.</p>
-        </div>
-      </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">03</span>
-        <div>
           <h3>Keeps itself up to date</h3>
           <p>Viaduct and its conversion engine update themselves, so new fixes arrive without you reinstalling anything.</p>
         </div>
       </div>
       <div class="feat" data-sc-in>
-        <span class="feat__num">04</span>
+        <span class="feat__num">03</span>
         <div>
           <h3>Auto-updating extensions</h3>
           <p>Installed an extension from the Chrome Web Store? Turn on weekly updates with a license, and when it ships a new version Viaduct rebuilds and reinstalls it for you.</p>
         </div>
       </div>
       <div class="feat" data-sc-in>
-        <span class="feat__num">05</span>
+        <span class="feat__num">04</span>
         <div>
           <h3>MV2 &amp; MV3 aware</h3>
-          <p data-for="safari">Converts Manifest V2 and V3 extensions. If one can't work in Safari, Viaduct tells you before it converts. If the maker ships an official Safari version, it points you there.</p>
-          <p data-for="firefox">Converts Manifest V2 and V3 extensions. If one can't work in Firefox, Viaduct tells you before it converts.</p>
+          <p>Converts Manifest V2 and V3 extensions. If one can't work in Safari, Viaduct tells you before it converts. If the maker ships an official Safari version, it points you there.</p>
         </div>
       </div>
       <div class="feat" data-sc-in>
-        <span class="feat__num">06</span>
+        <span class="feat__num">05</span>
         <div>
           <h3>Import from Chrome</h3>
           <p>Viaduct lists the extensions already installed in Chrome, Brave, Edge, Arc, Vivaldi, Opera or Chromium. Pick the ones you want and it converts them in one batch, saved settings included.</p>
         </div>
       </div>
       <div class="feat" data-sc-in>
-        <span class="feat__num">07</span>
+        <span class="feat__num">06</span>
         <div>
           <h3>Works with Shortcuts</h3>
           <p>Shortcuts gets two actions: Convert Chrome Extension and List Converted Extensions.</p>
         </div>
       </div>
       <div class="feat" data-sc-in>
-        <span class="feat__num">08</span>
+        <span class="feat__num">07</span>
         <div>
           <h3>Moves to a new Mac</h3>
           <p>Export your converted extensions from Settings, import the file on the new Mac, and Viaduct converts them again there.</p>
@@ -392,61 +315,42 @@
   </div>
 </section>
 
-<!-- PRICING: three cards on screen. Free, the license for the browser this
-     version of the page is about, and Both, the one card drenched in teal.
-     The other browser's license is in the markup too; data-for hides it, and
-     the nav's browser switch brings it up. -->
+<!-- PRICING: the free plan and the Safari license, the one card drenched in
+     teal. Under them, quieter, the Mixed license, which also unlocks Lavaduct,
+     the Firefox app. -->
 <section id="get" class="section" aria-labelledby="pricing-h">
   <div id="pricing" class="wrap wrap--4">
-    <h2 id="pricing-h" class="pricing__title" data-sc-in>Start free. Pay once for your browser.</h2>
+    <h2 id="pricing-h" class="pricing__title" data-sc-in>Start free. Pay once when it sticks.</h2>
     <div class="plans" data-sc-in data-sc-stagger="80">
       <div class="plan">
         <h3>Free</h3>
         <p class="price"><span class="price-num">$0</span></p>
         <ul class="plan__rows">
           <li class="p-row"><span>Convert <b>2 extensions</b></span></li>
-          <li class="p-row"><span data-for="safari">In Safari or Firefox</span><span data-for="firefox">In Firefox or Safari</span></li>
           <li class="p-row p-row--no">Removed after 7 days</li>
           <li class="p-row p-row--no">No Web Store updates</li>
         </ul>
         <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-block">Download</a>
       </div>
-      <div class="plan" data-for="safari">
+      <div class="plan plan--pro">
         <h3>Safari</h3>
         <p class="price"><span class="price-num">$19</span><span class="price-note">one time</span></p>
         <ul class="plan__rows">
-          <li class="p-row"><span><b>Unlimited</b> in Safari</span></li>
-          <li class="p-row p-row--no">Firefox stays on the free plan</li>
+          <li class="p-row"><span><b>Unlimited</b> conversions</span></li>
           <li class="p-row">Extensions stay installed</li>
           <li class="p-row">Weekly Web Store updates</li>
           <li class="p-row">Works on 3 Macs</li>
         </ul>
-        <a href="https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" data-product="Viaduct Safari" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy for Safari</a>
+        <a href="https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" data-product="Viaduct Safari" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Viaduct</a>
       </div>
-      <div class="plan" data-for="firefox">
-        <h3>Firefox</h3>
-        <p class="price"><span class="price-num">$19</span><span class="price-note">one time</span></p>
-        <ul class="plan__rows">
-          <li class="p-row"><span><b>Unlimited</b> in Firefox</span></li>
-          <li class="p-row p-row--no">Safari stays on the free plan</li>
-          <li class="p-row">Extensions stay installed</li>
-          <li class="p-row">Weekly Web Store updates</li>
-          <li class="p-row">Works on 3 Macs</li>
-        </ul>
-        <a href="https://buy.polar.sh/polar_cl_kYYElpaU4pmRWDwI5KJAtcbd6epjDwG5HcHZE08b7gp" data-product="Viaduct Firefox" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy for Firefox</a>
+    </div>
+    <div class="mixed" data-sc-in>
+      <div class="mixed__text">
+        <h3>Viaduct and Lavaduct</h3>
+        <p>A Mixed license unlocks both apps. <a href="/lavaduct/">Lavaduct</a> brings Chrome extensions to Firefox on macOS, Windows and Linux.</p>
       </div>
-      <div class="plan plan--both">
-        <h3>Both <span class="plan__tag"><span data-for="safari">Adds Firefox for $10</span><span data-for="firefox">Adds Safari for $10</span></span></h3>
-        <p class="price"><span class="price-num">$29</span><span class="price-note">one time</span></p>
-        <ul class="plan__rows">
-          <li class="p-row"><span><b>Unlimited</b> in <span data-for="safari">Safari</span><span data-for="firefox">Firefox</span></span></li>
-          <li class="p-row"><span><b>Unlimited</b> in <span data-for="safari">Firefox</span><span data-for="firefox">Safari</span></span></li>
-          <li class="p-row">Extensions stay installed</li>
-          <li class="p-row">Weekly Web Store updates</li>
-          <li class="p-row">Works on 3 Macs</li>
-        </ul>
-        <a href="https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" data-product="Viaduct Mixed" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy for both</a>
-      </div>
+      <p class="mixed__price"><span class="price-num">$29</span><span class="price-note">one time</span></p>
+      <a href="https://buy.polar.sh/polar_cl_DoWnpwb5gqYljHloz8IEjnuG6FA6ItQIgiEYf04EsGx" data-product="Viaduct Mixed" class="btn-ghost btn-lg" data-polar-checkout data-polar-checkout-theme="dark">Buy both</a>
     </div>
   </div>
 </section>
@@ -457,33 +361,24 @@
     <h2 id="faq-h" class="faq__title" data-sc-in>Questions</h2>
     <div class="faq" data-sc-in>
       <details>
-        <summary>Will my Chrome extension actually work?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Most do. Before converting, Viaduct checks the extension for the browser you picked and tells you if it can't work there, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion.<span data-for="safari"> If the maker ships an official Safari version, Viaduct points you to it.</span></p>
+        <summary>Will my Chrome extension actually work in Safari?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>Most do. Before converting, Viaduct checks the extension and tells you if it can't work in Safari, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion. If the maker ships an official Safari version, Viaduct points you to it.</p>
       </details>
       <details>
         <summary>What do I need to run Viaduct?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p data-for="safari">A Mac on macOS 13 or later, and Xcode, which is free from Apple, because Apple requires it to sign extensions. Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works), so Safari keeps your extensions on after it quits.</p>
-        <p data-for="firefox">A Mac on macOS 13 or later, and Firefox. Viaduct asks once for Full Disk Access so it can read your Firefox profile, and it has to stay on in Login Items so it can load your add-ons each time Firefox opens. Firefox needs neither Xcode nor an Apple ID.</p>
+        <p>A Mac on macOS 13 or later, and Xcode, which is free from Apple, because Apple requires it to sign extensions. Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works), so Safari keeps your extensions on after it quits.</p>
       </details>
       <details>
         <summary>Do I need to know how to code to use Viaduct?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>No. Drop an extension in and get it in Safari or Firefox. Viaduct does the building and the signing.</p>
+        <p>No. Drop an extension in and get it in Safari. Viaduct does the building and the signing.</p>
       </details>
       <details>
         <summary>Does Viaduct run on an Intel Mac?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p>Yes. Viaduct is a universal app, so the same download runs natively on Intel and Apple Silicon. There's one build, not two, and Rosetta never comes into it.</p>
       </details>
       <details>
-        <summary>Which license do I need?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>The one for the browser you use. A <b>Safari</b> or <b>Firefox</b> license makes that browser unlimited, and <b>Mixed</b>, the Both card, covers the two for $10 more. <span data-for="safari">Pricing shows the Safari license here. Choose Firefox at the top of the page to see that one.</span><span data-for="firefox">Pricing shows the Firefox license here. Choose Safari at the top of the page to see that one.</span></p>
-      </details>
-      <details>
-        <summary>I bought Viaduct Pro. What do I have now?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Mixed. Your key keeps working, and Safari and Firefox are both unlimited.</p>
-      </details>
-      <details data-for="firefox">
-        <summary>How does Viaduct keep add-ons in Firefox?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Firefox only keeps add-ons that Mozilla has signed. So each time Firefox opens, Viaduct briefly turns on Firefox's remote debugging, loads your add-ons, and turns it off again. That leaves one Firefox setting changed while you have add-ons: Firefox won't ask before a debugger connects. Viaduct tells you before your first one, and removing your last add-on puts the setting back. Firefox restarts once when the first add-on goes in, and your tabs come back.</p>
+        <summary>I already have a license key. Does it still work?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>A Safari or Mixed key activates Viaduct, and a Mixed key unlocks Lavaduct too. A Viaduct Pro key bought on Gumroad counts as Mixed. A Firefox key now unlocks Lavaduct instead of Viaduct.</p>
       </details>
       <details>
         <summary>Why isn't Viaduct on the Mac App Store?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -496,7 +391,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Viaduct" data-more="1" data-links-only="1" data-links="How it works|/viaduct/#how, Features|/viaduct/#features, Extensions|/viaduct/extensions/, Get it|/viaduct/#pricing, Privacy|/viaduct/privacy.html, Terms|/viaduct/terms.html, Security|/viaduct/security.html, License|/viaduct/license.html"></script>
+<script src="/assets/footer.js" data-product="Viaduct" data-more="1" data-links-only="1" data-links="How it works|/viaduct/#how, Features|/viaduct/#features, Extensions|/viaduct/extensions/, CLI|/viaduct-cli/, Get it|/viaduct/#pricing, Privacy|/viaduct/privacy.html, Terms|/viaduct/terms.html, Security|/viaduct/security.html, License|/viaduct/license.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Viaduct</p>
@@ -504,6 +399,7 @@
       <a href="/viaduct/#how">How it works</a>
       <a href="/viaduct/#features">Features</a>
       <a href="/viaduct/extensions/">Extensions</a>
+      <a href="/viaduct-cli/">CLI</a>
       <a href="/viaduct/#pricing">Get it</a>
       <a href="/viaduct/privacy.html">Privacy</a>
       <a href="/viaduct/terms.html">Terms</a>
@@ -515,10 +411,9 @@
   </footer>
 </noscript>
 
-<script src="./assets/browser-swap.js?v=1"></script>
 <script src="./assets/scrollcraft.js?v=2"></script>
-<script src="./assets/nav.js?v=6"></script>
-<script src="./assets/viaduct.js?v=13"></script>
+<script src="./assets/nav.js?v=7"></script>
+<script src="./assets/viaduct.js?v=14"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

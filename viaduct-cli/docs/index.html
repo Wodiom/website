@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaduct CLI docs: convert Chrome extensions for Safari</title>
+<meta name="description" content="Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/">
+<meta property="og:title" content="Viaduct CLI docs: convert Chrome extensions for Safari">
+<meta property="og:description" content="Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Viaduct CLI docs: convert Chrome extensions for Safari","description":"Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…","url":"https://magicelklabs.com/viaduct-cli/docs/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/" aria-current="page">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span>Docs</p>
+    <article class="prose">
+      <h1>Viaduct</h1>
+<p><strong>Viaduct</strong> is a macOS command-line tool that converts a Google Chrome extension into a <strong>Safari Web Extension</strong> ready for local development, ad-hoc testing, or an Xcode/TestFlight build. It extracts the extension, rewrites the manifest for Safari, injects a runtime compatibility shim for unsupported <code>chrome.*</code> APIs, and drives Apple&#39;s <code>safari-web-extension-packager</code> + <code>xcodebuild</code> to produce a signed app. <a rel="noopener" href="https://magicelklabs.com/viaduct/">Viaduct.app</a>, the Mac app, runs the same command.</p>
+<div class="code"><pre><code>npm install -g @wodiom/viaduct
+viaduct &lt;input&gt; [options]</code></pre></div>
+<ul>
+<li><strong>Package:</strong> <a rel="noopener" href="https://www.npmjs.com/package/@wodiom/viaduct"><code>@wodiom/viaduct</code></a> (current version on npm; see <a href="/viaduct-cli/docs/release-history/">Release History</a>) · <strong>License:</strong> PolyForm Shield 1.0.0</li>
+<li><strong>Platform:</strong> macOS only (needs a full Xcode install) · <strong>Runtime:</strong> Node.js 18+</li>
+<li><strong>Repo:</strong> <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">magicelk235/Viaduct-CLI</a>, where the source lives and bugs get filed.</li>
+<li><strong>Safari only.</strong> Firefox conversion is a separate tool, <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> (<code>npm install -g @wodiom/lavaduct</code>), and the <a rel="noopener" href="https://wodiom.com/lavaduct">Lavaduct app</a> runs it without a terminal.</li>
+<li><strong>History:</strong> releases up to and including 1.18.0 shipped as <a rel="noopener" href="https://www.npmjs.com/package/@magicelk235/viaduct"><code>@magicelk235/viaduct</code></a>. From 1.18.1 to 1.18.3 the converter shipped as <code>@magicelk235/aqueduct</code> (<code>a07965f</code>) while <code>@magicelk235/viaduct</code> 2.x routed Safari conversions to it. Viaduct 3.0 brings the converter back under its own name as <code>@wodiom/viaduct</code>.</li>
+</ul>
+<blockquote>
+<p>This wiki is contributor-grade documentation, verified against the source under <code>src/</code> and grounded in the git history. Every non-obvious behavior cites the commit that introduced it; the <a href="/viaduct-cli/docs/release-history/">Release History</a> maps each version tag to what shipped.</p>
+</blockquote>
+<hr>
+<h2 id="quick-start"><a class="anchor" href="#quick-start" aria-hidden="true" tabindex="-1">#</a>Quick start</h2>
+<p>Convert straight from a Chrome Web Store link (the CRX is downloaded for you):</p>
+<div class="code"><pre><code class="language-bash">viaduct &quot;https://chromewebstore.google.com/detail/&lt;name&gt;/&lt;id&gt;&quot;</code></pre></div>
+<p>Analyze without converting, reports incompatibilities and previews the manifest rewrites:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --analyze</code></pre></div>
+<p>Stage for Safari 18&#39;s &quot;Add Temporary Extension&quot; (no Xcode, fastest iteration):</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --temp-load</code></pre></div>
+<p>Full build + team-signed install that persists across Safari restarts:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --install --team auto</code></pre></div>
+<p>Full flag reference: <strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong>.</p>
+<hr>
+<h2 id="how-it-works-the-short-version"><a class="anchor" href="#how-it-works-the-short-version" aria-hidden="true" tabindex="-1">#</a>How it works (the short version)</h2>
+<p>A single orchestrator (<code>src/convert.ts</code>) runs a deterministic pipeline: <strong>extract → analyze → stage → inject shim → rewrite manifest → wire OAuth/actions → convert the service worker → package with Xcode → build/sign → install</strong>. Blocking errors abort unless <code>--force</code>.</p>
+<div class="code"><pre><code>Chrome ext ─▶ extract ─▶ analyze ─▶ stage ─▶ shim ─▶ manifest rewrite
+   ─▶ OAuth bridge ─▶ SW→bg page ─▶ (temp-load stop | package → xcodebuild → install)</code></pre></div>
+<p>The two hardest problems are handled by dedicated subsystems: the <strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong> (a ~9,200-line hand-written <code>.js</code> that backfills or emulates the <code>chrome.*</code> APIs Safari lacks, without ever throwing at top level) and the <strong><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong> (which strips what Safari rejects and reshapes what it needs). The <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong> page catalogs the specific WebKit behaviors these work around.</p>
+<hr>
+<h2 id="documentation-map"><a class="anchor" href="#documentation-map" aria-hidden="true" tabindex="-1">#</a>Documentation map</h2>
+<h3 id="understand-it"><a class="anchor" href="#understand-it" aria-hidden="true" tabindex="-1">#</a>Understand it</h3>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/architecture/">Architecture</a></strong>: tech stack, source layout, invariants, the build model.</li>
+<li><strong><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></strong>: every stage in <code>convert.ts</code>, in execution order, with the flow diagram.</li>
+</ul>
+<h3 id="use-it"><a class="anchor" href="#use-it" aria-hidden="true" tabindex="-1">#</a>Use it</h3>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></strong>: every flag, default, standalone mode, exit code, and recipe.</li>
+<li><strong><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></strong>: Xcode packaging, ad-hoc vs team signing, install/uninstall/verify, temp-load.</li>
+<li><strong><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></strong>: which extensions have been converted and used in Safari, and what happened.</li>
+<li><strong><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong>: what conversion <em>can&#39;t</em> fix (platform limits, not bugs) + troubleshooting.</li>
+</ul>
+<h3 id="subsystems-deep-dives"><a class="anchor" href="#subsystems-deep-dives" aria-hidden="true" tabindex="-1">#</a>Subsystems (deep dives)</h3>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></strong>: download, extract (magic-byte detection, CRX parsing), clean staging, icon synthesis.</li>
+<li><strong><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></strong>: the manifest rewrite, the DNR sanitizer, the compat-data tables.</li>
+<li><strong><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></strong>: the compatibility scanner, the issue/severity model, the <code>--analyze</code> JSON output.</li>
+<li><strong><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></strong>: the flagship compatibility layer: messaging/port routing, storage, native proxy, SW conversion.</li>
+<li><strong><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></strong>: the Chrome↔Safari identity/<code>externally_connectable</code> handshake (and what it can&#39;t fix).</li>
+<li><strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>: the cross-cutting catalog of WebKit behaviors viaduct defends against.</li>
+</ul>
+<h3 id="contribute"><a class="anchor" href="#contribute" aria-hidden="true" tabindex="-1">#</a>Contribute</h3>
+<ul>
+<li><strong><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></strong>: the test suite, the corpus, and the live-Safari debug protocol.</li>
+<li><strong><a href="/viaduct-cli/docs/release-history/">Release History</a></strong>: version-by-version timeline, grounded in commits.</li>
+</ul>
+<hr>
+<h2 id="what-it-cant-do-read-before-filing-a-bug"><a class="anchor" href="#what-it-cant-do-read-before-filing-a-bug" aria-hidden="true" tabindex="-1">#</a>What it can&#39;t do (read before filing a bug)</h2>
+<p>Some things are Safari/platform constraints no converter can fix. Full uBlock Origin&#39;s blocking <code>webRequest</code> can&#39;t block, <code>chrome.identity</code> OAuth logins can&#39;t complete, and <code>storage.sync</code> doesn&#39;t sync across devices. See <strong><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></strong> for the full honest list and the real remediation for each.</p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <span></span>
+      <a class="pager-next" href="/viaduct-cli/docs/architecture/"><small>Next</small>Architecture</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Home" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#quick-start">Quick start</a></li><li><a href="#how-it-works-the-short-version">How it works (the short version)</a></li><li><a href="#documentation-map">Documentation map</a></li><li><a href="#what-it-cant-do-read-before-filing-a-bug">What it can't do (read before filing a bug)</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

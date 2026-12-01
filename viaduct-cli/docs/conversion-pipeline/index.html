@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conversion Pipeline · Viaduct CLI docs</title>
+<meta name="description" content="src/convert.ts is the orchestrator. Its single exported function, convert(opts), runs the entire Chrome-extension → Safari-Web-Extension conversion as a…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/conversion-pipeline/">
+<meta property="og:title" content="Conversion Pipeline · Viaduct CLI docs">
+<meta property="og:description" content="src/convert.ts is the orchestrator. Its single exported function, convert(opts), runs the entire Chrome-extension → Safari-Web-Extension conversion as a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/conversion-pipeline/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Conversion Pipeline · Viaduct CLI docs","description":"src/convert.ts is the orchestrator. Its single exported function, convert(opts), runs the entire Chrome-extension → Safari-Web-Extension conversion as a…","url":"https://magicelklabs.com/viaduct-cli/docs/conversion-pipeline/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Conversion Pipeline","item":"https://magicelklabs.com/viaduct-cli/docs/conversion-pipeline/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/" aria-current="page">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Conversion Pipeline</p>
+    <article class="prose">
+      <h1>Conversion Pipeline</h1>
+<p><code>src/convert.ts</code> is the <strong>orchestrator</strong>. Its single exported function, <code>convert(opts)</code>, runs the entire Chrome-extension → Safari-Web-Extension conversion as a <strong>deterministic, ordered pipeline</strong>: every stage runs in a fixed sequence, and the output of one stage feeds the next. There is no plugin system and no conditional reordering: the order below is exactly the order of statements in <code>convert.ts</code>.</p>
+<p>Two things gate the flow:</p>
+<ul>
+<li><strong>Blocking errors short-circuit.</strong> After the analysis stages, <code>countBlocking</code> (<code>src/analyze/report.ts</code>) tallies <code>error</code>-severity issues (warnings too under <code>--strict</code>). If any exist and <code>--force</code> was <strong>not</strong> passed, the run prints the issues and returns early, nothing is staged, no project is built.</li>
+<li><strong><code>--force</code> bypasses that gate</strong>, converting a known-broken extension anyway.</li>
+</ul>
+<p>Everything runs inside a <code>try/finally</code> with a scratch temp dir and <code>SIGINT</code>/<code>SIGTERM</code> handlers, so an interrupt still cleans up.</p>
+<blockquote>
+<p><strong><code>--analyze</code> is not a pipeline stage.</strong> It is handled <em>before</em> <code>convert()</code> in <code>cli.ts</code> (<code>analyzeOnly</code>): it reports issues and exits without ever entering this pipeline. See <a href="/viaduct-cli/docs/analyzer/">Analyzer</a> and <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
+</blockquote>
+<p>Pipeline orchestrator, CLI, reporting, and Safari-18 temp-load landed together in <code>c212d81</code>.</p>
+<hr>
+<h2 id="stages-in-execution-order"><a class="anchor" href="#stages-in-execution-order" aria-hidden="true" tabindex="-1">#</a>Stages, in execution order</h2>
+<p>Every function named below is called in <code>convert.ts</code>. Each stage links to its deep-dive page.</p>
+<ol>
+<li><p><strong>Extract input</strong>: <code>extractExtension</code> (<code>input/extract.ts</code>).
+Detects the input type by magic bytes and unpacks a <code>.zip</code>/<code>.crx</code>/<code>.xpi</code>/unpacked dir/URL into the scratch dir, returning the extension root. This is the &quot;get files onto disk&quot; step everything else reads from. See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a>.</p>
+</li>
+<li><p><strong>Load manifest</strong>: <code>loadManifest</code> + <code>resolveI18nString</code> (<code>manifest/manifest.ts</code>).
+Parses <code>manifest.json</code> (JSONC-tolerant) and resolves the localized extension name for logging/reporting. See <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</p>
+</li>
+<li><p><strong>Derive the real Chrome extension id</strong>: <code>deriveChromeId</code> (<code>runtime/oauth-bridge.ts</code>).
+Computes the extension&#39;s true Chrome id from <code>manifest.key</code> (base64 CRX public key → SHA-256 → first 16 bytes mapped to <code>a</code> through <code>p</code>). <strong>Ordering invariant:</strong> this MUST run <em>before</em> the manifest transform, because <code>transformManifest</code> strips the <code>key</code> field, and the OAuth bridge and native handler bake <code>chrome-extension://&lt;id&gt;</code> into their templates so pages that read <code>chrome.runtime.id</code> keep matching after conversion (<code>53b8e3c</code>; id derivation generalized from Claude-specific to any CRX key across <code>34d4724</code> → <code>208eaa6</code>). See <a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</p>
+</li>
+<li><p><strong>Analyze manifest + scan code</strong>: <code>analyzeManifest</code> (<code>manifest/manifest.ts</code>) + <code>scanExtension</code> (<code>analyze/analyze.ts</code>).
+<code>analyzeManifest</code> returns issues, the permission list to strip, and whether a CDP shim is needed; <code>scanExtension</code> greps the JS/HTML for unsupported Chrome APIs. Their issues are merged into <code>result.issues</code>. It also computes <code>result.needsWebsiteAccessGrant</code> because Safari gates every host-match content script behind a per-user &quot;Ask&quot; grant. Severity matters: a degrade-but-works case (blocking <code>webRequest</code>) is a <code>warning</code>, not an <code>error</code>, so it does not abort, <code>aa89a20</code>. See <a href="/viaduct-cli/docs/analyzer/">Analyzer</a>.</p>
+</li>
+<li><p><strong>Blocking-error gate</strong>: <code>countBlocking</code> / <code>printIssues</code> (<code>analyze/report.ts</code>).
+If blocking issues exist and <code>--force</code> is absent, print and return. <strong><code>--force</code> skips this gate; <code>--strict</code> makes warnings count as blocking.</strong></p>
+</li>
+<li><p><strong>Guard against input/output overlap</strong>: <code>realpathSync</code>-based checks in <code>convert.ts</code>.
+Refuses to run if the input extension lives inside the output dir (staging would delete it) or vice-versa (can&#39;t copy a dir into itself). Not a transform, a safety gate before anything destructive. <code>--clean</code> wipes the output dir first.</p>
+</li>
+<li><p><strong>Stage clean assets</strong>: <code>stageExtension</code> (<code>input/stage.ts</code>).
+Copies only manifest-referenced files (<code>collectReferencedPaths</code>) into <code>&lt;output&gt;/staged_extension/</code> (a <strong>persistent</strong> dir, not scratch, so dev-mode symlinks survive cleanup). Returns any dropped assets, which are warned about. This staged dir is the working tree every later stage mutates. See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a>.</p>
+</li>
+<li><p><strong>Source rewrites the shim can&#39;t do at runtime</strong>: eleven <code>input/stage.ts</code> passes over the staged files, in this order (<code>idempotentContentScriptGlobals</code> runs later at stage 11a once the transformed manifest is known; <code>stripDanglingSourcemaps</code> and <code>guardContentScriptReruns</code> run near the end, stages 19 and 19a):</p>
+<ul>
+<li><code>inlineImmutableEnums</code>, inline <code>chrome.scripting.ExecutionWorld.ISOLATED</code> to its literal (Safari&#39;s <code>chrome.scripting</code> is a frozen host slot the shim can&#39;t extend).</li>
+<li><code>rewriteRuntimeIdUrlMatchers</code>, strip <code>runtime.id +</code> from port-URL regexes (Safari&#39;s <code>runtime.id</code> is the bundle id, not the URL host, so matchers would never fire).</li>
+<li><code>rewriteExtensionOriginFromRuntimeId</code>, the origin-equality form of the same idiom: a bundle that rebuilds its own origin as <code>chrome-extension://${runtime.id}</code> and compares it to <code>sender.url</code> gets the origin from <code>getURL</code> instead (MetaMask&#39;s popup otherwise times out waiting for its background, <code>73dc12c</code>).</li>
+<li><code>rewriteChromeSchemeLiterals</code>, rewrite hardcoded <code>chrome-extension:</code> self-page checks (Safari pages are <code>safari-web-extension://</code>). Runs <strong>before</strong> the shim/polyfill are written, whose templates carry <code>chrome-extension://</code> on purpose.</li>
+<li><code>rewriteNativeMessagingCalls</code>, point <code>.connectNative(</code> / <code>.sendNativeMessage(</code> call sites at the shim&#39;s bridge members (<code>runtime.__viaductConnectNative</code> / <code>__viaductSendNativeMessage</code>), because Safari&#39;s own slots can&#39;t be overridden from JS (<code>c00f4aa</code>).</li>
+<li><code>rewriteSelfPageExtensionUrls</code>, turn whole-URL <code>chrome-extension://${id}/page.html</code> navigations into <code>runtime.getURL(...)</code> (otherwise they open dead tabs in Safari).</li>
+<li><code>rewriteExtensionIdPlaceholderUrls</code>, fix the scheme on <code>chrome-extension://__MSG_@@extension_id__/…</code> URLs in JS, CSS and HTML. Safari fills in the id but keeps the scheme, so an https page blocks the request as insecure content (<code>053e525</code>).</li>
+<li><code>rewriteBackgroundContextChecks</code>, in the background&#39;s own scripts only: the converted background page has a <code>window</code>, so a bundle that recognizes its background by the <em>absence</em> of <code>window</code> would decide it is a content script and ignore messages meant for the background (<code>cd58700</code>).</li>
+<li><code>guardAncestorOriginsAccess</code>, guard <code>location.ancestorOrigins[0]</code> reads (Safari&#39;s is an empty DOMStringList; the trailing string method throws at load → blank popup).</li>
+<li><code>guardGeckoSettingsAccess</code>, optional-chain <code>browser_specific_settings.gecko.&lt;x&gt;</code> reads. viaduct adds a <code>browser_specific_settings.safari</code> block, so a container-only guard (<code>bss &amp;&amp; bss.gecko.x</code>) stops short-circuiting and the read throws at the top level of the background script (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E3b).</li>
+<li><code>guardLocaleTailMessage</code>, append a sacrificial message to each <code>_locales/&lt;locale&gt;/messages.json</code>, since Safari drops the last entry and the extension would show that raw key (<code>937da18</code>).</li>
+</ul>
+<p>These edit the source in place because the runtime shim can&#39;t touch frozen/exotic Safari slots. See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a>.</p>
+</li>
+<li><p><strong>Derive proxy hosts</strong>: <code>deriveProxyHosts</code> (<code>runtime/shim.ts</code>).
+Computes the backend-host allowlist once, shared by both the shim (next) and the Swift native handler (later); <code>transformManifest</code> deep-clones its input so the value stays valid at both points. See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+<li><p><strong>Write + inject the compatibility shim</strong>: <code>writePolyfill</code>, <code>writeShim</code>, <code>injectShimIntoHtmlPages</code> (<code>runtime/shim.ts</code>).
+Bundles <code>webextension-polyfill</code> (gives <code>browser.*</code> promises), writes <code>safari-compat-shim.js</code> (configured with the Chrome origin, proxy hosts, CDP flag, the side-panel query from <code>derivePanelWindowQuery</code> or <code>--panel-query</code>, and whether the source worker handled <code>fetch</code> per <code>backgroundHandlesFetch</code>), and injects both into every extension HTML page. With <code>--debug</code>, the shim also gets the debug ring buffer and the token-gated RPC bridge, and the token is written to <code>debug-rpc.token</code> in the output dir (<code>9d1a3f7</code>). <strong>Ordering invariant:</strong> the shim is written <em>here</em>, before the manifest transform, because <code>transformManifest</code> <strong>prepends <code>shimFile</code> to every content script</strong>: so the file must exist and its path be known first. <strong><code>--no-shim</code> skips this entire stage</strong> (<code>generateShim</code> is <code>!--no-shim</code>). See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+</ol>
+<p>10a. <strong>Page script (optional)</strong>: <code>findPageScript</code> / <code>injectPageScript</code> (<code>runtime/shim.ts</code>).
+    Copies a user-supplied script into the staged extension and loads it in every extension HTML page. <code>--page-script &lt;file&gt;</code> wins; without it, a file named <code>&lt;chrome-id&gt;.js</code> in <code>~/.viaduct/page-scripts/</code> (or <code>$VIADUCT_PAGE_SCRIPTS</code>) applies, so the fix survives re-conversion (<code>302bfa7</code>, <code>26fa72b</code>). See <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
+<ol start="11">
+<li><strong>Transform the manifest</strong>: <code>transformManifest</code> (<code>manifest/manifest.ts</code>).
+Strips unsupported permissions (from stage 4), rewrites keys for Safari (removes <code>key</code>), prepends the shim/polyfill to content scripts, and applies MV3/Safari-version adjustments. Produces the in-memory <code>transformed</code> manifest that the remaining stages read and further mutate; it is <strong>not written to disk yet</strong> (see stage 20). Honors <code>--keep-module</code> and <code>--min-safari</code>. See <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</li>
+</ol>
+<p>11a. <strong>Make content-script globals re-injection-safe</strong>: <code>idempotentContentScriptGlobals</code> (<code>input/stage.ts</code>).
+    Runs right after <code>transformManifest</code> because it needs the finalized <code>content_scripts</code> list. Demotes each top-level <code>const</code>/<code>let</code> to <code>var</code> in the files an isolated-world content-script entry references, so Safari&#39;s second evaluation of a <code>document_end</code>/<code>all_frames</code> group into a shared world (about:blank/srcdoc subframes) doesn&#39;t throw <em>&quot;Can&#39;t create duplicate variable&quot;</em> and kill the group. <code>world:&quot;MAIN&quot;</code> and non-content-script files are untouched. See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a> / <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> (E4).</p>
+<ol start="12">
+<li><p><strong>Neutralize DNR header rules</strong>: <code>applyDnr</code> (<code>manifest/dnr.ts</code>).
+Rewrites/neutralizes <code>declarativeNetRequest</code> rules Safari can&#39;t honor (e.g. unsupported header modifications), emitting warnings. See <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</p>
+</li>
+<li><p><strong>Wire the OAuth bridge</strong>: <code>applyOAuthBridge</code> (<code>runtime/oauth-bridge.ts</code>).
+Injects the identity polyfill and page-bridge scripts and web-accessible-resource entries so a Chrome↔Safari <code>chrome.identity</code> OAuth handshake works, baking in the <strong>real Chrome id from stage 3</strong>. <strong><code>--no-oauth-bridge</code> skips it</strong> (guarded by <code>opts.oauthBridge !== false</code>). See <a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</p>
+</li>
+<li><p><strong>Wire the toolbar action</strong>: <code>wireActionHotkey</code> then <code>wireActionClickBridge</code> (<code>runtime/shim.ts</code>).
+Prefers a popover-free in-page hotkey; falls back to a synthetic popup that replays <code>action.onClicked</code> only when no hotkey can be wired (Safari doesn&#39;t fire <code>onClicked</code> on the toolbar button). See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+</ol>
+<p>14a. <strong>Drop empty reserved commands</strong>: <code>dropEmptyReservedCommands</code> (<code>manifest/manifest.ts</code>).
+    Runs after the action wiring, which reads the declared commands to pick a shortcut. Removes an empty reserved command such as <code>_execute_action</code>, which Safari lists as an error and synthesizes on its own (<code>c22f8b3</code>).</p>
+<ol start="15">
+<li><p><strong>Service worker → non-persistent background page</strong>: <code>convertServiceWorkerToBackgroundPage</code> (<code>runtime/shim.ts</code>).
+Converts an MV3 service worker into a <strong>non-persistent</strong> background page, the code sets <code>manifest.background = { page, persistent: false }</code>, with the comment quoting Safari&#39;s rule <em>&quot;A manifest_version &gt;= 3 must be non-persistent.&quot;</em> And, <strong>ordering-critical</strong>: it <strong>hoists <code>importScripts()</code> targets as classic <code>&lt;script&gt;</code> tags</strong> in the generated background HTML, which is CSP-safe where <code>importScripts</code> in a Safari background page is not (<code>fc49074</code>). See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+<li><p><strong>CDP keep-alive</strong>: <code>wireCdpKeepalive</code> (<code>runtime/shim.ts</code>).
+Only when <code>chrome.debugger</code> was detected (<code>needsCdpShim</code>): injects a content script that keeps the Safari background loaded during debugger sessions. See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+<li><p><strong>Page-world → <code>world:&quot;MAIN&quot;</code> content scripts</strong>: <code>wirePageWorldMainInjection</code> (<code>runtime/shim.ts</code>).
+Re-declares content scripts that inject <code>&lt;script src=getURL(X)&gt;</code> into the page as <code>world:&quot;MAIN&quot;</code> content scripts (Safari 18.4+ runs those CSP-exempt, unlike page-injected WAR scripts). See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+</ol>
+<p>17a. <strong><code>chrome.userScripts</code> injector</strong>: <code>wireUserScriptsContentScript</code> (<code>runtime/shim.ts</code>).
+    Safari delivers no navigation events to a converted background page, so a user-scripts registry can&#39;t inject from there. This declares a content script that reads the registry from storage and runs the matching scripts (<code>355ab25</code>). See <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+<ol start="18">
+<li><p><strong>Synthesize placeholder icons</strong>: <code>synthesizePlaceholderIcons</code> (<code>input/icons.ts</code>).
+Generates solid-color PNG icons when the manifest declares none (Xcode/Safari expect icons). See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a>.</p>
+</li>
+<li><p><strong>Strip dangling sourcemaps</strong>: <code>stripDanglingSourcemaps</code> (<code>input/stage.ts</code>).
+Removes <code>//# sourceMappingURL=</code> refs pointing at <code>.map</code> files that weren&#39;t staged. See <a href="/viaduct-cli/docs/input-handling/">Input Handling</a>.</p>
+</li>
+</ol>
+<p>19a. <strong>Guard against repeated injection</strong>: <code>guardContentScriptReruns</code> (<code>input/stage.ts</code>).
+    Safari evaluates a content-script group once per granted origin pattern on the page&#39;s host, so every content script, viaduct&#39;s own included, is guarded to run once per document (<code>11b831c</code>). See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a>.</p>
+<p>19b. <strong>Raise the Safari floor for injected <code>world:&quot;MAIN&quot;</code> scripts</strong>: <code>raiseMinVersionForMainWorld</code> (<code>manifest/manifest.ts</code>).
+    Safari ignores a <code>world:&quot;MAIN&quot;</code> entry below 18.4, so when stage 17 injected one, <code>strict_min_version</code> goes up to 18.4 (with a warning if that overrides <code>--min-safari</code>). Entries the extension declared itself are left to the author. Last change before the manifest is written.</p>
+<ol start="20">
+<li><p><strong>Write the manifest + size the popup</strong>: <code>writeManifest</code> then <code>injectPopupSizing</code> (<code>manifest/manifest.ts</code>, <code>runtime/shim.ts</code>).
+Now that all in-memory manifest mutations (stages 11 through 19b) are done, the final <code>transformed</code> manifest is written to <code>staged_extension/</code>. Then the popup HTML is given a height floor, or full height when it&#39;s actually a side-panel page (<code>side_panel</code> field or a <code>side[_-]?panel.html</code> name) that would otherwise collapse in a popover. <code>result.stagedPath</code> is set here. See <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> / <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
+</li>
+<li><p><strong>Write the report</strong>: <code>writeReportFile</code> (<code>analyze/report.ts</code>).
+Emits the Markdown conversion report, <code>CONVERSION_REPORT.md</code> (name, version, removed permissions, all issues), into the output dir. See <a href="/viaduct-cli/docs/analyzer/">Analyzer</a>.</p>
+</li>
+<li><p><strong>Optional zip</strong>: <code>run(&quot;ditto&quot;, …)</code>.
+With <code>--zip</code>, <code>ditto -c -k</code> archives the staged dir&#39;s <em>contents</em> (so it unpacks straight to <code>manifest.json</code>, the shape Safari&#39;s temp-load expects).</p>
+</li>
+</ol>
+<p><strong>--- Terminal branch A: <code>--temp-load</code> (stage only, no Xcode) ---</strong></p>
+<p>23a. <strong>Temp-load stop</strong>: <code>writeTempLoadInstructions</code> (<code>build/tempload.ts</code>).
+When <code>--temp-load</code> is set (<code>tempLoadOnly</code>), the pipeline <strong>stops here</strong>: it writes <code>SAFARI_LOAD_INSTRUCTIONS.md</code> next to the staged dir (for Safari 18&#39;s &quot;Add Temporary Extension…&quot;), marks success, and returns. No Xcode project, no build, no install. This is the fast iteration path. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</p>
+<p><strong>--- Terminal branch B: full build (default) ---</strong></p>
+<p>23b. <strong>Package into an Xcode project</strong>: <code>runPackager</code> (<code>build/packager.ts</code>).
+Runs <code>safari-web-extension-packager</code> on the staged dir, producing the <code>.xcodeproj</code>. Returns early on failure. <code>--ci</code> sets <code>copyResources: true</code> (else dev-mode symlinks).</p>
+<p>24b. <strong>Patch bundle ids + build version</strong>: <code>patchProjectBundleIds</code>, <code>setBuildVersion</code> (<code>build/packager.ts</code>).
+Rewrites the app/appex bundle identifiers to the resolved id and stamps a unique version per build so Safari doesn&#39;t serve stale cached shim/background JS.</p>
+<p>24c. <strong>Appearance-aware app icon</strong>: <code>sourceIconFor</code>, <code>glyphStats</code>, <code>writeAppearanceAwareIcon</code> (<code>build/appicon.ts</code>).
+Xcode 26+ only. Writes an Icon Composer <code>AppIcon.icon</code> (a single light fill plus the extension&#39;s glyph; macOS derives the Dark, Clear and Tinted styles itself) beside the packager&#39;s asset catalog and registers it in the project file, so the Dock icon follows Light/Dark Mode instead of the packager&#39;s always-white plate. A dark grayscale silhouette is repainted white in Dark Mode. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</p>
+<p>Every project patch from 24b on goes through <code>build/xcproj.ts</code>, which reads either <code>project.pbxproj</code> or the JSON <code>project.xcproj</code> that Xcode 27&#39;s packager writes instead (<code>0ae45ba</code>).</p>
+<p>25b. <strong>Native handler / native-messaging broker / downloads writer</strong>: <code>writeNativeHandler</code>, plus <code>grantDownloadsFolder</code> for <code>downloads</code>, and for <code>nativeMessaging</code> also <code>writeAppBroker</code> + <code>unsandboxAppTarget</code> (<code>build/packager.ts</code>).
+Only when there are proxy hosts (stage 9), the <code>nativeMessaging</code> permission, or the <code>downloads</code> permission (required or optional): writes the Swift out-of-process handler in the sandboxed appex. It sets the Chrome origin on backend requests the shim can&#39;t; for <code>downloads</code> it saves a real file into <code>~/Downloads</code>, and the appex is granted that folder (<code>c45226b</code>). For native messaging it also adds a loopback broker in the (unsandboxed) container app, with a deterministic port/token derived from the bundle id.</p>
+<p>26b. <strong>Open in Xcode / skip build</strong>: with <code>--open-xcode</code>, <code>run(&quot;/usr/bin/open&quot;, [&quot;-a&quot;, &quot;Xcode&quot;, …])</code> opens the project; <strong><code>--no-build</code></strong> then returns, printing &quot;Open the project in Xcode to build&quot;.</p>
+<p>27b. <strong>Build &amp; sign</strong>: <code>buildXcodeProject</code> (<code>build/packager.ts</code>).
+Runs <code>xcodebuild</code> (ad-hoc, or team-signed with <code>--team</code>), producing the built <code>.app</code> and a throwaway DerivedData dir. If the team was auto-detected and the team-signed build fails for a signing reason, it rebuilds ad-hoc and marks the result <code>signedAdHoc</code>, so the later checks treat the app as ad-hoc. Returns early on failure. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</p>
+<p>28b. <strong>Verify bundle ids</strong>: <code>verifyBuiltBundleId</code> (<code>build/packager.ts</code>).
+Confirms the <em>compiled</em> app/appex ids match intent before the bundle moves, aborts if not (Safari would register the wrong extension).</p>
+<p>29b. <strong>Pluginkit / unsigned-extension checks</strong>: <code>pluginkitStatus</code>, <code>unsignedExtensionsAllowed</code> (<code>build/packager.ts</code>).
+Reports pluginkit state; for builds that ended up ad-hoc (no <code>--team</code>, or the ad-hoc fallback above), warns if Safari&#39;s &quot;Allow Unsigned Extensions&quot; is off.</p>
+<p>30b. <strong>Install (optional) or relocate</strong>: <code>installToSafari</code> (<code>build/installer.ts</code>).
+With <strong><code>--install</code></strong>, removes a broker LaunchAgent an earlier install left, stops the previous app if it&#39;s still running, and moves the product into <code>~/Applications</code>; on failure sets <code>installFailed</code> so the CLI exits non-zero. Without <code>--install</code>, relocates the signed <code>.app</code> out of the throwaway DerivedData to a stable path in the output dir. A native-messaging host app needs no install step of its own: the extension starts it on demand and it quits with Safari. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</p>
+<hr>
+<h2 id="visual-flow"><a class="anchor" href="#visual-flow" aria-hidden="true" tabindex="-1">#</a>Visual flow</h2>
+<div class="code"><pre><code class="language-text">                          convert.ts — deterministic, ordered
+
+  Extract ─▶ loadManifest ─▶ deriveChromeId ─▶ analyze + scanExtension ─▶ [BLOCKING GATE]
+  (input/)   (manifest/)     (oauth-bridge)     (manifest/ + analyze/)     countBlocking&gt;0
+                  │            ▲ before key                                 &amp;&amp; !--force
+                  │            │ is stripped                                     │
+                  │            └───────────────────────────────────┐       abort ◀┘ (unless --force)
+                  ▼                                                 │
+  overlap guard ─▶ stageExtension ─▶ 11 source rewrites ─▶ deriveProxyHosts
+  (--clean wipes)   (input/stage)     (enums / runtime.id / origin /   │
+                                       scheme / native msg / self-page │
+                                       / @@extension_id / bg context / │
+                                       ancestorOrigins / gecko / locale)
+                                                                       ▼
+  writeShim + polyfill + injectShimIntoHtmlPages  ──────────  (skip if --no-shim)
+  (runtime/shim)          │
+                          ▼
+  injectPageScript (--page-script or ~/.viaduct/page-scripts/&lt;chrome-id&gt;.js)
+                          │
+                          ▼
+  transformManifest ─▶ idempotentContentScriptGlobals ─▶ applyDnr ─▶ applyOAuthBridge ─▶ wireAction(hotkey|clickBridge)
+  (prepends shim to CS)  (top-level const/let → var        (manifest)  (skip if           (runtime/shim)
+   strips `key`           in isolated-world CS files)                   --no-oauth-bridge)      │
+                                                                                               ▼
+  dropEmptyReservedCommands ─▶ convertServiceWorkerToBackgroundPage ─▶ wireCdpKeepalive ─▶ wirePageWorldMainInjection
+                               (→ non-persistent bg page; hoist        (if CDP)            (world:&quot;MAIN&quot;)
+                                importScripts as classic &lt;script&gt;)                               │
+                                                                                                 ▼
+                                                                         wireUserScriptsContentScript
+                          │
+                          ▼
+  synthesizePlaceholderIcons ─▶ stripDanglingSourcemaps ─▶ guardContentScriptReruns ─▶ raiseMinVersionForMainWorld
+  (input/icons)                 (input/stage)              (input/stage)               (≥ 18.4 if we injected MAIN)
+                          │
+                          ▼
+  writeManifest ─▶ injectPopupSizing ─▶ writeReportFile ─▶ [optional --zip]
+  (to staged dir)  (side-panel aware)   (CONVERSION_REPORT.md)
+                          │
+            ┌─────────────┴──────────────────────────────┐
+            ▼ --temp-load                                 ▼ default (full build)
+  writeTempLoadInstructions              runPackager ─▶ patchProjectBundleIds + setBuildVersion
+  (stage only, NO Xcode)                 (→ .xcodeproj)          │
+       return success                    writeAppearanceAwareIcon (Xcode 26+: AppIcon.icon, light/dark plate)
+                                                                 │
+                                         writeNativeHandler / writeAppBroker (proxy hosts, nativeMessaging, downloads)
+                                                                 │  (--no-build → return here)
+                                                                 ▼
+                                         buildXcodeProject (xcodebuild, ±--team, ad-hoc fallback)
+                                                                 ▼
+                                         verifyBuiltBundleId ─▶ pluginkit/unsigned checks
+                                                                 ▼
+                                         --install ? installToSafari (+broker agent)
+                                                    : relocate built .app to output dir</code></pre></div>
+<hr>
+<h2 id="terminal-branches-summary"><a class="anchor" href="#terminal-branches-summary" aria-hidden="true" tabindex="-1">#</a>Terminal branches summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Trigger</th>
+<th>What runs</th>
+<th>What is skipped</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Temp-load</strong></td>
+<td><code>--temp-load</code> (<code>tempLoadOnly</code>)</td>
+<td>Stages 1 to 22, then <code>writeTempLoadInstructions</code>; returns success</td>
+<td>No <code>runPackager</code>, no <code>xcodebuild</code>, no install, stage dir only</td>
+</tr>
+<tr>
+<td><strong>No build</strong></td>
+<td><code>--no-build</code></td>
+<td>Stages 1 to 22 + <code>runPackager</code> + bundle-id patch + app icon + native handler; returns</td>
+<td>No <code>buildXcodeProject</code>, no install</td>
+</tr>
+<tr>
+<td><strong>Full build</strong></td>
+<td>default</td>
+<td>All build stages through <code>buildXcodeProject</code> + <code>verifyBuiltBundleId</code>; relocates the built app</td>
+<td>,</td>
+</tr>
+<tr>
+<td><strong>Install</strong></td>
+<td><code>--install</code></td>
+<td>Full build, then <code>installToSafari</code></td>
+<td>,</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
+<p><a href="/viaduct-cli/docs/architecture/">Architecture</a> · <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/viaduct-cli/docs/input-handling/">Input Handling</a> · <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/viaduct-cli/docs/analyzer/">Analyzer</a> · <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a> · <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/architecture/"><small>Previous</small>Architecture</a>
+      <a class="pager-next" href="/viaduct-cli/docs/cli-reference/"><small>Next</small>CLI Reference</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Conversion-Pipeline" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#stages-in-execution-order">Stages, in execution order</a></li><li><a href="#visual-flow">Visual flow</a></li><li><a href="#terminal-branches-summary">Terminal branches summary</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

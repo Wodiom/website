@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conversion Pipeline · Lavaduct CLI docs</title>
+<meta name="description" content="src/convert.ts is the orchestrator. convert(opts) runs one conversion from input to installed add-on, and analyzeExtension(opts) runs the analysis and…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/conversion-pipeline/">
+<meta property="og:title" content="Conversion Pipeline · Lavaduct CLI docs">
+<meta property="og:description" content="src/convert.ts is the orchestrator. convert(opts) runs one conversion from input to installed add-on, and analyzeExtension(opts) runs the analysis and…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/conversion-pipeline/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Conversion Pipeline · Lavaduct CLI docs","description":"src/convert.ts is the orchestrator. convert(opts) runs one conversion from input to installed add-on, and analyzeExtension(opts) runs the analysis and…","url":"https://magicelklabs.com/lavaduct-cli/docs/conversion-pipeline/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Conversion Pipeline","item":"https://magicelklabs.com/lavaduct-cli/docs/conversion-pipeline/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/" aria-current="page">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Conversion Pipeline</p>
+    <article class="prose">
+      <h1>Conversion Pipeline</h1>
+<p><code>src/convert.ts</code> is the orchestrator. <code>convert(opts)</code> runs one conversion from input to installed add-on, and <code>analyzeExtension(opts)</code> runs the analysis and build half of it for <code>--analyze</code>. Both arrived with the command line in <code>7420683</code>. There is no plugin system and no reordering at runtime: the stages below are the order of the statements in <code>convert.ts</code>, and most of that order is forced by data one stage produces and a later one reads.</p>
+<p>The work is split into three functions:</p>
+<ul>
+<li><code>load()</code> extracts the input and reads its identity.</li>
+<li><code>buildAddon()</code> stages the extension and turns it into a Firefox add-on, ending with the final <code>manifest.json</code> on disk. <code>convert()</code> and <code>analyzeExtension()</code> both call it, which is why the <code>--analyze</code> preview always matches what a conversion writes.</li>
+<li><code>convert()</code> wraps these with the blocking gate, route planning, the report, packing, signing and installing.</li>
+</ul>
+<p>Everything runs inside <code>try/finally</code> around a <code>mkdtemp</code> scratch directory (<code>scratchDir()</code>), and SIGINT/SIGTERM remove it before exiting <code>130</code>. The staged add-on is not in scratch: it goes in <code>&lt;output&gt;/staged_extension/</code>, because the temporary route makes Firefox load the add-on from that folder and it has to outlive the run.</p>
+<h2 id="flow"><a class="anchor" href="#flow" aria-hidden="true" tabindex="-1">#</a>Flow</h2>
+<figure class="diagram"><img src="/lavaduct-cli/docs/_diagrams/dead8f7c7425.svg" width="876" height="2397" alt="Flowchart: load() extractExtension, loadManifest, resolveI18nString, deriveChromeId; issuesOf() analyzeManifest + scanExtension; countBlocking &gt; 0 and no --force?; print issues, exit 1 (nothing written); deriveAddonId; planRoute() route, Firefox, profile; no Firefox, too old, unsigned on release, temporary + --no-launch&quot; → X2[&quot;exit 1&quot;]; input and output overlap?; exit 1; --clean, mkdir output; buildAddon() stage, rewrite, shim, transform, DNR, bridge, background, icons, sourcemaps, writeManifest; writeReportFile CONVERSION_REPORT.md; pack: zipDirectory → Name.xpi (+ Name.zip with --zip); registerNativeHosts (nativeMessaging, with --install or --native-hosts); route planned?; done: unsigned .xpi; signWithAmo Name-signed.xpi; --install?; done: signed .xpi; installTemporarily / installHeadless / installByPrompt; recordInstall (not temporary) --verify: waitForAddon; done." loading="lazy" decoding="async"></figure>
+<p><code>--analyze</code> runs <code>load()</code>, <code>issuesOf()</code>, <code>deriveAddonId</code> and <code>buildAddon()</code> on a scratch copy, then stops. It skips the gate, route planning, the output directory and everything after.</p>
+<h2 id="stages-in-execution-order"><a class="anchor" href="#stages-in-execution-order" aria-hidden="true" tabindex="-1">#</a>Stages, in execution order</h2>
+<h3 id="1-extract-and-identify-load"><a class="anchor" href="#1-extract-and-identify-load" aria-hidden="true" tabindex="-1">#</a>1. Extract and identify (<code>load</code>)</h3>
+<p><code>info(&quot;Extracting &lt;file&gt; …&quot;)</code> is printed first; it is one of the three lines the apps turn into a progress phase (see <a href="#progress-lines">Progress lines</a>).</p>
+<ul>
+<li><code>extractExtension</code> (<code>src/input/extract.ts</code>) uses a directory in place, or detects a zip or CRX by its leading bytes and extracts it into <code>&lt;scratch&gt;/extension</code> with the zip reader in <code>src/zip/read.ts</code>. lavaduct replaced the <code>ditto</code>/<code>unzip</code> calls viaduct-cli used, because those are macOS tools and lavaduct runs on Windows and Linux too (<code>bf53fd0</code>). For a CRX, the public key from the header goes into <code>manifest.key</code> when the manifest has none. Chrome Web Store manifests ship without <code>key</code>, and the next step needs it. URL inputs were already downloaded by <code>cli.ts</code> before <code>convert()</code> runs.</li>
+<li><code>loadManifest</code> parses <code>manifest.json</code> leniently: comments, trailing commas and a BOM are tolerated, as Chrome&#39;s own loader allows.</li>
+<li><code>resolveI18nString</code> turns a <code>__MSG_name__</code> into the real name, used for logging, the output folder name and the add-on ID of a local input.</li>
+<li><code>deriveChromeId</code> (<code>src/runtime/oauth-bridge.ts</code>) computes the Chrome extension ID from <code>manifest.key</code>. This has to happen here, on the untouched manifest, because <code>transformManifest</code> deletes <code>key</code> later. The ID feeds the derived add-on ID, the shim&#39;s favicon and backend-origin handling, and the page bridge.</li>
+</ul>
+<p><code>ok(&#39;Loaded &quot;&lt;name&gt;&quot; (MV&lt;n&gt;)&#39;)</code> follows.</p>
+<h3 id="2-analyze-issuesof"><a class="anchor" href="#2-analyze-issuesof" aria-hidden="true" tabindex="-1">#</a>2. Analyze (<code>issuesOf</code>)</h3>
+<p><code>analyzeManifest</code> (<code>src/manifest/manifest.ts</code>) and <code>scanExtension</code> (<code>src/analyze/analyze.ts</code>) both work against <code>--min-firefox</code>, so an API Firefox gained before that version is not reported (<code>64632d6</code>). <code>analyzeManifest</code> also returns <code>permissionsToRemove</code>, which the transform reads later. Both read the compatibility tables in <code>src/manifest/compat-data.ts</code> and the generated <code>compat-generated.ts</code> (<code>fda9450</code>), so the report and the output can&#39;t disagree. See <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a>.</p>
+<h3 id="3-blocking-gate"><a class="anchor" href="#3-blocking-gate" aria-hidden="true" tabindex="-1">#</a>3. Blocking gate</h3>
+<p><code>countBlocking(issues, opts.strict)</code> counts <code>error</code> issues, plus <code>warning</code> issues under <code>--strict</code>, leaving out anything <code>autoFixed</code>. If the count is above zero and <code>--force</code> is absent, <code>convert()</code> prints the issues and <code>&lt;n&gt; blocking error(s). Re-run with --force to convert anyway.</code>, then returns with <code>success: false</code>. Nothing has been written to the output directory. <code>--force</code> skips the gate entirely.</p>
+<h3 id="4-add-on-id"><a class="anchor" href="#4-add-on-id" aria-hidden="true" tabindex="-1">#</a>4. Add-on ID</h3>
+<p><code>opts.addonId ?? deriveAddonId(...)</code> (<code>src/sign/addon-id.ts</code>, <code>1167358</code>). The derived form is <code>&lt;chromeId&gt;.&lt;salt&gt;@lavaduct</code>. Without a key, the stem is a hash of the extension name written in the Chrome ID&#39;s alphabet (letters <code>a</code> to <code>p</code>). The salt is created once per user in the state directory. A damaged salt file throws rather than silently minting new IDs, since every add-on already installed or on AMO is tied to the old ones. See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</p>
+<h3 id="5-plan-the-route-planroute"><a class="anchor" href="#5-plan-the-route-planroute" aria-hidden="true" tabindex="-1">#</a>5. Plan the route (<code>planRoute</code>)</h3>
+<p>Before any file is written, <code>planRoute</code> decides how the add-on will get into Firefox, so a missing Firefox or profile fails at once instead of after a minute of staging and packing.</p>
+<ul>
+<li>Without <code>--install</code>, only signing has anything to do. The plan has a route only for <code>--sign amo</code>, or <code>--sign auto</code> with credentials set. Otherwise it is empty and the run ends at the unsigned <code>.xpi</code>. <code>--sign unsigned</code> and <code>--sign temporary</code> have no effect without <code>--install</code>.</li>
+<li>With <code>--install</code>, it resolves the Firefox (<code>findFirefox(--firefox)</code>) and calls <code>chooseRoute</code>. That picks <code>amo</code> when credentials are set, then <code>unsigned</code> when the install&#39;s <code>MOZ_REQUIRE_SIGNING</code> is false, then <code>temporary</code>. <code>--headless</code> with <code>--sign auto</code> goes straight to <code>temporary</code> (<code>47bb614</code>), because a windowless Firefox can&#39;t show an install prompt.</li>
+<li>It throws when Firefox is older than <code>--min-firefox</code> (Firefox would refuse the add-on; <code>--platforms android</code> skips this check), when the route is <code>temporary</code> and <code>--no-launch</code> is set, or when a forced <code>unsigned</code> meets a release or beta build.</li>
+<li>The profile is <code>--profile</code> if given. Otherwise the temporary route uses the dedicated <code>lavaduct</code> profile (<code>dedicatedProfile</code>), so the user&#39;s own profile never gets remote debugging turned on, and the other routes use the install&#39;s default profile.</li>
+</ul>
+<p>See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
+<h3 id="6-output-directory-and-overlap-guard"><a class="anchor" href="#6-output-directory-and-overlap-guard" aria-hidden="true" tabindex="-1">#</a>6. Output directory and overlap guard</h3>
+<p>The output directory is <code>--output</code>, or <code>./&lt;Name&gt;_Firefox</code> where <code>&lt;Name&gt;</code> is the extension name composed to NFC and stripped to letters, combining marks, digits, <code>_</code> and <code>-</code> (with <code>_</code> appended to a Windows device name like <code>CON</code> or <code>COM1</code>). In a batch, a default folder an earlier input already used moves to <code>./&lt;Name&gt;_Firefox_&lt;n&gt;</code> (<code>claimedOutputs</code>).</p>
+<p>Both paths go through <code>realPathOf</code>, which resolves the nearest existing ancestor with <code>realpathSync.native</code> and appends the rest, so a folder that doesn&#39;t exist yet still counts when it sits under a symlink (macOS <code>/tmp</code>) or is spelled in another case on a case-insensitive disk. The run stops if the input lives inside the output directory (staging and <code>--clean</code> would delete it) or the output is inside the input (a directory can&#39;t be copied into itself). An archive input is extracted to scratch, so it gets its own check: the run also stops when the archive would be overwritten by <code>&lt;Name&gt;.xpi</code> or <code>&lt;Name&gt;.zip</code>, lies inside <code>staged_extension/</code>, or lies in the output directory under <code>--clean</code>. An archive merely sitting in the output directory still converts. Only then does <code>--clean</code> delete the output directory, and <code>mkdirSync</code> create it.</p>
+<h3 id="7-build-the-add-on-buildaddon"><a class="anchor" href="#7-build-the-add-on-buildaddon" aria-hidden="true" tabindex="-1">#</a>7. Build the add-on (<code>buildAddon</code>)</h3>
+<p><code>info(&quot;Staging clean extension assets …&quot;)</code> is printed first. Each sub-step mutates the staged tree or the manifest the next one reads.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Code</th>
+<th>What it writes, and why it sits here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7a</td>
+<td>Stage</td>
+<td><code>stageExtension(extPath, stageDir, collectReferencedPaths(manifest))</code>, <code>src/input/stage.ts</code></td>
+<td>Recreates <code>staged_extension/</code> and copies the extension, minus dev files, store metadata and symlinks. Anything the manifest references is copied even when its name matches an exclusion. A referenced file that couldn&#39;t be staged is warned about, since it would 404 in Firefox.</td>
+</tr>
+<tr>
+<td>7b</td>
+<td>Source rewrites</td>
+<td><code>applySourceRewrites</code>, <code>src/input/stage.ts</code></td>
+<td>Ten text rewrites over the staged sources, in dependency order (listed below). They run before the shim is written because the scheme rewrite would otherwise also change the <code>chrome-extension://</code> strings the shim carries on purpose.</td>
+</tr>
+<tr>
+<td>7c</td>
+<td>Detect side panel and debugger</td>
+<td><code>derivePanelPage</code>, <code>derivePanelWindowQuery</code>, <code>usesDebugger</code>, <code>src/runtime/shim.ts</code></td>
+<td>Reads the staged code for a panel page passed to <code>chrome.sidePanel.setOptions</code> when the manifest declares no <code>side_panel</code> (<code>3207f90</code>), the query the extension uses for that page&#39;s standalone window (<code>--panel-query</code> overrides it), and any use of <code>chrome.debugger</code> (emulation <code>c372485</code>). Both the shim config and the transform consume these values.</td>
+</tr>
+<tr>
+<td>7d</td>
+<td>Shim</td>
+<td><code>stageChromeManifest</code>, <code>writeShim</code>, <code>injectShimIntoHtmlPages</code></td>
+<td>First, when a staged script or <code>.wasm</code> names <code>manifest.json</code>, writes the input&#39;s manifest byte for byte as <code>lavaduct-chrome-manifest.json</code> and logs &quot;Kept the manifest.json the extension shipped with, which its code reads back&quot;, so the add-on can read its own manifest as Chrome serves it (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> D10, <code>3570e02</code>). Then writes <code>lavaduct-compat-shim.js</code> from <code>src/runtime/firefox-compat-shim.js</code> (<code>d8947c5</code>) with a JSON config baked in, splicing in <code>debug-ring.js</code> for <code>--debug</code> and <code>cdp-emulation.js</code> when the debugger is emulated, and adds <code>&lt;script src=&quot;/lavaduct-compat-shim.js&quot;&gt;</code> as the first script of every HTML page. It runs before the transform because the transform prepends the shim&#39;s file name to every content script. <code>--no-shim</code> skips the whole step, the manifest copy included.</td>
+</tr>
+<tr>
+<td>7e</td>
+<td>Transform</td>
+<td><code>transformManifest</code>, <code>src/manifest/manifest.ts</code> (<code>5ef7a71</code>)</td>
+<td>Works on a deep copy. It deletes <code>key</code>, <code>update_url</code> and <code>minimum_chrome_version</code>; writes the gecko block (ID, <code>strict_min_version</code>, optional <code>gecko_android</code> and <code>data_collection_permissions</code>) and the version; removes <code>permissionsToRemove</code>; maps <code>side_panel</code> (or the derived panel page) to <code>sidebar_action</code>; adds the debugger emulation&#39;s permissions; and fixes values Firefox would refuse the whole add-on over (<code>a9d5aeb</code>). See <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a>.</td>
+</tr>
+<tr>
+<td>7f</td>
+<td>DNR</td>
+<td><code>applyDnr</code>, <code>src/manifest/dnr.ts</code> (<code>df9b28b</code>)</td>
+<td>Rewrites static rulesets for Firefox: drops rules it can&#39;t evaluate, turns <code>data:</code> redirects into files (<code>09b12c0</code>), and notes rulesets Firefox&#39;s limits would skip. Returns the static rule count, which every install route uses to decide whether to raise the profile&#39;s rule limit.</td>
+</tr>
+<tr>
+<td>7g</td>
+<td>Page bridge</td>
+<td><code>applyOAuthBridge</code>, <code>src/runtime/oauth-bridge.ts</code> (<code>4964200</code>)</td>
+<td>Replaces <code>externally_connectable</code> with the page bridge, plus the frame grants for sites the add-on&#39;s own pages frame (<code>c9265c8</code>). With a classic service worker it adds <code>importScripts(&quot;/lavaduct-page-bridge-bg.js&quot;)</code> to the worker, so it has to run before 7h, which hoists that call. <code>--no-oauth-bridge</code> skips it. See <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</td>
+</tr>
+<tr>
+<td>7h</td>
+<td>Background</td>
+<td><code>wireBackground</code>, <code>src/runtime/shim.ts</code> (<code>80cda35</code>); then <code>rewriteHoistedBackgroundChecks</code> and <code>rewriteHoistedWindowAssignments</code>, <code>src/input/stage.ts</code></td>
+<td>Firefox has no background service worker, so <code>background.service_worker</code> becomes <code>background.scripts</code> in an event page, with the shim first and literal <code>importScripts</code> targets hoisted ahead of the worker, including calls through <code>call</code>, <code>apply</code> and forwarding functions (<code>10f7338</code>). A webpack worker&#39;s async chunks are listed too (<code>4473416</code>), only those it can reach when its pages&#39; build shares the chunk names (<code>1986b1d</code>). A module worker keeps <code>type: &quot;module&quot;</code>. Once the hoisted scripts, chunks and a module worker&#39;s static imports (<code>backgroundModuleImports</code>) are known, the worker&#39;s &quot;am I the background?&quot; checks are corrected in them (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> A9; <code>b945d78</code>, <code>c42d4e4</code>, <code>ca799b8</code>) and its <code>window</code> assignments guarded in the hoisted scripts (A5, <code>b396dba</code>).</td>
+</tr>
+<tr>
+<td>7i</td>
+<td>Icons</td>
+<td><code>synthesizePlaceholderIcons</code>, <code>src/input/icons.ts</code></td>
+<td>Writes solid-color PNGs when the manifest has no icons at all, so the add-on isn&#39;t a generic puzzle piece in the toolbar.</td>
+</tr>
+<tr>
+<td>7j</td>
+<td>Sourcemaps</td>
+<td><code>stripDanglingSourcemaps</code></td>
+<td>Removes <code>//# sourceMappingURL=</code> comments whose <code>.map</code> file wasn&#39;t staged; otherwise Firefox&#39;s devtools report a missing map on every load.</td>
+</tr>
+<tr>
+<td>7k</td>
+<td>Write manifest</td>
+<td><code>writeManifest(stageDir, out)</code></td>
+<td>The first time the final manifest reaches disk.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The source rewrites in 7b, in the order <code>applySourceRewrites</code> runs them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rewrite</th>
+<th>What Firefox does that forces it</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rewriteRuntimeIdUrlMatchers</code></td>
+<td><code>new RegExp(runtime.id + &quot;/popup.html&quot;)</code> never matches: Firefox&#39;s <code>runtime.id</code> is the gecko ID, while URLs carry a per-install UUID.</td>
+<td><code>bf53fd0</code> (ported)</td>
+</tr>
+<tr>
+<td><code>rewriteExtensionOriginFromRuntimeId</code></td>
+<td><code>`chrome-extension://${runtime.id}`</code> origin comparisons fail for the same reason, and become <code>new URL(&lt;ns&gt;.runtime.getURL(&quot;/&quot;)).origin</code>. MetaMask&#39;s popup timed out waiting for its background without it.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteChromeSchemeLiterals</code></td>
+<td><code>chrome-extension:</code> becomes <code>moz-extension:</code>, except concrete-host URLs, which are usually OAuth redirect URIs registered with a provider.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteSelfPageExtensionUrls</code></td>
+<td>Whole-URL <code>`chrome-extension://${id}/page.html`</code> navigations become <code>runtime.getURL(...)</code>.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteSelfUrlHosts</code></td>
+<td>Firefox has no <code>chrome-extension:</code> scheme, so a self URL built inside a larger template, or from an ID held in a variable, fails to load. Each <code>chrome-extension://${X}</code> is checked when it&#39;s built, and becomes the add-on&#39;s origin only when <code>X</code> is its own ID.</td>
+<td><code>9c4dd64</code>, <code>7bc5062</code></td>
+</tr>
+<tr>
+<td><code>rewriteExtensionIdPlaceholderUrls</code></td>
+<td>Firefox substitutes <code>__MSG_@@extension_id__</code> but leaves the <code>chrome-extension:</code> scheme, so CSS fonts and images fail to load.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteBackgroundContextChecks</code></td>
+<td>Bundles decide &quot;am I the background?&quot; by <code>typeof window === &quot;undefined&quot;</code>, and Firefox&#39;s event page has a <code>window</code>.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteWorkerWindowAlias</code></td>
+<td>A worker&#39;s <code>self.window = self</code>, or <code>window</code> assigned through a bundler&#39;s name for the global, throws in the event page, where <code>window</code> is a getter-only accessor.</td>
+<td><code>eeb2c63</code>, <code>b396dba</code></td>
+</tr>
+<tr>
+<td><code>guardAncestorOriginsAccess</code></td>
+<td>Firefox&#39;s popup is top level, so <code>location.ancestorOrigins[0]</code> is undefined and a trailing <code>.includes()</code> throws at load.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>rewriteFunctionGlobalLookups</code></td>
+<td>lodash&#39;s <code>Function(&quot;return this&quot;)()</code> fallback runs in Firefox content scripts (where <code>self</code> is an Xray) and the content-script CSP refuses it.</td>
+<td><code>eeb2c63</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a> and <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> go into each of these in detail.</p>
+<p><code>ok(&quot;Staged → &lt;dir&gt;&quot;)</code> follows, and <code>result.stagedPath</code> is set.</p>
+<h3 id="8-report"><a class="anchor" href="#8-report" aria-hidden="true" tabindex="-1">#</a>8. Report</h3>
+<p><code>writeReportFile</code> writes <code>CONVERSION_REPORT.md</code> into the output directory: name, version, platforms, removed permissions, the manifest changes from <code>summarizeManifestChanges(original, built)</code>, and every issue. The AMO route rewrites it later if AMO rejects the add-on (adding AMO&#39;s validation messages) or signs a bumped version.</p>
+<h3 id="9-pack"><a class="anchor" href="#9-pack" aria-hidden="true" tabindex="-1">#</a>9. Pack</h3>
+<p><code>pack(version)</code> zips <code>staged_extension/</code> into <code>&lt;Name&gt;.xpi</code> with <code>zipDirectory</code> (<code>src/zip/write.ts</code>, <code>bf53fd0</code>), copies it to <code>&lt;Name&gt;.zip</code> under <code>--zip</code>, and records the SHA-256. The writer sorts entries, uses fixed timestamps and writes no directory entries or permissions, so identical input packs identical bytes. That determinism is what lets the AMO signed-file cache, keyed by that hash, skip AMO on an unchanged re-run. <code>pack</code> is handed to <code>signWithAmo</code> so AMO can ask for a repack under a bumped fourth version component; each repack rewrites the staged manifest&#39;s <code>version</code> first.</p>
+<h3 id="10-native-messaging-hosts"><a class="anchor" href="#10-native-messaging-hosts" aria-hidden="true" tabindex="-1">#</a>10. Native messaging hosts</h3>
+<p>For an add-on whose built manifest asks for <code>nativeMessaging</code>, <code>registerNativeHosts</code> writes or extends a Firefox host manifest for each native app whose Chrome host manifest allows the extension. It runs when <code>--native-hosts</code> is set, or by default with <code>--install</code> (<code>b57f22f</code>, wired into the pipeline in <code>3207f90</code>). It sits before any install because Firefox reads host manifests when the add-on connects, which can be the moment it starts.</p>
+<h3 id="11-stop-here-without-a-route"><a class="anchor" href="#11-stop-here-without-a-route" aria-hidden="true" tabindex="-1">#</a>11. Stop here without a route</h3>
+<p>If <code>planRoute</code> returned nothing, the run prints the issues and ends with <code>success: true</code>. The CLI then explains how to install the <code>.xpi</code> by hand.</p>
+<h3 id="12-sign-through-amo"><a class="anchor" href="#12-sign-through-amo" aria-hidden="true" tabindex="-1">#</a>12. Sign through AMO</h3>
+<p><code>info(&quot;Signing (&lt;route&gt;): &lt;reason&gt;&quot;)</code> names the route and why it was picked. For <code>amo</code>, <code>signWithAmo</code> (<code>src/sign/amo.ts</code>, <code>5c345ab</code>) uploads the add-on as unlisted, waits for the signature and writes <code>&lt;Name&gt;-signed.xpi</code>. There are three outcomes:</p>
+<ul>
+<li><code>pending</code>: AMO hasn&#39;t signed within the wait. The run fails and the next identical run resumes polling instead of uploading again.</li>
+<li><code>rejected</code>: AMO&#39;s messages are added to the issues, the report is rewritten, and the run fails.</li>
+<li>signed: <code>result.signedXpiPath</code> is set, and the installable file becomes the signed one.</li>
+</ul>
+<p>A network or server error from AMO is thrown and fails the run. See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</p>
+<h3 id="13-install"><a class="anchor" href="#13-install" aria-hidden="true" tabindex="-1">#</a>13. Install</h3>
+<p>Only when <code>planRoute</code> returned a target, meaning <code>--install</code> was given:</p>
+<ol>
+<li><code>sandboxProblem</code> warns when a snap or Flatpak Firefox can&#39;t read the file it needs (the staged folder for <code>temporary</code>, the <code>.xpi</code> otherwise).</li>
+<li>The route runs:<ul>
+<li><code>temporary</code>: <code>installTemporarily</code> reuses a Firefox an earlier temporary install started (<code>RdpSession.attach</code>), or quits Firefox if the profile is open (unless <code>--no-firefox-restart</code>), turns on the devtools server prefs in <code>user.js</code>, starts Firefox and loads the staged folder over the Remote Debugging Protocol (<code>2f42a38</code>). <code>--headless</code> goes to <code>installHeadless</code> instead, which uses WebDriver BiDi in a windowless Firefox and quits it.</li>
+<li><code>unsigned</code> and <code>amo</code>: <code>installByPrompt</code>. For <code>unsigned</code> it first sets <code>xpinstall.signatures.required = false</code> in <code>user.js</code> and restarts an open Firefox so the pref takes effect. Then <code>openXpiInFirefox</code> hands the <code>.xpi</code> to Firefox, which shows its install prompt. <code>--no-launch</code> stops before opening Firefox.</li>
+<li>Every route raises <code>extensions.dnr.guaranteed_minimum_static_rules</code> when the add-on carries more than 30,000 static rules (<code>raiseRuleLimit</code>, <code>09b12c0</code>).</li>
+</ul>
+</li>
+<li>Errors thrown inside the install are caught and turn into a <code>failed</code> outcome rather than an exception.</li>
+<li>An <code>installed</code> outcome records the install (<code>recordInstall</code>), except on the temporary route, whose add-on is gone at the next restart.</li>
+<li><code>--verify</code> polls <code>extensions.json</code> for 120 s (not for temporary installs, which Firefox never lists there).</li>
+<li>A <code>failed</code> outcome sets <code>result.installFailed</code>.</li>
+</ol>
+<p>See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
+<h2 id="where-each-mode-stops"><a class="anchor" href="#where-each-mode-stops" aria-hidden="true" tabindex="-1">#</a>Where each mode stops</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Runs</th>
+<th>Writes</th>
+<th>Ends with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--analyze</code></td>
+<td>1, 2, 4, 7 on a scratch copy</td>
+<td>nothing in the output directory; <code>--report &lt;file&gt;</code> if given</td>
+<td>exit <code>1</code> if blocking, else <code>0</code></td>
+</tr>
+<tr>
+<td>Blocked (no <code>--force</code>)</td>
+<td>1, 2, 3</td>
+<td>nothing</td>
+<td>exit <code>1</code></td>
+</tr>
+<tr>
+<td>Default (no <code>--install</code>, no credentials)</td>
+<td>1 to 11</td>
+<td><code>staged_extension/</code>, <code>CONVERSION_REPORT.md</code>, <code>&lt;Name&gt;.xpi</code> (and <code>.zip</code>)</td>
+<td>unsigned <code>.xpi</code>, exit <code>0</code></td>
+</tr>
+<tr>
+<td>Credentials set, no <code>--install</code></td>
+<td>1 to 12</td>
+<td>the above plus <code>&lt;Name&gt;-signed.xpi</code></td>
+<td>signed <code>.xpi</code>, exit <code>0</code></td>
+</tr>
+<tr>
+<td><code>--install</code>, route <code>amo</code></td>
+<td>1 to 13</td>
+<td>the above, <code>user.js</code> prefs if needed, install record</td>
+<td>Firefox install prompt for the signed file</td>
+</tr>
+<tr>
+<td><code>--install</code>, route <code>unsigned</code></td>
+<td>1 to 11, 13</td>
+<td>the above plus <code>xpinstall.signatures.required</code> in <code>user.js</code></td>
+<td>Firefox install prompt</td>
+</tr>
+<tr>
+<td><code>--install</code>, route <code>temporary</code></td>
+<td>1 to 11, 13</td>
+<td>the above plus devtools prefs in <code>user.js</code> and the dedicated profile</td>
+<td>add-on loaded until Firefox quits; keep <code>staged_extension/</code> in place</td>
+</tr>
+<tr>
+<td><code>--install --headless</code></td>
+<td>1 to 11, 13</td>
+<td>as <code>temporary</code>, in a windowless Firefox</td>
+<td>Firefox quits again; a load check</td>
+</tr>
+<tr>
+<td><code>--install --no-launch</code></td>
+<td>1 to 13, stopping before Firefox starts</td>
+<td><code>.xpi</code> (signed for <code>amo</code>), <code>user.js</code> for <code>unsigned</code></td>
+<td>path to open by hand (<code>temporary</code> refuses this in step 5)</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="errors-and---force"><a class="anchor" href="#errors-and---force" aria-hidden="true" tabindex="-1">#</a>Errors and <code>--force</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Where</th>
+<th>Result</th>
+<th>Exit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Missing input, bad download</td>
+<td><code>cli.ts</code>, before <code>convert()</code></td>
+<td><code>✗</code> message</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Unreadable archive or manifest, invalid salt file</td>
+<td>thrown from <code>load()</code> / <code>deriveAddonId</code></td>
+<td>caught in <code>cli.ts</code> and printed</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Blocking issues</td>
+<td>step 3</td>
+<td><code>success: false</code>, issues printed</td>
+<td><code>1</code> (<code>--force</code> bypasses)</td>
+</tr>
+<tr>
+<td>No Firefox, Firefox too old, impossible forced route, temporary + <code>--no-launch</code></td>
+<td>thrown from <code>planRoute</code></td>
+<td>caught in <code>cli.ts</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Input/output overlap, or the output would overwrite or <code>--clean</code> away the input archive</td>
+<td>step 6</td>
+<td><code>success: false</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>AMO pending or rejected</td>
+<td>step 12</td>
+<td><code>success: false</code>; the unsigned <code>.xpi</code> is already on disk</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>AMO unreachable or server error</td>
+<td>thrown from <code>signWithAmo</code></td>
+<td>caught in <code>cli.ts</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Install failed, <code>--verify</code> timed out</td>
+<td>step 13</td>
+<td><code>success: true</code>, <code>installFailed: true</code>; the CLI prints <code>Done:</code> and the artifact paths, then exits non-zero</td>
+<td><code>1</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--force</code> affects only step 3. It doesn&#39;t turn off AMO&#39;s validation, the overlap guard or any route check. <code>--strict</code> widens what step 3 counts.</p>
+<p>In a batch each input goes through <code>convert()</code> separately. A thrown error or <code>success: false</code> marks that input failed, and the next one starts.</p>
+<p><a id="progress-lines"></a></p>
+<h2 id="progress-lines"><a class="anchor" href="#progress-lines" aria-hidden="true" tabindex="-1">#</a>Progress lines</h2>
+<p>The apps (the Lavaduct app, and Viaduct for Mac up to 1.5) map three stderr lines to phases (<code>docs/design.md</code>, &quot;Used by the Viaduct app&quot;): <code>Extracting </code> (unpacking, step 1), and <code>Loaded &quot;</code> or <code>Staging clean</code> (converting, steps 1 and 7). They set the install phase themselves. These strings, <code>✗</code>-prefixed errors, the exit codes and the <code>staged_extension/</code> folder name (<code>STAGE_DIR</code>) are a contract; change them only on purpose and say so in the release notes.</p>
+<blockquote>
+<p>Contract gap: <code>docs/design.md</code> says <code>&lt;dir&gt;/staged_extension/manifest.json</code> &quot;exists exactly when the conversion succeeded&quot;. <code>stageExtension</code> recreates the folder only when step 7 runs, so a run that stops earlier (blocking gate, failed route planning, overlap guard) leaves an older run&#39;s <code>staged_extension/manifest.json</code> in place. A run that stops after step 7 (AMO pending or rejected) has a fresh one but exits <code>1</code>.</p>
+</blockquote>
+<h2 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h2>
+<p><a href="/lavaduct-cli/docs/architecture/">Architecture</a> · <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/lavaduct-cli/docs/input-handling/">Input Handling</a> · <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/lavaduct-cli/docs/analyzer/">Analyzer</a> · <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a> · <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> · <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/architecture/"><small>Previous</small>Architecture</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/cli-reference/"><small>Next</small>CLI Reference</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Conversion-Pipeline" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#flow">Flow</a></li><li><a href="#stages-in-execution-order">Stages, in execution order</a></li><li><a href="#where-each-mode-stops">Where each mode stops</a></li><li><a href="#errors-and---force">Errors and --force</a></li><li><a href="#progress-lines">Progress lines</a></li><li><a href="#see-also">See also</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

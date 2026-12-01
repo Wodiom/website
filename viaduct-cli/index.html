@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" class="no-js p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaduct CLI: port a Chrome extension to Safari from your terminal</title>
+<meta name="description" content="Viaduct CLI converts a Chrome extension for Safari in one command, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad. Free on npm.">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/">
+<meta property="og:title" content="Viaduct CLI: port a Chrome extension to Safari">
+<meta property="og:description" content="One command converts the extension, reports what Safari handles differently, and builds a signed app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Viaduct CLI: port a Chrome extension to Safari">
+<meta name="twitter:description" content="One command converts the extension, reports what Safari handles differently, and builds a signed app.">
+<meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://magicelklabs.com/viaduct-cli/#app",
+  "name": "Viaduct CLI",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS",
+  "url": "https://magicelklabs.com/viaduct-cli/",
+  "downloadUrl": "https://www.npmjs.com/package/@wodiom/viaduct",
+  "installUrl": "https://www.npmjs.com/package/@wodiom/viaduct",
+  "description": "One command converts the extension, reports what Safari handles differently, and builds a signed app.",
+  "softwareVersion": "3.0.0",
+  "softwareRequirements": "macOS with Xcode, and Node.js 18 or newer",
+  "license": "https://github.com/magicelk235/Viaduct-CLI/blob/main/LICENSE",
+  "image": "https://magicelklabs.com/viaduct/assets/viaduct-og.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://magicelklabs.com/#organization",
+    "name": "Wodiom",
+    "url": "https://magicelklabs.com/"
+  },
+  "sameAs": [
+    "https://github.com/magicelk235/Viaduct-CLI",
+    "https://www.npmjs.com/package/@wodiom/viaduct"
+  ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="landing">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="#top" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Mac app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: the Viaduct arch redrawn in type, one <text> per row, drawn in
+     row by row on load. Generated from the app icon's geometry and mirrored
+     so both legs match glyph for glyph (DESIGN.md, Assets); cli.css colours it. -->
+<section id="top" class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="label">Viaduct CLI</p>
+      <h1>Port your Chrome extension to <span class="accent">Safari</span>.</h1>
+      <p class="hero__lede">One command converts it, tells you what Safari handles differently, and builds a signed app.</p>
+      <div class="install" data-copy="npm i -g @wodiom/viaduct">
+        <code><span class="install__prompt" aria-hidden="true">$</span> npm i -g @wodiom/viaduct</code>
+        <button type="button" class="install__copy" aria-label="Copy the install command">Copy</button>
+      </div>
+      <div class="hero__actions">
+        <a href="/viaduct-cli/docs/" class="btn-accent btn-lg">Start using</a>
+        <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-lg">GitHub</a>
+      </div>
+    </div>
+    <div class="hero__mark">
+<svg class="arch" viewBox="0 0 403 403" aria-hidden="true" focusable="false">
+<text x="0" y="14.3" style="--r:0"><tspan class="t3">/@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\</tspan></text>
+<text x="0" y="31.1" style="--r:1"><tspan class="t2"> %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% </tspan></text>
+<text x="0" y="47.9" style="--r:2"><tspan class="t2"> %</tspan><tspan class="t1">++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan class="t2">% </tspan></text>
+<text x="0" y="64.7" style="--r:3">  <tspan class="t2">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="81.5" style="--r:4">  <tspan class="t2">%%%%%%%%%%%%%%%%</tspan><tspan class="t3">@@@@@@@@@@@@</tspan><tspan class="t2">%%%%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="98.3" style="--r:5">  <tspan class="t2">%%%%%%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">++++++++++++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%%%%%%%  </tspan></text>
+<text x="0" y="115.1" style="--r:6">  <tspan class="t2">%%%%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+++-        -+++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%%%%%  </tspan></text>
+<text x="0" y="131.9" style="--r:7">  <tspan class="t2">%%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++              +++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%%%  </tspan></text>
+<text x="0" y="148.7" style="--r:8">  <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++/                \++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%%  </tspan></text>
+<text x="0" y="165.5" style="--r:9"> <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++/                  \++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%% </tspan></text>
+<text x="0" y="182.3" style="--r:10"> <tspan class="t2">%%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++                    ++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%% </tspan></text>
+<text x="0" y="199.1" style="--r:11"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+|                    |+</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="215.9" style="--r:12"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">+|                    |+</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="232.7" style="--r:13"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="249.5" style="--r:14"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="266.3" style="--r:15"> <tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%% </tspan></text>
+<text x="0" y="283.1" style="--r:16"> <tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@@</tspan><tspan class="t1">++|                    |++</tspan><tspan class="t3">@@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="299.9" style="--r:17"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="316.7" style="--r:18"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="333.5" style="--r:19"><tspan class="t2"> %%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%% </tspan></text>
+<text x="0" y="350.3" style="--r:20"><tspan class="t2">%%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">+++|                    |+++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%%</tspan></text>
+<text x="0" y="367.1" style="--r:21"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+<text x="0" y="383.9" style="--r:22"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+<text x="0" y="400.7" style="--r:23"><tspan class="t2">%%%%%%%</tspan><tspan class="t3">@@</tspan><tspan class="t1">++++|                    |++++</tspan><tspan class="t3">@@</tspan><tspan class="t2">%%%%%%%</tspan></text>
+</svg>
+    </div>
+  </div>
+</section>
+
+<!-- THE SHOWCASE: real output, captured from viaduct 3.0.0 analyzing Dark
+     Reader's Web Store package. -->
+<section id="demo" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>See what breaks before you ship.</h2>
+      <p><code>--analyze</code> reads the whole extension and lists every API, permission and manifest key Safari treats differently, with the fix. Here it is on Dark Reader.</p>
+    </div>
+    <div class="term" data-term>
+      <pre class="term__body" id="term-viaduct" tabindex="0" aria-label="viaduct analyzing Dark Reader"><span class="ln tm-cmd"><span class="tm-prompt">$</span> <span class="tm-typed">viaduct dark-reader.zip --analyze</span></span>
+<span class="ln"><span class="tm-mute">› viaduct 3.0.0</span></span>
+<span class="ln"><span class="tm-mute">› Dark Reader (MV3)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-warn">WARN (5)</span></span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[content_scripts]</span> manifest.json</span>
+<span class="ln">    content_scripts[0] uses world:"MAIN"; supported only on Safari 18.4+ and has no chrome.* access.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Provide an ISOLATED-world fallback, or feature-detect and degrade on older Safari.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[permission]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    Unsupported permission "fontSettings" will be removed.</span>
+<span class="ln">    fontSettings has no Safari equivalent; drop.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[background]</span> background/index.js:919</span>
+<span class="ln">    setTimeout/setInterval are unreliable in suspended Safari background contexts.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Use chrome.alarms for scheduled work; persist state to storage.local.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> ui/options/index.js:3045</span>
+<span class="ln">    Link to "chrome://extensions" has no Safari equivalent (no chrome://extensions/shortcuts or settings page).</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Shortcuts are edited in Safari → Settings → Extensions; show that hint instead of linking the chrome:// page (the shim swallows the dead navigation).</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> ui/popup/index.js:1535</span>
+<span class="ln">    chrome.fontSettings has no Safari equivalent.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Remove or guard behind feature detection.</span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-info">INFO (8)</span></span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    key (Chrome CRX packing identity) has no meaning for Safari; removing.</span>
+<span class="ln">    Safari derives extension identity from the bundle id; the key field is dropped.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json</span>
+<span class="ln">    update_url is ignored by Safari (no auto-update from a manifest URL); kept in the manifest.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> The extension no longer updates itself, but the field stays because self-hosted bundles read it back at runtime.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[manifest]</span> manifest.json <span class="tm-ok">[auto-fixed]</span></span>
+<span class="ln">    minimum_chrome_version is meaningless for Safari; removing.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[storage]</span> manifest.json</span>
+<span class="ln">    storage.sync does NOT sync across iCloud devices in Safari (maps to local).</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Shim routes sync→local; implement custom cloud sync if cross-device is required.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[ui]</span> manifest.json</span>
+<span class="ln">    Keyboard commands are only partially supported in Safari; some chords are unavailable.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Verify each shortcut in Safari → Settings → Extensions; provide an in-UI fallback.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[permission]</span> manifest.json</span>
+<span class="ln">    Broad host access (&lt;all_urls&gt;): Safari asks the user per-site and defaults to 'Ask'.</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Expect degraded behavior until the user grants access; handle permission denials gracefully.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> background/index.js:6613</span>
+<span class="ln">    chrome.contextMenus works natively on macOS Safari but is absent on iOS (no right-click surface).</span>
+<span class="ln">    <span class="tm-tag">fix:</span> Fine for macOS-only targets. For iOS, register a 'contextmenu' listener in a content script and relay via runtime.sendMessage.</span>
+<span class="ln">  <span class="tm-dot">•</span> <span class="tm-tag">[api]</span> background/index.js:7136 <span class="tm-ok">[shimmed]</span></span>
+<span class="ln">    runtime.setUninstallURL has no Safari surface; the shim no-ops the call (the uninstall page just won't open).</span>
+<span class="ln">    <span class="tm-tag">fix:</span> No action needed; remove the call if you want to drop the dead code.</span>
+<span class="ln"></span>
+<span class="ln"><b>5 warnings · 8 info (3 auto-fixed, 1 shimmed)</b></span>
+<span class="ln"></span>
+<span class="ln"><span class="tm-ok">Convertible: no blocking issues.</span></span>
+<span class="ln"></span>
+<span class="ln"><b>Manifest changes the converter would apply (4)</b></span>
+<span class="ln">  <span class="tm-dot">•</span> Dropped `key` (Chrome-only).</span>
+<span class="ln">  <span class="tm-dot">•</span> Dropped `minimum_chrome_version` (Chrome-only).</span>
+<span class="ln">  <span class="tm-dot">•</span> Removed permission(s): `fontSettings`.</span>
+<span class="ln">  <span class="tm-dot">•</span> Added `browser_specific_settings.safari.strict_min_version`.</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Built for extension developers.</h2>
+      <p>Every option below is in the docs, with recipes.</p>
+    </div>
+    <ol class="ledger">
+      <li>
+        <span class="ledger__n">01</span>
+        <h3>Any input</h3>
+        <div class="ledger__body">
+          <p>A <code>.zip</code>, a <code>.crx</code>, an unpacked folder or a Chrome Web Store link. Pass several and they convert in one run.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/input-handling/">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">02</span>
+        <h3>Reports with fixes</h3>
+        <div class="ledger__body">
+          <p><code>--analyze</code> converts nothing and previews every manifest change. Add <code>--json</code> for tooling or <code>--report &lt;file&gt;</code> to keep it.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/analyzer/">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">03</span>
+        <h3>A gate for CI</h3>
+        <div class="ledger__body">
+          <p><code>--strict</code> exits 1 on any warning. Keep your flags in <code>viaduct.config.json</code>.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/cli-reference/#exit-codes">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">04</span>
+        <h3>Fast iteration</h3>
+        <div class="ledger__body">
+          <p><code>--temp-load</code> stages the extension for Safari's Add Temporary Extension, with no Xcode build.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/build-and-install/#temp-load">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">05</span>
+        <h3>Signed builds</h3>
+        <div class="ledger__body">
+          <p><code>--team &lt;id&gt;</code> signs with your Apple Developer team, so Safari keeps the extension after it quits.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/build-and-install/#signing-modes">Docs</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ledger__n">06</span>
+        <h3>iPhone and iPad</h3>
+        <div class="ledger__body">
+          <p><code>--platforms ios</code> builds the iOS version. <code>--install</code> puts it on a paired iPhone or iPad, and <code>--ipa</code> writes an <code>.ipa</code> instead.</p>
+          <p class="ledger__docs"><a href="/viaduct-cli/docs/build-and-install/#iphone-and-ipad">Docs</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="requirements" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>What it needs.</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="specs">
+        <tbody>
+          <tr><th scope="row">Command</th><td><code>viaduct ext.zip</code></td></tr>
+          <tr><th scope="row">You get</th><td>An Xcode project and a signed Safari app, for Mac, iPhone or iPad</td></tr>
+          <tr><th scope="row">Runs on</th><td>macOS</td></tr>
+          <tr><th scope="row">Needs</th><td>Xcode, and Node.js 18 or newer</td></tr>
+          <tr><th scope="row">Upgrading</th><td>From viaduct 2 or aqueduct, uninstall that package first. Your flags still work, and <code>--browser firefox</code> now points you to Lavaduct CLI.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="app-line">Rather click than type? <a href="/viaduct/">Viaduct for Mac</a> runs the same converter behind a drop zone. Converting for Firefox? Use <a href="/lavaduct-cli/">Lavaduct CLI</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

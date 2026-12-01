@@ -12,7 +12,9 @@ Brand / marketing. Design IS the product here: the site must sell $7–$29
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
 five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
-+ hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages.
++ hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages,
+and the two command-line tools' pages, Viaduct CLI (`/viaduct-cli/`, Safari) and
+Lavaduct CLI (`/lavaduct-cli/`, Firefox), each with its docs (`<tool>/docs/`).
 
 ## Audience
 
@@ -22,19 +24,24 @@ Mac users who care how software looks and feels; developers and power users
 they can't select or read (Lector), Firefox users on Windows, Linux or
 macOS who need a Chrome-only extension (Lavaduct), and people who use the
 Dark icon style and have a few icons in the Dock that stay bright (Lampblack).
+The CLI pages are for extension developers porting their own extension (CI
+checks, signing, iOS, AMO). They sell nothing: no pricing, and every "Start
+using" goes to the docs. One line sends people who would rather click than
+type to the app (Viaduct for Mac, or Lavaduct), and one to the other browser's
+CLI.
 
 ## Conversion paths
 
-- Viaduct: free GitHub download, and three Polar checkout links, one product
-  each, that open Polar's own checkout page (no embed): Safari ($19), Firefox ($19)
-  and Mixed ($29, both browsers). Each carries `data-product="Viaduct Safari"`
-  (or `Viaduct Firefox`, `Viaduct Mixed`), which `analytics.js` reports as the
-  Buy event's product. Nav, hero and footer Buy links go to `/viaduct/#pricing`.
-  Viaduct Pro keys bought on Gumroad still activate and count as Mixed.
-  Every Viaduct page has a Safari and a Firefox version at the same URL
-  (DESIGN.md, "Viaduct: Safari or Firefox"). Link Firefox-aimed posts, ads and
-  the app itself to `/viaduct/?browser=firefox`; the choice sticks for the
-  visitor's later pages.
+- Viaduct: free GitHub download, and two Polar checkout links, one product
+  each, that open in Polar's embedded checkout (`data-polar-checkout`, set up
+  as for Lector below): Safari ($19, the offer) and Mixed ($29, the quieter
+  row under the cards, which also unlocks Lavaduct, the Firefox app at
+  `/lavaduct/`). Each carries `data-product="Viaduct Safari"` (or
+  `Viaduct Mixed`), which `analytics.js` reports as the Buy event's product.
+  Nav, hero and footer Buy links go to `/viaduct/#pricing`. Viaduct Pro keys
+  bought on Gumroad still activate and count as Mixed; Firefox keys unlock
+  Lavaduct, not Viaduct. The Firefox Polar checkout stays on Polar for
+  Lavaduct but isn't linked from the Viaduct pages.
 - Lavaduct: free download from the GitHub releases page of Wodiom/Lavaduct-app
   (the asset names carry the version, so links go to `/releases/latest`), and
   one Polar checkout link as Polar's embedded checkout, set up as Lector's:

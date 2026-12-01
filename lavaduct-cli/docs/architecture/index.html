@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" class="p-lavaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Architecture · Lavaduct CLI docs</title>
+<meta name="description" content="This is the contributor overview: how lavaduct is put together, which rules the code follows, how it is built, and who else depends on its internals. The…">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/docs/architecture/">
+<meta property="og:title" content="Architecture · Lavaduct CLI docs">
+<meta property="og:description" content="This is the contributor overview: how lavaduct is put together, which rules the code follows, how it is built, and who else depends on its internals. The…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/docs/architecture/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Architecture · Lavaduct CLI docs","description":"This is the contributor overview: how lavaduct is put together, which rules the code follows, how it is built, and who else depends on its internals. The…","url":"https://magicelklabs.com/lavaduct-cli/docs/architecture/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://magicelklabs.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Architecture","item":"https://magicelklabs.com/lavaduct-cli/docs/architecture/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
+      <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
+      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/lavaduct-cli/#features">Features</a>
+      <a href="/lavaduct-cli/#requirements">Requirements</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Lavaduct CLI docs">
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/architecture/" aria-current="page">Architecture</a></li><li><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a></li><li><a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a></li><li><a href="/lavaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/lavaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/lavaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/lavaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/docs/">Docs</a><span>/</span>Architecture</p>
+    <article class="prose">
+      <h1>Architecture</h1>
+<p>This is the contributor overview: how lavaduct is put together, which rules the code follows, how it is built, and who else depends on its internals. The stage-by-stage walk through a conversion is on <a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>. Everything here was checked against <code>src/</code> as it is now. Where <code>docs/design.md</code> (the original design, <code>34b1991</code>) or <code>AGENTS.md</code> has drifted from the code, the code wins and the drift is noted.</p>
+<h2 id="what-lavaduct-is"><a class="anchor" href="#what-lavaduct-is" aria-hidden="true" tabindex="-1">#</a>What lavaduct is</h2>
+<p>lavaduct is a command-line tool that turns a Chrome extension into a Firefox add-on and gets it into Firefox. It takes a <code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, an unpacked directory, a Chrome Web Store link or a direct download link. It extracts the extension, reports what Firefox will refuse, stages a clean copy, rewrites the sources and the manifest for Firefox, prepends a runtime shim for the <code>chrome.*</code> APIs Firefox lacks, and packs an <code>.xpi</code>. Then it signs it through AMO, installs it unsigned into a Firefox build that allows that, or loads it temporarily through Firefox&#39;s devtools server.</p>
+<p>It stands on its own as a CLI and is the engine of the Lavaduct app (Windows, Linux, macOS); see <a href="#how-the-apps-run-lavaduct">How the apps run lavaduct</a>. Viaduct for Mac up to 1.5 ran it through viaduct (<code>@magicelk235/viaduct</code> 2.x), a thin umbrella that routed <code>--browser safari</code> to aqueduct and <code>--browser firefox</code> to lavaduct. lavaduct began as a port: <code>18321aa</code> copied viaduct-cli&#39;s input handling, manifest parser, analyzer and shim wiring, and the following commits adapted each one to Firefox. Fixes to those shared parts in viaduct&#39;s Safari converter (aqueduct from 1.18.1 to 1.18.3, back in viaduct since 3.0) still have to be ported by hand.</p>
+<h2 id="tech-stack"><a class="anchor" href="#tech-stack" aria-hidden="true" tabindex="-1">#</a>Tech stack</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language</td>
+<td>TypeScript compiled to ESM (<code>&quot;type&quot;: &quot;module&quot;</code>, <code>module: NodeNext</code>, target ES2022)</td>
+</tr>
+<tr>
+<td>Runtime dependencies</td>
+<td>None. Dev dependencies only: <code>typescript</code>, <code>@types/node</code>, and <code>@mdn/browser-compat-data</code> for <code>scripts/gen-compat.mjs</code></td>
+</tr>
+<tr>
+<td>Node</td>
+<td><code>&gt;=22.13</code>, for the global <code>WebSocket</code> (WebDriver BiDi, <code>src/firefox/bidi.ts</code>) and <code>node:sqlite</code> (reading <code>storage.local</code> back out of a profile, <code>src/firefox/storage.ts</code>)</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>macOS, Windows, Linux, including snap and Flatpak Firefox. No <code>os</code> restriction in <code>package.json</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td><code>@wodiom/lavaduct</code> (published as <code>@magicelk235/lavaduct</code> up to 0.1.6), PolyForm-Shield-1.0.0</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td><code>lavaduct</code> → <code>dist/cli.js</code>; published <code>files</code> are <code>dist</code> and <code>README.md</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>lavaduct has no runtime dependencies because the apps run it on the Node they bundle with nothing else installed: Viaduct up to 1.5 runs it from <code>@magicelk235/viaduct</code> 2.x, which installs it next to itself and keeps a copy of <code>dist/</code> as a fallback, the Lavaduct app installs the package alone from npm, and <code>lavaduct-persist</code> bundles the modules it imports into one file. So zip reading and writing (<code>node:zlib</code>), the AMO JWT (<code>node:crypto</code>), the devtools protocol (<code>node:net</code>), BiDi (global <code>WebSocket</code>), Snappy and SpiderMonkey structured-clone decoding are all written in-tree.</p>
+<h2 id="source-layout"><a class="anchor" href="#source-layout" aria-hidden="true" tabindex="-1">#</a>Source layout</h2>
+<p>The code is grouped by pipeline concern, with the orchestrator and shared leaves at the <code>src/</code> root. Each file below has the commit that created it.</p>
+<div class="code"><pre><code>src/
+├── cli.ts              argv + config parsing, validation, standalone modes, batch loop → convert()
+├── convert.ts          the orchestrator: load, analyze, gate, plan route, build, report, pack, sign, install
+├── types.ts            Manifest, Issue/Severity, ConvertOptions, ConvertResult, Platforms, SignRoute
+├── util.ts             run() (spawnSync wrapper), which(), stderr logging, moveInto()
+├── paths.ts            TEMPLATE_DIR, RUNTIME_DIR, PACKAGE_ROOT, resolved from paths.ts itself
+├── name.ts             every identifier carrying the tool's name
+├── state.ts            per-user state and cache dirs, atomic JSON read/write
+├── input/              get the extension onto disk and stage it
+├── zip/                zip reader and deterministic writer
+├── manifest/           parse, analyze and transform the manifest; DNR; compat tables
+├── analyze/            source scan and report
+├── runtime/            the shim, its controller, the page bridge
+├── templates/          page-bridge and frame-grant scripts copied into the add-on
+├── sign/               AMO credentials, JWT, add-on IDs, signing
+└── firefox/            find Firefox and profiles, launch, install, RDP, BiDi, read profile storage
+    └── platform/       everything OS-specific about finding and driving Firefox</code></pre></div>
+<h3 id="root"><a class="anchor" href="#root" aria-hidden="true" tabindex="-1">#</a>Root</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cli.ts</code></td>
+<td>Entry point (<code>#!/usr/bin/env node</code>). <code>parseArgs</code> in strict mode, <code>applyConfig</code> overlay of <code>lavaduct.config.json</code>, flag validation (exit <code>2</code>), the standalone modes (<code>--doctor</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>), the <code>--analyze</code> printer, URL downloads, the batch loop and the result summary. See <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>.</td>
+<td><code>7420683</code></td>
+</tr>
+<tr>
+<td><code>convert.ts</code></td>
+<td><code>convert()</code>, <code>analyzeExtension()</code>, and the helpers they share: <code>load</code>, <code>issuesOf</code>, <code>buildAddon</code>, <code>planRoute</code>, <code>chooseRoute</code>, the three install functions, <code>sandboxProblem</code>, <code>raiseRuleLimit</code>. Owns the blocking gate, the overlap guard and <code>STAGE_DIR = &quot;staged_extension&quot;</code>.</td>
+<td><code>7420683</code></td>
+</tr>
+<tr>
+<td><code>types.ts</code></td>
+<td>Shared types only. <code>ConvertOptions</code> doubles as the documentation of every pipeline knob.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>util.ts</code></td>
+<td><code>run(cmd, args)</code> returns <code>{code, stdout, stderr}</code>, never throws on a non-zero exit, and maps a missing binary to code 127. <code>which()</code> resolves a command against <code>PATH</code> and <code>PATHEXT</code> without spawning <code>which</code>/<code>where</code>. <code>info</code>/<code>ok</code>/<code>warn</code>/<code>fail</code> all write to stderr. <code>moveInto()</code> is unused inside lavaduct but <code>lavaduct-persist</code> imports it.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>paths.ts</code></td>
+<td>Asset locations relative to the compiled <code>paths.js</code> at the <code>dist/</code> root. Only <code>cli.ts</code>, <code>runtime/shim.ts</code> and <code>runtime/oauth-bridge.ts</code> import it. Nothing <code>lavaduct-persist</code> bundles may reach it: <code>test/persist-imports-skip-paths.test.js</code> walks the built import graph from every module persist imports and fails with the chain (<code>147ccf8</code>).</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>name.ts</code></td>
+<td><code>NAME = &quot;lavaduct&quot;</code>, <code>ENV_PREFIX = &quot;LAVADUCT&quot;</code>, <code>ADDON_ID_SUFFIX</code>, <code>CONFIG_FILE</code>, <code>DEDICATED_PROFILE</code>. Renaming the tool is this file plus <code>package.json</code> (<code>78ae9b9</code>).</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>state.ts</code></td>
+<td><code>stateDir()</code> and <code>cacheDir()</code> per OS, with <code>LAVADUCT_STATE_DIR</code>/<code>LAVADUCT_CACHE_DIR</code> overrides; <code>readState</code>/<code>writeState</code> (temp file plus rename).</td>
+<td><code>18321aa</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="input"><a class="anchor" href="#input" aria-hidden="true" tabindex="-1">#</a><code>input/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>download.ts</code></td>
+<td><code>downloadExtension</code>: Web Store ID extraction, the <code>clients2</code> CRX endpoint with a <code>prodversion</code> retry, redirects, size and time caps, rejecting HTML error pages.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>extract.ts</code></td>
+<td><code>extractExtension</code>: magic-byte sniffing, CRX2/CRX3 header parsing, zip extraction, finding the manifest root, injecting the CRX public key as <code>manifest.key</code>.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>stage.ts</code></td>
+<td><code>stageExtension</code> copies the extension minus dev files and symlinks. <code>applySourceRewrites</code> runs the nine source rewrites. Also <code>stripDanglingSourcemaps</code> and <code>walkScripts</code>.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>icons.ts</code></td>
+<td><code>synthesizePlaceholderIcons</code>: solid-color PNGs (own PNG encoder over <code>node:zlib</code>) when the manifest has no icons.</td>
+<td><code>18321aa</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="zip"><a class="anchor" href="#zip" aria-hidden="true" tabindex="-1">#</a><code>zip/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read.ts</code></td>
+<td><code>listZip</code>, <code>readZipEntry</code>, <code>extractZip</code>. Handles zip64 and <code>omni.ja</code>, which puts its central directory at the front of the file. Replaces viaduct-cli&#39;s <code>ditto</code>/<code>unzip</code>.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+<tr>
+<td><code>write.ts</code></td>
+<td><code>zipDirectory</code>: sorted entries, fixed 1980 timestamps, no directory entries, deflate level 9 or stored. The output depends only on paths and bytes.</td>
+<td><code>bf53fd0</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="manifest"><a class="anchor" href="#manifest" aria-hidden="true" tabindex="-1">#</a><code>manifest/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>manifest.ts</code></td>
+<td><code>parseJsonc</code> (comments, trailing commas, BOM), <code>loadManifest</code>, <code>resolveI18nString</code>, <code>analyzeManifest</code>, <code>collectReferencedPaths</code>, <code>transformManifest</code>, <code>writeManifest</code>, <code>DEFAULT_MIN_FIREFOX = &quot;153.0&quot;</code>, <code>toFirefoxVersion</code>.</td>
+<td><code>18321aa</code>, Firefox version <code>5ef7a71</code></td>
+</tr>
+<tr>
+<td><code>compat-data.ts</code></td>
+<td>Hand-kept decisions over the generated table: shimmed and unsupported permissions, API notes, <code>compareFirefoxVersions</code>.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>compat-generated.ts</code></td>
+<td>Generated by <code>npm run gen-compat</code> from <code>@mdn/browser-compat-data</code>: the first Firefox release with each Chrome API and permission, or <code>null</code>. Don&#39;t edit it by hand.</td>
+<td><code>fda9450</code></td>
+</tr>
+<tr>
+<td><code>dnr.ts</code></td>
+<td><code>applyDnr</code>: adapts static DNR rulesets to Firefox&#39;s conditions and limits, turns <code>data:</code> redirects into files, exports the rule-limit constants.</td>
+<td><code>18321aa</code>, Firefox <code>df9b28b</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="analyze"><a class="anchor" href="#analyze" aria-hidden="true" tabindex="-1">#</a><code>analyze/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>analyze.ts</code></td>
+<td><code>scanExtension</code>: walks JS and HTML for <code>chrome.*</code> use Firefox lacks at <code>--min-firefox</code>.</td>
+<td><code>18321aa</code>, Firefox <code>27a71a2</code></td>
+</tr>
+<tr>
+<td><code>report.ts</code></td>
+<td><code>countBlocking</code> (the gate), <code>printIssues</code>, <code>summarizeManifestChanges</code>, <code>buildReportMarkdown</code>, <code>writeReportFile</code> (<code>CONVERSION_REPORT.md</code>).</td>
+<td><code>18321aa</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="runtime"><a class="anchor" href="#runtime" aria-hidden="true" tabindex="-1">#</a><code>runtime/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>shim.ts</code></td>
+<td>The shim&#39;s controller. <code>writeShim</code> composes the shim from the files below with a JSON config. <code>injectShimIntoHtmlPages</code>, <code>wireBackground</code> (service worker to event page), <code>derivePanelPage</code>, <code>derivePanelWindowQuery</code>, <code>usesDebugger</code>, <code>backendHosts</code>, <code>workerChunkGlobal</code>, and the <code>importScripts</code> hoisting that relies on <code>js-scan.ts</code>.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>js-scan.ts</code></td>
+<td>The small JS lexer: <code>walkCode</code>, <code>matchBalanced</code>, <code>matchBalancedBrace</code>, <code>literalStarts</code>. Imports nothing, so <code>input/stage.ts</code> can use it without pulling in <code>shim.ts</code> and <code>paths.ts</code>. Moved out of <code>shim.ts</code> after 0.1.4&#39;s <code>stage.ts</code> started importing it from there.</td>
+<td><code>147ccf8</code></td>
+</tr>
+<tr>
+<td><code>firefox-compat-shim.js</code></td>
+<td>The shim itself, plain JavaScript, about 2,000 lines. Ships inside every converted add-on.</td>
+<td><code>d8947c5</code></td>
+</tr>
+<tr>
+<td><code>cdp-emulation.js</code></td>
+<td><code>chrome.debugger</code> emulated on <code>scripting</code>, <code>tabs</code>, <code>webNavigation</code> and <code>webRequest</code>, about 2,100 lines. Spliced into the shim only for add-ons that use the debugger.</td>
+<td><code>c372485</code></td>
+</tr>
+<tr>
+<td><code>debug-ring.js</code></td>
+<td>The <code>--debug</code> ring buffer logger, spliced in only for <code>--debug</code> builds.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>oauth-bridge.ts</code></td>
+<td><code>deriveChromeId</code>, <code>framedSites</code>, <code>applyOAuthBridge</code>: replaces <code>externally_connectable</code> with the page bridge and wires the frame grants.</td>
+<td><code>18321aa</code>, Firefox <code>4964200</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>See <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> and <a href="/lavaduct-cli/docs/oauth-bridge/">OAuth Bridge</a>.</p>
+<h3 id="templates"><a class="anchor" href="#templates" aria-hidden="true" tabindex="-1">#</a><code>templates/</code></h3>
+<p><code>applyOAuthBridge</code> stages the three page-bridge files as <code>lavaduct-page-bridge.js</code>, <code>lavaduct-page-bridge-cs.js</code> and <code>lavaduct-page-bridge-bg.js</code>, filling in the Chrome ID (<code>__EXTENSION_ID__</code>) and a per-add-on channel name. The three frame files are never staged on their own: they are spliced into the matching bridge file at a marker only when the add-on&#39;s pages frame a bridged site, so a bridge without frames carries none of their code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>page-bridge.js</code></td>
+<td>Page-world <code>chrome.runtime.sendMessage</code> on <code>externally_connectable</code> sites.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>page-bridge-cs.js</code></td>
+<td>Isolated-world relay from the page to the background over a port.</td>
+<td><code>18321aa</code></td>
+</tr>
+<tr>
+<td><code>page-bridge-bg.js</code></td>
+<td>Background receiver that feeds the extension&#39;s <code>onMessageExternal</code> listeners, which Firefox only fires for other add-ons.</td>
+<td><code>4964200</code></td>
+</tr>
+<tr>
+<td><code>frame-grants-bg.js</code></td>
+<td>Spliced into the background receiver. Extends a site&#39;s <code>frame-ancestors</code> grant for the Chrome origin to this add-on, for frames its own pages load.</td>
+<td><code>c9265c8</code></td>
+</tr>
+<tr>
+<td><code>frame-view-cs.js</code>, <code>frame-view-page.js</code></td>
+<td>Spliced into the relay and the page script. Inside such a frame, show the parent to the page as the Chrome origin.</td>
+<td><code>c9265c8</code></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="sign"><a class="anchor" href="#sign" aria-hidden="true" tabindex="-1">#</a><code>sign/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>credentials.ts</code></td>
+<td><code>resolveAmoCredentials</code>: flags, <code>LAVADUCT_AMO_*</code>, <code>WEB_EXT_API_*</code>, then config, with key and secret always from one source.</td>
+<td><code>1167358</code></td>
+</tr>
+<tr>
+<td><code>jwt.ts</code></td>
+<td><code>amoJwt</code>: HS256 over <code>node:crypto</code>, <code>exp</code> 300 s after <code>iat</code>.</td>
+<td><code>1167358</code></td>
+</tr>
+<tr>
+<td><code>addon-id.ts</code></td>
+<td><code>isAmoAddonId</code>, <code>deriveAddonId</code> and the per-user salt.</td>
+<td><code>1167358</code></td>
+</tr>
+<tr>
+<td><code>amo.ts</code></td>
+<td><code>signWithAmo</code> (upload, poll, version bump, resume, signed-file cache), <code>checkAmoCredentials</code>, <code>removeSignedCache</code>.</td>
+<td><code>5c345ab</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>See <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>.</p>
+<h3 id="firefox"><a class="anchor" href="#firefox" aria-hidden="true" tabindex="-1">#</a><code>firefox/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>locate.ts</code></td>
+<td><code>findFirefoxInstalls</code>, <code>selectFirefox</code> (channel names and aliases, or a path).</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>appconstants.ts</code></td>
+<td>Reads <code>MOZ_REQUIRE_SIGNING</code>, the channel and version from <code>AppConstants.sys.mjs</code> inside <code>omni.ja</code>. This decides whether the unsigned route can work.</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>profiles.ts</code></td>
+<td><code>profiles.ini</code>/<code>installs.ini</code> parsing, <code>resolveProfile</code>, <code>profileInUse</code>, <code>dedicatedProfile</code>.</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>cityhash.ts</code></td>
+<td>CityHash64 v1.0, bit-exact, because <code>installs.ini</code> names each install by this hash of its directory.</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>extensions-json.ts</code></td>
+<td><code>readInstalledAddons</code> from a profile&#39;s <code>extensions.json</code>.</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>launch.ts</code></td>
+<td><code>launchFirefox</code> (the one place a long-lived process is spawned), <code>quitFirefoxForProfile</code>, <code>openXpiInFirefox</code>, <code>openProfileInFirefox</code>, <code>waitForSettledFirefox</code>.</td>
+<td><code>872b4b4</code></td>
+</tr>
+<tr>
+<td><code>install.ts</code></td>
+<td><code>user.js</code> prefs (<code>allowUnsignedInProfile</code>, <code>enableDebuggerServerInProfile</code>, <code>raiseStaticRuleLimitInProfile</code>), <code>waitForAddon</code>, install records.</td>
+<td><code>872b4b4</code></td>
+</tr>
+<tr>
+<td><code>rdp.ts</code></td>
+<td>Firefox Remote Debugging Protocol client over <code>node:net</code>: socket address choice, <code>RdpSession.start</code>/<code>attach</code>, <code>installTemporaryAddon</code>.</td>
+<td><code>e070759</code></td>
+</tr>
+<tr>
+<td><code>bidi.ts</code></td>
+<td>WebDriver BiDi over the global <code>WebSocket</code>, used by <code>--headless</code> and <code>--uninstall</code>.</td>
+<td><code>872b4b4</code></td>
+</tr>
+<tr>
+<td><code>native-hosts.ts</code></td>
+<td><code>registerNativeHosts</code>/<code>unregisterNativeHosts</code>: Firefox host manifests derived from Chrome&#39;s.</td>
+<td><code>b57f22f</code></td>
+</tr>
+<tr>
+<td><code>storage.ts</code></td>
+<td><code>readDebugLog</code>: copies a profile&#39;s <code>storage.local</code> IndexedDB aside and reads it with <code>node:sqlite</code>.</td>
+<td><code>f4af135</code></td>
+</tr>
+<tr>
+<td><code>idb-key.ts</code>, <code>snappy.ts</code>, <code>structured-clone.ts</code></td>
+<td>IndexedDB key encoding, Snappy (raw and framed), SpiderMonkey structured clone, the decoders behind <code>--logs</code>.</td>
+<td><code>02452dd</code></td>
+</tr>
+<tr>
+<td><code>platform/index.ts</code></td>
+<td>The <code>Platform</code> interface and <code>platform</code>, picked by <code>process.platform</code>.</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>platform/darwin.ts</code>, <code>win32.ts</code>, <code>linux.ts</code></td>
+<td>Install discovery, profile roots, lock holders, launch arguments per OS (registry and process command lines on Windows; snap, Flatpak and XDG on Linux).</td>
+<td><code>9cb841b</code></td>
+</tr>
+<tr>
+<td><code>platform/shared.ts</code></td>
+<td><code>pathKey</code>, <code>realPath</code>, symlink locks, process liveness and age.</td>
+<td><code>9cb841b</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>See <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
+<h3 id="outside-src"><a class="anchor" href="#outside-src" aria-hidden="true" tabindex="-1">#</a>Outside <code>src/</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>scripts/build.mjs</code></td>
+<td>The build (below).</td>
+</tr>
+<tr>
+<td><code>scripts/gen-compat.mjs</code></td>
+<td>Writes <code>src/manifest/compat-generated.ts</code> (<code>fda9450</code>).</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td><code>node --test</code> suite, one file per behavior; see <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</td>
+</tr>
+<tr>
+<td><code>docs/design.md</code></td>
+<td>The original design. Its &quot;Used by the Viaduct app&quot; section is a contract (see below).</td>
+</tr>
+<tr>
+<td><code>.github/workflows/</code></td>
+<td><code>test.yml</code> (macOS, Windows, Ubuntu with Firefox Nightly) and <code>publish.yml</code> (npm on a published GitHub Release) (<code>f9b5a22</code>).</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>Design drift: <code>docs/design.md</code> names the generator <code>scripts/gen-compat.ts</code> and says it fills the columns of <code>compat-data.ts</code>. It is <code>scripts/gen-compat.mjs</code>, and it writes a separate <code>compat-generated.ts</code> that <code>compat-data.ts</code> imports.</p>
+</blockquote>
+<h2 id="invariants"><a class="anchor" href="#invariants" aria-hidden="true" tabindex="-1">#</a>Invariants</h2>
+<p>These are the conventions the code relies on. Breaking one tends to fail quietly, in someone else&#39;s converted add-on.</p>
+<p><strong>No runtime dependencies.</strong> <code>package.json</code> has no <code>dependencies</code>. Anything new has to come from the Node standard library or be written in-tree. The apps run the package without installing anything beside it (see <a href="#tech-stack">Tech stack</a>), so a dependency would break them.</p>
+<p><strong>The shim never throws at top level.</strong> The shim is prepended to the background scripts, every content script and every extension page, so a throw at its top level kills the script it shares an evaluation with: a dead popup, content script or background. The config literal is assigned inside its own <code>try</code> (<code>try { CONFIG = __SHIM_CONFIG_JSON__ || {}; } catch (e) {}</code>), and every <code>install*()</code> call at the bottom of <code>firefox-compat-shim.js</code> sits in its own <code>try</code>, logging to the debug trace on failure. A new block follows the same pattern.</p>
+<p><strong>The shim only fills gaps.</strong> Firefox implements most of <code>chrome.*</code>. The shim defines a member only where Firefox has none, and wraps a Firefox method only to translate an argument or answer Chrome and Firefox disagree on. Parts with side effects (favicon handling wraps <code>fetch</code>, the new-tab fix wraps <code>tabs.create</code>, the service-worker emulation) are switched on only when <code>scanUsage</code> in <code>shim.ts</code> finds code that needs them.</p>
+<p><strong>What a build doesn&#39;t need isn&#39;t in it.</strong> <code>debug-ring.js</code> and <code>cdp-emulation.js</code> are joined into the shim by exact-string splice only when <code>--debug</code> or the debugger emulation calls for them, so a release shim contains no disabled trace or CDP code. The splice markers, here and in the page bridge, are whole lines ending in <code>\n</code>. A file checked out with CRLF line endings loses the spliced code without an error, which is why <code>.gitattributes</code> checks every file out with LF (<code>c772cab</code>).</p>
+<p><strong>Nothing from the extension is interpolated into code.</strong> The shim&#39;s config goes in as one <code>JSON.stringify</code> literal (with U+2028/U+2029 escaped) replacing <code>__SHIM_CONFIG_JSON__</code>. The page bridge templates take the Chrome ID through placeholders.</p>
+<p><strong>Source rewrites run before the shim is written.</strong> <code>rewriteChromeSchemeLiterals</code> would otherwise rewrite the <code>chrome-extension://</code> strings the shim needs. <code>writeShim</code> also scans the staged code for usage, which has to be the rewritten code.</p>
+<p><strong><code>deriveChromeId</code> runs on the untouched manifest.</strong> <code>transformManifest</code> deletes <code>key</code>; the Chrome ID is read before that.</p>
+<p><strong>Packing is deterministic.</strong> <code>zipDirectory</code> output depends only on file paths and bytes. The AMO signed-file cache is keyed by the SHA-256 of the <code>.xpi</code>, and the test &quot;converting the same input twice packs identical bytes under the same add-on ID&quot; (<code>test/cli-convert.test.js</code>) holds this in place.</p>
+<p><strong>Bundled assets resolve through <code>paths.ts</code>.</strong> <code>paths.js</code> compiles to the <code>dist/</code> root, so <code>TEMPLATE_DIR</code> and <code>RUNTIME_DIR</code> are right from any depth. Don&#39;t derive asset paths from <code>import.meta.url</code> in other modules.</p>
+<p><strong>Relative imports end in <code>.js</code>.</strong> <code>NodeNext</code> resolution requires it for the compiled ESM to load.</p>
+<p><strong>Names come from <code>name.ts</code>.</strong> The binary, environment variable prefix, config file, state directory, dedicated profile and add-on ID suffix all derive from <code>NAME</code>. Two strings deliberately keep viaduct&#39;s name for compatibility: the debug log key <code>__viaduct_debug_log__</code> (<code>DEBUG_LOG_KEY</code>, <code>src/firefox/storage.ts</code>) and the shim&#39;s <code>__viaduct_installed_version__</code> marker. The add-on ID suffix can never change after release: signed add-ons are tied to their ID on AMO and in every profile, so a new suffix would make every converted add-on install as a new one with empty storage.</p>
+<p><strong>stdout carries data, stderr carries diagnostics.</strong> <code>info</code>, <code>ok</code>, <code>warn</code> and <code>fail</code> all write to stderr, which is what lets <code>--analyze --json</code> be piped.</p>
+<p><strong>Short-lived commands go through <code>run()</code>.</strong> <code>util.ts</code>&#39;s <code>run()</code> is the single <code>spawnSync</code> wrapper (registry queries, <code>mdfind</code>, process listings). Firefox itself is the exception: <code>launchFirefox</code> in <code>src/firefox/launch.ts</code> uses <code>spawn</code> directly, because a visible Firefox has to be detached and outlive lavaduct while a headless one stays attached so it dies with it.</p>
+<p><strong>OS differences live in <code>firefox/platform/</code>.</strong> Install discovery, profile roots, lock holders and launch arguments go through the <code>Platform</code> interface. A few small <code>process.platform</code> branches remain outside it: per-user directories in <code>state.ts</code>, the devtools server address in <code>rdp.ts</code> (Windows has no Unix sockets, so it uses a loopback port), the host manifest locations in <code>native-hosts.ts</code> (through an injectable <code>HostSystem</code> the tests replace), and <code>PATHEXT</code> in <code>util.ts</code>.</p>
+<blockquote>
+<p><code>AGENTS.md</code> drift: it says child processes go through <code>run()</code> and that there are no inline <code>process.platform</code> checks outside <code>src/firefox/platform/</code>. Both are true of the pipeline, but not of the exceptions listed above.</p>
+</blockquote>
+<h2 id="build-model"><a class="anchor" href="#build-model" aria-hidden="true" tabindex="-1">#</a>Build model</h2>
+<p><code>npm run build</code> runs <code>scripts/build.mjs</code>:</p>
+<ol>
+<li><code>rmSync(&quot;dist&quot;)</code>.</li>
+<li>Run <code>tsc</code> as <code>process.execPath typescript/bin/tsc</code>, resolved with <code>createRequire</code>. Running it through Node directly, with no shell and no <code>npx</code>, behaves the same on Windows. <code>tsconfig.json</code> emits <code>src/**/*.ts</code> into <code>dist/</code> with declarations and no source maps.</li>
+<li>Copy <code>src/runtime</code> and <code>src/templates</code> into <code>dist/</code>, skipping <code>.ts</code> files. The shim, <code>cdp-emulation.js</code>, <code>debug-ring.js</code> and the templates are plain JavaScript that <code>tsc</code> never sees; they land beside the compiled <code>runtime/shim.js</code> and <code>runtime/oauth-bridge.js</code>, which is where <code>paths.ts</code> looks for them.</li>
+<li><code>chmod 0755 dist/cli.js</code>.</li>
+</ol>
+<p>Other scripts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Command</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test</code></td>
+<td><code>npm run build &amp;&amp; node --test &quot;test/*.test.js&quot;</code></td>
+<td>Tests import from <code>dist/</code>, so they always build first.</td>
+</tr>
+<tr>
+<td><code>typecheck</code></td>
+<td><code>tsc --noEmit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dev</code></td>
+<td><code>tsc --watch</code></td>
+<td>Recompiles TypeScript only. Changes to the <code>.js</code> assets need a full <code>npm run build</code>.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>node dist/cli.js</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>gen-compat</code></td>
+<td><code>node scripts/gen-compat.mjs</code></td>
+<td>Regenerate after updating <code>@mdn/browser-compat-data</code>, and review the diff. Its output depends only on its inputs.</td>
+</tr>
+<tr>
+<td><code>prepare</code>, <code>prepublishOnly</code></td>
+<td><code>npm run build</code></td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<p>Publishing happens only in CI: a published GitHub Release runs <code>publish.yml</code>, which runs <code>npm test</code> and <code>npm publish --provenance</code> through npm&#39;s OIDC trusted publishing. The trusted publisher it relies on is configured on npmjs.com; see <a href="/lavaduct-cli/docs/testing-and-debugging/#ci">Testing and Debugging</a>.</p>
+<h2 id="how-the-apps-run-lavaduct"><a class="anchor" href="#how-the-apps-run-lavaduct" aria-hidden="true" tabindex="-1">#</a>How the apps run lavaduct</h2>
+<p>The Lavaduct app (Windows, Linux, macOS) installs <code>@wodiom/lavaduct</code> from npm with its bundled npm into its data folder and keeps it current, so nothing of lavaduct ships inside the app. It runs <code>dist/cli.js</code> on its bundled Node with the same command line as the CLI. A lavaduct release reaches its users once the app&#39;s updater picks it up from npm.</p>
+<p>Viaduct for Mac up to 1.5 runs lavaduct through <code>@magicelk235/viaduct</code> 2.x (the <code>viaduct-cli</code> repo), which lists it as a caret-range optional dependency (<code>&quot;@magicelk235/lavaduct&quot;: &quot;^0.1.3&quot;</code> at 2.0.0). It&#39;s optional because the same package lists aqueduct, which is <code>os: darwin</code>, and a hard dependency would fail <code>npm install</code> on Windows and Linux.</p>
+<ul>
+<li>viaduct&#39;s <code>src/engine.js</code> walks up from its <code>dist/</code> to the nearest <code>node_modules/@magicelk235/lavaduct</code> and runs that copy when its version is inside the range and it has <code>dist/cli.js</code>. Otherwise it runs the copy bundled in <code>dist/engines/lavaduct/dist/</code>, so an install that only kept <code>dist/</code> still converts.</li>
+<li>viaduct&#39;s <code>scripts/build.mjs</code> makes the bundled copy. It refuses to build unless <code>node_modules</code> holds the bottom of the range, then copies lavaduct&#39;s <code>dist/</code> (minus <code>.d.ts</code>) into <code>dist/engines/lavaduct/dist/</code>, next to a stub <code>package.json</code> with <code>name</code>, <code>version</code> and <code>type</code>. The stub is there because lavaduct&#39;s <code>--version</code> reads <code>../package.json</code> through <code>PACKAGE_ROOT</code>.</li>
+<li>viaduct&#39;s <code>route.js</code> takes <code>--browser firefox</code>, checks for Node 22.13 or newer (exit <code>1</code> otherwise), removes <code>--browser</code> and passes every other argument through unchanged.</li>
+<li>viaduct&#39;s <code>forward.js</code> runs <code>node &lt;lavaduct&gt;/dist/cli.js &lt;args&gt;</code> with inherited stdio, relays SIGINT, SIGTERM and SIGHUP, and exits with lavaduct&#39;s code or signal. <code>--help</code> gets viaduct&#39;s <code>BROWSER</code> section appended after lavaduct&#39;s own help.</li>
+</ul>
+<p><code>@wodiom/viaduct</code> 3 is Safari only and has no lavaduct in it. <code>@magicelk235/lavaduct</code> stays at 0.1.6, so that is the newest version Viaduct 1.5 users get.</p>
+<h3 id="what-the-apps-rely-on"><a class="anchor" href="#what-the-apps-rely-on" aria-hidden="true" tabindex="-1">#</a>What the apps rely on</h3>
+<p><code>docs/design.md</code>, &quot;Used by the Viaduct app&quot; (<code>abfb944</code>), lists what may only change on purpose and with a <code>### Changed</code> note in the release. The Lavaduct app reads the same contract:</p>
+<ul>
+<li>The CLI process contract: the <code>--analyze --json</code> report alone on stdout; the progress lines <code>Extracting </code>, <code>Loaded &quot;</code> and <code>Staging clean</code>; <code>✗</code>-prefixed errors on stderr; exit codes 0, 1 and 2; and <code>&lt;dir&gt;/staged_extension/manifest.json</code> after <code>-o &lt;dir&gt;</code>.</li>
+<li>What <code>lavaduct-persist</code> (the apps&#39; helper that keeps converted add-ons loaded in release Firefox; the Lavaduct app bundles it, as Viaduct up to 1.5 did) relies on across versions: the <code>staged_extension/</code> layout and the gecko ID format <code>&lt;chromeId&gt;.&lt;salt&gt;@lavaduct</code>; the state directory with <code>addon-id-salt.json</code> and <code>installs.json</code>; and the shim turning a repeated temporary <code>install</code> into <code>chrome_update</code>.</li>
+<li>The modules persist imports from <code>dist/</code>: <code>firefox/install.js</code>, <code>firefox/launch.js</code>, <code>firefox/locate.js</code>, <code>firefox/native-hosts.js</code>, <code>firefox/platform/index.js</code>, <code>firefox/platform/shared.js</code>, <code>firefox/profiles.js</code>, <code>firefox/rdp.js</code>, <code>manifest/manifest.js</code>, <code>name.js</code>, <code>state.js</code>, <code>util.js</code> (plus <code>firefox/platform/win32.js</code> and <code>firefox/cityhash.js</code> in its tests). Their exported names and signatures are part of the contract. Persist bundles these without lavaduct&#39;s <code>templates/</code> and <code>runtime/</code> folders, so none of these modules may import <code>convert.js</code> or <code>paths.js</code>, directly or transitively. At present none of them do.</li>
+</ul>
+<p><code>moveInto</code> in <code>util.ts</code> has no caller inside lavaduct, and <code>setUserPrefs</code>, <code>waitForSettledFirefox</code>, <code>claimServerAddress</code> and <code>forgetServer</code> are only called from their own modules. They are exported because persist uses them. Don&#39;t delete or narrow them as dead code.</p>
+<h2 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h2>
+<p><a href="/lavaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> · <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a> · <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/lavaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a> · <a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a> · <a href="/lavaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a> · <a href="/lavaduct-cli/docs/release-history/">Release History</a></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/lavaduct-cli/docs/"><small>Previous</small>Overview</a>
+      <a class="pager-next" href="/lavaduct-cli/docs/conversion-pipeline/"><small>Next</small>Conversion Pipeline</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Architecture" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-lavaduct-is">What lavaduct is</a></li><li><a href="#tech-stack">Tech stack</a></li><li><a href="#source-layout">Source layout</a></li><li><a href="#invariants">Invariants</a></li><li><a href="#build-model">Build model</a></li><li><a href="#how-the-apps-run-lavaduct">How the apps run lavaduct</a></li><li><a href="#see-also">See also</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/lavaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
+      <a href="/lavaduct/">Lavaduct app</a>
+      <a href="/lavaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

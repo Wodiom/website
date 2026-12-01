@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OAuth Bridge · Viaduct CLI docs</title>
+<meta name="description" content="Some Chrome extensions sign in with chrome.identity.launchWebAuthFlow or a hardcoded chrome-extension://&lt;id&gt;/… OAuth redirect, and some talk to their…">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/oauth-bridge/">
+<meta property="og:title" content="OAuth Bridge · Viaduct CLI docs">
+<meta property="og:description" content="Some Chrome extensions sign in with chrome.identity.launchWebAuthFlow or a hardcoded chrome-extension://&lt;id&gt;/… OAuth redirect, and some talk to their…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/oauth-bridge/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"OAuth Bridge · Viaduct CLI docs","description":"Some Chrome extensions sign in with chrome.identity.launchWebAuthFlow or a hardcoded chrome-extension://<id>/… OAuth redirect, and some talk to their…","url":"https://magicelklabs.com/viaduct-cli/docs/oauth-bridge/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"OAuth Bridge","item":"https://magicelklabs.com/viaduct-cli/docs/oauth-bridge/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span><b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/" aria-current="page">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>OAuth Bridge</p>
+    <article class="prose">
+      <h1>OAuth Bridge</h1>
+<p>Some Chrome extensions sign in with <code>chrome.identity.launchWebAuthFlow</code> or a hardcoded <code>chrome-extension://&lt;id&gt;/…</code> OAuth redirect, and some talk to their service worker from a web page via <code>externally_connectable</code> messaging. Neither survives a naive port to Safari. The <strong>OAuth bridge</strong> is the part of viaduct that rewires an extension so the page↔service-worker handshake <em>works again</em> in Safari, while being honest that it cannot, by itself, make a real third-party OAuth <strong>login</strong> complete.</p>
+<p>It lives in one module, <code>src/runtime/oauth-bridge.ts</code> (<code>deriveChromeId</code>, <code>applyOAuthBridge</code>), plus three verbatim-copied template scripts under <code>src/templates/</code>. See also <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>, <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>, and <a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> for where it sits in the flow.</p>
+<hr>
+<h2 id="what-does-not-work-be-honest-about-this"><a class="anchor" href="#what-does-not-work-be-honest-about-this" aria-hidden="true" tabindex="-1">#</a>What does NOT work (be honest about this)</h2>
+<p>The bridge does <strong>not</strong> let a broken third-party OAuth login magically succeed in Safari.</p>
+<p>An OAuth client is registered on the <em>provider&#39;s</em> server against a specific redirect URI. For a Chrome extension that URI encodes the <strong>original Chrome extension identity + scheme</strong>: e.g. <code>https://&lt;chrome-id&gt;.chromiumapp.org/</code> or <code>chrome-extension://&lt;chrome-id&gt;/oauth_callback.html</code>. Safari:</p>
+<ul>
+<li>gives web pages <strong>no <code>chrome</code> namespace</strong> at all (only <code>browser</code>, keyed by the <em>Safari</em> extension id) <code>(53b8e3c)</code>;</li>
+<li>assigns each install a <strong>different, per-install extension id</strong>, so it cannot reproduce the Chrome <code>chromiumapp.org</code> origin the provider has whitelisted <code>(208eaa6)</code>.</li>
+</ul>
+<p><strong>Full remediation requires the provider to register a Safari-compatible redirect</strong>: a Safari extension redirect URI, or a hosted HTTPS callback the app controls. No amount of client-side shimming changes what the authorization server will accept. This limitation is stated the same way in <a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>.</p>
+<h2 id="what-the-bridge-does-do"><a class="anchor" href="#what-the-bridge-does-do" aria-hidden="true" tabindex="-1">#</a>What the bridge DOES do</h2>
+<p>It restores the two client-side mechanics that Safari silently breaks, so an extension whose provider config <em>is</em> reachable can complete the round trip:</p>
+<ol>
+<li><strong>A <code>chrome.identity</code> shim in the service worker</strong>: <code>getRedirectURL</code>, <code>launchWebAuthFlow</code> (tab + <code>chrome.webNavigation</code> watch), plus stubs for <code>getAuthToken</code> / <code>removeCachedAuthToken</code>. <code>(53b8e3c)</code></li>
+<li><strong>A page↔service-worker message bridge</strong>: so a page that probes <code>window.chrome.runtime.sendMessage</code> (the <code>externally_connectable</code> path, e.g. the <code>oauth_redirect</code> callback message) reaches the SW even though Safari never exposes <code>chrome</code> to the page. <code>(53b8e3c)</code></li>
+</ol>
+<p>Everything below is what <code>applyOAuthBridge</code> actually transforms, verified in code.</p>
+<hr>
+<h2 id="what-applyoauthbridge-transforms"><a class="anchor" href="#what-applyoauthbridge-transforms" aria-hidden="true" tabindex="-1">#</a>What <code>applyOAuthBridge</code> transforms</h2>
+<p><code>applyOAuthBridge(stageDir, manifest, chromeId?)</code> mutates the staged manifest in place and emits template files. It is invoked from the pipeline at <code>convert.ts</code> only when the bridge is enabled (<code>opts.oauthBridge !== false</code>) <code>(53b8e3c)</code>.</p>
+<p><strong>Precondition, it is a no-op without a background service worker.</strong> It reads <code>manifest.background.service_worker</code>, strips any leading <code>/</code> (a root-relative <code>&quot;/sw.js&quot;</code> would otherwise make the relative-path math emit a garbage import that kills the SW), and returns early if there is none. Only MV3 service-worker extensions have this handshake. <code>(53b8e3c)</code></p>
+<h3 id="template-scripts-injected-and-where"><a class="anchor" href="#template-scripts-injected-and-where" aria-hidden="true" tabindex="-1">#</a>Template scripts injected (and where)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Template (<code>src/templates/</code>)</th>
+<th>World / context</th>
+<th>Wired into</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>identity-polyfill.js</code></td>
+<td>service worker</td>
+<td>imported at top of the SW entry</td>
+<td><code>chrome.identity</code> shim + capture/re-dispatch of the SW&#39;s <code>onMessageExternal</code> handler</td>
+</tr>
+<tr>
+<td><code>page-bridge.js</code></td>
+<td>page <strong>MAIN</strong> world</td>
+<td><code>content_scripts</code> (unshifted) <strong>and</strong> <code>web_accessible_resources</code></td>
+<td>fake <code>window.chrome.runtime</code> that relays over <code>window.postMessage</code></td>
+</tr>
+<tr>
+<td><code>page-bridge-cs.js</code></td>
+<td>content-script <strong>isolated</strong> world</td>
+<td><code>content_scripts</code> (unshifted)</td>
+<td>relays page ↔ SW; posts the SW reply back to the page</td>
+</tr>
+</tbody></table>
+</div>
+<p>All three carry the placeholder <code>__C2S_EXTENSION_ID__</code>; <code>substituteExtId</code> bakes in the real Chrome id when known, otherwise the placeholder stays and each script falls back to the live runtime id at execution time, so the bridge works for <strong>any</strong> extension, not just one hardcoded id <code>(208eaa6)</code>.</p>
+<h3 id="manifest-fields-touched"><a class="anchor" href="#manifest-fields-touched" aria-hidden="true" tabindex="-1">#</a>Manifest fields touched</h3>
+<ul>
+<li><strong><code>background</code></strong>: <em>not</em> touched here. The polyfill is pulled in by prepending <code>import &quot;&lt;rel&gt;/identity-polyfill.js&quot;;</code> to the SW file (<code>injectPolyfillImport</code>), because <code>convertServiceWorkerToBackgroundPage</code> runs <em>later</em> in the pipeline and overwrites <code>manifest.background</code> wholesale with <code>{ page, persistent: false }</code> (<code>shim.ts</code> <code>manifest.background = { page: BACKGROUND_PAGE_FILENAME, persistent: false }</code>). A <code>background.type</code> set here would just be discarded; the injected <code>import</code> is what persists. <code>(53b8e3c)</code> The relative path is computed <strong>from the SW&#39;s own directory</strong> back to the stage root where the polyfill sits, so a SW in a subdir (<code>service-worker/index.js</code>) resolves <code>../identity-polyfill.js</code>, not a 404.</li>
+<li><strong><code>permissions</code></strong>: if the extension uses <code>identity</code> (or <code>identity.*</code>), <code>webNavigation</code> is appended when absent. <code>launchWebAuthFlow</code> watches the auth tab via <code>chrome.webNavigation.onBeforeNavigate</code>; identity users rarely declare it, and without it the polyfill throws. It is added <em>only</em> for identity users, to avoid an unused permission drawing review scrutiny on every conversion. <code>(53b8e3c)</code></li>
+<li><strong><code>externally_connectable.matches</code></strong>: read (not written) to decide the page-bridge target. This is exactly the set of pages allowed to message the extension. If it is missing or a non-array, the page bridge is skipped (the SW <code>chrome.identity</code> shim still lands) and a note is emitted. <code>(53b8e3c)</code></li>
+<li><strong><code>content_scripts</code></strong>: two entries are <code>unshift</code>ed onto the front (so they run first): the MAIN-world <code>page-bridge.js</code> and the isolated-world <code>page-bridge-cs.js</code>, both at <code>run_at: &quot;document_start&quot;</code>, <code>all_frames: false</code>, on the <code>externally_connectable</code> matches.</li>
+<li><strong><code>web_accessible_resources</code></strong>: <code>page-bridge.js</code> is exposed to those matches (normalized to MV3 object form, preserving any existing entries), so a <code>getURL</code>/script-tag fallback works on Safari versions that ignore <code>world:&quot;MAIN&quot;</code> content scripts. <code>(53b8e3c)</code></li>
+</ul>
+<hr>
+<h2 id="the-id-derivation-ordering-invariant"><a class="anchor" href="#the-id-derivation-ordering-invariant" aria-hidden="true" tabindex="-1">#</a>The id-derivation ordering invariant</h2>
+<p>This is the subtle part. The bridge wants to bake the extension&#39;s <strong>real Chrome id</strong> into the templates (so a page that reads <code>chrome.runtime.id</code> still sees the value it expects). That id is recoverable from the manifest <code>key</code>, but the manifest transform <em>strips</em> <code>key</code> before Safari ever sees it.</p>
+<p>So the id must be derived <strong>before</strong> the strip. The pipeline enforces this ordering:</p>
+<ol>
+<li><code>convert.ts</code> computes <code>const chromeId = deriveChromeId(manifest)</code> immediately after load, comment: <em>&quot;Compute the real Chrome id NOW, before transformManifest strips the <code>key</code>.&quot;</em> <code>(34d4724)</code></li>
+<li><code>transformManifest</code> (<code>src/manifest/manifest.ts</code>) later runs <code>delete out.key</code>. <code>(34d4724)</code></li>
+<li><code>applyOAuthBridge(stageDir, transformed, chromeId)</code> receives the already-derived id and bakes it into the templates.</li>
+</ol>
+<p><code>deriveChromeId</code> reproduces Chrome&#39;s own rule <code>(34d4724)</code>:</p>
+<blockquote>
+<p>base64 CRX public key (<code>manifest.key</code>, DER) → <strong>SHA-256</strong> → <strong>first 16 bytes</strong> → each nibble (<code>0</code> through <code>15</code>) mapped to a letter (<code>a</code> through <code>p</code>).</p>
+</blockquote>
+<p>It returns <code>undefined</code> for an unpacked extension (no <code>key</code>) or a key that decodes to zero bytes; the templates then fall back to the live runtime id. The malformed-key guard is the <code>der.length === 0</code> check, not a <code>try/catch</code> — <code>Buffer.from(str, &quot;base64&quot;)</code> never throws (it decodes what it can and ignores invalid characters), so the old <code>try/catch</code> around it was dead code and was dropped (<code>92fa2ee</code>). The derivation is <strong>generic</strong>: it was deliberately changed from hardcoding one extension&#39;s id to deriving it from the CRX public key so it works for any extension <code>(208eaa6)</code>.</p>
+<hr>
+<h2 id="the-page--cs--extension-handshake"><a class="anchor" href="#the-page--cs--extension-handshake" aria-hidden="true" tabindex="-1">#</a>The page ↔ cs ↔ extension handshake</h2>
+<p>The three scripts form a relay chain across two worlds and the SW. Message envelopes are tagged so each hop only handles its own:</p>
+<ul>
+<li>page-bridge → cs: <code>{ __claudeBridge: &quot;page&quot;, reqId, msg }</code> via <code>window.postMessage</code></li>
+<li>cs → SW: <code>{ __bridge: true, payload }</code> via <code>runtime.sendMessage</code></li>
+<li>cs → page: <code>{ __claudeBridge: &quot;cs&quot;, reqId, response, error }</code> via <code>window.postMessage</code></li>
+</ul>
+<div class="code"><pre><code>  PAGE (MAIN world)            CONTENT SCRIPT (isolated)          SERVICE WORKER
+  page-bridge.js               page-bridge-cs.js                  identity-polyfill.js
+─────────────────────────────────────────────────────────────────────────────────────
+  site calls
+  chrome.runtime
+    .sendMessage(msg)
+        │
+        │ postMessage
+        │ {__claudeBridge:&quot;page&quot;, reqId, msg}
+        ├───────────────────────────►│
+        │                            │ runtime.sendMessage
+        │                            │ {__bridge:true, payload:msg}
+        │                            ├──────────────────────────────►│
+        │                            │                               │ onMessage listener sees
+        │                            │                               │ __bridge===true, rebuilds
+        │                            │                               │ sender.origin, re-dispatches
+        │                            │                               │ payload to the CAPTURED
+        │                            │                               │ onMessageExternal listener(s)
+        │                            │                               │
+        │                            │        response (Promise)     │
+        │                            │◄──────────────────────────────┤
+        │  postMessage               │                               │
+        │  {__claudeBridge:&quot;cs&quot;,     │                               │
+        │   reqId, response, error}  │                               │
+        │◄───────────────────────────┤                               │
+        │                            │                               │
+   resolve pending[reqId]            │                               │
+   → page's callback / promise       │                               │
+
+  (on load) cs also sends {type:&quot;ping&quot;} once to confirm the SW is reachable.</code></pre></div>
+<h3 id="identity-polyfill-sw-side-the-tricky-bits"><a class="anchor" href="#identity-polyfill-sw-side-the-tricky-bits" aria-hidden="true" tabindex="-1">#</a>Identity polyfill (SW side), the tricky bits</h3>
+<p><code>identity-polyfill.js</code> is <strong>install-once</strong> (<code>__g.__c2sIdentityPolyfill</code> guard): <code>background.html</code> loads it as a classic script <em>and</em> the SW module imports it, so the second evaluation must no-op or listeners double-dispatch. <code>(53b8e3c)</code></p>
+<ul>
+<li><code>launchWebAuthFlow</code> opens the auth URL in a tab and waits for that tab&#39;s <strong>top-level frame only</strong> (<code>frameId === 0</code>) to reach the caller&#39;s own <code>redirect_uri</code> (parsed from the authorize URL, not a hardcoded base). It requires a clean boundary after the redirect target (end / <code>/</code> / <code>?</code> / <code>#</code>) so a look-alike host like <code>.../cb.html.evil/</code> is not mistaken for the trusted callback. On match it resolves with the redirect URL; on the callback path it honors Chrome&#39;s contract (invoke with <code>undefined</code> + a scoped <code>runtime.lastError</code> on failure). A timeout and a tab-closed handler prevent hangs, and every exit — including a timeout — closes the tab and records one redacted outcome in <code>__c2sAuthLog</code>.</li>
+<li><strong>How it learns the tab moved.</strong> Not from listeners it registers per flow: Safari delivers no <code>webNavigation</code> event to a listener the background page added after it finished evaluating, so a flow that attached its own heard nothing at all and every silent re-auth timed out (see <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E13a). The observers are installed <strong>once at load</strong> and routed to whichever flow owns the tab, and three sources feed that router: <code>webNavigation</code>, <code>tabs.onUpdated</code>, and a 250ms <code>tabs.get</code> poll. On Safari 18 the poll is the source that reports the redirect; the events are the fast path elsewhere.</li>
+<li><strong><code>onMessageExternal</code> capture.</strong> Safari may expose <code>onMessageExternal</code> as a read-only/native event; under <code>&quot;use strict&quot;</code> a naive <code>addListener =</code> reassignment <em>throws</em> and would abort the whole polyfill, leaving the bridge dead. The polyfill replaces the event object via <code>Object.defineProperty</code> (with assignment fallbacks) so every <code>addListener</code> call lands in one capture sink, and <em>also</em> wraps <code>addListener</code> on the original native object in place (belt-and-suspenders for Safari handing out a distinct reference). Genuine external messages are still forwarded to the native event (deduped, so they don&#39;t fire twice).</li>
+<li>On a <code>{ __bridge: true }</code> message the <code>onMessage</code> handler rebuilds the sender, then re-dispatches <code>msg.payload</code> to the captured listeners. It returns a Promise for the response, because Safari ignores <code>return true</code>: a <code>return true</code> plus an async <code>sendResponse</code> drops the reply and the page waits forever. It also calls <code>sendResponse</code> for Chrome callers. With no listener captured it answers <code>{ success: false, error: &quot;bridge: no external listener captured&quot; }</code>.</li>
+<li>The origin it synthesizes comes from the page URL first (<code>sender.url</code>, then <code>sender.tab.url</code>), and from Safari&#39;s <code>sender.origin</code> only when neither is usable. A bridged message is sent by the page, and the page&#39;s URL is what Chrome reports on an external sender. What the relay hands over is a content-script sender, whose <code>origin</code> is whatever Safari chose to put there, which is not reliably the page&#39;s. Trust that field first and an allow-list gets the wrong origin with nothing to show for it: Claude for Chrome gates on <code>[&quot;https://claude.ai&quot;].includes(sender.origin)</code>, its listener has already returned <code>true</code>, so the channel stays open, nothing throws, nothing logs, and the Authorize button spins until the relay gives up 30 seconds later. An opaque URL (<code>about:blank</code>, <code>data:</code>) parses to the string <code>&quot;null&quot;</code>, which counts as no answer rather than as an origin. See <code>test/bridge-sender-origin.test.js</code>.</li>
+<li>When listeners hold the channel open and none of them answers within 5s, the polyfill logs one <code>console.error</code> with the payload type, the listener count and the origin they were given. Chrome only behaves that way when the extension&#39;s own check refused the message, so that line is usually the whole diagnosis.</li>
+<li>The bridged sender carries a tab. Chrome always gives an external message from a page a <code>sender.tab</code>, and handlers act on it: Claude&#39;s <code>oauth_redirect</code> finishes by navigating <code>sender.tab.id</code> to <code>claude.ai/chrome/installed</code>, and that navigation is what dismisses the consent window. Neither relay transport can supply a tab, since a content script cannot read its own tab id and the shim&#39;s <code>selfSender</code> has the same gap, so the handler used to see <code>undefined</code> and skip the navigation, leaving a freshly logged-in user on a spinner the extension was already done with. The polyfill resolves one from the page URL: it matches <code>tabs.query({})</code> on the query-stripped and fragment-stripped URL, then falls back to the active tab of the last-focused window, then gives up. The lookup is bounded at 1.5s and never throws, so a handler waiting on it cannot become a new way for a page to hang. A sender that already has a tab is used as it is and costs no query. The fallback refuses a candidate whose URL shows a different origin, because a handler acting on <code>sender.tab.id</code> navigates it, and navigating an unrelated tab is worse than supplying nothing.</li>
+<li>Tabs the extension opens outlive the context that opened them. Safari reloads a converted extension several times during an install (the app replaced, the host app launched), and the content scripts in a tab that was already open stay bound to the dead context, so its relay sends into nothing (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E17). A fresh install&#39;s sign-in tab is opened by one of those loads, and when a later load replaced that one, the tab&#39;s Authorize click ended on claude.ai&#39;s <em>Authorization failed</em>. The polyfill wraps <code>tabs.create</code> and records the URL of each tab it opens on a page-bridge origin in <code>storage.local.__c2sBridgeTabs</code> for 60 s. It records the URL before the create resolves, then follows the tab&#39;s redirects once a second while the opening context lives. It keeps URLs, not ids, because the next context cannot resolve the old context&#39;s tab ids. On every load it finds the open tabs at those URLs, pings their relays (<code>{__bridgeRelayPing:true}</code>, answered by <code>page-bridge-cs.js</code>) and reloads any that stay silent for a second, which gives the page content scripts bound to the running context. Each URL is reloaded at most twice, so a tab that can never answer (site access on Ask) is not reloaded on every background wake. Storage updates are serialized per context. Injecting the relay again with <code>scripting.executeScript</code> was tried first: it lands in the same content world with the same dead <code>browser</code>. Tabs the user opened are never reloaded. See <code>test/oauth-relay-reload.test.js</code>.</li>
+</ul>
+<h3 id="page-bridge-main-world--content-script-relay"><a class="anchor" href="#page-bridge-main-world--content-script-relay" aria-hidden="true" tabindex="-1">#</a>Page bridge (MAIN world) &amp; content-script relay</h3>
+<p><code>page-bridge.js</code> defines <code>window.chrome.runtime</code> with <code>id</code> = the Chrome id (baked or live-fallback), <code>sendMessage</code> (both <code>(id, msg, cb)</code> and <code>(msg, cb)</code> shapes), a scoped <code>lastError</code> getter, and an <strong>inert <code>connect()</code> port</strong>: long-lived ports are not supported through the Safari bridge, so it returns a no-op port rather than pretending. It only <em>augments</em> an existing <code>window.chrome</code> (sets <code>sendMessage</code>/<code>id</code> if present), never clobbering it. A 30s per-request timeout guards the page→relay leg (if the page messages before the relay&#39;s listener attaches, the <code>postMessage</code> is silently dropped).</p>
+<p><code>page-bridge-cs.js</code> runs in the <strong>isolated world</strong>: <code>page-bridge.js</code> is a <em>separate</em> <code>world:&quot;MAIN&quot;</code> content-script entry specifically to bypass the page&#39;s CSP, which the isolated world can&#39;t touch. The relay handles both messaging models: it passes a callback (Chrome) and, if <code>runtime.sendMessage</code> returns a thenable (Safari&#39;s promise-based form), uses that instead. It keeps a 30s SW timeout per request, whose clock starts when the page asks rather than after the handshake below, so a page waiting on a dead background still hears back.</p>
+<h4 id="worldmain-is-not-guaranteed-to-run"><a class="anchor" href="#worldmain-is-not-guaranteed-to-run" aria-hidden="true" tabindex="-1">#</a><code>world:&quot;MAIN&quot;</code> is not guaranteed to run</h4>
+<p>Safari honors a <code>world:&quot;MAIN&quot;</code> content script from 18.4 and ignores the entry in silence below that, while <code>transformManifest</code> declares <code>strict_min_version: 15.4</code>. With the entry skipped the page has no <code>chrome.runtime</code> at all, so an <code>externally_connectable</code> page messages nobody. Its login button spins and nothing logs anything, because the relay, the background and the polyfill are each healthy on their own. Claude for Chrome&#39;s Authorize page failed exactly this way.</p>
+<p><code>applyOAuthBridge</code> makes <code>page-bridge.js</code> web-accessible so the relay can inject it as a plain <code>&lt;script&gt;</code> when that happens; the comment asking for that fallback dates back to the first bridge commit (<code>53b8e3c</code>). The page-world copy answers a probe, since the isolated world cannot read the page&#39;s <code>window.chrome</code> across worlds. The relay posts <code>{__claudeBridge:&quot;probe&quot;}</code>, waits 250ms, and appends <code>&lt;script src=getURL(&quot;page-bridge.js&quot;)&gt;</code> if nothing answers.</p>
+<p>Answering a probe beats announcing once. The two content scripts are separate script evaluations, so an eager announcement can be posted before the relay&#39;s listener exists; treating that silence as &quot;no bridge&quot; would inject a redundant copy, whose install-once guard returns early and announces nothing, and the relay would then report a page that had a bridge all along. <code>page-bridge.js</code> answers however it arrived, as a content script or as an injected file, and the guard keeps the second copy from double-installing. A page CSP can refuse the tag, which is the thing <code>world:&quot;MAIN&quot;</code> exists to sidestep, and that case gets its own <code>console.error</code>. See <code>test/page-bridge-main-world-fallback.test.js</code>.</p>
+<p><code>raiseMinVersionForMainWorld</code> in <code>manifest.ts</code> raises <code>strict_min_version</code> to 18.4, but only for <code>world:&quot;MAIN&quot;</code> entries this conversion injected and only when they cannot recover on their own. <code>wirePageWorldMainInjection</code>&#39;s page-world scripts qualify (<code>d35e3ad</code>). Two cases stay out of it. An entry the extension declared is the author&#39;s own compatibility claim, and the analyzer&#39;s advice there is to feature-detect and degrade (<code>a40114e</code>), so raising the floor would trade one dead feature for no extension at all on Safari 15.4 through 18.3. <code>page-bridge.js</code> stays out because the injection above covers it. Version comparison is numeric, so <code>&quot;9.0&quot;</code> sorts below <code>&quot;18.4&quot;</code> and <code>&quot;18.10&quot;</code> above it. See <code>test/main-world-min-version.test.js</code>.</p>
+<h4 id="two-transports-into-the-background"><a class="anchor" href="#two-transports-into-the-background" aria-hidden="true" tabindex="-1">#</a>Two transports into the background</h4>
+<p>Safari&#39;s delivery into a converted background (non-persistent, page-based) fails in two unrelated ways, both quiet.</p>
+<p>A <code>sendMessage</code> into a suspended background is not reliably delivered or rejected: the promise can simply never settle. The shim&#39;s <code>runtime.connect</code> wrapper retries around the same behavior, where Safari either throws <em>&quot;No runtime.onConnect listeners found&quot;</em> or hands back a port that dies a tick later.</p>
+<p>On some builds Safari stops delivering content-script messages to an extension page altogether, which is why the shim relays extension-page traffic through <code>chrome.storage.local</code> at all. That failure has history worth reading. Running each tag&#39;s shim against a Safari-shaped frozen <code>chrome.runtime</code> (Safari does hand one out; the <code>getURL</code> wrap works around it) shows v1.7.0 and v1.8.0 swapping the global <code>chrome</code>/<code>browser</code> and <code>runtime.onMessage</code> for a Proxy and a facade, because the relay&#39;s in-place patch cannot land on a frozen namespace. That swap is what kills delivery, bisected live in <code>8acef29</code>. v1.9.0 stopped swapping the globals. <code>chrome.runtime</code> itself has been replaced by a mutable clone since v1.6.0, and whether Safari resolves delivery through that identity too has never been established. <code>test/extension-page-api-identity.test.js</code> pins the frozen shape as well as the extensible one.</p>
+<p>Sending once over <code>sendMessage</code> loses the whole handshake with no error anywhere, so the relay probes with <code>{ __bridgePing: true }</code>: three attempts over <code>sendMessage</code>, each abandoned after 800ms instead of awaited, then three over the storage mailbox. The mailbox speaks the shim relay&#39;s protocol as it stands, writing <code>__c2sMbxReq:&lt;id&gt;</code> and bumping the <code>__c2sMbxBell</code> doorbell, then polling <code>__c2sMbxRsp:&lt;id&gt;</code>. Every converted extension page already runs the receiving half: it mirrors incoming records into its own <code>onMessage</code> listeners through <code>storage.onChanged</code>, a 200ms doorbell poll and a scan on wake, then writes the answer back.</p>
+<p>Four things about that probe:</p>
+<p>The polyfill answers the ping itself and never forwards it to the extension&#39;s listeners. A ping aimed at <code>externally_connectable</code> listeners only works for a bundle that implements a <code>ping</code> type (Claude does), and for everything else &quot;no answer&quot; means &quot;ignored an unknown message type&quot;, which read as a dead background. An answer from the polyfill also proves more than an awake background: it proves the polyfill is installed and listening, which is the bridge&#39;s real precondition.</p>
+<p><code>sendMessage</code> is tried first, and retried, before the fallback. A woken background is the better transport: it carries a real sender and does not need the storage permission.</p>
+<p>The payload crosses once, over one transport. An OAuth code is single-use, so a replay would trade a hang for a token exchange that fails the second time. When neither transport answers the ping the payload still goes out over <code>sendMessage</code>, and the 30s timeout reports what happened.</p>
+<p>The mailbox record&#39;s sender is the page. It carries the content script&#39;s <code>location.href</code> and <code>origin</code>, so the polyfill derives the origin an <code>externally_connectable</code> gate expects. Without the storage permission there is no mailbox, and the diagnosis says so.</p>
+<p>A background that answers nothing on either transport gets one <code>console.error</code> carrying both attempt counts and a pointer to the background console, which is where a load-time throw shows up. See <code>test/bridge-background-wake.test.js</code>.</p>
+<h4 id="a-tab-on-its-way-out-is-not-a-failure"><a class="anchor" href="#a-tab-on-its-way-out-is-not-a-failure" aria-hidden="true" tabindex="-1">#</a>A tab on its way out is not a failure</h4>
+<p>Safari rejects <code>runtime.sendMessage</code> with <em>&quot;Invalid call to runtime.sendMessage(). Tab not found.&quot;</em> when it cannot resolve the sender&#39;s tab. The page is unloading, being discarded, or has just been navigated away by the extension itself, which is what happens at the end of a successful OAuth exchange. The relay reads that as teardown: it stops, posts nothing back, and suppresses every diagnostic from that point on, including the missing-background and missing-page-world reports, since all of them would be describing a page that no longer exists.</p>
+<p>Forwarding it as an error instead made <code>page-bridge.js</code> reject the promise it had handed the page, and a page on its way out never catches it, which surfaced as <em>&quot;Unhandled Promise Rejection: Invalid call to runtime.sendMessage(). Tab not found.&quot;</em> claude.ai carries that exact string in its own error ignore list, which is a fair measure of how routine the noise is.</p>
+<hr>
+<h2 id="idempotency--safety-0fe0447"><a class="anchor" href="#idempotency--safety-0fe0447" aria-hidden="true" tabindex="-1">#</a>Idempotency &amp; safety <code>(0fe0447)</code></h2>
+<ul>
+<li><strong>Idempotent re-injection.</strong> Re-running over an already-bridged manifest must not inject the MAIN-world page bridge twice. The <code>content_scripts</code> guard checks <code>alreadyBridged</code> (any entry whose <code>js</code> already includes <code>page-bridge.js</code>) and skips the <code>unshift</code> if so. <code>injectPolyfillImport</code> and <code>addWebAccessible</code> are likewise no-ops when their target is already present.</li>
+<li><strong>CSP sandbox scoping</strong> <em>(sibling fix in the same commit, in <code>manifest.ts</code>)</em>, the remote <code>script-src</code> CSP check was scoped to <code>extension_pages</code> only, so a remote script legitimately allowed under the <code>sandbox</code> directive isn&#39;t false-flagged.</li>
+<li><strong>Optional-permission host warning</strong> <em>(same commit, <code>manifest.ts</code>)</em>, host match patterns misplaced in <code>optional_permissions</code> now warn (pointing at <code>optional_host_permissions</code>), where before only <code>permissions</code> was checked.</li>
+</ul>
+<p>The last two are not bridge code, but they ship alongside the idempotency fix and harden the surrounding manifest handling.</p>
+<p>Additional safety already in the bridge module: <code>substituteExtId</code>/<code>injectPolyfillImport</code>/<code>addWebAccessible</code> all guard on <code>existsSync</code> and only write when the placeholder/import is actually absent; malformed <code>externally_connectable</code> / <code>web_accessible_resources</code> values are coerced rather than trusted (unguarded <code>JSON.parse</code> output). Verbose logging in every template is <strong>OFF by default</strong> because the OAuth redirect URL carries the token/code, logs are gated behind <code>__C2S_DEBUG</code>, and even then the redirect URL is redacted to origin + path.</p>
+<p>All three templates read <code>__C2S_DEBUG</code> at call time rather than once at load. Each of them runs before the code it is bridging for: the polyfill ahead of the SW bundle, both page scripts at <code>document_start</code>. A load-time read could therefore only be flipped by editing the build, which is not something a user chasing a stuck Authorize button can do. Reading it per call means <code>self.__C2S_DEBUG = true</code> in an already-open background console, or <code>window.__C2S_DEBUG = true</code> on the page, turns the handshake logs on for the next attempt.</p>
+<hr>
+<h2 id="relationship-to-dnr-origin-pinning"><a class="anchor" href="#relationship-to-dnr-origin-pinning" aria-hidden="true" tabindex="-1">#</a>Relationship to DNR Origin-pinning</h2>
+<p>Commit <code>5d1d542</code> (&quot;feat: DNR ruleset to pin Origin for api.anthropic.com&quot;) added an early <code>src/dnr.ts</code> that wrote a <code>declarativeNetRequest</code> ruleset to set the <code>chrome-extension://</code> <strong>Origin</strong> that <code>api.anthropic.com</code> accepts. This is a <strong>separate concern from the OAuth login handshake</strong>: it pinned the Origin header on <em>backend API</em> requests, not the auth flow, and in the pipeline <code>applyDnr</code> and <code>applyOAuthBridge</code> are independent, adjacent calls in <code>convert.ts</code>.</p>
+<p><strong>It has since been superseded.</strong> The current DNR module is <code>src/manifest/dnr.ts</code>; the standalone <code>src/dnr.ts</code> no longer exists. <code>applyDnr</code> now ships <strong>no</strong> CORS/Origin-bypass ruleset, because:</p>
+<ul>
+<li>Safari&#39;s DNR accepts a <code>modifyHeaders</code> rule and never applies it, so no ruleset can set a header at all (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1); and</li>
+<li>the header the Anthropic gate keys on (<code>sec-fetch-site</code>) is a browser-controlled forbidden header that JS and DNR cannot set in Safari anyway.</li>
+</ul>
+<p>The real fix is now the <strong>native-host retry</strong>: blocked backend requests are retried through the native messaging host (<code>SafariWebExtensionHandler</code>), which sets the Chrome <code>Origin</code> server-side (requires the <code>nativeMessaging</code> permission). <code>applyDnr</code> emits only a note to that effect. So: DNR Origin-pinning was auth-adjacent (API Origin, not the OAuth redirect), it never gated the bridge, and it was replaced by the native-host proxy path.</p>
+<hr>
+<h2 id="disabling-the-bridge"><a class="anchor" href="#disabling-the-bridge" aria-hidden="true" tabindex="-1">#</a>Disabling the bridge</h2>
+<p><code>--no-oauth-bridge</code> turns the whole thing off, the CLI maps it to <code>oauthBridge: !values[&quot;no-oauth-bridge&quot;]</code>, and <code>convert.ts</code> skips <code>applyOAuthBridge</code> when <code>opts.oauthBridge === false</code>. Use it when the extension has no OAuth/<code>externally_connectable</code> flow, or when you&#39;re supplying your own bridge. See <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
+<hr>
+<p><em>Cross-references: <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a> · <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> · <a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> · <a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a> · <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></em></p>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/runtime-shim/"><small>Previous</small>Runtime Shim</a>
+      <a class="pager-next" href="/viaduct-cli/docs/safari-quirks/"><small>Next</small>Safari Quirks</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/OAuth-Bridge" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-does-not-work-be-honest-about-this">What does NOT work (be honest about this)</a></li><li><a href="#what-the-bridge-does-do">What the bridge DOES do</a></li><li><a href="#what-applyoauthbridge-transforms">What applyOAuthBridge transforms</a></li><li><a href="#the-id-derivation-ordering-invariant">The id-derivation ordering invariant</a></li><li><a href="#the-page--cs--extension-handshake">The page ↔ cs ↔ extension handshake</a></li><li><a href="#idempotency--safety-0fe0447">Idempotency &amp; safety (0fe0447)</a></li><li><a href="#relationship-to-dnr-origin-pinning">Relationship to DNR Origin-pinning</a></li><li><a href="#disabling-the-bridge">Disabling the bridge</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

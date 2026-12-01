@@ -4,11 +4,6 @@
    nav.js adds html.glassy where the displacement map works (Chromium); the
    plain blur below is everyone else's glass. */
 
-/* Every Viaduct page holds a Safari and a Firefox version of what differs,
-   marked data-for. browser.js sets html[data-browser]; this hides the other. */
-html[data-browser="safari"] [data-for="firefox"],
-html[data-browser="firefox"] [data-for="safari"] { display: none !important; }
-
 .nav { position: fixed; top: 12px; inset-inline: 0; z-index: 60; padding-inline: 12px; }
 .nav-pill {
   position: relative; max-width: 1024px; margin-inline: auto; height: 54px;
@@ -36,24 +31,6 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(14, 18, 17, .58); }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
 .nav-actions a:hover { text-decoration: none; }
-/* The browser the page is showing, in small teal type on the wordmark's
-   baseline, the same teal as the lit name in the hero. A tap swaps to the
-   other one; the swap arrows show only while hovered or focused. */
-.nav-id { display: flex; align-items: baseline; flex: none; }
-.nav-id .brand span { align-self: baseline; }
-.nav-switch {
-  position: relative; display: inline-flex; align-items: center; gap: 4px;
-  height: 24px; padding: 0 5px; margin-left: -1px;
-  border: 0; border-radius: 6px; background: transparent; color: var(--teal-press);
-  font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .02em; cursor: pointer;
-  transition: color .2s, background-color .2s;
-}
-.nav-switch svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s; }
-/* The same light as the lit browser name in the hero headline. */
-.nav-switch span { text-shadow: 0 0 .22em rgba(45, 212, 191, .55), 0 0 .7em rgba(45, 212, 191, .4), 0 0 1.5em rgba(45, 212, 191, .22); }
-.nav-switch:hover { color: var(--teal-press); background: rgba(45, 212, 191, .08); }
-.nav-switch:hover svg, .nav-switch:focus-visible svg { opacity: .7; }
-.nav-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 
 /* Without room for the section links, the middle stays empty. */
 @media (max-width: 1023px) {
@@ -63,14 +40,10 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(14, 18, 17, .58); }
   .nav { top: 10px; }
   .nav-pill { height: 50px; }
   .nav .nav-download { display: none; }
-  .nav-pill { gap: 8px; }
-  .nav-switch { padding: 0 4px; }
 }
 /* The logo and buttons are smaller than a fingertip; widen what catches the
    tap without changing how they look. */
 @media (pointer: coarse) {
   .brand, .nav-actions a { position: relative; }
   .brand::after, .nav-actions a::after { content: ""; position: absolute; inset: -8px; }
-  /* The switch reaches up and down to a fingertip's height. */
-  .nav-switch::before { content: ""; position: absolute; inset: -12px -4px; }
 }
