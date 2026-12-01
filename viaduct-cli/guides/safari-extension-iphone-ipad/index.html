@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Chrome Extension in Safari on iPhone and iPad</title>
+<meta name="description" content="Put your Chrome extension on an iPhone or iPad with Apple's packager and Xcode, or with one viaduct command that builds, signs and installs over USB or Wi-Fi.">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/guides/safari-extension-iphone-ipad/">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<meta property="og:title" content="Your Chrome Extension in Safari on iPhone and iPad">
+<meta property="og:description" content="Put your Chrome extension on an iPhone or iPad with Apple's packager and Xcode, or with one viaduct command that builds, signs and installs over USB or Wi-Fi.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/guides/safari-extension-iphone-ipad/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leave Chrome. Keep your extensions. Rows of extension icons above the Viaduct tagline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Chrome Extension in Safari on iPhone and iPad">
+<meta name="twitter:description" content="Put your Chrome extension on an iPhone or iPad with Apple's packager and Xcode, or with one viaduct command that builds, signs and installs over USB or Wi-Fi.">
+<meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Running your Chrome extension in Safari on iPhone and iPad",
+ "description": "Put your Chrome extension on an iPhone or iPad with Apple's packager and Xcode, or with one viaduct command that builds, signs and installs over USB or Wi-Fi.",
+ "url": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-iphone-ipad/",
+ "mainEntityOfPage": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-iphone-ipad/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/viaduct/assets/viaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/viaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Viaduct CLI",
+   "item": "https://magicelklabs.com/viaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "iPhone and iPad",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-iphone-ipad/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "The install says no device is connected, but my iPhone is right here.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The run lists each paired device and its problem. \"not reachable\" means devicectl can't see it: plug it in by USB, or wake it on the Mac's Wi-Fi network. \"locked\" means unlock it. A phone on Wi-Fi only can drop out of reach once its screen turns off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why doesn't the iOS build fall back to ad-hoc signing like the Mac build?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An iPhone or iPad only installs an app signed by a team whose profile lists that device. With no team that can sign, the run stops before building and tells you to sign in under Xcode → Settings → Accounts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I install it on a friend's iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if their device is registered in your team's profile. Otherwise use TestFlight."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the same build cover iPad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. iPadOS installs iOS apps, and Apple notes the iOS app and extension also run on visionOS."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Running your Chrome extension in Safari on iPhone and iPad</h1>
+<div class="answer"><p>Safari on iPhone and iPad runs Web Extensions too, packaged inside an iOS app. With Apple's tools you package for iOS, then build and run the app on your device from Xcode. Viaduct CLI does both in one command: <code>viaduct my-extension.zip --platforms ios --install</code> builds the iOS app, signs it with your Apple team and installs it on a paired device. Either way the app must be signed by your team, and other people get it through TestFlight or the App Store.</p></div>
+</header>
+
+<section>
+<h2>What you need first</h2>
+<ul>
+<li>A Mac with Xcode. Viaduct's device install uses <code>devicectl</code>, which needs Xcode 15 or newer.</li>
+<li>An Apple ID signed in under Xcode → Settings → Accounts. A free personal team works.</li>
+<li>The iPhone or iPad paired with the Mac: connect it by USB once and tap Trust.</li>
+<li>Developer Mode turned on, under Settings → Privacy &amp; Security on the device.</li>
+<li>The device unlocked when the install starts.</li>
+</ul>
+</section>
+<section>
+<h2>With Apple's packager and Xcode</h2>
+<p>Package an iOS-only project:</p>
+<pre><code>xcrun safari-web-extension-packager ./my-extension --ios-only</code></pre>
+<p>If you already have a Mac project from the packager, add iOS to it instead:</p>
+<pre><code>xcrun safari-web-extension-packager --rebuild-project ./MyExtension/MyExtension.xcodeproj</code></pre>
+<p>In Xcode, pick the iOS scheme, select your team under Signing &amp; Capabilities for both the app and the extension target, choose your device as the run destination and press Run. Apple notes you can test an unsigned iOS extension in the Simulator, but a real device needs a signed build.</p>
+</section>
+<section>
+<h2>With viaduct</h2>
+<p>Check what the Mac can see:</p>
+<pre><code>viaduct --doctor</code></pre>
+<p>Besides the toolchain checks, it lists each paired iPhone and iPad with its model, iOS version, UDID, and whether it is reachable and unlocked. Then build and install:</p>
+<pre><code>viaduct ./my-extension --platforms ios --install --verify</code></pre>
+<p>The run picks the one paired device that is reachable over USB or Wi-Fi and unlocked. If there are none, or several, it stops before building and lists every device with what's wrong with it. Name one when you have more than one:</p>
+<pre><code>viaduct ./my-extension --platforms ios --install --device "My iPad"</code></pre>
+<p>The team comes from <code>--team</code> or is detected from your Xcode accounts and signing certificates. <code>--verify</code> asks the device whether the app actually landed. On the device, turn the extension on in Settings → Apps → Safari → Extensions. If it has content scripts, set its website access to Allow, since Safari on iOS starts at Ask.</p>
+</section>
+<section>
+<h2>An .ipa instead of an install</h2>
+<pre><code>viaduct ./my-extension --platforms ios --ipa ~/Desktop/MyExtension.ipa
+viaduct ./my-extension --platforms ios --ipa MyExtension.ipa --unsigned</code></pre>
+<p>The first is development-signed and installs on the devices your team's provisioning profile lists, from Finder or Apple Configurator. Adding <code>--device</code> registers that device with the team as part of the build. The <code>--unsigned</code> one is for your own signing tooling; no device installs it as it is.</p>
+</section>
+<section>
+<h2>What changes on iOS</h2>
+<p>Ask the analyzer with iOS as a target to see the caveats for your code:</p>
+<pre><code>viaduct ./my-extension --analyze --platforms ios</code></pre>
+<p>The usual findings:</p>
+<ul>
+<li><strong>No context menus.</strong> <code>chrome.contextMenus</code> works in Safari on the Mac, but iOS has no right-click. One workaround is a <code>contextmenu</code> listener in a content script that relays through <code>runtime.sendMessage</code>.</li>
+<li><strong>Gated APIs.</strong> <code>notifications</code>, <code>downloads</code> and <code>cookies</code> are limited on iOS. Feature-detect them.</li>
+<li><strong>Small screens.</strong> A popup laid out for a desktop toolbar needs a responsive layout.</li>
+</ul>
+<p><code>--platforms all</code> generates a project with both apps, but <code>--install</code> then installs the Mac app. The device install needs <code>--platforms ios</code>.</p>
+</section>
+<section>
+<h2>How long the install lasts</h2>
+<p>A free personal team's provisioning profile expires after about seven days, and the app then stops opening. Re-run the same command to re-sign it. The <a href="/viaduct/guides/safari-extension-7-day-limit/">7-day limit guide</a> explains why. A paid Developer Program team lasts about a year. To give the extension to anyone outside your team's device list, use TestFlight or the App Store, as in the <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>The install says no device is connected, but my iPhone is right here.</summary><div><p>The run lists each paired device and its problem. "not reachable" means <code>devicectl</code> can't see it: plug it in by USB, or wake it on the Mac's Wi-Fi network. "locked" means unlock it. A phone on Wi-Fi only can drop out of reach once its screen turns off.</p></div></details>
+<details><summary>Why doesn't the iOS build fall back to ad-hoc signing like the Mac build?</summary><div><p>An iPhone or iPad only installs an app signed by a team whose profile lists that device. With no team that can sign, the run stops before building and tells you to sign in under Xcode → Settings → Accounts.</p></div></details>
+<details><summary>Can I install it on a friend's iPhone?</summary><div><p>Only if their device is registered in your team's profile. Otherwise use TestFlight.</p></div></details>
+<details><summary>Does the same build cover iPad?</summary><div><p>Yes. iPadOS installs iOS apps, and Apple notes the iOS app and extension also run on visionOS.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
+<div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Viaduct CLI guides</h2><ul>
+<li><a href="/viaduct-cli/guides/port-chrome-extension-to-safari/"><span>Port a Chrome extension to Safari</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/guides/publish-safari-extension-app-store/"><span>Publish to the App Store</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/vs/safari-web-extension-converter/"><span>vs safari-web-extension-converter</span><small>Comparison</small></a></li>
+<li><a href="/viaduct-cli/guides/safari-extension-ci/"><span>Safari extension CI</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/viaduct-cli/guides/">Guides</a> · <a href="/viaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a> · <a href="/viaduct/">Viaduct for Mac</a> · <a href="/viaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/viaduct-cli/">Viaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

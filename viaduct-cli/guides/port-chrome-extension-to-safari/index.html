@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port a Chrome Extension to Safari: What Breaks</title>
+<meta name="description" content="Porting your own Chrome extension to Safari? Start with Apple's packager, then work through the manifest keys and chrome.* APIs Safari treats differently.">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/guides/port-chrome-extension-to-safari/">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<meta property="og:title" content="Port a Chrome Extension to Safari: What Breaks">
+<meta property="og:description" content="Porting your own Chrome extension to Safari? Start with Apple's packager, then work through the manifest keys and chrome.* APIs Safari treats differently.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/guides/port-chrome-extension-to-safari/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leave Chrome. Keep your extensions. Rows of extension icons above the Viaduct tagline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Port a Chrome Extension to Safari: What Breaks">
+<meta name="twitter:description" content="Porting your own Chrome extension to Safari? Start with Apple's packager, then work through the manifest keys and chrome.* APIs Safari treats differently.">
+<meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Porting your Chrome extension to Safari: what Safari handles differently",
+ "description": "Porting your own Chrome extension to Safari? Start with Apple's packager, then work through the manifest keys and chrome.* APIs Safari treats differently.",
+ "url": "https://magicelklabs.com/viaduct-cli/guides/port-chrome-extension-to-safari/",
+ "mainEntityOfPage": "https://magicelklabs.com/viaduct-cli/guides/port-chrome-extension-to-safari/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/viaduct/assets/viaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/viaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Viaduct CLI",
+   "item": "https://magicelklabs.com/viaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Port a Chrome extension to Safari",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/port-chrome-extension-to-safari/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does Safari say \"a manifest_version >= 3 must be non-persistent\"?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your MV3 background is declared persistent, or a service worker was carried over as-is. Safari requires a non-persistent background. Mark it \"persistent\": false; viaduct does this automatically when it converts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I port a Manifest V2 extension?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. viaduct converts both MV2 and MV3. It detects which one it has and sets persistent: false on MV2 backgrounds too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does chrome.storage.sync work in Safari?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It reads and writes, and the data stays on that device. It doesn't sync between devices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Safari version should I target?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "viaduct sets strict_min_version to 15.4 by default. Use --min-safari 18.4 if you rely on MAIN-world content scripts."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Porting your Chrome extension to Safari: what Safari handles differently</h1>
+<div class="answer"><p>Run Apple's packager, <code>xcrun safari-web-extension-packager</code>, on your extension folder. It gives you an Xcode project with an app that installs the extension, and it warns about manifest keys Safari doesn't support. It says nothing about your JavaScript, so the API differences below usually show up only when you test.</p><p><code>viaduct my-extension.zip --analyze</code> reads the whole extension and lists those differences with a file, a line and a fix, before anything is converted.</p></div>
+</header>
+<figure class="shot"><img src="/viaduct/assets/viaduct-dark-reader-safari.webp" width="1400" height="1071" alt="Dark Reader's popup open in Safari on a Mac, over the Chrome Web Store page" loading="lazy" decoding="async"><figcaption>Dark Reader, converted by the same converter Viaduct CLI runs, working in Safari on macOS.</figcaption></figure>
+<section>
+<h2>The route Apple ships with Xcode</h2>
+<p>You need a Mac with the full Xcode app installed. The Command Line Tools alone don't include the packager. Then:</p>
+<pre><code>xcrun safari-web-extension-packager ./my-extension --copy-resources</code></pre>
+<p>Without <code>--copy-resources</code> the project points at your original files, so edits flow both ways. With it, the project gets its own copy. Build and run the generated app in Xcode, then turn the extension on in Safari Settings → Extensions. An unsigned build only loads while Develop → Allow Unsigned Extensions is on, and Safari turns that off again when it quits.</p>
+<p>The packager prints a warning for each manifest key the current Safari doesn't support. For everything else, Apple points you to its <a href="https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility">browser compatibility guide</a>, which you check against your code by hand.</p>
+</section>
+<section>
+<h2>Manifest changes Safari needs</h2>
+<ul>
+<li><strong>Persistent backgrounds.</strong> Safari refuses an MV3 extension with a persistent background, with the message "a manifest_version &gt;= 3 must be non-persistent". A service worker has to become a non-persistent background page.</li>
+<li><strong><code>background.type: "module"</code>.</strong> A known cause of popups that fail without an error in Safari and TestFlight builds.</li>
+<li><strong>A version cap.</strong> If <code>browser_specific_settings.safari</code> carries a maximum like <code>18.*</code>, the extension is hidden on Safari 18 and later, Safari 26 included. Set <code>strict_min_version</code> and leave the maximum out.</li>
+<li><strong>Icons.</strong> Safari only renders PNG. An SVG or WebP icon shows up blank, and the App Store rejects it.</li>
+<li><strong>Host patterns in <code>permissions</code>.</strong> Under MV3 Safari ignores them there. They belong in <code>host_permissions</code>.</li>
+<li><strong><code>version</code>.</strong> It becomes the app's <code>CFBundleShortVersionString</code>, which allows at most three dot-separated numbers. <code>0.0.3.3</code> or <code>1.2-rc1</code> fails the Xcode build.</li>
+<li><strong>Keyboard commands.</strong> A chord with no Ctrl, Command or Alt is dropped without a warning, and Safari accepts at most four commands with a suggested key.</li>
+<li><strong><code>use_dynamic_url</code>.</strong> Safari can't serve a web-accessible resource marked this way, so <code>chrome.runtime.getURL()</code> returns a URL that 404s. This is a common reason an in-page panel toggles but never appears.</li>
+<li><strong>Chrome-only keys</strong> such as <code>key</code>, <code>update_url</code> and <code>minimum_chrome_version</code> mean nothing to Safari.</li>
+</ul>
+</section>
+<section>
+<h2>API differences you find at runtime</h2>
+<h3>Background timers</h3>
+<p>Safari suspends background pages aggressively. <code>setTimeout</code> and <code>setInterval</code> in the background are unreliable; use <code>chrome.alarms</code> and keep state in <code>storage.local</code>.</p>
+<h3>storage.sync</h3>
+<p>Calls work and data persists, but nothing syncs between a user's devices. If cross-device state matters, you need your own sync service.</p>
+<h3>Toolbar buttons with no popup</h3>
+<p>In viaduct's testing, Safari 26 doesn't deliver <code>action.onClicked</code> to a converted background, and <code>commands.onCommand</code> doesn't fire either. A button that toggles in-page UI does nothing. Giving the action a real <code>default_popup</code> is the dependable fix.</p>
+<h3>Hardcoded extension URLs</h3>
+<p>Each Safari install gets its own origin, so a literal <code>chrome-extension://&lt;id&gt;/</code> never resolves. Build URLs with <code>chrome.runtime.getURL()</code>.</p>
+<h3>Sign-in with chrome.identity</h3>
+<p>OAuth clients registered against your Chrome extension's ID and scheme can't complete in Safari. The provider needs a Safari redirect or a hosted HTTPS callback.</p>
+<h3>Blocking webRequest and header rules</h3>
+<p>Safari ignores a blocking <code>webRequest</code> return value, so request blocking has to move to <code>declarativeNetRequest</code>. DNR <code>modifyHeaders</code> rules are accepted and then never applied.</p>
+<h3>Native messaging</h3>
+<p>There's no host manifest. Messages go to the app that contains the extension, and you answer them in its <code>SafariWebExtensionHandler</code>.</p>
+<h3>MAIN-world content scripts</h3>
+<p><code>world: "MAIN"</code> needs Safari 18.4 or later. On older versions the script doesn't run at all.</p>
+</section>
+<section>
+<h2>Get the list for your own extension</h2>
+<p>Install the CLI with <code>npm i -g @wodiom/viaduct</code> (macOS, Xcode, Node.js 18 or newer). It takes a <code>.zip</code>, a <code>.crx</code>, an unpacked folder or a Chrome Web Store link. Then:</p>
+<pre><code>viaduct ./my-extension --analyze --report safari-report.md</code></pre>
+<p>Nothing is converted. Each finding is tagged: <code>[auto-fixed]</code> means the manifest rewrite handles it, and <code>[shimmed]</code> means viaduct's runtime shim emulates the API so the feature keeps working. Untagged findings need a look from you. The run also prints the exact manifest changes a conversion would make. Here is part of a run on Dark Reader's Web Store package:</p>
+<pre><code>• [content_scripts] manifest.json
+  content_scripts[0] uses world:"MAIN"; supported only on Safari 18.4+ and has no chrome.* access.
+  fix: Provide an ISOLATED-world fallback, or feature-detect and degrade on older Safari.
+
+5 warnings · 8 info (3 auto-fixed, 1 shimmed)
+Convertible: no blocking issues.</code></pre>
+<p>To try it in Safari without an Xcode build, stage it for Safari's Add Temporary Extension:</p>
+<pre><code>viaduct ./my-extension --temp-load</code></pre>
+<p>Then turn on Settings → Advanced → Show features for web developers and Settings → Developer → Allow Unsigned Extensions, and pick the staged folder from Develop → Add Temporary Extension. It has to be added again after Safari restarts. For a build that stays installed, <code>viaduct ./my-extension --install --team auto</code> signs it with the Apple team in your Xcode.</p>
+</section>
+<section>
+<h2>Fix it in your code or let the shim cover it</h2>
+<p>The shim exists so a converted extension loads instead of throwing on its first missing API. For code you own, a real fix is usually better: swap timers for alarms, give the toolbar button a popup, move host patterns. Re-run <code>--analyze</code> after each change and watch the count drop. Running a conversion with <code>--no-shim</code> shows you how the extension behaves with nothing covering for it.</p>
+<p>The next steps are covered separately: <a href="/viaduct-cli/guides/safari-extension-iphone-ipad/">iPhone and iPad</a>, <a href="/viaduct-cli/guides/safari-extension-ci/">a CI check</a>, and <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">the App Store</a>. If you only want to use someone else's extension in Safari, the <a href="/viaduct/guides/chrome-extension-to-safari-converter/">Mac app guide</a> fits better.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Why does Safari say "a manifest_version >= 3 must be non-persistent"?</summary><div><p>Your MV3 background is declared persistent, or a service worker was carried over as-is. Safari requires a non-persistent background. Mark it <code>"persistent": false</code>; viaduct does this automatically when it converts.</p></div></details>
+<details><summary>Can I port a Manifest V2 extension?</summary><div><p>Yes. viaduct converts both MV2 and MV3. It detects which one it has and sets <code>persistent: false</code> on MV2 backgrounds too.</p></div></details>
+<details><summary>Does chrome.storage.sync work in Safari?</summary><div><p>It reads and writes, and the data stays on that device. It doesn't sync between devices.</p></div></details>
+<details><summary>Which Safari version should I target?</summary><div><p>viaduct sets <code>strict_min_version</code> to 15.4 by default. Use <code>--min-safari 18.4</code> if you rely on MAIN-world content scripts.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
+<div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Viaduct CLI guides</h2><ul>
+<li><a href="/viaduct-cli/vs/safari-web-extension-converter/"><span>vs safari-web-extension-converter</span><small>Comparison</small></a></li>
+<li><a href="/viaduct-cli/guides/safari-extension-iphone-ipad/"><span>iPhone and iPad</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/guides/safari-extension-ci/"><span>Safari extension CI</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/guides/publish-safari-extension-app-store/"><span>Publish to the App Store</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/viaduct-cli/guides/">Guides</a> · <a href="/viaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a> · <a href="/viaduct/">Viaduct for Mac</a> · <a href="/viaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/viaduct-cli/">Viaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

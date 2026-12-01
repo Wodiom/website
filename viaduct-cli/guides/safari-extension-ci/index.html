@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safari extension CI with GitHub Actions and Xcode</title>
+<meta name="description" content="Apple ships no CI action for Safari extensions. Set up a macOS runner job that fails on Safari compatibility warnings and builds the app without secrets.">
+<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/guides/safari-extension-ci/">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<meta property="og:title" content="Safari extension CI with GitHub Actions and Xcode">
+<meta property="og:description" content="Apple ships no CI action for Safari extensions. Set up a macOS runner job that fails on Safari compatibility warnings and builds the app without secrets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/guides/safari-extension-ci/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leave Chrome. Keep your extensions. Rows of extension icons above the Viaduct tagline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safari extension CI with GitHub Actions and Xcode">
+<meta name="twitter:description" content="Apple ships no CI action for Safari extensions. Set up a macOS runner job that fails on Safari compatibility warnings and builds the app without secrets.">
+<meta name="twitter:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Checking and building a Safari extension in GitHub Actions",
+ "description": "Apple ships no CI action for Safari extensions. Set up a macOS runner job that fails on Safari compatibility warnings and builds the app without secrets.",
+ "url": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-ci/",
+ "mainEntityOfPage": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-ci/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/viaduct/assets/viaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/viaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Viaduct CLI",
+   "item": "https://magicelklabs.com/viaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Safari extension CI",
+   "item": "https://magicelklabs.com/viaduct-cli/guides/safari-extension-ci/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I run this on a Linux or Windows runner?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Both Apple's packager and xcodebuild exist only in Xcode, so the job needs a macOS runner."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the CI build need an Apple Developer account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not for an ad-hoc build. You need an account only to sign with a team, and the Developer Program to upload."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does --strict fail an extension that converts fine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Without --strict, only errors block. With it, warnings block too. Findings tagged [auto-fixed] never count, because the conversion already resolves them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I analyze several extensions in one step?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, pass several inputs. --json, --report and -o name a single extension, so they are rejected in a batch run; use one step per extension for those."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Checking and building a Safari extension in GitHub Actions</h1>
+<div class="answer"><p>Apple doesn't publish a CI action for Safari Web Extensions. You need a macOS runner with Xcode, which GitHub's hosted macOS images include, and you call Apple's packager and <code>xcodebuild</code> yourself. Viaduct CLI fits in that job as a compatibility gate: <code>viaduct ./extension --analyze --strict</code> exits 1 on any Safari warning, and a <code>--ci</code> build compiles the app with no Apple account or secrets. It doesn't sign for distribution or upload.</p></div>
+</header>
+
+<section>
+<h2>With Apple's tools only</h2>
+<p>The packager has flags for running unattended:</p>
+<pre><code>xcrun safari-web-extension-packager ./extension \
+  --project-location build \
+  --app-name MyExtension \
+  --bundle-identifier com.example.myextension \
+  --swift --macos-only --copy-resources \
+  --no-open --no-prompt --force</code></pre>
+<p><code>--copy-resources</code> matters in CI: without it the project only references your checkout. You then build the generated project with <code>xcodebuild</code>. Two things to know before you script it:</p>
+<ul>
+<li>Don't build with <code>CODE_SIGNING_ALLOWED=NO</code> if you plan to load the result. It strips the App Sandbox entitlement, and Safari won't register an extension without it. An ad-hoc identity (<code>CODE_SIGN_IDENTITY=-</code>) keeps the entitlement.</li>
+<li>From Xcode 27.2 the packager writes <code>project.xcproj</code>, a JSON file, instead of <code>project.pbxproj</code>. A <code>sed</code> step that patches the pbxproj silently does nothing on a newer runner image.</li>
+</ul>
+<p>The packager reports unsupported manifest keys as text, with no machine-readable output or documented exit codes, so it can't fail a build on compatibility.</p>
+</section>
+<section>
+<h2>A workflow to start from</h2>
+<p>This job installs the CLI, checks the toolchain, fails on any Safari warning, then builds an ad-hoc signed app. The extension source is assumed to be in <code>./extension</code>.</p>
+<pre><code>name: safari
+on: [push, pull_request]
+
+jobs:
+  safari:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g @wodiom/viaduct
+      - run: viaduct --doctor
+      - name: Safari compatibility gate
+        run: viaduct ./extension --analyze --strict --report safari-report.md
+      - name: Build the Safari app (ad-hoc)
+        run: viaduct ./extension --ci --clean -o build/safari
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: safari-report
+          path: |
+            safari-report.md
+            build/safari/CONVERSION_REPORT.md</code></pre>
+<p><code>--doctor</code> fails the job early if the runner's Xcode is missing the packager or <code>xcodebuild</code>. <code>--report</code> writes the Markdown report even when the gate fails, so the artifact step uses <code>if: always()</code>. <code>--ci</code> copies resources into the generated project instead of symlinking them, which is what you want on a throwaway runner, and <code>-o</code> pins the output path so later steps can find it.</p>
+</section>
+<section>
+<h2>Gating on JSON instead</h2>
+<p><code>--strict</code> fails on every warning, which can be too much for an extension with known, accepted differences. The JSON report lets you choose the rule:</p>
+<pre><code>viaduct ./extension --analyze --json &gt; safari.json
+jq -e '.convertible' safari.json        # same verdict as a real conversion
+jq -e '.shimmed == 0' safari.json       # fail if any API relies on the shim
+jq '.counts' safari.json                # {"error":0,"warning":2,"info":3}</code></pre>
+<p><code>convertible</code> uses the same gate a conversion does, so it never disagrees with a real run. <code>autoFixed</code> and <code>shimmed</code> are separate counts. A rule on <code>shimmed</code> catches the day someone adds an API call that only works through emulation. In JSON mode even a broken archive prints parseable output, <code>{"error": "…", "convertible": false}</code>, so <code>jq</code> doesn't choke on a stack trace.</p>
+<p>Shared flags can live in <code>viaduct.config.json</code> at the repo root, which every run reads automatically. Flags typed on the command line win.</p>
+<pre><code>{
+  "bundle-id": "com.example.myextension",
+  "min-safari": "15.4",
+  "ci": true
+}</code></pre>
+<p>One-shot flags like <code>analyze</code>, <code>json</code> and <code>report</code> can't go in the file.</p>
+</section>
+<section>
+<h2>Exit codes</h2>
+<p>Every run ends with one of four codes, so a step fails for the right reason:</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Code</th><th scope="col">What it means in a job</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>Converted, built, or analysis found nothing blocking</td></tr>
+<tr><th scope="row">1</th><td>Blocking issues (or any warning with <code>--strict</code>), a failed build, a failed <code>--doctor</code> check, or an input that couldn't be found or downloaded</td></tr>
+<tr><th scope="row">2</th><td>A usage error: unknown flag, bad value, or flags that can't be combined, such as <code>--json</code> without <code>--analyze</code></td></tr>
+<tr><th scope="row">130</th><td>The job was cancelled; xcodebuild is stopped first</td></tr>
+</tbody></table></div><p class="note">Full list in the <a href="/viaduct-cli/docs/cli-reference/#exit-codes">CLI reference</a>.</p>
+</section>
+<section>
+<h2>Signing and uploading are a separate job</h2>
+<p>Viaduct builds ad-hoc by default and never archives, signs for distribution or uploads. A paid team can sign with <code>--team &lt;id&gt;</code>, but that needs your certificate in the runner's keychain, and the result is still a development build. For the release half of the pipeline, people use <a href="https://fastlane.tools/">fastlane</a>, rxliuli's <a href="https://github.com/rxliuli/safari-webext-publish-action">safari-webext-publish-action</a>, or Apple's packager in App Store Connect, which runs on Xcode Cloud. The <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a> covers those routes.</p>
+<p>A common split: the viaduct gate runs on every pull request, and the release job runs on tags. For what the gate's findings mean and how to fix them, see <a href="/viaduct-cli/guides/port-chrome-extension-to-safari/">porting your extension to Safari</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I run this on a Linux or Windows runner?</summary><div><p>No. Both Apple's packager and <code>xcodebuild</code> exist only in Xcode, so the job needs a macOS runner.</p></div></details>
+<details><summary>Does the CI build need an Apple Developer account?</summary><div><p>Not for an ad-hoc build. You need an account only to sign with a team, and the Developer Program to upload.</p></div></details>
+<details><summary>Why does --strict fail an extension that converts fine?</summary><div><p>Without <code>--strict</code>, only errors block. With it, warnings block too. Findings tagged <code>[auto-fixed]</code> never count, because the conversion already resolves them.</p></div></details>
+<details><summary>Can I analyze several extensions in one step?</summary><div><p>Yes, pass several inputs. <code>--json</code>, <code>--report</code> and <code>-o</code> name a single extension, so they are rejected in a batch run; use one step per extension for those.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
+<div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Viaduct CLI guides</h2><ul>
+<li><a href="/viaduct-cli/guides/port-chrome-extension-to-safari/"><span>Port a Chrome extension to Safari</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/guides/publish-safari-extension-app-store/"><span>Publish to the App Store</span><small>Guide</small></a></li>
+<li><a href="/viaduct-cli/vs/safari-web-extension-converter/"><span>vs safari-web-extension-converter</span><small>Comparison</small></a></li>
+<li><a href="/viaduct-cli/guides/safari-extension-iphone-ipad/"><span>iPhone and iPad</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/viaduct-cli/guides/">Guides</a> · <a href="/viaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a> · <a href="/viaduct/">Viaduct for Mac</a> · <a href="/viaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/viaduct-cli/">Viaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
