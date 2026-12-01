@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to turn on dark app icons in macOS Tahoe</title>
+<meta name="description" content="Dark mode alone won't darken your Mac's app icons. The switch is Icon &amp; widget style in Appearance settings. Steps, Auto vs Always, and what to expect after.">
+<link rel="canonical" href="https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/">
+<meta name="theme-color" content="#0B0A08">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<meta property="og:title" content="How to turn on dark app icons in macOS Tahoe">
+<meta property="og:description" content="Dark mode alone won't darken your Mac's app icons. The switch is Icon &amp; widget style in Appearance settings. Steps, Auto vs Always, and what to expect after.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lampblack: dark icons for the apps that never got one, above a Dock in the Dark icon style.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to turn on dark app icons in macOS Tahoe">
+<meta name="twitter:description" content="Dark mode alone won't darken your Mac's app icons. The switch is Icon &amp; widget style in Appearance settings. Steps, Auto vs Always, and what to expect after.">
+<meta name="twitter:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0B0A08;--surface:#131110;--elevated:#1B1816;--card:#231F1C;--ink:#EDE6D8;--body:#B4AA9B;--mute:#8F8678;--accent:#EDE6D8;--on-accent:#14110D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to make app icons dark on a Mac",
+ "description": "Dark mode alone won't darken your Mac's app icons. The switch is Icon & widget style in Appearance settings. Steps, Auto vs Always, and what to expect after.",
+ "url": "https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/",
+ "mainEntityOfPage": "https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lampblack/assets/lampblack-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lampblack/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lampblack",
+   "item": "https://magicelklabs.com/lampblack/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lampblack/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Turn on dark icons",
+   "item": "https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why are my icons still light with Dark mode on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dark mode doesn't change icons. Set Icon &amp; widget style to Dark in System Settings › Appearance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I make only some app icons dark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with the built-in setting. Icon &amp; widget style applies to every app at once, and macOS has no per-app option. Lampblack also works only while the whole style is Dark."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I change folder colors too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The same pane has a Folder color option for Finder's folder icons. It shows when Default, Dark or Clear is selected. With Tinted, one color setting covers icons, widgets and folders."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lampblack/" class="brand" aria-label="Lampblack home"><img src="/lampblack/assets/lampblack-mark.png" width="28" height="28" alt=""><span>Lampblack</span></a>
+    <div class="nav-links"><a href="/lampblack/">The app</a><a href="/lampblack/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lampblack/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lampblack/">Lampblack</a><span>/</span><a href="/lampblack/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to make app icons dark on a Mac</h1>
+<div class="answer"><p>Open System Settings, click Appearance, and set <strong>Icon &amp; widget style</strong> to Dark. Then choose Always to keep icons dark all the time, or Auto to have them follow Light and Dark mode. It's free and built into macOS 26 Tahoe and later.</p></div>
+</header>
+
+<section>
+<h2>Steps</h2>
+<ol><li>Choose Apple menu › System Settings.</li><li>Click <strong>Appearance</strong> in the sidebar. You may need to scroll down to find it.</li><li>Find <strong>Icon &amp; widget style</strong> and click <strong>Dark</strong>.</li><li>Pick <strong>Always</strong> or <strong>Auto</strong> under it.</li></ol><p>Apps that ship a dark icon switch to it, and macOS makes dark versions for many apps that don't. Widgets on the desktop change with them, since it's one setting for both.</p><p>The setting first appeared in macOS 26 Tahoe. Older versions of macOS don't have it, and there the only way to get dark icons is to replace them one by one.</p>
+</section>
+<section>
+<h2>Dark mode and dark icons are separate</h2>
+<p>This trips up a lot of people. The <strong>Appearance</strong> row at the top of the pane (Light, Dark, Auto) controls windows, menus and buttons. Icon &amp; widget style controls icons. You can mix them freely:</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">Appearance</th><th scope="col">Icon &amp; widget style</th><th scope="col">What you get</th></tr></thead><tbody>
+<tr><th scope="row">Dark</th><td>Default</td><td>Dark windows, light icons. The usual cause of "my icons won't go dark".</td></tr>
+<tr><th scope="row">Light</th><td>Dark, Always</td><td>Light windows, dark icons.</td></tr>
+<tr><th scope="row">Dark</th><td>Dark, Auto</td><td>Both dark. Switch Appearance to Light and the icons go light too.</td></tr>
+<tr><th scope="row">Auto</th><td>Dark, Auto</td><td>Everything changes together on the schedule macOS uses for Auto.</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Auto or Always</h2>
+<p><strong>Always</strong> keeps icons dark whatever the rest of the system is doing. Pick it if you like dark icons on a light desktop, or if you want the Dock to look the same all day.</p><p><strong>Auto</strong> ties the icons to the Appearance setting. On its own that only matters when you change Appearance by hand. Combined with Appearance set to Auto, which Apple says follows your Night Shift schedule or sunrise and sunset, your icons flip from light to dark in the evening along with your windows.</p>
+</section>
+<section>
+<h2>Checking the setting from Terminal</h2>
+<p>If you script your setup, the icon style is stored as a global default called <code>AppleIconAppearanceTheme</code>. Read it with:</p><pre><code>defaults read -g AppleIconAppearanceTheme</code></pre><ul><li>No value (the command reports it doesn't exist): Default, light icons.</li><li><code>RegularDark</code>: Dark, Always.</li><li><code>RegularAutomatic</code>: Dark, Auto.</li><li><code>ClearDark</code> or <code>TintedDark</code>: Clear or Tinted, set to Always.</li></ul><p>Use it to check which style a Mac is on. To change the style, use System Settings.</p>
+</section>
+<section>
+<h2>What Clear and Tinted do instead</h2>
+<p>The same row has two more choices. <strong>Clear</strong> makes icons transparent, with its own Light, Dark and Auto options. <strong>Tinted</strong> draws icons opaque on a dark background in the color you choose. In both, macOS restyles every app's own icon, so no app is left out the way some are in the Dark style. A custom icon you set yourself is drawn exactly as it is, with no glass or tint. More on that in <a href="/lampblack/guides/custom-app-icon-light-dark-mac/">custom icons in light and dark</a>.</p>
+</section>
+<section>
+<h2>Some icons stayed light</h2>
+<p>That's normal. macOS can only darken an icon when the app ships a dark version or when its own automatic darkening handles it, and it skips some icons. <a href="/lampblack/guides/mac-app-icons-not-dark/">Why some app icons don't turn dark</a> explains which ones and why.</p><p>For those leftovers, <a href="/lampblack/">Lampblack</a> makes a dark icon from each app's own logo and shows it only in the Dark style. It does nothing in Default, Clear or Tinted.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Why are my icons still light with Dark mode on?</summary><div><p>Dark mode doesn't change icons. Set Icon &amp; widget style to Dark in System Settings › Appearance.</p></div></details>
+<details><summary>Can I make only some app icons dark?</summary><div><p>Not with the built-in setting. Icon &amp; widget style applies to every app at once, and macOS has no per-app option. Lampblack also works only while the whole style is Dark.</p></div></details>
+<details><summary>Can I change folder colors too?</summary><div><p>Yes. The same pane has a Folder color option for Finder's folder icons. It shows when Default, Dark or Clear is selected. With Tinted, one color setting covers icons, widgets and folders.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lampblack/assets/lampblack-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lampblack</p><p>Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. $7 once, for macOS 26 or later.</p></div>
+<div class="product-actions"><a href="/lampblack/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lampblack guides</h2><ul>
+<li><a href="/lampblack/guides/mac-app-icons-not-dark/"><span>Icons that stay bright</span><small>Guide</small></a></li>
+<li><a href="/lampblack/guides/custom-app-icon-light-dark-mac/"><span>Custom icons in light and dark</span><small>Guide</small></a></li>
+<li><a href="/lampblack/vs/replacicon/"><span>Lampblack vs Replacicon</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lampblack/privacy.html">Privacy</a> · <a href="/lampblack/terms.html">Terms</a> · <a href="/lampblack/security.html">Security</a> · <a href="/lampblack/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lampblack">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lampblack/">Lampblack</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Privacy|/lampblack/privacy.html, Terms|/lampblack/terms.html, Security|/lampblack/security.html, License|/lampblack/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

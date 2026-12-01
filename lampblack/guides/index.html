@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dark app icons on the Mac: Lampblack guides</title>
+<meta name="description" content="How the Dark icon style in macOS Tahoe works, why some app icons stay bright, what custom icons can and can't do, and how Lampblack compares with Replacicon.">
+<link rel="canonical" href="https://magicelklabs.com/lampblack/guides/">
+<meta name="theme-color" content="#0B0A08">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<meta property="og:title" content="Dark app icons on the Mac: Lampblack guides">
+<meta property="og:description" content="How the Dark icon style in macOS Tahoe works, why some app icons stay bright, what custom icons can and can't do, and how Lampblack compares with Replacicon.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lampblack/guides/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lampblack: dark icons for the apps that never got one, above a Dock in the Dark icon style.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dark app icons on the Mac: Lampblack guides">
+<meta name="twitter:description" content="How the Dark icon style in macOS Tahoe works, why some app icons stay bright, what custom icons can and can't do, and how Lampblack compares with Replacicon.">
+<meta name="twitter:image" content="https://magicelklabs.com/lampblack/assets/lampblack-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0B0A08;--surface:#131110;--elevated:#1B1816;--card:#231F1C;--ink:#EDE6D8;--body:#B4AA9B;--mute:#8F8678;--accent:#EDE6D8;--on-accent:#14110D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Dark app icons on the Mac: Lampblack guides",
+ "description": "How the Dark icon style in macOS Tahoe works, why some app icons stay bright, what custom icons can and can't do, and how Lampblack compares with Replacicon.",
+ "url": "https://magicelklabs.com/lampblack/guides/",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lampblack/#app"
+ },
+ "hasPart": [
+  {
+   "@type": "Article",
+   "headline": "Why some app icons don't turn dark on your Mac",
+   "url": "https://magicelklabs.com/lampblack/guides/mac-app-icons-not-dark/"
+  },
+  {
+   "@type": "Article",
+   "headline": "How to make app icons dark on a Mac",
+   "url": "https://magicelklabs.com/lampblack/guides/make-app-icons-dark-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Can a custom app icon switch between light and dark on a Mac?",
+   "url": "https://magicelklabs.com/lampblack/guides/custom-app-icon-light-dark-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Lampblack vs Replacicon",
+   "url": "https://magicelklabs.com/lampblack/vs/replacicon/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lampblack",
+   "item": "https://magicelklabs.com/lampblack/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lampblack/guides/"
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lampblack/" class="brand" aria-label="Lampblack home"><img src="/lampblack/assets/lampblack-mark.png" width="28" height="28" alt=""><span>Lampblack</span></a>
+    <div class="nav-links"><a href="/lampblack/">The app</a><a href="/lampblack/guides/" aria-current="page">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lampblack/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lampblack/">Lampblack</a></nav>
+<header class="lead"><h1>Guides to dark app icons on the Mac</h1><div class="answer"><p>Short, practical answers about the Dark icon style that arrived in macOS 26 Tahoe: how to turn it on, why a few apps ignore it, and what you can do about the ones that stay bright.</p></div></header>
+<section class="index"><h2>Guides</h2><ul>
+<li><a href="/lampblack/guides/mac-app-icons-not-dark/"><span>Icons that stay bright</span><small>You turned on dark icons in macOS Tahoe and a few apps still glow white. Here is how macOS decides which icons go dark, and what fixes the ones that stay light.</small></a></li>
+<li><a href="/lampblack/guides/make-app-icons-dark-mac/"><span>Turn on dark icons</span><small>Dark mode alone won't darken your Mac's app icons. The switch is Icon &amp; widget style in Appearance settings. Steps, Auto vs Always, and what to expect after.</small></a></li>
+<li><a href="/lampblack/guides/custom-app-icon-light-dark-mac/"><span>Custom icons in light and dark</span><small>A Finder custom icon holds one image, so it can't follow the Dark icon style by itself. What happens when you try, a manual workaround, and what Lampblack does.</small></a></li>
+</ul></section>
+<section class="index"><h2>Comparisons</h2><ul>
+<li><a href="/lampblack/vs/replacicon/"><span>Lampblack vs Replacicon</span><small>Replacicon swaps app icons for designs you pick. Lampblack makes dark icons from each app's own logo, for the Dark style only. Prices, features, which to pick.</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lampblack/privacy.html">Privacy</a> · <a href="/lampblack/terms.html">Terms</a> · <a href="/lampblack/security.html">Security</a> · <a href="/lampblack/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lampblack">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lampblack/">Lampblack</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Privacy|/lampblack/privacy.html, Terms|/lampblack/terms.html, Security|/lampblack/security.html, License|/lampblack/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
