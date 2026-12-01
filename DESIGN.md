@@ -208,11 +208,19 @@ scheme is a bug.
   and reduced motion get a plain `<video>` instead, decided before the engine
   mounts: phones play the `-phone` cut muted on a loop while it is on screen,
   reduced motion shows controls. Where the recording isn't the page's own
-  extension, one line under it says what it shows. After it, at most two 4/8
-  ledger rows, the FAQ (the price is one answer in it), and the other guides
-  as one line. No facts strip, callout cards, icons in the head, category
-  eyebrow, closing price band or link arrows. The "Updated" date sits at the
-  foot beside the trademark note. Only the hub has no recording; it is a
+  extension, one line under it says what it shows. A guide no recording
+  shows (the iPhone and iPad guides) gets the still variant instead: the same
+  steps beside a framed screenshot of Viaduct, sized like the recording and
+  never pinned, with plain numerals; that page loads neither scroll-craft nor
+  guide.js. After it, at most two 4/8 ledger rows, the FAQ (the price is one
+  answer in it), and the other guides as one line. Every extension guide also
+  has an "On iPhone and iPad" row before its FAQ: the same short paragraph on
+  each (with a license Viaduct installs it on the device and keeps it current),
+  plus what its known limit or an `ios` note says differs there, and a link to
+  the iPhone guide. It never says whether the extension was tried on a device.
+  No facts strip, callout cards, icons in the head, category eyebrow, closing
+  price band or link arrows. The "Updated" date sits at the foot beside the
+  trademark note. Only the hub has neither recording nor still; it is a
   catalogue, with each extension's icon in its tables.
 - The other products' guides and comparisons (`/<app>/guides/`, `/<app>/vs/`)
   share one plain article page from `assets/guides/build.mjs` and
@@ -696,6 +704,11 @@ scripts that make its images.
     running in Safari, shown on the Dark Reader guide. From the media kit's
     `viaduct-safari-extension-running.png`, converted to sRGB, cropped to its
     top-left 1700×1300, then `cwebp -q 82 -m 6 -sharp_yuv -resize 1400 0`.
+  - `viaduct/assets/viaduct-device-install-dark.webp` (1120×1520) and
+    `viaduct-settings-devices-dark.webp` (1360×1898): 2x captures of Viaduct's
+    "Install on iPhone or iPad" sheet and of Settings → Extensions with the
+    "Install every extension on" device list. The product page's `#iphone`
+    section and the stills on the iPhone and iPad topic guides.
   - `viaduct/assets/viaduct-drop.mp4` (1260×940) + `-poster.webp` (first
     frame): the media kit's `videos/viaduct-drop-and-convert.mp4`, cropped to
     the window below its title bar (`crop=1260:940:330:90`), first frame held
@@ -765,10 +778,12 @@ scripts that make its images.
 
 Static, zero build step, except `viaduct/extensions/build.js` which generates
 the 29 extension guides, the general guide (`chrome-extensions-in-safari/`),
-the hub (one compatibility table per category, then the topic guides), the six
+the hub (one compatibility table per category, then the topic guides), the 10
 topic guides in `viaduct/guides/` and the sitemap: `node build.js` after
 editing it. The topic guides use the extension guides' page, with their own
-body, a "Viaduct / <guide>" breadcrumb and no hub crumb.
+body, a "Viaduct / <guide>" breadcrumb and no hub crumb. Four of them are
+about iPhone and iPad, one of those a comparison with Orion
+(`viaduct-vs-orion-iphone/`), kept beside the Apple packager comparison.
 Each guide prints an "Updated" date at its foot, and uses the same date as its
 JSON-LD `dateModified` and its sitemap `lastmod`: the date of the last commit
 that touched the guide's file. A changed guide shows its new date only after

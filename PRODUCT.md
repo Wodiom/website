@@ -13,7 +13,7 @@ Brand / marketing. Design IS the product here: the site must sell $7–$29
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
 five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
-+ hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages,
++ hub (`/viaduct/extensions/`), 10 topic guides (`/viaduct/guides/`, four of them on iPhone and iPad), privacy pages,
 and the two command-line tools' pages, Viaduct CLI (`/viaduct-cli/`, Safari) and
 Lavaduct CLI (`/lavaduct-cli/`, Firefox), each with its docs (`<tool>/docs/`).
 Lector, Spyglass, Lampblack, Lavaduct and both CLIs also have guides and
