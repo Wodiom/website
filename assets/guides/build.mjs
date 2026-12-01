@@ -13,7 +13,10 @@ const SITE = 'https://magicelklabs.com';
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wodiom', url: `${SITE}/` };
 const CSS_V = 1;
 
-const CSP = "default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'";
+// The extension guides' policy (viaduct/extensions/build.js), Umami and the Google tag included, without
+// upgrade-insecure-requests so WebKit previews over http still load the page's assets.
+const G = 'https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net';
+const CSP = `default-src 'self'; script-src 'self' https://cloud.umami.is ${G}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: ${G} https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is ${G} https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
