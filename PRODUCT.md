@@ -4,7 +4,8 @@
 
 The public website of Wodiom, a studio selling focused,
 native Mac apps. Static HTML on GitHub Pages (custom domain magicelklabs.com),
-zero build step except `viaduct/extensions/build.js`.
+zero build step except `viaduct/extensions/build.js`, `assets/guides/build.mjs`
+and `assets/cli/build.mjs`.
 
 ## Register
 
@@ -15,6 +16,10 @@ five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampb
 + hub (`/viaduct/extensions/`), 6 topic guides (`/viaduct/guides/`), privacy pages,
 and the two command-line tools' pages, Viaduct CLI (`/viaduct-cli/`, Safari) and
 Lavaduct CLI (`/lavaduct-cli/`, Firefox), each with its docs (`<tool>/docs/`).
+Lector, Spyglass, Lampblack, Lavaduct and both CLIs also have guides and
+comparison pages (`/<app>/guides/`, `/<app>/vs/`): each answers one search,
+gives the free or built-in route first where one exists, and says when the
+competitor is the better pick. They bring search visitors to the product page.
 
 ## Audience
 

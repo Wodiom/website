@@ -213,6 +213,15 @@ scheme is a bug.
   eyebrow, closing price band or link arrows. The "Updated" date sits at the
   foot beside the trademark note. Only the hub has no recording; it is a
   catalogue, with each extension's icon in its tables.
+- The other products' guides and comparisons (`/<app>/guides/`, `/<app>/vs/`)
+  share one plain article page from `assets/guides/build.mjs` and
+  `assets/guides/guides.css`, coloured by the product's own tokens set in its
+  `:root`. Glass nav pill with the product mark, crumb, h1, one sentence, an
+  eyebrow with "Guide" or "Comparison" and the Updated date, then the short
+  answer up front, then sections of prose, steps, a framed screenshot or clip
+  from the product's assets, and tables. Wide tables scroll inside their frame
+  on phones, never the page. Then FAQ rows, one product card with its Download
+  and Buy buttons, the related guides, and the footer. No scroll-craft.
 
 ### The studio pages
 
@@ -758,6 +767,11 @@ Each guide prints an "Updated" date at its foot, and uses the same date as its
 JSON-LD `dateModified` and its sitemap `lastmod`: the date of the last commit
 that touched the guide's file. A changed guide shows its new date only after
 it is committed and build.js runs again.
+
+`assets/guides/build.mjs` writes the guides, comparisons and hubs for Lector,
+Spyglass, Lampblack, Lavaduct and both CLIs from `assets/guides/data/<app>.mjs`,
+plus `assets/guides/urls.json`, which `viaduct/extensions/build.js` reads into
+the sitemap. Run it, then build.js, after editing a data file.
 
 `assets/cli/build.mjs` renders the command-line tools' docs from their GitHub
 wikis: the Viaduct-CLI wiki into `viaduct-cli/docs/` and the Lavaduct wiki

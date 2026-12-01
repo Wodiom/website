@@ -18,7 +18,8 @@ The site is static: hand-written HTML, no framework and no bundler. GitHub Pages
 - `viaduct/` holds the Viaduct product page, its legal pages, `viaduct/extensions/`, a set of SEO guide pages with a hub index (one page per popular Chrome extension), and `viaduct/guides/`, the topic guides (the 7-day limit, .crx files, moving from Chrome or Arc and so on).
 - `lector/` holds the Lector product page and its legal pages.
 - `lampblack/` holds the Lampblack product page and its legal pages.
-- `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags Gumroad buy links with where the visitor came from, and `analytics.js`, which loads Umami and counts Buy and Download clicks), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons and the web manifest.
+- `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags Gumroad buy links with where the visitor came from, and `analytics.js`, which loads Umami and counts Buy and Download clicks), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons, the web manifest, and `guides/`, the generator for the other products' guides.
+- Lector, Spyglass, Lampblack, Lavaduct, Viaduct CLI and Lavaduct CLI each have guides at `/<app>/guides/<slug>/`, comparisons at `/<app>/vs/<competitor>/`, and a hub listing both at `/<app>/guides/`.
 - `DESIGN.md` covers the brand and visual rules. Read it before editing any page.
 - `PRODUCT.md` explains what the site is for and how it converts.
 
@@ -34,7 +35,7 @@ Then open http://localhost:8000.
 
 ## Generated files
 
-Three things in the repo are generated, and each gets committed alongside the change that caused it.
+Four things in the repo are generated, and each gets committed alongside the change that caused it.
 
 ### Extension guides, topic guides and the sitemap
 
@@ -46,6 +47,17 @@ node build.js
 ```
 
 That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml` for the whole site. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
+
+### Product guides and comparisons
+
+Every `guides/` and `vs/` page outside `viaduct/` comes from one data file per product, `assets/guides/data/<app>.mjs`, rendered in a shared template (`assets/guides/build.mjs`, styled by `assets/guides/guides.css`). Edit the data file, then rebuild the pages and the sitemap:
+
+```
+node assets/guides/build.mjs
+node viaduct/extensions/build.js
+```
+
+The first writes the pages, a hub per product and `assets/guides/urls.json`; the second adds those URLs to `sitemap.xml`. A page's "Updated" date is the `updated` field in its data entry, so change it when the facts change. A comparison names the date its competitor's facts were checked.
 
 ### Viaduct CLI and Lavaduct CLI docs
 
