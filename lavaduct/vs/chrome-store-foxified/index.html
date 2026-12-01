@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chrome Store Foxified stopped working. What now?</title>
+<meta name="description" content="Chrome Store Foxified has been broken on current Firefox since 2019. What it did, why it isn't foxified.org, and how Lavaduct compares as a replacement today.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Chrome Store Foxified stopped working. What now?">
+<meta property="og:description" content="Chrome Store Foxified has been broken on current Firefox since 2019. What it did, why it isn't foxified.org, and how Lavaduct compares as a replacement today.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chrome Store Foxified stopped working. What now?">
+<meta name="twitter:description" content="Chrome Store Foxified has been broken on current Firefox since 2019. What it did, why it isn't foxified.org, and how Lavaduct compares as a replacement today.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Chrome Store Foxified and what replaced it",
+ "description": "Chrome Store Foxified has been broken on current Firefox since 2019. What it did, why it isn't foxified.org, and how Lavaduct compares as a replacement today.",
+ "url": "https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Chrome Store Foxified",
+   "item": "https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Chrome Store Foxified still work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Its README has said since May 2019 that it doesn't work with current Firefox, and its author stopped working on it in 2018."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is foxified.org the same thing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. foxified.org is Foxified Emulator, a Chrome extension that runs Firefox add-ons in Chromium browsers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the closest free replacement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CRX Installer, a free add-on for Firefox builds that accept unsigned add-ons, such as Nightly, Developer Edition, LibreWolf and Zen."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Chrome Store Foxified and what replaced it</h1>
+<div class="answer"><p>Chrome Store Foxified no longer works. Its GitHub README has said since May 20, 2019 that it "is not working with the latest versions of Firefox". It was a free add-on that converted Chrome Web Store extensions and installed them signed through your own Mozilla account, or as temporary add-ons. Lavaduct does that job on current release Firefox without a Mozilla account, and costs $19 after 2 free conversions.</p></div>
+</header>
+
+<section>
+<h2>What Foxified did</h2>
+<p>Chrome Store Foxified, by Noitidart, was open source under the Mozilla Public License 2.0. It put an Add to Firefox button on Chrome Web Store pages. Clicking it downloaded the .crx, rewrote the manifest for Firefox, and installed the result in one of two ways: as a temporary add-on, or signed through addons.mozilla.org under your own account, after you accepted Mozilla's developer agreement the first time.</p>
+<p>gHacks reports its author said in September 2018 that he'd stop working on it. The README's workaround runs Foxified in a portable copy of Firefox 56 from 2017 to get the signed file, then copies it into your current Firefox. That old Firefox hasn't had security fixes in years.</p>
+</section>
+<section>
+<h2>Not the same as foxified.org</h2>
+<p>The site foxified.org belongs to an unrelated product, Foxified Emulator. It's a Chrome extension that runs Firefox add-ons in Chrome, Edge, Opera and other Chromium browsers, which is the opposite direction. Search results mix the two up.</p>
+</section>
+<section>
+<h2>Feature by feature</h2>
+<p>Chrome Store Foxified as its README and gHacks describe it, against Lavaduct today.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Chrome Store Foxified</th><th scope="col">Lavaduct</th></tr></thead><tbody>
+<tr><th scope="row">Works on current Firefox</th><td>No, per its README since 2019</td><td>Yes, Firefox 153 or later</td></tr>
+<tr><th scope="row">Add to Firefox on the store page</th><td>Yes</td><td>Yes, switched on in Settings</td></tr>
+<tr><th scope="row">Input</th><td>Store page or .crx</td><td>Store link, .crx, .zip or folder</td></tr>
+<tr><th scope="row">How the add-on stays</th><td>Signed by Mozilla under your account, or temporary until restart</td><td>Reloaded by Lavaduct's agent at each Firefox start</td></tr>
+<tr><th scope="row">Mozilla developer account</th><td>Needed for permanent installs</td><td>Not needed</td></tr>
+<tr><th scope="row">Chrome-only APIs</th><td>Manifest rewrite</td><td>Manifest rewrite plus a layer for side panels, offscreen pages, Google sign-in, page messaging and native apps</td></tr>
+<tr><th scope="row">What you install</th><td>A Firefox add-on</td><td>A desktop app for Windows, Linux or Mac, plus an optional store-button add-on</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>Free for 2 conversions (removed after 7 days), then $19 once</td></tr>
+<tr><th scope="row">Source</th><td>Open source, MPL-2.0</td><td>Converter open source; app source published under PolyForm Shield</td></tr>
+</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://github.com/Noitidart/Chrome-Store-Foxified">Chrome Store Foxified's GitHub page</a> and <a href="https://www.ghacks.net/2016/05/23/install-google-chrome-extensions-firefox/">gHacks</a>.</p>
+</section>
+<section>
+<h2>Where Foxified was the better pick</h2>
+<p>In its day, Foxified cost nothing and its code was open end to end. Its permanent installs were real signed add-ons, which Firefox treats like anything from addons.mozilla.org, with no helper running at startup and nothing to install outside the browser. Lavaduct is paid after two conversions and relies on an agent to reload add-ons each time Firefox opens.</p>
+<p>None of that applies on a current Firefox, where Foxified doesn't run. If free and open source matter more than release Firefox, look at <a href="/lavaduct/vs/crx-installer/">CRX Installer</a>. It even lists "Chrome store foxified" among its search tags, though it needs a Firefox build that accepts unsigned add-ons.</p>
+</section>
+<section>
+<h2>Moving on from Foxified</h2>
+<p>Add-ons Foxified signed under your Mozilla account years ago are ordinary signed add-ons, and they stay until you remove them or Mozilla disables them. They're also frozen at the version you converted. For anything new, paste the store link into Lavaduct or use its Add to Firefox button. Even if Foxified's signing route still ran, Mozilla's policies now ask for the source of any minified code from December 1, 2026, which most store extensions contain.</p>
+<p>The <a href="/lavaduct/guides/install-chrome-extensions-in-firefox/">main guide</a> covers the free routes first.</p>
+<figure class="shot"><img src="/lavaduct/assets/lavaduct-step-add.webp" width="1040" height="320" alt="Lavaduct's orange Add to Firefox button on a Chrome Web Store page." loading="lazy" decoding="async"></figure>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Chrome Store Foxified still work?</summary><div><p>No. Its README has said since May 2019 that it doesn't work with current Firefox, and its author stopped working on it in 2018.</p></div></details>
+<details><summary>Is foxified.org the same thing?</summary><div><p>No. foxified.org is Foxified Emulator, a Chrome extension that runs Firefox add-ons in Chromium browsers.</p></div></details>
+<details><summary>What is the closest free replacement?</summary><div><p><a href="/lavaduct/vs/crx-installer/">CRX Installer</a>, a free add-on for Firefox builds that accept unsigned add-ons, such as Nightly, Developer Edition, LibreWolf and Zen.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/vs/crx-installer/"><span>CRX Installer</span><small>Comparison</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/convert-crx-to-xpi/"><span>Convert CRX to XPI</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/import-chrome-extensions-to-firefox/"><span>Import Chrome extensions to Firefox</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

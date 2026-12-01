@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Translate's Chrome extension in Firefox</title>
+<meta name="description" content="Google makes no Translate add-on for Firefox. Firefox translates pages itself, and Lavaduct converts Google's own extension. What was tested and what wasn't.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Google Translate's Chrome extension in Firefox">
+<meta property="og:description" content="Google makes no Translate add-on for Firefox. Firefox translates pages itself, and Lavaduct converts Google's own extension. What was tested and what wasn't.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Translate's Chrome extension in Firefox">
+<meta name="twitter:description" content="Google makes no Translate add-on for Firefox. Firefox translates pages itself, and Lavaduct converts Google's own extension. What was tested and what wasn't.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Using the Google Translate extension in Firefox",
+ "description": "Google makes no Translate add-on for Firefox. Firefox translates pages itself, and Lavaduct converts Google's own extension. What was tested and what wasn't.",
+ "url": "https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Google Translate in Firefox",
+   "item": "https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is there an official Google Translate add-on for Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. As of December 1, 2026, every Google Translate result on addons.mozilla.org is from another developer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Firefox translate pages without an add-on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, since Firefox 118. Click the translate icon in the address bar on a page in a supported language. It runs on your computer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the converted extension stay after Firefox restarts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Lavaduct's agent loads it again a second or two after each start. On the free plan it's removed after 7 days; with a license it stays and updates weekly from the Chrome Web Store."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Using the Google Translate extension in Firefox</h1>
+<div class="answer"><p>Google doesn't publish its Translate extension for Firefox, and the add-ons named Google Translate on addons.mozilla.org come from other developers. For whole pages, Firefox has built-in translation that runs on your computer. If you want Google's own extension, Lavaduct converts it from the Chrome Web Store. In the converter's tests version 2.0.18 installed and its popup rendered, but nobody has watched it translate in Firefox yet.</p></div>
+</header>
+
+<section>
+<h2>Firefox already translates pages</h2>
+<p>Since version 118, Firefox can translate a web page without any add-on. When a page is in a supported language, a translate icon appears in the address bar. The translation runs on your computer; the language model downloads the first time you use a language, and the page text doesn't go to a server. The language list is shorter than Google's, so check it covers yours.</p>
+</section>
+<section>
+<h2>Translator add-ons on addons.mozilla.org</h2>
+<p>Searching addons.mozilla.org for Google Translate on December 1, 2026 returned none from Google. The most used were <a href="https://addons.mozilla.org/firefox/addon/to-google-translate/">To Google Translate</a> by Juan Escobar, <a href="https://addons.mozilla.org/firefox/addon/simple-translate/">Simple Translate</a> by sienori, and Google Translator for Firefox by nobzol. These are independent projects. They work differently from Google's extension and from each other, so read each listing to see what it sends where.</p>
+</section>
+<section>
+<h2>Converting Google's extension with Lavaduct</h2>
+<ol>
+<li>Open the Google Translate page in the Chrome Web Store, in Firefox.</li>
+<li>Click Add to Firefox if you've switched the button on in Lavaduct's Settings. Otherwise copy the address and paste it into Lavaduct's window, then press Convert &amp; Install.</li>
+<li>The extension's icon appears in Firefox's toolbar. Click it for the popup.</li>
+</ol>
+<p>The recording below is that conversion: the store link pasted, Convert &amp; Install, and the card reading Installed in Firefox.</p>
+<figure class="shot"><video poster="/lavaduct/assets/lavaduct-convert-poster.webp" width="1080" height="1360" muted loop playsinline controls preload="none" aria-label="Screen recording of Lavaduct: a Chrome Web Store link for Google Translate is pasted into the window, Convert and Install is pressed, and the card reads Installed in Firefox."><source src="/lavaduct/assets/lavaduct-convert-m.mp4" media="(max-width: 700px)"><source src="/lavaduct/assets/lavaduct-convert.mp4"></video></figure>
+</section>
+<section>
+<h2>What was tested, and what wasn't</h2>
+<p>The tests come from Lavaduct's open-source converter, loaded as a temporary add-on in release Firefox 160 on macOS. Google Translate 2.0.18 installed and stayed enabled, its real popup rendered, and its background ran without errors. One fix was needed first: its manifest gives the author as an object, which Firefox refuses, so the converter rewrites it.</p>
+<p>The converter's <a href="/lavaduct-cli/docs/tested-extensions/#how-to-read-a-status">Tested extensions</a> page rates it Loads, not Works. Loads means the extension installed and its interface rendered, but its main job, here translating text, sat outside what the run did. Treat it as likely to work and unproven.</p>
+</section>
+<section>
+<h2>Which one to use</h2>
+<p>For reading whole pages in a language Firefox supports, the built-in translation is free and keeps the text on your computer. Google's extension is the one to try if you want its popup for selected words, or a language Firefox doesn't cover. It's Google's code, so it sends text to Google as it does in Chrome. Lavaduct itself converts on your computer and has no analytics.</p>
+<p>For other extensions that are Chrome-only, the <a href="/lavaduct/guides/claude-in-chrome-on-firefox/">Claude in Chrome guide</a> is a similar case with much more tested.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Is there an official Google Translate add-on for Firefox?</summary><div><p>No. As of December 1, 2026, every Google Translate result on addons.mozilla.org is from another developer.</p></div></details>
+<details><summary>Can Firefox translate pages without an add-on?</summary><div><p>Yes, since Firefox 118. Click the translate icon in the address bar on a page in a supported language. It runs on your computer.</p></div></details>
+<details><summary>Does the converted extension stay after Firefox restarts?</summary><div><p>Yes. Lavaduct's agent loads it again a second or two after each start. On the free plan it's removed after 7 days; with a license it stays and updates weekly from the Chrome Web Store.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/claude-in-chrome-on-firefox/"><span>Claude in Chrome on Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/import-chrome-extensions-to-firefox/"><span>Import Chrome extensions to Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"><span>Temporary add-on removed on restart</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

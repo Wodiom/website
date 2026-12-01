@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRX Installer vs Lavaduct for Chrome extensions</title>
+<meta name="description" content="CRX Installer is free and suits Zen, Floorp, LibreWolf and Nightly. Lavaduct is paid and works in release Firefox unpatched. Which to use, fact by fact.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/vs/crx-installer/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="CRX Installer vs Lavaduct for Chrome extensions">
+<meta property="og:description" content="CRX Installer is free and suits Zen, Floorp, LibreWolf and Nightly. Lavaduct is paid and works in release Firefox unpatched. Which to use, fact by fact.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/vs/crx-installer/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRX Installer vs Lavaduct for Chrome extensions">
+<meta name="twitter:description" content="CRX Installer is free and suits Zen, Floorp, LibreWolf and Nightly. Lavaduct is paid and works in release Firefox unpatched. Which to use, fact by fact.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "CRX Installer vs Lavaduct",
+ "description": "CRX Installer is free and suits Zen, Floorp, LibreWolf and Nightly. Lavaduct is paid and works in release Firefox unpatched. Which to use, fact by fact.",
+ "url": "https://magicelklabs.com/lavaduct/vs/crx-installer/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/vs/crx-installer/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "CRX Installer",
+   "item": "https://magicelklabs.com/lavaduct/vs/crx-installer/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does CRX Installer work on regular Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only after patching Firefox's omni.ja with the script its documentation provides and clearing the startup cache. The pref alone does nothing in release Firefox."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is CRX Installer the successor to Chrome Store Foxified?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not officially; it's a separate project. It lists \"Chrome store foxified\" in its AMO search tags, and fills a similar role. See what happened to Foxified."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lavaduct support Zen or LibreWolf?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lavaduct lists Firefox builds only. It hasn't been checked on forks, so CRX Installer is the safer choice there."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>CRX Installer vs Lavaduct</h1>
+<div class="answer"><p>Both put Chrome Web Store extensions into Firefox-based browsers. CRX Installer is a free, open-source add-on for builds that accept unsigned add-ons, such as Zen, Floorp, LibreWolf, Nightly and Developer Edition; regular Firefox needs a patch to its own program files first. Lavaduct is a paid desktop app that works in release Firefox as it ships. The browser you use mostly decides it.</p></div>
+</header>
+
+<section>
+<h2>How each one works</h2>
+<p>CRX Installer, by FoxRefire, is a Firefox add-on. It downloads an extension from the Chrome Web Store, patches it, and installs it as an unsigned add-on, so it needs a browser that allows those. Its GitHub README recommends Floorp; its AMO listing recommends Zen. Everywhere else you set <code>xpinstall.signatures.required</code> to false. For regular Firefox, its <a href="https://github.com/FoxRefire/ChromeXPIPorter/blob/main/docs/RegularFirefox.html">guide</a> has you run a Python script against Firefox's <code>omni.ja</code> and clear the startup cache.</p>
+<p>Lavaduct runs outside the browser. You give it a store link or file, or click its Add to Firefox button, and it converts the extension on your computer. Release Firefox won't keep an unsigned add-on, so Lavaduct's agent loads its add-ons again a second or two after each start.</p>
+</section>
+<section>
+<h2>Side by side</h2>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">CRX Installer</th><th scope="col">Lavaduct</th></tr></thead><tbody>
+<tr><th scope="row">Form</th><td>Firefox add-on (version 3.3)</td><td>Desktop app for Windows, Linux or Mac, with an agent</td></tr>
+<tr><th scope="row">Browsers it names</th><td>Zen, Floorp, Firefox Nightly, Developer Edition, LibreWolf</td><td>Firefox Release, Beta, Developer Edition, Nightly, ESR, Snap, Flatpak</td></tr>
+<tr><th scope="row">Release Firefox</th><td>After patching <code>omni.ja</code> with a Python script</td><td>Yes, unchanged</td></tr>
+<tr><th scope="row">Settings to change</th><td>Signature pref off, except in Floorp or Zen</td><td>None; Lavaduct writes a few <code>user.js</code> lines and removes them with the last add-on</td></tr>
+<tr><th scope="row">Install from the store page</th><td>Yes</td><td>Yes, Add to Firefox button</td></tr>
+<tr><th scope="row">Chrome API gaps</th><td>Offscreen polyfill</td><td>Side panel, offscreen, Google sign-in, page messaging, native apps, higher blocking-rule limit</td></tr>
+<tr><th scope="row">How add-ons stay</th><td>Installed unsigned, kept by browsers that allow it</td><td>Reloaded by the agent at each Firefox start</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>Free for 2 conversions (removed after 7 days), then $19 once</td></tr>
+<tr><th scope="row">License</th><td>AGPL-3.0</td><td>Converter open source; app under PolyForm Shield</td></tr>
+</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://addons.mozilla.org/firefox/addon/crxinstaller/">CRX Installer's AMO listing</a> (2.9K users, 4.73 stars from 30 reviews) and <a href="https://github.com/FoxRefire/ChromeXPIPorter">its GitHub repository</a>.</p>
+</section>
+<section>
+<h2>Where CRX Installer is the better pick</h2>
+<ul>
+<li>You use Zen, LibreWolf or Floorp. CRX Installer is tested there; Lavaduct names only Firefox's own builds and hasn't been checked on forks.</li>
+<li>You already run Nightly or Developer Edition with signature checks off. Then you don't need a separate app or an agent at all.</li>
+<li>You want it free and open source, with everything happening inside the browser.</li>
+</ul>
+</section>
+<section>
+<h2>Where Lavaduct fits</h2>
+<p>Lavaduct is for people who want to stay on release Firefox without touching its program files. The <code>omni.ja</code> patch changes Firefox's own code, needs write access to its install folder, and is undone whenever an update replaces that file. Lavaduct leaves the install alone.</p>
+<p>It also covers more of what Chrome extensions expect. Side panels open in Firefox's sidebar, Google sign-in through <code>getAuthToken</code> gets a sign-in window, and ad blockers get a profile limit of 330,000 blocking rules instead of Firefox's 30,000. Its converter keeps a public list of <a href="/lavaduct-cli/docs/tested-extensions/">tested extensions</a>, and when an extension can't work in Firefox, the conversion stops and says why.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does CRX Installer work on regular Firefox?</summary><div><p>Only after patching Firefox's <code>omni.ja</code> with the script its documentation provides and clearing the startup cache. The pref alone does nothing in release Firefox.</p></div></details>
+<details><summary>Is CRX Installer the successor to Chrome Store Foxified?</summary><div><p>Not officially; it's a separate project. It lists "Chrome store foxified" in its AMO search tags, and fills a similar role. See <a href="/lavaduct/vs/chrome-store-foxified/">what happened to Foxified</a>.</p></div></details>
+<details><summary>Does Lavaduct support Zen or LibreWolf?</summary><div><p>Lavaduct lists Firefox builds only. It hasn't been checked on forks, so CRX Installer is the safer choice there.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/vs/chrome-store-foxified/"><span>Chrome Store Foxified</span><small>Comparison</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-unsigned-add-on-in-firefox/"><span>Install an unsigned add-on</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/import-chrome-extensions-to-firefox/"><span>Import Chrome extensions to Firefox</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Firefox drops temporary add-ons after a restart</title>
+<meta name="description" content="Add-ons loaded in about:debugging vanish when Firefox quits. Four ways to keep one: reload it, use Developer Edition, get it signed, or let Lavaduct reload it.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Why Firefox drops temporary add-ons after a restart">
+<meta property="og:description" content="Add-ons loaded in about:debugging vanish when Firefox quits. Four ways to keep one: reload it, use Developer Edition, get it signed, or let Lavaduct reload it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Firefox drops temporary add-ons after a restart">
+<meta name="twitter:description" content="Add-ons loaded in about:debugging vanish when Firefox quits. Four ways to keep one: reload it, use Developer Edition, get it signed, or let Lavaduct reload it.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Keep a temporary add-on after Firefox restarts",
+ "description": "Add-ons loaded in about:debugging vanish when Firefox quits. Four ways to keep one: reload it, use Developer Edition, get it signed, or let Lavaduct reload it.",
+ "url": "https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Temporary add-on removed on restart",
+   "item": "https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does a temporary add-on lose its settings on restart?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. Firefox keeps a temporary add-on's storage after it quits, so loading the same add-on again picks its settings back up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can about:config make a temporary add-on permanent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in release or Beta Firefox, which ignore xpinstall.signatures.required. Developer Edition, Nightly and ESR honor it, and there you can install an unsigned .xpi instead. The converter's limitations page has the details."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is leaving the developer tools connection open a risk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anything connected to it controls that Firefox, which is why Lavaduct opens it only for the second or two it takes to load your add-ons, then closes it."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Keep a temporary add-on after Firefox restarts</h1>
+<div class="answer"><p>Firefox removes every add-on loaded through <code>about:debugging</code> when it quits. That is by design, and no setting in release Firefox changes it. The free ways around it are reloading the add-on after each start, installing it unsigned in Developer Edition, Nightly or ESR, or getting it signed by Mozilla. Lavaduct does the reloading for you, a second or two after every Firefox start.</p></div>
+</header>
+
+<section>
+<h2>Why it disappears</h2>
+<p>Temporary installation is a developer feature. Firefox reads the add-on from the folder you picked and forgets it at shutdown, because it was never signed or recorded as installed. Its data is a different story: the Extension Workshop notes that local storage persists "even if the extension is removed and the browser restarted". Load the same add-on again and it finds its settings, and usually its sign-in too.</p>
+<p>So the fix is getting it loaded again at every start, or getting it installed properly.</p>
+</section>
+<section>
+<h2>Option 1: reload it by hand</h2>
+<ol>
+<li>Keep the extension's folder where it is. Firefox reads it from there.</li>
+<li>After each Firefox start, open <code>about:debugging</code> and click This Firefox.</li>
+<li>Click Load Temporary Add-on and pick the same <code>manifest.json</code>.</li>
+</ol>
+<p>It works in every Firefox and takes half a minute. Developers often use Mozilla's <a href="https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/">web-ext</a> instead, whose <code>web-ext run</code> command starts Firefox with the add-on loaded.</p>
+</section>
+<section>
+<h2>Option 2: install it unsigned in another build</h2>
+<p>Firefox Developer Edition, Nightly and ESR let you turn signature checks off with <code>xpinstall.signatures.required</code> in <code>about:config</code>. Zip the extension's files (the manifest at the top of the zip, not inside a folder), rename the zip to .xpi, and install it from the gear menu in <code>about:addons</code> with Install Add-on From File. It then stays like any other add-on.</p>
+<p>Release and Beta ignore that pref. <a href="/lavaduct/guides/install-unsigned-add-on-in-firefox/">Installing an unsigned add-on</a> explains which builds honor it and why.</p>
+</section>
+<section>
+<h2>Option 3: get it signed by Mozilla</h2>
+<p>With a free developer account on addons.mozilla.org you can submit the add-on as unlisted. It's signed automatically, not published, and the signed .xpi installs in release Firefox for good. <code>web-ext sign</code> does the upload from the command line.</p>
+<p>For your own add-on that's the proper route. For someone else's Chrome extension it often isn't. You upload their code under your account, so only submit what you're allowed to redistribute. Unlisted add-ons stay under <a href="https://extensionworkshop.com/documentation/publish/add-on-policies/">Mozilla's add-on policies</a> and can be reviewed and disabled later. From December 1, 2026 those policies require the source of any minified or machine-generated code, which most Chrome Web Store extensions contain and only their developer has.</p>
+</section>
+<section>
+<h2>Option 4: let Lavaduct reload it</h2>
+<p>Lavaduct is built for Chrome extensions. Give it a store link, a .crx, a .zip or a folder, and after converting it keeps the add-on loaded:</p>
+<ul>
+<li>A small agent starts with your computer. On the Mac it's a login item.</li>
+<li>When Firefox opens a profile that has kept add-ons, the agent loads them through Firefox's developer tools connection, the same mechanism <code>about:debugging</code> uses, and then closes that connection.</li>
+<li>The add-ons come back a second or two after Firefox opens, with their settings and data.</li>
+</ul>
+<p>To make that work, Lavaduct writes a few lines into the profile's <code>user.js</code>: two that keep each add-on's data from one start to the next, and the ones the developer tools connection needs. Removing your last add-on takes them out again. One thing Firefox still clears at every quit: blocking rules an extension adds only when you click something have to be added again.</p>
+<figure class="shot"><img src="/lavaduct/assets/lavaduct-row-1.webp" width="880" height="92" alt="A row from Lavaduct's Recently converted list: Google Translate, version 2.0.18, with the Firefox icon." loading="lazy" decoding="async"></figure>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does a temporary add-on lose its settings on restart?</summary><div><p>Usually not. Firefox keeps a temporary add-on's storage after it quits, so loading the same add-on again picks its settings back up.</p></div></details>
+<details><summary>Can about:config make a temporary add-on permanent?</summary><div><p>Not in release or Beta Firefox, which ignore <code>xpinstall.signatures.required</code>. Developer Edition, Nightly and ESR honor it, and there you can install an unsigned .xpi instead. The <a href="/lavaduct-cli/docs/limitations-and-faq/#1-release-firefox-installs-only-signed-add-ons">converter's limitations page</a> has the details.</p></div></details>
+<details><summary>Is leaving the developer tools connection open a risk?</summary><div><p>Anything connected to it controls that Firefox, which is why Lavaduct opens it only for the second or two it takes to load your add-ons, then closes it.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/install-unsigned-add-on-in-firefox/"><span>Install an unsigned add-on</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/convert-crx-to-xpi/"><span>Convert CRX to XPI</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/import-chrome-extensions-to-firefox/"><span>Import Chrome extensions to Firefox</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

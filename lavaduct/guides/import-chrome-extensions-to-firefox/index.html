@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Importing Chrome extensions into Firefox: what moves</title>
+<meta name="description" content="Firefox's import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what's left over.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Importing Chrome extensions into Firefox: what moves">
+<meta property="og:description" content="Firefox's import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what's left over.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Importing Chrome extensions into Firefox: what moves">
+<meta name="twitter:description" content="Firefox's import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what's left over.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Importing Chrome extensions into Firefox",
+ "description": "Firefox's import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what's left over.",
+ "url": "https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Import Chrome extensions to Firefox",
+   "item": "https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Firefox import every Chrome extension?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It installs only extensions on Mozilla's list of Chrome and Firefox pairs, and it installs the Firefox listing rather than the Chrome code. Anything not on the list is skipped."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Lavaduct import all my Chrome extensions at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Lavaduct has no import from Chrome. You paste each store link, or click Add to Firefox on each store page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my extension settings come over?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not through Firefox's import or through Lavaduct. Use the extension's own export and import if it has one, or sign in again for account-based extensions."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Importing Chrome extensions into Firefox</h1>
+<div class="answer"><p>Firefox's import tool doesn't copy your Chrome extensions. It installs the Firefox version of each one that appears on Mozilla's list of matching pairs, and leaves the others behind without their settings. For the leftovers, search addons.mozilla.org by hand, then convert whatever has no Firefox version. Lavaduct doesn't import from Chrome: you add those extensions one at a time.</p></div>
+</header>
+
+<section>
+<h2>What Firefox's import brings over</h2>
+<p>Firefox gained extension import in 2023. Instead of copying a Chrome extension, it looks the extension up in a list Mozilla keeps, where a Chrome Web Store ID is paired with the matching listing on addons.mozilla.org, and installs that Firefox listing. Mozilla's <a href="https://support.mozilla.org/kb/import-bookmarks-google-chrome">import guide</a> describes the option as "Chrome extensions that match similar Firefox versions". That has two results:</p>
+<ul>
+<li>Only extensions on the list come across. Popular extensions usually are; small or niche ones usually aren't.</li>
+<li>Nothing from inside the extension comes with it. The Firefox version starts fresh, so you sign in again and redo filters, rules and shortcuts.</li>
+</ul>
+</section>
+<section>
+<h2>Running the import</h2>
+<ol>
+<li>Open Firefox Settings. Under General, find Import Browser Data and click Import Data.</li>
+<li>Choose Chrome, and the Chrome profile you use if you have several.</li>
+<li>Tick Extensions, plus anything else you want: bookmarks, passwords, history.</li>
+<li>Finish the import. The matched extensions install from addons.mozilla.org.</li>
+</ol>
+<p>Chrome can stay installed. The import only reads its profile.</p>
+</section>
+<section>
+<h2>Find what didn't come over</h2>
+<p>Open <code>chrome://extensions</code> in Chrome next to <code>about:addons</code> in Firefox and compare the two lists. For each extension missing from Firefox, search addons.mozilla.org by name and check the developer. Some have a Firefox version under a slightly different name. Others have a replacement already built into Firefox: page translation is one, which makes many translator extensions unnecessary (the <a href="/lavaduct/guides/google-translate-extension-firefox/">Google Translate guide</a> compares the two).</p>
+<p>Write down whatever is still missing, with its Chrome Web Store link. That short list is what needs converting.</p>
+</section>
+<section>
+<h2>Converting the leftovers with Lavaduct</h2>
+<p>Lavaduct doesn't read your Chrome profile and has no way to bring a whole set across. You add each extension yourself, in one of two ways:</p>
+<ul>
+<li>Paste the extension's store link into Lavaduct's window and press Convert &amp; Install.</li>
+<li>Switch on the Add to Firefox button in Lavaduct's Settings, open each link from your list in Firefox, and click the button on the store page.</li>
+</ul>
+<p>The button is quicker for a list. You stay in Firefox, the button turns into a progress bar while Lavaduct works, and it opens Lavaduct if Lavaduct isn't running. Each install counts as one conversion. The free plan covers 2 and removes them after 7 days, so a longer list needs the $19 Firefox license.</p>
+<figure class="shot"><img src="/lavaduct/assets/lavaduct-step-progress.webp" width="1040" height="320" alt="The Add to Firefox button turned into a progress card: Adding to Firefox, Firefox keeps it from now on." loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>Settings don't transfer either way</h2>
+<p>A converted extension also starts empty. Chrome keeps each extension's data inside its own profile, and neither Firefox nor Lavaduct reads it. Where an extension has its own backup, use it: export from Stylus, SponsorBlock or Dark Reader in Chrome, then import the file into the Firefox copy. Extensions tied to an account only need you to sign in again.</p>
+<p>For anything else on your list, <a href="/lavaduct/guides/install-chrome-extensions-in-firefox/">installing Chrome extensions in Firefox</a> goes through the options one extension at a time.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Firefox import every Chrome extension?</summary><div><p>No. It installs only extensions on Mozilla's list of Chrome and Firefox pairs, and it installs the Firefox listing rather than the Chrome code. Anything not on the list is skipped.</p></div></details>
+<details><summary>Can Lavaduct import all my Chrome extensions at once?</summary><div><p>No. Lavaduct has no import from Chrome. You paste each store link, or click Add to Firefox on each store page.</p></div></details>
+<details><summary>Will my extension settings come over?</summary><div><p>Not through Firefox's import or through Lavaduct. Use the extension's own export and import if it has one, or sign in again for account-based extensions.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/google-translate-extension-firefox/"><span>Google Translate in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/convert-crx-to-xpi/"><span>Convert CRX to XPI</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"><span>Temporary add-on removed on restart</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

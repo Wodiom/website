@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installing an unsigned add-on in Firefox, by build</title>
+<meta name="description" content="xpinstall.signatures.required works in Developer Edition, Nightly and ESR but does nothing in release Firefox. What each build allows and what to do instead.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Installing an unsigned add-on in Firefox, by build">
+<meta property="og:description" content="xpinstall.signatures.required works in Developer Edition, Nightly and ESR but does nothing in release Firefox. What each build allows and what to do instead.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Installing an unsigned add-on in Firefox, by build">
+<meta name="twitter:description" content="xpinstall.signatures.required works in Developer Edition, Nightly and ESR but does nothing in release Firefox. What each build allows and what to do instead.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to install an unsigned add-on in Firefox",
+ "description": "xpinstall.signatures.required works in Developer Edition, Nightly and ESR but does nothing in release Firefox. What each build allows and what to do instead.",
+ "url": "https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Install an unsigned add-on",
+   "item": "https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does xpinstall.signatures.required do nothing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You're on release or Beta Firefox. Those builds are compiled with signing enforced, and the pref only works in Developer Edition, Nightly, ESR and unbranded builds."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Firefox ESR a good way to run unsigned add-ons?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. ESR honors the pref and gets security fixes, though new features arrive later than in release."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lavaduct turn off Firefox's signature checks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It loads converted add-ons through Firefox's developer tools connection at each start, the way a temporary add-on is loaded, and changes nothing about signing."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to install an unsigned add-on in Firefox</h1>
+<div class="answer"><p>It depends on the build. Firefox Developer Edition, Nightly, ESR and the unbranded builds install unsigned add-ons once you set <code>xpinstall.signatures.required</code> to false in <code>about:config</code>. Release and Beta ignore that pref, so there you need Mozilla's signature or a temporary load. If the add-on started life as a Chrome extension, Lavaduct installs it in release Firefox without signing.</p></div>
+</header>
+
+<section>
+<h2>Which builds honor the pref</h2>
+<p>Release and Beta are compiled with a flag called <code>MOZ_REQUIRE_SIGNING</code>, which makes the pref inert. You can set it to false and nothing changes.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">Firefox build</th><th scope="col">Signature pref set to false</th><th scope="col">Unsigned .xpi</th></tr></thead><tbody>
+<tr><th scope="row">Release</th><td>Ignored</td><td>Refused</td></tr>
+<tr><th scope="row">Beta</th><td>Ignored</td><td>Refused</td></tr>
+<tr><th scope="row">Developer Edition</th><td>Honored</td><td>Installs</td></tr>
+<tr><th scope="row">Nightly</th><td>Honored</td><td>Installs</td></tr>
+<tr><th scope="row">ESR</th><td>Honored</td><td>Installs</td></tr>
+<tr><th scope="row">Unbranded builds</th><td>Honored</td><td>Installs</td></tr>
+</tbody></table></div><p class="note">Mozilla's <a href="https://support.mozilla.org/kb/add-on-signing-in-firefox">Add-on signing in Firefox</a> article covers the policy.</p>
+</section>
+<section>
+<h2>Steps in Developer Edition, Nightly or ESR</h2>
+<ol>
+<li>Install the build. It runs beside regular Firefox with its own profile, so your main browser is untouched.</li>
+<li>Open <code>about:config</code>, accept the warning, search for <code>xpinstall.signatures.required</code> and set it to false.</li>
+<li>Check the add-on's manifest has an ID under <code>browser_specific_settings.gecko.id</code>.</li>
+<li>Open <code>about:addons</code>, click the gear, choose Install Add-on From File, and pick the .xpi.</li>
+</ol>
+<p>The add-on stays after restarts. ESR follows release on a slower schedule, so it's the steadiest choice if you want this for daily browsing.</p>
+</section>
+<section>
+<h2>When release Firefox says it couldn't verify the add-on</h2>
+<p>Opening an unsigned .xpi in release or Beta ends with Firefox refusing it as unverified. The pref won't help, as the table shows. What's left:</p>
+<ul>
+<li>Load it temporarily from <code>about:debugging</code>. It lasts until Firefox quits; <a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/">this guide</a> covers ways to keep it.</li>
+<li>Have it signed as an unlisted add-on through addons.mozilla.org, with a free developer account.</li>
+<li>Patch Firefox itself. Some guides have you edit Firefox's <code>omni.ja</code> so release honors the pref. It changes Firefox's own program files and a Firefox update replaces that file, so it has to be redone.</li>
+</ul>
+</section>
+<section>
+<h2>If the add-on is a Chrome extension</h2>
+<p>Many people hit the signing wall while trying to run a Chrome extension. In that case Lavaduct skips the whole question: release Firefox takes the converted add-on as it is, with nothing to sign and nothing to switch on in <code>about:config</code>. It doesn't turn signature checks off. Its agent loads the add-on through Firefox's developer tools connection a second or two after each start, and Firefox keeps the add-on's data in between.</p>
+<p>It works with any of Firefox's own builds: Release, Beta, Developer Edition, Nightly, ESR, and the Snap and Flatpak builds on Linux. You choose the Firefox install and profile in Settings.</p>
+<p>Lavaduct's inputs are a Chrome Web Store link, a .crx, a .zip or a folder. It isn't a general installer for unsigned Firefox .xpi files. If you're starting from a .crx, <a href="/lavaduct/guides/convert-crx-to-xpi/">converting a CRX to XPI</a> explains what the conversion has to change.</p>
+<figure class="shot"><img src="/lavaduct/assets/lavaduct-settings.webp" width="1440" height="1400" alt="Lavaduct's Settings, Extensions page: the Add to Firefox button on, weekly Chrome Web Store updates switched on, Firefox 160.0.1 as the install, the work profile, and Google Translate, Dark Reader and uBlock Origin Lite converted." loading="lazy" decoding="async"></figure>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Why does xpinstall.signatures.required do nothing?</summary><div><p>You're on release or Beta Firefox. Those builds are compiled with signing enforced, and the pref only works in Developer Edition, Nightly, ESR and unbranded builds.</p></div></details>
+<details><summary>Is Firefox ESR a good way to run unsigned add-ons?</summary><div><p>Yes. ESR honors the pref and gets security fixes, though new features arrive later than in release.</p></div></details>
+<details><summary>Does Lavaduct turn off Firefox's signature checks?</summary><div><p>No. It loads converted add-ons through Firefox's developer tools connection at each start, the way a temporary add-on is loaded, and changes nothing about signing.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"><span>Temporary add-on removed on restart</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/convert-crx-to-xpi/"><span>Convert CRX to XPI</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/vs/crx-installer/"><span>CRX Installer</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

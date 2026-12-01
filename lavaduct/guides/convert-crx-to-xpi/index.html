@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convert a CRX to XPI for Firefox: what renaming misses</title>
+<meta name="description" content="A .crx is a zip with a Chrome header and a Chrome manifest. Renaming it to .xpi fails. What the manifest needs, how to do it by hand, and how Lavaduct does it.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Convert a CRX to XPI for Firefox: what renaming misses">
+<meta property="og:description" content="A .crx is a zip with a Chrome header and a Chrome manifest. Renaming it to .xpi fails. What the manifest needs, how to do it by hand, and how Lavaduct does it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert a CRX to XPI for Firefox: what renaming misses">
+<meta name="twitter:description" content="A .crx is a zip with a Chrome header and a Chrome manifest. Renaming it to .xpi fails. What the manifest needs, how to do it by hand, and how Lavaduct does it.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Converting a CRX file to XPI for Firefox",
+ "description": "A .crx is a zip with a Chrome header and a Chrome manifest. Renaming it to .xpi fails. What the manifest needs, how to do it by hand, and how Lavaduct does it.",
+ "url": "https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Convert CRX to XPI",
+   "item": "https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I rename a .crx to .xpi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Firefox may unzip it, but the Chrome manifest inside is usually refused, and release Firefox won't install an unsigned .xpi either way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are online CRX to XPI converters safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They can't give you a signed add-on, and you have to trust the site with the code you install. Converting on your own computer avoids that."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a converted add-on keep the Chrome extension ID?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With Lavaduct, yes, when the input has the extension's key: a .crx or a store download does. The ID matters for sign-in flows and for apps that talk to the extension. The converter's limitations page lists what depends on it."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Converting a CRX file to XPI for Firefox</h1>
+<div class="answer"><p>Renaming a .crx to .xpi doesn't produce a Firefox add-on. A .crx is a zip file with a Chrome header in front, and the manifest inside is written for Chrome. You have to strip the header, rewrite the manifest for Firefox, and then deal with signing, because release Firefox refuses an unsigned .xpi. Lavaduct takes the .crx directly, rewrites it, and keeps the result installed in release Firefox.</p></div>
+</header>
+
+<section>
+<h2>What's inside each format</h2>
+<p>A .crx file starts with a short header: the magic bytes <code>Cr24</code>, a version number, and a signed block holding the extension's public key and Google's signatures. Everything after that is an ordinary zip. A Firefox .xpi is just a zip, with <code>manifest.json</code> at the top level and, once Mozilla has signed it, a signature folder inside.</p>
+<p>So the file conversion is easy. The trouble is the contents.</p>
+</section>
+<section>
+<h2>Doing it by hand</h2>
+<ol>
+<li>Unpack the .crx. Most unzip tools skip the header with a warning: <code>unzip extension.crx -d ext</code> usually works.</li>
+<li>Edit <code>ext/manifest.json</code>. Add a Firefox ID, move a service worker background to <code>scripts</code>, turn <code>side_panel</code> into <code>sidebar_action</code>, and delete Chrome-only keys such as <code>key</code>, <code>update_url</code> and <code>minimum_chrome_version</code>.</li>
+<li>Zip the contents of <code>ext</code>, not the folder itself, and name the file .xpi.</li>
+<li>Install it: temporarily in any Firefox through <code>about:debugging</code>, or from file in Developer Edition, Nightly or ESR with signature checks off.</li>
+</ol>
+<p>The background change looks like this:</p>
+<pre><code>"background": { "service_worker": "background.js" }
+
+"background": { "scripts": ["background.js"] },
+"browser_specific_settings": {
+  "gecko": { "id": "my-extension@example.com", "strict_min_version": "153.0" }
+}</code></pre>
+<p>If the worker loads other files with <code>importScripts</code>, list them before it in <code>scripts</code>. The manifest edits don't touch the code, so calls to <code>chrome.sidePanel</code>, <code>chrome.offscreen</code> or <code>chrome.identity.getAuthToken</code> still fail in Firefox.</p>
+</section>
+<section>
+<h2>Why online CRX to XPI converters fall short</h2>
+<p>Several websites offer CRX to XPI as a file conversion. Changing the container doesn't rewrite the manifest, so Firefox usually rejects the result, and a site can't sign it, so release Firefox refuses it anyway. You'd also be installing code that passed through someone else's server. gHacks gives the same advice in its <a href="https://www.ghacks.net/2016/05/23/install-google-chrome-extensions-firefox/">Chrome extensions in Firefox</a> guide: skip them.</p>
+</section>
+<section>
+<h2>Converting a .crx with Lavaduct</h2>
+<p>In Lavaduct, choose the .crx (a .zip or an unpacked folder works too) and press Convert &amp; Install. Lavaduct does the manifest rewrite above and more:</p>
+<ul>
+<li>It reads the public key from the CRX header, so the add-on keeps the extension's Chrome ID. Websites and desktop apps that recognize the extension by that ID keep working. A plain .zip may not carry the key.</li>
+<li>It fills in Chrome APIs Firefox lacks: side panels in the sidebar, offscreen pages in a hidden frame, <code>getAuthToken</code> through a sign-in window, and a page bridge for <code>externally_connectable</code>.</li>
+<li>It installs the result into your Firefox profile, and its agent loads it again every time Firefox starts.</li>
+</ul>
+<p>When you have the store link, paste that instead and Lavaduct downloads the .crx itself. Use a file when you need an older version or the extension has left the store.</p>
+<figure class="shot"><img src="/lavaduct/assets/lavaduct-convert-end.webp" width="1080" height="1360" alt="Lavaduct's window after a conversion: Google Translate installed in Firefox, with Google Translate, Dark Reader and uBlock Origin Lite under Recently converted." loading="lazy" decoding="async"></figure>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can I rename a .crx to .xpi?</summary><div><p>Firefox may unzip it, but the Chrome manifest inside is usually refused, and release Firefox won't install an unsigned .xpi either way.</p></div></details>
+<details><summary>Are online CRX to XPI converters safe?</summary><div><p>They can't give you a signed add-on, and you have to trust the site with the code you install. Converting on your own computer avoids that.</p></div></details>
+<details><summary>Does a converted add-on keep the Chrome extension ID?</summary><div><p>With Lavaduct, yes, when the input has the extension's key: a .crx or a store download does. The ID matters for sign-in flows and for apps that talk to the extension. The converter's <a href="/lavaduct-cli/docs/limitations-and-faq/">limitations page</a> lists what depends on it.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/install-unsigned-add-on-in-firefox/"><span>Install an unsigned add-on</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"><span>Temporary add-on removed on restart</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/vs/crx-installer/"><span>CRX Installer</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

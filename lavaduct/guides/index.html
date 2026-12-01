@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavaduct guides: Chrome extensions in Firefox</title>
+<meta name="description" content="How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools, plus how Lavaduct compares with other converters.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct/guides/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Lavaduct guides: Chrome extensions in Firefox">
+<meta property="og:description" content="How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools, plus how Lavaduct compares with other converters.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct/guides/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lavaduct guides: Chrome extensions in Firefox">
+<meta name="twitter:description" content="How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools, plus how Lavaduct compares with other converters.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Lavaduct guides: Chrome extensions in Firefox",
+ "description": "How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools, plus how Lavaduct compares with other converters.",
+ "url": "https://magicelklabs.com/lavaduct/guides/",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct/#app"
+ },
+ "hasPart": [
+  {
+   "@type": "Article",
+   "headline": "How to install Chrome extensions in Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/install-chrome-extensions-in-firefox/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Importing Chrome extensions into Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/import-chrome-extensions-to-firefox/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Keep a temporary add-on after Firefox restarts",
+   "url": "https://magicelklabs.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"
+  },
+  {
+   "@type": "Article",
+   "headline": "How to install an unsigned add-on in Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/install-unsigned-add-on-in-firefox/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Converting a CRX file to XPI for Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/convert-crx-to-xpi/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Using the Google Translate extension in Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/google-translate-extension-firefox/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Running Claude in Chrome on Firefox",
+   "url": "https://magicelklabs.com/lavaduct/guides/claude-in-chrome-on-firefox/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Chrome Store Foxified and what replaced it",
+   "url": "https://magicelklabs.com/lavaduct/vs/chrome-store-foxified/"
+  },
+  {
+   "@type": "Article",
+   "headline": "CRX Installer vs Lavaduct",
+   "url": "https://magicelklabs.com/lavaduct/vs/crx-installer/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://magicelklabs.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct/guides/"
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/" aria-current="page">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a></nav>
+<header class="lead"><h1>Chrome extensions in Firefox</h1><div class="answer"><p>Guides to getting Chrome extensions into Firefox, from the routes Firefox already has to the cases where you need a converter. Each one starts with what you can do for free.</p></div></header>
+<section class="index"><h2>Guides</h2><ul>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Firefox can't install from the Chrome Web Store directly. Check addons.mozilla.org first, test with about:debugging, or convert the extension with Lavaduct.</small></a></li>
+<li><a href="/lavaduct/guides/import-chrome-extensions-to-firefox/"><span>Import Chrome extensions to Firefox</span><small>Firefox's import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what's left over.</small></a></li>
+<li><a href="/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/"><span>Temporary add-on removed on restart</span><small>Add-ons loaded in about:debugging vanish when Firefox quits. Four ways to keep one: reload it, use Developer Edition, get it signed, or let Lavaduct reload it.</small></a></li>
+<li><a href="/lavaduct/guides/install-unsigned-add-on-in-firefox/"><span>Install an unsigned add-on</span><small>xpinstall.signatures.required works in Developer Edition, Nightly and ESR but does nothing in release Firefox. What each build allows and what to do instead.</small></a></li>
+<li><a href="/lavaduct/guides/convert-crx-to-xpi/"><span>Convert CRX to XPI</span><small>A .crx is a zip with a Chrome header and a Chrome manifest. Renaming it to .xpi fails. What the manifest needs, how to do it by hand, and how Lavaduct does it.</small></a></li>
+<li><a href="/lavaduct/guides/google-translate-extension-firefox/"><span>Google Translate in Firefox</span><small>Google makes no Translate add-on for Firefox. Firefox translates pages itself, and Lavaduct converts Google's own extension. What was tested and what wasn't.</small></a></li>
+<li><a href="/lavaduct/guides/claude-in-chrome-on-firefox/"><span>Claude in Chrome on Firefox</span><small>Anthropic offers Claude in Chrome for Chrome only. Lavaduct's converter ran it in Firefox: sidebar, sign-in, chat and browser tools. The gaps, listed plainly.</small></a></li>
+</ul></section>
+<section class="index"><h2>Comparisons</h2><ul>
+<li><a href="/lavaduct/vs/chrome-store-foxified/"><span>Chrome Store Foxified</span><small>Chrome Store Foxified has been broken on current Firefox since 2019. What it did, why it isn't foxified.org, and how Lavaduct compares as a replacement today.</small></a></li>
+<li><a href="/lavaduct/vs/crx-installer/"><span>CRX Installer</span><small>CRX Installer is free and suits Zen, Floorp, LibreWolf and Nightly. Lavaduct is paid and works in release Firefox unpatched. Which to use, fact by fact.</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
