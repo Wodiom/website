@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to port a Chrome extension to Firefox (MV3)</title>
+<meta name="description" content="Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="How to port a Chrome extension to Firefox (MV3)">
+<meta property="og:description" content="Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to port a Chrome extension to Firefox (MV3)">
+<meta name="twitter:description" content="Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "How to port a Chrome extension to Firefox",
+ "description": "Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.",
+ "url": "https://magicelklabs.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct CLI",
+   "item": "https://magicelklabs.com/lavaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Port a Chrome extension to Firefox",
+   "item": "https://magicelklabs.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I have to change chrome.* calls to browser.* for Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Firefox supports the chrome.* namespace with callbacks and promises. Mozilla's webextension-polyfill solves the opposite problem, browser.* in older Chrome, and a Firefox port doesn't need it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a tool that checks whether a Chrome extension works in Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "web-ext lint and AMO's upload validation check the package. Neither tells you which Chrome APIs your code calls that Firefox lacks. lavaduct --analyze scans the code for that, using MDN's browser compatibility data, and shows the file and line of each call."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I port a Manifest V2 Chrome extension?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Firefox still runs MV2 add-ons, and Lavaduct leaves an MV2 background page as it is while fixing the rest of the manifest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the ported add-on run on Firefox for Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if its manifest has browser_specific_settings.gecko_android. lavaduct --platforms android writes that key, but Lavaduct installs into desktop Firefox only."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/lavaduct-cli/">Overview</a><a href="/lavaduct-cli/guides/">Guides</a><a href="/lavaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn btn-ghost">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>How to port a Chrome extension to Firefox</h1>
+<div class="answer"><p>Firefox runs most Manifest V3 extension code as it is, including calls on the <code>chrome.*</code> namespace. A port is mostly manifest work: give the add-on a Gecko ID, give the background a <code>scripts</code> list next to the service worker, and drop the keys and permissions Firefox doesn't know. Test it in <code>about:debugging</code>, then have it signed on addons.mozilla.org (AMO) so it stays installed.</p><p>Every step can be done by hand with free Mozilla tools. Lavaduct CLI automates the rewrite, shims several Chrome APIs Firefox lacks, and installs the result.</p></div>
+</header>
+
+<section>
+<h2>Step 1: load it unchanged and read the errors</h2>
+<p>Start by letting Firefox tell you what's wrong. Unpack the extension into a folder, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong> and choose its <code>manifest.json</code>. A Chrome MV3 manifest that only has <code>background.service_worker</code> is refused on the spot with "background.service_worker is currently disabled. Add background.scripts."</p>
+<p>Mozilla's <a href="https://github.com/mozilla/web-ext">web-ext</a> does the same from a terminal and adds a linter built on addons-linter, the validator AMO runs on uploads:</p>
+<pre><code>npm install -g web-ext
+web-ext lint --source-dir ./my-extension
+web-ext run --source-dir ./my-extension</code></pre>
+<p><code>web-ext run</code> opens a fresh Firefox profile with the add-on loaded and reloads it when files change. Mozilla's old standalone Extension Compatibility Tester is retired, so the linter and AMO's upload validation are the checks left.</p>
+</section>
+<section>
+<h2>Step 2: fix the manifest</h2>
+<ol>
+<li><strong>Add a Gecko ID.</strong> Firefox identifies an add-on by <code>browser_specific_settings.gecko.id</code>, and AMO requires one in any MV3 manifest you submit. Use an email-style ID you control.</li>
+<li><strong>Give the background a <code>scripts</code> list.</strong> List the same file under both keys and each browser takes the one it supports.</li>
+<li><strong>Remove Chrome-only keys.</strong> <code>key</code>, <code>update_url</code> and <code>minimum_chrome_version</code> mean nothing to Firefox; <code>strict_min_version</code> replaces the last one.</li>
+<li><strong>Sort the permissions.</strong> Firefox has no <code>offscreen</code>, <code>sidePanel</code>, <code>debugger</code> or <code>favicon</code> permission. It grants <code>contextMenus</code>, <code>storage</code> and <code>alarms</code> at install and ignores them in <code>optional_permissions</code>.</li>
+</ol>
+<pre><code>"background": {
+  "scripts": ["background.js"],
+  "service_worker": "background.js"
+},
+"browser_specific_settings": {
+  "gecko": {
+    "id": "my-extension@example.com",
+    "strict_min_version": "121.0"
+  }
+}</code></pre>
+<p>121 is the first Firefox that starts the background when both keys are present. The <a href="/lavaduct-cli/guides/firefox-background-service-worker/">background service worker guide</a> covers the worker code that still breaks after this change.</p>
+</section>
+<section>
+<h2>Step 3: find the Chrome-only APIs</h2>
+<p>Firefox accepts <code>chrome.*</code> calls with callbacks or promises, so there's no need to rename anything to <code>browser.*</code>. What fails are APIs Chrome has and Firefox doesn't. Search your source for these first:</p>
+<ul>
+<li><code>chrome.offscreen</code>: no equivalent. Firefox's background is a page with a DOM, so offscreen work can often move into it.</li>
+<li><code>chrome.sidePanel</code>: Firefox has <code>sidebar_action</code>, one sidebar per window, opened only from a user action.</li>
+<li><code>chrome.identity.getAuthToken</code>: Firefox offers <code>launchWebAuthFlow</code> and <code>getRedirectURL</code> only.</li>
+<li><code>chrome.tabCapture</code>, <code>chrome.desktopCapture</code>, <code>notifications.onButtonClicked</code> and <code>declarativeNetRequest.getMatchedRules</code>: missing, with nothing to substitute inside the add-on.</li>
+</ul>
+<p>The <a href="/lavaduct-cli/guides/firefox-manifest-v3-differences/">Firefox MV3 differences table</a> goes through the rest, from network rules to messaging.</p>
+</section>
+<section>
+<h2>Step 4: make the install permanent</h2>
+<p>A temporary add-on is gone when Firefox quits. Release and Beta Firefox install only add-ons Mozilla has signed, and AMO signs them at no cost, listed or unlisted. Nightly, Developer Edition and ESR can switch the signature check off. <a href="/lavaduct-cli/guides/sign-firefox-extension/">How to sign a Firefox extension</a> has both routes with commands.</p>
+</section>
+<section>
+<h2>Where Lavaduct CLI fits</h2>
+<p>Doing it by hand works for one extension whose source you wrote. It gets slow when the code is a minified store build, when the extension isn't yours, or when you want the check to run in CI. Lavaduct CLI runs steps 1 to 4 as one command and takes a <code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, an unpacked folder or a Chrome Web Store link:</p>
+<pre><code>npm install -g @wodiom/lavaduct
+lavaduct ./my-extension.zip --analyze
+lavaduct ./my-extension.zip --install</code></pre>
+<p><code>--analyze</code> converts nothing. It rates each finding as an error, a warning or info, tags the ones the conversion handles with <code>[auto-fixed]</code> or <code>[shimmed]</code>, and previews the manifest changes. Run on Dark Reader's store package, it reported 6 warnings and 4 info notes, 6 of them auto-fixed, and nothing blocking. A real conversion writes <code>./&lt;Name&gt;_Firefox/</code> holding the <code>.xpi</code>, the staged folder and <code>CONVERSION_REPORT.md</code>.</p>
+<p>Past the manifest, a runtime shim stands in for <code>chrome.sidePanel</code> and for <code>chrome.offscreen</code> (as a hidden frame in the background page). It can't invent what Firefox lacks entirely, such as tab capture or WebUSB; the analyzer names those before you convert. In CI, <code>--analyze --strict</code> exits 1 on any warning, and <code>--analyze --json</code> prints one machine-readable object.</p>
+<figure class="shot"><img src="/lavaduct-cli/docs/_diagrams/16be8114bec1.svg" width="1643" height="210" alt="Flowchart of a Lavaduct run: extract and stage, analyze, transform the manifest, add the shim and bridges, pack the .xpi, then sign through AMO, install unsigned, or load temporarily." loading="lazy" decoding="async"><figcaption>One run, from the Chrome package to an add-on in Firefox.</figcaption></figure>
+</section>
+<section>
+<h2>Starting a new extension instead</h2>
+<p>If you haven't written the extension yet, a cross-browser framework such as WXT or Extension.js builds for Chrome and Firefox from one source tree. That suits code you own and can restructure. A converter suits a package that already exists.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Do I have to change chrome.* calls to browser.* for Firefox?</summary><div><p>No. Firefox supports the <code>chrome.*</code> namespace with callbacks and promises. Mozilla's webextension-polyfill solves the opposite problem, <code>browser.*</code> in older Chrome, and a Firefox port doesn't need it.</p></div></details>
+<details><summary>Is there a tool that checks whether a Chrome extension works in Firefox?</summary><div><p><code>web-ext lint</code> and AMO's upload validation check the package. Neither tells you which Chrome APIs your code calls that Firefox lacks. <code>lavaduct --analyze</code> scans the code for that, using MDN's browser compatibility data, and shows the file and line of each call.</p></div></details>
+<details><summary>Can I port a Manifest V2 Chrome extension?</summary><div><p>Yes. Firefox still runs MV2 add-ons, and Lavaduct leaves an MV2 background page as it is while fixing the rest of the manifest.</p></div></details>
+<details><summary>Will the ported add-on run on Firefox for Android?</summary><div><p>Only if its manifest has <code>browser_specific_settings.gecko_android</code>. <code>lavaduct --platforms android</code> writes that key, but Lavaduct installs into desktop Firefox only.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct CLI</p><p>A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.</p></div>
+<div class="product-actions"><a href="/lavaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct CLI guides</h2><ul>
+<li><a href="/lavaduct-cli/guides/firefox-manifest-v3-differences/"><span>Firefox MV3 differences</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/firefox-background-service-worker/"><span>Firefox background service worker</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/sign-firefox-extension/"><span>Sign a Firefox extension</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/vs/chrome2moz/"><span>chrome2moz vs Lavaduct CLI</span><small>Comparison</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Lavaduct">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a> · <a href="/lavaduct/">Lavaduct app</a> · <a href="/lavaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct-cli/">Lavaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-more="0" data-links-only="1" data-links="Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

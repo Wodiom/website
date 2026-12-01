@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Firefox MV3 vs Chrome MV3, key by key</title>
+<meta name="description" content="Event pages instead of service workers, blocking webRequest, a 30,000 rule limit and no offscreen or side panel API: how Firefox reads Manifest V3 differently.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/guides/firefox-manifest-v3-differences/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Firefox MV3 vs Chrome MV3, key by key">
+<meta property="og:description" content="Event pages instead of service workers, blocking webRequest, a 30,000 rule limit and no offscreen or side panel API: how Firefox reads Manifest V3 differently.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/guides/firefox-manifest-v3-differences/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Firefox MV3 vs Chrome MV3, key by key">
+<meta name="twitter:description" content="Event pages instead of service workers, blocking webRequest, a 30,000 rule limit and no offscreen or side panel API: how Firefox reads Manifest V3 differently.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Where Firefox Manifest V3 differs from Chrome",
+ "description": "Event pages instead of service workers, blocking webRequest, a 30,000 rule limit and no offscreen or side panel API: how Firefox reads Manifest V3 differently.",
+ "url": "https://magicelklabs.com/lavaduct-cli/guides/firefox-manifest-v3-differences/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct-cli/guides/firefox-manifest-v3-differences/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct CLI",
+   "item": "https://magicelklabs.com/lavaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Firefox MV3 differences",
+   "item": "https://magicelklabs.com/lavaduct-cli/guides/firefox-manifest-v3-differences/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Firefox support Manifest V3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, since Firefox 109. It also still runs Manifest V2 add-ons."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does blocking webRequest still work in Firefox MV3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Declare webRequestBlocking next to webRequest, or a blocking listener throws when it registers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is browser_specific_settings required in Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For submitting an MV3 add-on to AMO, yes: it needs gecko.id. A temporary load from about:debugging works without one."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many declarativeNetRequest rules does Firefox allow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "30,000 static rules per add-on, at most 20 enabled static rulesets and 1,000 regex rules. The extensions.dnr.guaranteed_minimum_static_rules preference raises the static limit for every add-on in a profile."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/lavaduct-cli/">Overview</a><a href="/lavaduct-cli/guides/">Guides</a><a href="/lavaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn btn-ghost">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>Where Firefox Manifest V3 differs from Chrome</h1>
+<div class="answer"><p>Both browsers ship Manifest V3, but Firefox reads it differently. The background runs as an event page rather than a service worker, blocking <code>webRequest</code> is still allowed, every add-on needs a Gecko ID, and there is no <code>offscreen</code>, <code>sidePanel</code> or <code>getAuthToken</code>. The <code>chrome.*</code> namespace works in both, so the gaps sit in the manifest and a short list of APIs.</p></div>
+</header>
+
+<section>
+<h2>The differences, row by row</h2>
+<p>The last column says what Lavaduct CLI changes during a conversion, so you can see which rows need your attention and which a tool can absorb.</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">Area</th><th scope="col">Chrome MV3</th><th scope="col">Firefox MV3</th><th scope="col">What Lavaduct does</th></tr></thead><tbody>
+<tr><th scope="row">Background</th><td><code>background.service_worker</code></td><td>Event page from <code>background.scripts</code>; a manifest with only <code>service_worker</code> is refused</td><td>Rewrites it to <code>scripts</code>, loads literal <code>importScripts</code> targets first, keeps <code>"type": "module"</code></td></tr>
+<tr><th scope="row">Add-on ID</th><td>Derived from the packing <code>key</code></td><td><code>browser_specific_settings.gecko.id</code>, required for MV3 submissions to AMO</td><td>Derives one from the Chrome ID and a per-user salt, or uses <code>--addon-id</code></td></tr>
+<tr><th scope="row">Minimum version</th><td><code>minimum_chrome_version</code></td><td><code>gecko.strict_min_version</code></td><td>Removes the Chrome key, writes 153.0 (the current ESR) or <code>--min-firefox</code></td></tr>
+<tr><th scope="row">Blocking <code>webRequest</code></th><td>Only for policy-installed extensions</td><td>Allowed; listeners need <code>webRequestBlocking</code></td><td>Adds <code>webRequestBlocking</code> when an MV3 add-on asks for <code>webRequest</code></td></tr>
+<tr><th scope="row">Static DNR rules</th><td>30,000 per extension, plus up to 300,000 more from a shared pool</td><td>30,000 per add-on, 20 enabled rulesets, 1,000 regex rules</td><td>Raises <code>extensions.dnr.guaranteed_minimum_static_rules</code> to 330,000 in the profile when the rulesets need it</td></tr>
+<tr><th scope="row">DNR conditions</th><td>Response headers, top domains, RE2 regex</td><td>Not supported; <code>data:</code> redirects refused</td><td>Drops rules Firefox can't evaluate, with a warning; turns <code>data:</code> redirects into packaged files</td></tr>
+<tr><th scope="row">Offscreen documents</th><td><code>chrome.offscreen</code></td><td>None</td><td>Hidden frame in the background page</td></tr>
+<tr><th scope="row">Side panel</th><td><code>side_panel</code>, <code>chrome.sidePanel</code></td><td><code>sidebar_action</code>: one per window, opened from a user action</td><td>Maps <code>side_panel</code> to the sidebar and shims <code>chrome.sidePanel</code></td></tr>
+<tr><th scope="row">OAuth</th><td><code>identity.getAuthToken</code></td><td><code>launchWebAuthFlow</code> and <code>getRedirectURL</code> only</td><td>Shims <code>getAuthToken</code> on <code>launchWebAuthFlow</code>; Google refuses that redirect for the OAuth clients Chrome extensions ship</td></tr>
+<tr><th scope="row">Pages messaging the add-on</th><td><code>externally_connectable</code></td><td>Doesn't exist</td><td>Page bridge for <code>runtime.sendMessage</code>; <code>runtime.connect</code> ports from pages never connect</td></tr>
+<tr><th scope="row">Host permissions</th><td>Shown in the install prompt</td><td>Shown in the install prompt from Firefox 127; users can revoke them per site</td><td>Drops <code>:*</code> port wildcards and patterns Firefox can't parse</td></tr>
+<tr><th scope="row">Permissions Firefox lacks</th><td>e.g. <code>fontSettings</code>, <code>offscreen</code></td><td>Warned about, API missing</td><td>Removes them and reports each one</td></tr>
+<tr><th scope="row">Install-time permissions</th><td>Optional <code>contextMenus</code>, <code>storage</code> work</td><td>Ignored in <code>optional_permissions</code></td><td>Moves them to <code>permissions</code></td></tr>
+<tr><th scope="row">Signing</th><td>Chrome Web Store</td><td>Mozilla signature required in release and Beta</td><td><code>--sign amo</code>, <code>unsigned</code> or <code>temporary</code></td></tr>
+</tbody></table></div><p class="note">Firefox sources: MDN <a href="https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background">background</a> and <a href="https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions">host_permissions</a>, Extension Workshop on <a href="https://extensionworkshop.com/documentation/develop/extensions-and-the-add-on-id/">add-on IDs</a>, and the <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox quirks</a> Lavaduct documents.</p>
+</section>
+<section>
+<h2>Background: an event page, not a worker</h2>
+<p>This row stops more ports than any other. Firefox's event page is a real document with a <code>window</code> and a DOM, and Firefox unloads it after about 30 seconds without extension API activity. Worker globals such as <code>importScripts</code>, <code>clients</code> and <code>ServiceWorkerGlobalScope</code> aren't there, so code that leans on them throws before it registers its listeners. The <a href="/lavaduct-cli/guides/firefox-background-service-worker/">service worker guide</a> has the manifest fix and each failure in detail.</p>
+</section>
+<section>
+<h2>chrome.offscreen and chrome.sidePanel</h2>
+<p>Chrome added offscreen documents because a service worker has no DOM. Firefox never needed them, since its background already has one: DOM parsing or audio can run in the event page directly. The catch is idle unloading. Audio that plays longer than the idle window needs something that keeps the page awake, and Lavaduct's shim does that while its stand-in offscreen frame is open.</p>
+<p>Firefox's <code>sidebar_action</code> behaves differently from a side panel in ways code notices. There's one sidebar per window and it stays put as you switch tabs. It starts closed after install, and <code>open()</code> works only in response to a user action, so a panel opened from a timer or a message handler is refused. A shim can map the API; it can't lift that rule.</p>
+</section>
+<section>
+<h2>Network blocking: webRequest and declarativeNetRequest</h2>
+<p>Chrome reserves blocking <code>webRequest</code> for policy-installed MV3 extensions. Firefox kept it for every add-on, without a prompt, but throws when a <code>"blocking"</code> listener is registered without <code>webRequestBlocking</code>. Store manifests never declare that permission, so a Chrome build with a Firefox-only branch can die on that line.</p>
+<p>declarativeNetRequest is where ad blockers hurt. Their default filter lists need more than Firefox's 30,000 static rules. Firefox also compiles <code>regexFilter</code> as a JavaScript RegExp, so RE2-only syntax such as <code>[[:alpha:]]</code> is accepted silently and matches something else.</p>
+</section>
+<section>
+<h2>What works the same</h2>
+<p>The <code>chrome.*</code> namespace and its promise-returning calls work in both browsers, and the everyday APIs (<code>storage</code>, <code>alarms</code>, <code>tabs</code>, <code>scripting</code>, content scripts) exist in both. Mozilla's webextension-polyfill exists to give older Chrome the <code>browser.*</code> namespace; for a Chrome to Firefox port it adds nothing.</p>
+</section>
+<section>
+<h2>Check your own extension</h2>
+<p>A table can't tell you which rows your code hits. The analyzer can, with the file and line of each finding and a suggested fix:</p>
+<pre><code>lavaduct ./my-extension.zip --analyze
+lavaduct ./my-extension.zip --analyze --json --report firefox-report.json</code></pre>
+<p>The JSON report always has the same keys, among them <code>convertible</code>, <code>blocking</code>, <code>removedPermissions</code>, <code>manifestChanges</code> and <code>issues</code>. The <a href="/lavaduct-cli/guides/port-chrome-extension-to-firefox/">porting guide</a> puts it in order with the manual steps.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Firefox support Manifest V3?</summary><div><p>Yes, since Firefox 109. It also still runs Manifest V2 add-ons.</p></div></details>
+<details><summary>Does blocking webRequest still work in Firefox MV3?</summary><div><p>Yes. Declare <code>webRequestBlocking</code> next to <code>webRequest</code>, or a blocking listener throws when it registers.</p></div></details>
+<details><summary>Is browser_specific_settings required in Firefox?</summary><div><p>For submitting an MV3 add-on to AMO, yes: it needs <code>gecko.id</code>. A temporary load from <code>about:debugging</code> works without one.</p></div></details>
+<details><summary>How many declarativeNetRequest rules does Firefox allow?</summary><div><p>30,000 static rules per add-on, at most 20 enabled static rulesets and 1,000 regex rules. The <code>extensions.dnr.guaranteed_minimum_static_rules</code> preference raises the static limit for every add-on in a profile.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct CLI</p><p>A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.</p></div>
+<div class="product-actions"><a href="/lavaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct CLI guides</h2><ul>
+<li><a href="/lavaduct-cli/guides/port-chrome-extension-to-firefox/"><span>Port a Chrome extension to Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/firefox-background-service-worker/"><span>Firefox background service worker</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/vs/chrome2moz/"><span>chrome2moz vs Lavaduct CLI</span><small>Comparison</small></a></li>
+<li><a href="/lavaduct-cli/guides/sign-firefox-extension/"><span>Sign a Firefox extension</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Lavaduct">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a> · <a href="/lavaduct/">Lavaduct app</a> · <a href="/lavaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct-cli/">Lavaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-more="0" data-links-only="1" data-links="Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

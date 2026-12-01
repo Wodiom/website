@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://gateway.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>chrome2moz vs Lavaduct CLI: two Chrome to Firefox converters</title>
+<meta name="description" content="chrome2moz and Lavaduct CLI both turn Chrome MV3 extensions into Firefox add-ons. Licenses, inputs, shims, signing and CI, and when each is the better pick.">
+<link rel="canonical" href="https://magicelklabs.com/lavaduct-cli/vs/chrome2moz/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="chrome2moz vs Lavaduct CLI: two Chrome to Firefox converters">
+<meta property="og:description" content="chrome2moz and Lavaduct CLI both turn Chrome MV3 extensions into Firefox add-ons. Licenses, inputs, shims, signing and CI, and when each is the better pick.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://magicelklabs.com/lavaduct-cli/vs/chrome2moz/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lavaduct's window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="chrome2moz vs Lavaduct CLI: two Chrome to Firefox converters">
+<meta name="twitter:description" content="chrome2moz and Lavaduct CLI both turn Chrome MV3 extensions into Firefox add-ons. Licenses, inputs, shims, signing and CI, and when each is the better pick.">
+<meta name="twitter:image" content="https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=1">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "chrome2moz vs Lavaduct CLI",
+ "description": "chrome2moz and Lavaduct CLI both turn Chrome MV3 extensions into Firefox add-ons. Licenses, inputs, shims, signing and CI, and when each is the better pick.",
+ "url": "https://magicelklabs.com/lavaduct-cli/vs/chrome2moz/",
+ "mainEntityOfPage": "https://magicelklabs.com/lavaduct-cli/vs/chrome2moz/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "image": "https://magicelklabs.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://magicelklabs.com/#organization",
+  "name": "Wodiom",
+  "url": "https://magicelklabs.com/"
+ },
+ "about": {
+  "@id": "https://magicelklabs.com/lavaduct-cli/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://magicelklabs.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct CLI",
+   "item": "https://magicelklabs.com/lavaduct-cli/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://magicelklabs.com/lavaduct-cli/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "chrome2moz vs Lavaduct CLI",
+   "item": "https://magicelklabs.com/lavaduct-cli/vs/chrome2moz/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Lavaduct CLI open source?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Its source is on GitHub under the PolyForm Shield License 1.0.0. That license allows using, modifying and sharing it, except to build a competing product, so it isn't an OSI-approved open source license."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need Firefox installed to convert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not for Lavaduct: converting and analyzing work without Firefox, which it needs only to install. chrome2moz's README has you load the converted add-on yourself through about:debugging."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use both tools?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. They read the same inputs, so you can check shortcuts with chrome2moz and convert, sign or install with Lavaduct, or compare their output on the same package."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span><b class="brand-cli">CLI</b></a>
+    <div class="nav-links"><a href="/lavaduct-cli/">Overview</a><a href="/lavaduct-cli/guides/">Guides</a><a href="/lavaduct-cli/docs/">Docs</a></div>
+    <div class="nav-actions">
+      <a href="https://github.com/magicelk235/Lavaduct" class="btn btn-ghost">GitHub</a>
+      <a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<h1>chrome2moz vs Lavaduct CLI</h1>
+<div class="answer"><p>Both convert a Chrome MV3 extension into a Firefox add-on: they rewrite the manifest, turn the service worker into an event page and add shims for Chrome-only APIs. chrome2moz is a Rust tool with a browser UI, an MIT license and a shortcut-conflict checker. Lavaduct CLI is an npm package that also takes Chrome Web Store links, signs the add-on through AMO and installs it into the Firefox and profile you pick.</p></div>
+</header>
+
+<section>
+<h2>Side by side</h2>
+<p>Each cell comes from the tool's own README or help text. "Not mentioned" means chrome2moz's README doesn't cover it, not that the tool can't do it.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">chrome2moz</th><th scope="col">Lavaduct CLI</th></tr></thead><tbody>
+<tr><th scope="row">License</th><td>MIT, per its README</td><td>PolyForm Shield 1.0.0: source available; use, modify and share, but not to build a competing product</td></tr>
+<tr><th scope="row">Install</th><td>Clone and <code>cargo build --release</code>; or the web UI</td><td><code>npm install -g @wodiom/lavaduct</code>; Node.js 22.13+, no runtime dependencies</td></tr>
+<tr><th scope="row">Browser UI</th><td>Yes, with a live demo on GitHub Pages</td><td>No (the separate Lavaduct app is a desktop GUI)</td></tr>
+<tr><th scope="row">Inputs</th><td><code>.crx</code>, <code>.zip</code>, unpacked folder</td><td><code>.crx</code>, <code>.zip</code>, <code>.xpi</code>, unpacked folder, Chrome Web Store link, direct URL; several per run</td></tr>
+<tr><th scope="row">Analyze only</th><td><code>analyze</code> command</td><td><code>--analyze</code>, with <code>--json</code> and <code>--report &lt;file&gt;</code></td></tr>
+<tr><th scope="row">Background worker</th><td>Rewritten to <code>background.scripts</code>; <code>importScripts</code> files added to the manifest</td><td>Rewritten to <code>background.scripts</code>; literal <code>importScripts</code> hoisted; <code>clients</code> and <code>navigator.serviceWorker</code> emulated</td></tr>
+<tr><th scope="row">Side panel</th><td><code>sidePanel</code> shim on <code>sidebarAction</code></td><td><code>side_panel</code> mapped to the sidebar; <code>chrome.sidePanel</code> shim</td></tr>
+<tr><th scope="row">Offscreen</th><td>Shim via Web Workers or content scripts</td><td>Hidden frame in the background page</td></tr>
+<tr><th scope="row">Keyboard shortcuts</th><td>Conflict check against 60+ Firefox shortcuts</td><td>Drops chords Firefox refuses; no conflict check</td></tr>
+<tr><th scope="row"><code>chrome.debugger</code>, <code>getAuthToken</code>, native messaging</th><td>Not mentioned</td><td>DevTools protocol emulation, <code>getAuthToken</code> shim, Firefox native host manifests</td></tr>
+<tr><th scope="row">declarativeNetRequest</th><td>Not mentioned</td><td>Drops rules Firefox can't evaluate, rewrites <code>data:</code> redirects, raises the static rule limit</td></tr>
+<tr><th scope="row">Output</th><td><code>.xpi</code></td><td><code>.xpi</code>, staged folder, <code>CONVERSION_REPORT.md</code></td></tr>
+<tr><th scope="row">Signing and install</th><td>Not mentioned; load it yourself in <code>about:debugging</code></td><td><code>--sign amo</code>, <code>unsigned</code> or <code>temporary</code>, with <code>--install</code>, <code>--firefox</code>, <code>--profile</code></td></tr>
+<tr><th scope="row">CI</th><td>Differential e2e tests of the converter itself</td><td><code>--strict</code>, <code>--headless</code> load check, exit codes 0, 1, 2</td></tr>
+</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://github.com/OtsoBear/chrome2moz">github.com/OtsoBear/chrome2moz</a> (README and source; the repository has no LICENSE file, its README states MIT) and in the <a href="https://github.com/magicelk235/Lavaduct">Lavaduct README</a>.</p>
+</section>
+<section>
+<h2>Where chrome2moz is the better pick</h2>
+<ul>
+<li><strong>You need an OSI open source license.</strong> MIT lets you fork it into anything, a competing product included. Lavaduct's PolyForm Shield license is source available, not open source: you can use, change and share it, but not build a product that competes with it.</li>
+<li><strong>You want nothing installed.</strong> chrome2moz's web UI runs in the browser. Drop in a ZIP, analyze it and download the Firefox build.</li>
+<li><strong>Your extension defines keyboard shortcuts.</strong> Its <code>check-shortcuts</code> command compares them with more than 60 built-in Firefox shortcuts. Lavaduct only removes chords Firefox rejects outright; it won't warn that a valid chord collides with one of Firefox's.</li>
+<li><strong>You value cross-browser test evidence.</strong> chrome2moz runs a corpus of extensions in Chromium and the converted builds in Firefox, diffs their API-call traces, and fails CI on unexpected divergence. Lavaduct has a unit test suite and a log of real extensions tested by hand, so far all on macOS.</li>
+</ul>
+</section>
+<section>
+<h2>Where Lavaduct CLI is the better pick</h2>
+<ul>
+<li><strong>You want the add-on installed, not just converted.</strong> One run can sign through AMO, install unsigned into Nightly, Developer Edition or ESR, or load the add-on temporarily into its own profile. <code>--doctor</code>, <code>--list</code> and <code>--uninstall</code> manage what's there afterwards.</li>
+<li><strong>You start from the Chrome Web Store.</strong> Paste the store link; Lavaduct downloads the CRX and recovers its public key, which keeps the Chrome ID available to the conversion.</li>
+<li><strong>The extension uses APIs chrome2moz's README doesn't mention.</strong> <code>chrome.debugger</code>, native messaging, <code>externally_connectable</code> pages and large declarativeNetRequest rulesets all have handling.</li>
+<li><strong>You want a CI gate.</strong> <code>--analyze --json</code> returns a fixed set of keys, <code>--strict</code> fails on warnings, and <code>--headless</code> checks that Firefox 138 or later actually loads the add-on.</li>
+</ul>
+</section>
+<section>
+<h2>The same job in each tool</h2>
+<pre><code># chrome2moz, from a clone
+cargo build --release
+./target/release/chrome2moz analyze -i ./chrome-extension
+./target/release/chrome2moz convert -i ./chrome-extension -o ./output
+
+# Lavaduct CLI
+npm install -g @wodiom/lavaduct
+lavaduct ./chrome-extension --analyze
+lavaduct ./chrome-extension -o ./output</code></pre>
+<p>chrome2moz's README estimates that about 90% of conversions work automatically and the rest may need manual changes. Lavaduct lists what it can't fix, API by API, on its <a href="/lavaduct-cli/docs/limitations-and-faq/">limitations page</a>. Neither replaces testing the add-on in Firefox. For what both tools are rewriting and why, see the <a href="/lavaduct-cli/guides/firefox-manifest-v3-differences/">Firefox MV3 differences</a> and the <a href="/lavaduct-cli/guides/port-chrome-extension-to-firefox/">porting guide</a>.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Is Lavaduct CLI open source?</summary><div><p>Its source is on GitHub under the PolyForm Shield License 1.0.0. That license allows using, modifying and sharing it, except to build a competing product, so it isn't an OSI-approved open source license.</p></div></details>
+<details><summary>Do I need Firefox installed to convert?</summary><div><p>Not for Lavaduct: converting and analyzing work without Firefox, which it needs only to install. chrome2moz's README has you load the converted add-on yourself through <code>about:debugging</code>.</p></div></details>
+<details><summary>Can I use both tools?</summary><div><p>Yes. They read the same inputs, so you can check shortcuts with chrome2moz and convert, sign or install with Lavaduct, or compare their output on the same package.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct CLI</p><p>A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.</p></div>
+<div class="product-actions"><a href="/lavaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct CLI guides</h2><ul>
+<li><a href="/lavaduct-cli/guides/port-chrome-extension-to-firefox/"><span>Port a Chrome extension to Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/firefox-manifest-v3-differences/"><span>Firefox MV3 differences</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/sign-firefox-extension/"><span>Sign a Firefox extension</span><small>Guide</small></a></li>
+<li><a href="/lavaduct-cli/guides/firefox-background-service-worker/"><span>Firefox background service worker</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct-cli/docs/">Docs</a> · <a href="https://github.com/magicelk235/Lavaduct">GitHub</a> · <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a> · <a href="/lavaduct/">Lavaduct app</a> · <a href="/lavaduct/security.html">Security</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct-cli/">Lavaduct CLI</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-more="0" data-links-only="1" data-links="Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
