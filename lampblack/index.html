@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
-<link rel="stylesheet" href="./assets/lampblack.css?v=1">
+<link rel="stylesheet" href="./assets/lampblack.css?v=5">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
 {
@@ -108,13 +108,9 @@
     <div class="hero__copy">
       <h1>
         <span class="h1-was">Some icons never went dark.</span>
+        <span class="h1-mid" aria-hidden="true">Lampblack takes care of the rest.</span>
         <span class="h1-now">Now the whole Dock is dark.</span>
       </h1>
-      <p class="hero__lede rise" style="--rise-delay: .12s">macOS darkens most app icons in the Dark style and leaves some bright. Lampblack gives each of those a dark icon made from its own logo.</p>
-      <div class="hero__actions rise" style="--rise-delay: .2s">
-        <a href="#pricing" class="btn-wool btn-lg">Buy for $7</a>
-        <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn-ghost btn-lg">Download</a>
-      </div>
     </div>
 
     <div class="dock rise" id="dock" style="--rise-delay: .3s" role="img" aria-label="A Mac Dock with light icons. As the page scrolls the Mac switches to the Dark icon style: most icons go dark, and Proton VPN, Canva, Google Drive, Blockbench and Zoom stay bright until Lampblack gives each of them a dark icon.">
@@ -255,6 +251,45 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>No AI, no network</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>New apps too, if you like</li>
     </ul>
+    <div class="own" data-sc-in>
+      <h3>Or use your own.</h3>
+      <p class="body">Right-click an app and choose Use Your Own Icon, or drop an image on it. Updates don't take it off.</p>
+    </div>
+    <div class="keeps own__keeps" data-sc-in data-sc-stagger="70">
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/own/logo.webp" width="224" height="224" alt="" loading="lazy" decoding="async">lamp.png</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/own/dark.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Dark</span>
+        </div>
+        <figcaption>
+          <h3>A bare logo</h3>
+          <p class="body">Goes on macOS's dark plate.</p>
+        </figcaption>
+      </figure>
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/own/finished.webp" width="224" height="224" alt="" loading="lazy" decoding="async">lamp-dark.png</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/own/finished.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Dark</span>
+        </div>
+        <figcaption>
+          <h3>A finished icon</h3>
+          <p class="body">Goes on as you made it.</p>
+        </figcaption>
+      </figure>
+      <figure class="keep">
+        <div class="keep__fig">
+          <span class="keep__state"><img src="./assets/own/light-icon.webp" width="224" height="224" alt="" loading="lazy" decoding="async">lamp-light.png</span>
+          <svg class="keep__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="keep__state"><img src="./assets/own/made-dark.webp" width="224" height="224" alt="" loading="lazy" decoding="async">Dark</span>
+        </div>
+        <figcaption>
+          <h3>Only a light icon</h3>
+          <p class="body">Lampblack makes the dark one from it.</p>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -269,6 +304,7 @@
         <li class="p-row">Every app that needs a dark icon</li>
         <li class="p-row"><span>Works on <b>3 Macs</b></span></li>
         <li class="p-row">Updates itself</li>
+        <li class="p-row">Your own icons too</li>
         <li class="p-row">No subscription</li>
       </ul>
       <a href="https://buy.polar.sh/polar_cl_th4kDJJIfZ661RC6SSHvNZRziZE95NQiOhc260Z0vv6" data-product="Lampblack" class="btn-wool btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Lampblack</a>
@@ -323,6 +359,10 @@
         <p class="body">Lampblack leaves the ones it isn't sure about unticked and says why. Anything already applied can be reverted from the Applied list.</p>
       </details>
       <details>
+        <summary>Can I use my own icon?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="body">Yes, for any app. Right-click it in Lampblack and choose Use Your Own Icon, or drop an image or another app onto it. Give it a dark icon, a light one, or both. A bare logo goes on macOS's plate, and with only a light icon Lampblack makes the dark one. Your icon stays through app updates. A light icon of your own also shows in the Clear and Tinted styles, exactly as you made it.</p>
+      </details>
+      <details>
         <summary>Does it work with the Clear and Tinted styles?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="body">Lampblack's icons are for the Dark style. In Clear and Tinted it takes them off, and macOS gives each app's own icon the glass or the tint, as it does for every app.</p>
       </details>
@@ -358,7 +398,7 @@
 </noscript>
 
 <script src="./assets/scrollcraft.js?v=1"></script>
-<script src="./assets/lampblack.js?v=1"></script>
+<script src="./assets/lampblack.js?v=3"></script>
 <script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Guides|/lampblack/guides/, Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
 <script src="/assets/attribution.js"></script>
 </body>
