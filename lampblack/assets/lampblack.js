@@ -102,7 +102,9 @@
         x += grown;
         tiles[i].el.classList.toggle('is-dark', tiles[i].bright ? back && w <= i : back || w >= i);
       }
-      act.classList.toggle('turned', back && w <= first - 0.5);
+      var turned = back && w <= first - 0.5;
+      act.classList.toggle('turned', turned);
+      act.classList.toggle('fixing', back && !turned);
       shelf.style.transform = 'scaleX(' + ((width + extra) / width).toFixed(4) + ')';
       // scrollcraft's shoot script flags scroll that changes nothing, and it
       // can't see this motion from the engine's own state, so the stage
@@ -124,11 +126,12 @@
   })();
 
   /* ---- The icon comes apart ------------------------------------------------------
-     `t` runs from 0 to 1 as the figure crosses the middle of the screen. The
-     rig tips back, the logo lifts off the light icon, the light icon slides
-     away, the system's dark plate rises under the logo, and the rig turns to
-     face the reader again as the finished dark icon. With reduced motion it
-     stays as one still: tipped back, logo in the air, plate beneath. */
+     `t` runs from 0 to 1 over the scroll through the tall section, while its
+     grid sticks. The rig tips back, the logo lifts off the light icon, the
+     light icon slides away, the system's dark plate rises under the logo, and
+     the rig turns to face the reader again as the finished dark icon. With
+     reduced motion it stays as one still: tipped back, logo in the air, plate
+     beneath. */
   (function () {
     var fig = document.getElementById('apart');
     if (!fig) return;
@@ -160,8 +163,8 @@
 
     if (reduce) { draw(0.56); return; }
     whileVisible(fig, function () {
-      var r = fig.getBoundingClientRect();
-      var t = ramp(r.top + r.height / 2, innerHeight * 0.92, innerHeight * 0.46);
+      var r = fig.closest('.how').getBoundingClientRect();
+      var t = ramp(-r.top, -innerHeight * 0.25, r.height - innerHeight * 1.15);
       if (t !== last) { draw(t); last = t; }
       return false;
     });
