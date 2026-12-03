@@ -589,6 +589,7 @@ const CSP = "default-src 'self'; script-src 'self' https://cloud.umami.is https:
 const OG_IMAGE = `${SITE}/viaduct/assets/viaduct-og.jpg`;
 const OG_IMAGE_W = 1200;
 const OG_IMAGE_H = 630;
+const OG_IMAGE_ALT = "Viaduct's Add to Safari button and its Install on iPhone or iPad sheet, beside the line: Chrome extensions, in every Safari";
 
 // The homepage defines this node; the pages here point at it by @id and keep the
 // name and url so each block still stands on its own.
@@ -608,7 +609,7 @@ const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="
 
 // `demo`: the page has a demonstration, so it loads the scroll-craft engine's
 // stylesheet here and the engine with guide.js at the end of the body.
-function head({ title, description, canonical, imageAlt, jsonld, css = '', demo = false }) {
+function head({ title, description, canonical, jsonld, css = '', demo = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -631,7 +632,7 @@ function head({ title, description, canonical, imageAlt, jsonld, css = '', demo 
 <meta property="og:image" content="${OG_IMAGE}" />
 <meta property="og:image:width" content="${OG_IMAGE_W}" />
 <meta property="og:image:height" content="${OG_IMAGE_H}" />
-<meta property="og:image:alt" content="${esc(imageAlt)}" />
+<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(description)}" />
@@ -722,10 +723,6 @@ function extensionPage(x) {
   const full = `${x.name}, ${x.desc}, ${status}. ${tail}`;
   const description = x.summary || (full.length <= 160 ? full : `${x.name} ${status}. ${tail}`);
 
-  // The card image is Viaduct's own window, so the alt describes that, but names
-  // the extension this page is about so no two pages ship the same string.
-  const imageAlt = `The Viaduct app window on macOS, its drop target ready to convert the ${x.name} Chrome extension into a native Safari extension`;
-
   // TechArticle: this page is a how-to for one extension. dateModified is the
   // date the page prints as "Updated"; no author names and no ratings, because
   // nothing on the page sources them.
@@ -785,7 +782,7 @@ function extensionPage(x) {
     ? 'The Chrome version is free; buying the Safari one supports its developer.'
     : esc(x.official.note || (prompt ? 'Viaduct offers it before converting the Chrome one.' : ''))}`.trim();
 
-  return head({ title, description, canonical, imageAlt, jsonld, demo: true }) + chrome(`${pageTop({
+  return head({ title, description, canonical, jsonld, demo: true }) + chrome(`${pageTop({
     crumbs: `<a href="/viaduct/">Viaduct</a> / <a href="/viaduct/extensions/">Extensions</a> / ${esc(x.name)}`,
     h1: esc(h1),
     lede,
@@ -1176,7 +1173,6 @@ function guidePage(g) {
     title,
     description: g.description,
     canonical,
-    imageAlt: `The Viaduct app window on macOS, which converts Chrome extensions for Safari. Guide: ${g.h1}`,
     jsonld,
     css: g.css,
     demo: !!g.demo,
@@ -1240,7 +1236,6 @@ function generalPage() {
     title,
     description,
     canonical,
-    imageAlt: 'The Viaduct app window on macOS, its drop target ready to take a Chrome extension and make it run in Safari',
     jsonld,
     css: '.ways.three thead th { width:22%; } .ways.three thead th:nth-child(3) { width:24%; } .ways.three thead th:last-child { width:32%; }',
     demo: true,
@@ -1286,7 +1281,6 @@ function hubPage() {
     title,
     description,
     canonical,
-    imageAlt: 'The Viaduct app window on macOS, its drop target ready to convert a Chrome extension into a native Safari extension',
     // The hub is an index, not a guide, so it describes itself as a collection and
     // lists the guides it links to, in the order the page shows them, rather than
     // claiming to be one of them.

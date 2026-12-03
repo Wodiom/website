@@ -41,7 +41,7 @@
       name: "Viaduct",
       href: "/viaduct/",
       cover: "/assets/viaduct-cover.webp",
-      alt: "The Viaduct cover: Leave Chrome, keep your extensions, over a wall of extension icons",
+      alt: "The Viaduct cover: Chrome extensions, in every Safari, beside the Add to Safari button and the Install on iPhone or iPad sheet",
       line: "Get Chrome extensions into Safari straight from the Chrome Web Store, or drop one in, without opening a terminal."
     },
     {

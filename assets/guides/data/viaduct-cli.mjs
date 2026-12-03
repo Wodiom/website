@@ -17,7 +17,7 @@ export default {
   mark: { src: '/viaduct/assets/viaduct-appicon.png', w: 21, h: 21 },
   icon: '/viaduct/assets/viaduct-icon-dark.png',
   og: '/viaduct/assets/viaduct-og.jpg',
-  ogAlt: 'Leave Chrome. Keep your extensions. Rows of extension icons above the Viaduct tagline.',
+  ogAlt: "Viaduct's Add to Safari button and its Install on iPhone or iPad sheet, beside the line: Chrome extensions, in every Safari",
   primary: { label: 'Start using', href: '/viaduct-cli/docs/' },
   secondary: { label: 'GitHub', href: 'https://github.com/magicelk235/Viaduct-CLI' },
   pitch: 'A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.',
