@@ -326,8 +326,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .eng__cap { margin: 8px 0 0 !important; font-size: 14px !important; color: var(--body); }
 
 /* -------------------------------------------------------------- pricing --
-   The free plan and the Safari license side by side. Under them, on no card
-   and at a smaller size, the Mixed license, which adds Lavaduct. */
+   The free plan and Viaduct Pro side by side. Under them, on no card, one
+   line for Firefox users that points to Lavaduct. */
 .pricing__title { margin-bottom: 40px; }
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .plan { display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); }
@@ -361,16 +361,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .plan--pro .btn-teal { background: var(--band-ink); color: var(--band-bot); box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .55); }
 @media (hover: hover) { .plan--pro .btn-teal:hover { background: #fff; } }
 @media (min-width: 721px) { .plan--pro { margin-block: -12px; padding-block: 40px; } }
-/* Mixed: one row under the cards, framed by a hairline only, with a ghost
-   button, so it reads as the second choice. */
-.mixed { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 28px; margin-top: 40px; padding: 22px 28px; border: 1px solid var(--hair); border-radius: 16px; }
-.mixed h3 { font-size: 17px; font-weight: 700; }
-.mixed__text p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; max-width: 46ch; }
-.mixed__text a { color: var(--ink); text-decoration-color: rgba(45, 212, 191, .55); }
-@media (hover: hover) { .mixed__text a:hover { text-decoration-color: var(--teal); } }
-.mixed__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; }
-.mixed__price .price-note { white-space: nowrap; }
-.mixed__price .price-num { font-size: 32px; }
+/* The Firefox line: small, centred and quiet, so it reads as a pointer and
+   not a third offer. */
+.plans__aside { margin: 40px auto 0; max-width: 60ch; text-align: center; font-size: 15px; line-height: 1.6; color: var(--body); }
+.plans__aside a { color: var(--ink); text-decoration-color: rgba(45, 212, 191, .55); }
+@media (hover: hover) { .plans__aside a:hover { text-decoration-color: var(--teal); } }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-bottom: 40px; }
@@ -424,8 +419,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .install__caps p { font-size: 16px; max-width: none; }
   .fix { grid-template-columns: 1fr; padding: 22px 0; }
   .fix b { grid-row: auto; margin-bottom: 6px; }
-  .mixed { grid-template-columns: 1fr auto; margin-top: 16px; padding: 22px 20px; }
-  .mixed__text { grid-column: 1 / -1; }
+  .plans__aside { margin-top: 28px; }
   .plans { grid-template-columns: 1fr; }
   .eng__cell { padding-right: 12px; }
   .eng__cell + .eng__cell { padding-left: 12px; }

@@ -9,7 +9,7 @@ and `assets/cli/build.mjs`.
 
 ## Register
 
-Brand / marketing. Design IS the product here: the site must sell $7–$29
+Brand / marketing. Design IS the product here: the site must sell $7–$19
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
 five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
@@ -37,22 +37,21 @@ CLI.
 
 ## Conversion paths
 
-- Viaduct: free GitHub download, and two Polar checkout links, one product
-  each, that open in Polar's embedded checkout (`data-polar-checkout`, set up
-  as for Lector below): Safari ($19, the offer) and Mixed ($29, the quieter
-  row under the cards, which also unlocks Lavaduct, the Firefox app at
-  `/lavaduct/`). Each carries `data-product="Viaduct Safari"` (or
-  `Viaduct Mixed`), which `analytics.js` reports as the Buy event's product.
-  Nav, hero and footer Buy links go to `/viaduct/#pricing`. Viaduct Pro keys
-  bought on Gumroad still activate and count as Mixed; Firefox keys unlock
-  Lavaduct, not Viaduct. The Firefox Polar checkout stays on Polar for
-  Lavaduct but isn't linked from the Viaduct pages.
+- Viaduct: free GitHub download, and one Polar checkout link that opens in
+  Polar's embedded checkout (`data-polar-checkout`, set up as for Lector
+  below): Viaduct Pro ($19), with `data-product="Viaduct Pro"`, which
+  `analytics.js` reports as the Buy event's product. Under the cards, one
+  line points Firefox users to Lavaduct at `/lavaduct/`; no license covers
+  both apps. Nav, hero and footer Buy links go to `/viaduct/#pricing`. Keys
+  sold earlier still work: Gumroad keys and keys that covered both browsers
+  unlock Viaduct and Lavaduct, and keys that only covered Firefox unlock
+  Lavaduct, not Viaduct. The site never names the old tiers.
 - Lavaduct: free download from the GitHub releases page of Wodiom/Lavaduct-app
   (the asset names carry the version, so links go to `/releases/latest`), and
   one Polar checkout link as Polar's embedded checkout, set up as Lector's:
-  Firefox ($19, `data-product="Lavaduct Firefox"`) on the lava band card,
-  centred beside Free. The page sells no Mixed license. Nav and hero Buy links go to `/lavaduct/#pricing`. Viaduct's Firefox and
-  Mixed keys and Gumroad Viaduct Pro keys unlock Lavaduct.
+  Lavaduct Pro ($19, `data-product="Lavaduct Pro"`) on the lava band card,
+  centred beside Free. Nav and hero Buy links go to `/lavaduct/#pricing`.
+  Viaduct keys that covered Firefox and Gumroad Viaduct keys unlock Lavaduct.
 - Lampblack: free download from GitHub (`Wodiom/Lampblack`, the DMG at
   `/releases/latest/download/Lampblack.dmg`) and one Polar checkout link as
   Polar's embedded checkout, set up as Lector's: $7 once,

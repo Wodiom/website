@@ -147,20 +147,17 @@ scheme is a bug.
   The nav pill ends with a small ghost Download and a small accent Buy
   (Download hides under 720px); the hero pairs the same two at large size.
   On Viaduct both Buy links go to `/viaduct/#pricing`: two cards, Free and
-  the Safari license, and under them one quieter row for Mixed, the license
-  that also unlocks Lavaduct (the Firefox app, on its own page at
-  `/lavaduct/`). The Safari license is the premium card: the only one on the
+  Pro. Pro is the premium card: the only one on the
   teal band, with the white on-band button and 12px more height above and
   below from 721px up. It has no coloured glow under it; a coloured shadow on
   a dark page reads as generated. Free stays on the plain surface. Both cards
   list the same things in the same order, one line each, so the rows line up:
   conversions, whether extensions are kept, Web Store updates, iPhone and iPad
   installs. What Free leaves out is a crossed row in that slot ("Removed
-  after 7 days", "No Web Store updates", "No iPhone or iPad"). The Mixed row
-  has no card fill, only a hairline frame, a smaller price and a ghost
-  button, so it reads as the second choice; its one
-  line is also the page's only pointer for Firefox users. Phones get one
-  column, with Mixed's price and button side by side under its line.
+  after 7 days", "No Web Store updates", "No iPhone or iPad"). Under the
+  cards, one centred line in body text sends Firefox users to Lavaduct (the
+  Firefox app, on its own page at `/lavaduct/`); it has no price or button,
+  so it can't read as a third offer.
 - **FAQ rows.** Spyglass, Lector, Viaduct and the extension guides end their
   content on a FAQ of `<details>` rows split by hairlines, each with a chevron
   that turns when it opens. The vertical padding sits on the `<summary>`, not
@@ -530,10 +527,9 @@ macOS 14+.
 **Viaduct** — Run Chrome extensions in Safari. Drop in a `.zip`, `.crx`, or
 unpacked folder, or click Add to Safari on the Chrome Web Store; Viaduct
 converts, signs, and installs it into Safari. Free for 2 conversions, which
-Viaduct removes after 7 days; then a one-time Safari license for $19
-(unlimited, keeps extensions installed, opt-in weekly Web Store updates).
-Mixed, $29, also unlocks Lavaduct, the Firefox app; Firefox keys unlock
-Lavaduct only. macOS 13+.
+Viaduct removes after 7 days; then Viaduct Pro, $19 once (unlimited, keeps
+extensions installed, opt-in weekly Web Store updates, iPhone and iPad
+installs). macOS 13+.
 
 **Lavaduct** — Run Chrome extensions in Firefox, and keep them after Firefox
 quits, release Firefox included. Paste a Chrome Web Store link anywhere in
@@ -544,8 +540,8 @@ Firefox, shows progress in place and becomes Remove from Firefox once added;
 each install counts as a conversion. It may not reach Lavaduct from the Snap
 or Flatpak Firefox. Converted extensions show their own icons. An agent that
 starts at login loads the kept add-ons a second or two after any Firefox
-start. Free for 2 conversions, removed after 7 days; Firefox $19 one-time
-(the page sells only this; a Viaduct Mixed key unlocks it too), unlimited, weekly Web Store updates, 3
+start. Free for 2 conversions, removed after 7 days; Lavaduct Pro $19
+one-time, unlimited, weekly Web Store updates, 3
 computers. Windows 10+ and Linux (AppImage, .deb) run the Tauri app; the Mac
 app (macOS 13+, universal) is native SwiftUI with Sparkle updates, a
 first-run setup and a Full Disk Access request (macOS keeps Firefox's

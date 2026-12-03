@@ -46,7 +46,7 @@ export default {
       description: 'Firefox can\'t install from the Chrome Web Store directly. Check addons.mozilla.org first, test with about:debugging, or convert the extension with Lavaduct.',
       h1: 'How to install Chrome extensions in Firefox',
       crumb: 'Install Chrome extensions in Firefox',
-      updated: '2026-12-01',
+      updated: '2026-12-03',
       answer: `<p>Firefox can't install anything from the Chrome Web Store directly. Start on addons.mozilla.org: many extensions publish their own Firefox version, and that is the best option when it exists. When there isn't one, you can load the Chrome package as a temporary add-on in <code>about:debugging</code>, which lasts until Firefox restarts, or convert it with Lavaduct, which keeps it installed in release Firefox.</p>`,
       media: { src: A + 'lavaduct-convert-poster.webp', video: A + 'lavaduct-convert.mp4', w: 1080, h: 1360, alt: 'Screen recording of Lavaduct: a Chrome Web Store link for Google Translate is pasted into the window, Convert and Install is pressed, and the card reads Installed in Firefox.', caption: 'Lavaduct converting Google Translate from a pasted store link.' },
       sections: [
@@ -92,7 +92,7 @@ export default {
         },
         {
           h: 'What it needs and costs',
-          html: `<p>Firefox 153 or later, plus Windows 10 or later, Linux (AppImage or .deb), or macOS 13 or later. The free plan converts 2 extensions, and Lavaduct removes those after 7 days. The Firefox license is $19 once: unlimited conversions, extensions that stay, weekly updates from the Chrome Web Store, and use on 3 computers. Details are on the <a href="/lavaduct/#pricing">Lavaduct page</a>.</p>`,
+          html: `<p>Firefox 153 or later, plus Windows 10 or later, Linux (AppImage or .deb), or macOS 13 or later. The free plan converts 2 extensions, and Lavaduct removes those after 7 days. Lavaduct Pro is $19 once: unlimited conversions, extensions that stay, weekly updates from the Chrome Web Store, and use on 3 computers. Details are on the <a href="/lavaduct/#pricing">Lavaduct page</a>.</p>`,
         },
       ],
       faq: [
@@ -111,7 +111,7 @@ export default {
       description: 'Firefox\'s import tool installs matching Firefox versions of your Chrome extensions, skips the rest, and brings no settings. How to handle what\'s left over.',
       h1: 'Importing Chrome extensions into Firefox',
       crumb: 'Import Chrome extensions to Firefox',
-      updated: '2026-12-01',
+      updated: '2026-12-03',
       answer: `<p>Firefox's import tool doesn't copy your Chrome extensions. It installs the Firefox version of each one that appears on Mozilla's list of matching pairs, and leaves the others behind without their settings. For the leftovers, search addons.mozilla.org by hand, then convert whatever has no Firefox version. Lavaduct doesn't import from Chrome: you add those extensions one at a time.</p>`,
       sections: [
         {
@@ -144,7 +144,7 @@ export default {
 <li>Paste the extension's store link into Lavaduct's window and press Convert &amp; Install.</li>
 <li>Switch on the Add to Firefox button in Lavaduct's Settings, open each link from your list in Firefox, and click the button on the store page.</li>
 </ul>
-<p>The button is quicker for a list. You stay in Firefox, the button turns into a progress bar while Lavaduct works, and it opens Lavaduct if Lavaduct isn't running. Each install counts as one conversion. The free plan covers 2 and removes them after 7 days, so a longer list needs the $19 Firefox license.</p>`,
+<p>The button is quicker for a list. You stay in Firefox, the button turns into a progress bar while Lavaduct works, and it opens Lavaduct if Lavaduct isn't running. Each install counts as one conversion. The free plan covers 2 and removes them after 7 days, so a longer list needs Lavaduct Pro, $19 once.</p>`,
           media: { src: A + 'lavaduct-step-progress.webp', w: 1040, h: 320, alt: 'The Add to Firefox button turned into a progress card: Adding to Firefox, Firefox keeps it from now on.' },
         },
         {

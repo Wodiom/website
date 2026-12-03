@@ -25,7 +25,7 @@
  *   Buy       a click on a gumroad.com/l/<product> link ("Lector Translate"
  *             when the link preselects a ?variant=), or on a buy.polar.sh
  *             checkout link, named by its data-product attribute
- *             (data-product="Viaduct Mixed") or else from POLAR_CHECKOUTS
+ *             (data-product="Viaduct Pro") or else from POLAR_CHECKOUTS
  *   Download  a click on a github.com/<owner>/<repo>/releases/… link (named
  *             after the file, so .../download/Viaduct.dmg is "Viaduct")
  * Both are read from the link itself, so new buttons need no extra markup,
