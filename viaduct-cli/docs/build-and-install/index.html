@@ -42,7 +42,7 @@
       <a href="/viaduct/">Viaduct for Mac</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
       <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
     </div>
   </nav>
@@ -113,7 +113,7 @@
 <div class="code"><pre><code class="language-bash">npm install -g @wodiom/viaduct
 viaduct &lt;input&gt; [options]</code></pre></div>
 <p>Every flag is on <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>. The Viaduct Mac app runs the same command.</p>
-<p>Coming from viaduct 2.x (<code>@magicelk235/viaduct</code>) or aqueduct (<code>@magicelk235/aqueduct</code>), uninstall that package first; the Safari inputs, flags and output are unchanged. Firefox conversion moved to <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> (<code>npm install -g @wodiom/lavaduct</code>).</p>
+<p>Coming from viaduct 2.x (<code>@magicelk235/viaduct</code>) or aqueduct (<code>@magicelk235/aqueduct</code>), uninstall that package first; the Safari inputs, flags and output are unchanged. Firefox conversion moved to <a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a> (<code>npm install -g @wodiom/lavaduct</code>).</p>
 <h3 id="xcode"><a class="anchor" href="#xcode" aria-hidden="true" tabindex="-1">#</a>Xcode</h3>
 <p>Packaging needs a <strong>full Xcode install, not just the Command Line Tools</strong>. Both <code>xcrun safari-web-extension-packager</code> and <code>xcodebuild</code> ship inside Xcode.app; a bare CLT install has neither.</p>
 <p><code>viaduct --doctor</code> checks the toolchain before you commit to a build (<code>doctor()</code> in <code>src/cli.ts</code>). It probes each dependency and prints a fix hint on failure:</p>
@@ -219,10 +219,10 @@ viaduct &lt;input&gt; [options]</code></pre></div>
 <li><strong>Provisioning profiles on disk</strong>, <code>~/Library/Developer/Xcode/UserData/Provisioning Profiles</code> then <code>~/Library/MobileDevice/Provisioning Profiles</code> (Xcode 16 moved the directory, so both are read), newest first. Profiles are CMS-signed but the payload plist sits in the blob as plain XML, so the team id is scanned straight out of the bytes rather than shelling out to <code>security cms -D</code> per file. <code>TeamIdentifier</code> is the modern key; profiles cut before Xcode 6 carry only <code>ApplicationIdentifierPrefix</code>, and the <code>com.apple.developer.team-identifier</code> entitlement is read as well.</li>
 <li><strong>The keychain</strong>, <code>security find-identity -v -p codesigning</code>, then the team id out of the certificate&#39;s subject <code>OU</code>. Development identities are preferred (<code>Apple Development</code>, <code>Mac Developer</code>, <code>Apple Distribution</code>, <code>iPhone Developer</code>), then <code>Developer ID Application</code> and <code>3rd Party Mac Developer Application</code>: a paid account that has only ever signed notarized releases has nothing else in the keychain, and reading the team off that beats telling the user they have no Apple account. Authoritative when it hits, since the certificate is what <code>codesign</code> consumes.</li>
 </ol>
-<p>A team id found <strong>on disk is not proof this Mac can sign for it</strong>. Profiles outlive the account that installed them, and installers drop profiles for their vendor&#39;s team, so a profile-only match hands <code>xcodebuild</code> a team it has no account for and every build dies on <code>error: No Account for Team &quot;…&quot;</code> (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/15">#15</a> auto-detected a third-party vendor&#39;s team on a Mac with no Apple account). So only sources 1 and 3 <strong>nominate</strong> a team, the ones that mean an account or a usable certificate exists; the profiles then <strong>choose among those</strong>, newest first, which is how the team you most recently provisioned for wins when the keychain holds several. When nothing usable turns up, detection returns <code>null</code> and the build <strong>falls back to ad-hoc</strong>, announced up front, and a warning rather than a failure at the end. Covered by <code>test/detect-xcode-team.test.js</code>.</p>
-<p>The reason for the breadth: a preference cache alone was not enough. Xcode writes it asynchronously and only after it has provisioned something, so an account that was signed in and could sign perfectly well read as &quot;no Apple account&quot; and dropped to ad-hoc, and the remedy the tool printed (&quot;sign in to Xcode&quot;) was one the user had already followed (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/14">#14</a>). See <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> for <code>--team</code> / <code>--install</code>.</p>
-<p><strong>When a detected team still can&#39;t sign.</strong> Detection can only be as good as what the machine reports: a certificate expires, an account is revoked, a free team hits Apple&#39;s app-id limit. When a team that came from <strong>detection</strong> fails the build for a <em>signing</em> reason (<code>No Account for Team</code>, <code>No Accounts</code> (Xcode 27, no Apple ID signed in), <code>No signing certificate</code>, <code>Signing certificate is invalid</code> (revoked or expired), <code>requires a development team</code>, <code>No profiles for</code>, a profile that doesn&#39;t match), the build is retried <strong>ad-hoc</strong> rather than throwing the whole conversion away, and returns <code>adHocFallback: true</code>. <code>convert.ts</code> then treats the run as ad-hoc throughout, so the install skips the team-signed path, the &quot;Allow Unsigned Extensions&quot; warning prints, and the signature check expects ad-hoc instead of failing the run. A team the user <strong>named</strong> with <code>--team &lt;id&gt;</code> is never downgraded this way: that is a deliberate request for a signature that survives Safari quitting, so the run fails, says why, and points at signing in to Xcode, <code>--team auto</code>, or dropping <code>--team</code> for an ad-hoc build (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/19">#19</a>). Covered by <code>test/xcodebuild-signing-failure.test.js</code>.</p>
-<p><strong>Reading a failed build.</strong> <code>xcodebuild</code> splits a failure across both streams: the diagnostics that say <em>why</em> go to <strong>stdout</strong>, while <strong>stderr</strong> carries only run-destination noise and <code>** BUILD FAILED **</code>. Viaduct used to print stderr and fall back to stdout only when stderr was empty, which it never is, so every signing error was reported as a build failure with no cause, in the terminal and in bug reports alike (<a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/issues/15">#15</a>). <code>xcodebuildDiagnostics()</code> now collects the <code>error:</code> lines from both streams, de-duplicated across targets (xcodebuild repeats each one per target), capped at 20, and falls back to the tail of the raw output when a failure carries no diagnostic at all.</p>
+<p>A team id found <strong>on disk is not proof this Mac can sign for it</strong>. Profiles outlive the account that installed them, and installers drop profiles for their vendor&#39;s team, so a profile-only match hands <code>xcodebuild</code> a team it has no account for and every build dies on <code>error: No Account for Team &quot;…&quot;</code> (<a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/issues/15">#15</a> auto-detected a third-party vendor&#39;s team on a Mac with no Apple account). So only sources 1 and 3 <strong>nominate</strong> a team, the ones that mean an account or a usable certificate exists; the profiles then <strong>choose among those</strong>, newest first, which is how the team you most recently provisioned for wins when the keychain holds several. When nothing usable turns up, detection returns <code>null</code> and the build <strong>falls back to ad-hoc</strong>, announced up front, and a warning rather than a failure at the end. Covered by <code>test/detect-xcode-team.test.js</code>.</p>
+<p>The reason for the breadth: a preference cache alone was not enough. Xcode writes it asynchronously and only after it has provisioned something, so an account that was signed in and could sign perfectly well read as &quot;no Apple account&quot; and dropped to ad-hoc, and the remedy the tool printed (&quot;sign in to Xcode&quot;) was one the user had already followed (<a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/issues/14">#14</a>). See <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> for <code>--team</code> / <code>--install</code>.</p>
+<p><strong>When a detected team still can&#39;t sign.</strong> Detection can only be as good as what the machine reports: a certificate expires, an account is revoked, a free team hits Apple&#39;s app-id limit. When a team that came from <strong>detection</strong> fails the build for a <em>signing</em> reason (<code>No Account for Team</code>, <code>No Accounts</code> (Xcode 27, no Apple ID signed in), <code>No signing certificate</code>, <code>Signing certificate is invalid</code> (revoked or expired), <code>requires a development team</code>, <code>No profiles for</code>, a profile that doesn&#39;t match), the build is retried <strong>ad-hoc</strong> rather than throwing the whole conversion away, and returns <code>adHocFallback: true</code>. <code>convert.ts</code> then treats the run as ad-hoc throughout, so the install skips the team-signed path, the &quot;Allow Unsigned Extensions&quot; warning prints, and the signature check expects ad-hoc instead of failing the run. A team the user <strong>named</strong> with <code>--team &lt;id&gt;</code> is never downgraded this way: that is a deliberate request for a signature that survives Safari quitting, so the run fails, says why, and points at signing in to Xcode, <code>--team auto</code>, or dropping <code>--team</code> for an ad-hoc build (<a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/issues/19">#19</a>). Covered by <code>test/xcodebuild-signing-failure.test.js</code>.</p>
+<p><strong>Reading a failed build.</strong> <code>xcodebuild</code> splits a failure across both streams: the diagnostics that say <em>why</em> go to <strong>stdout</strong>, while <strong>stderr</strong> carries only run-destination noise and <code>** BUILD FAILED **</code>. Viaduct used to print stderr and fall back to stdout only when stderr was empty, which it never is, so every signing error was reported as a build failure with no cause, in the terminal and in bug reports alike (<a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/issues/15">#15</a>). <code>xcodebuildDiagnostics()</code> now collects the <code>error:</code> lines from both streams, de-duplicated across targets (xcodebuild repeats each one per target), capped at 20, and falls back to the tail of the raw output when a failure carries no diagnostic at all.</p>
 <p>The build returns <code>{ builtApp, derivedDir, adHocFallback? }</code> with the app still sitting in DerivedData, the installer moves it in one hop (no copy onto the synced project tree) and then deletes <code>derivedDir</code>, keeping the signature/seal untouched.</p>
 <p><code>setBuildVersion()</code> stamps a unique <code>MARKETING_VERSION</code> / <code>CURRENT_PROJECT_VERSION</code> on every target first, because the packager hardcodes <code>1.0 (1)</code> and Safari keys its cached copy of the resources on the short version, serving <strong>stale JS</strong> across reinstalls until the version is bumped.</p>
 <h3 id="app-icon-follows-the-system-appearance"><a class="anchor" href="#app-icon-follows-the-system-appearance" aria-hidden="true" tabindex="-1">#</a>App icon follows the system appearance</h3>
@@ -277,10 +277,62 @@ viaduct &lt;input&gt; [options]</code></pre></div>
 <p>An iPhone or iPad installs only an app signed by a team whose provisioning profile lists the device, so the iOS build never falls back to ad-hoc. The team is detected as for macOS (<code>detectXcodeTeam</code>). When nothing is found the CLI exits <code>1</code> before converting, and a team that then fails to sign fails the build with the xcodebuild error and the Xcode → Settings → Accounts fix, with no ad-hoc retry. The signing flags are the macOS team-signing ones: <code>-allowProvisioningUpdates</code>, <code>CODE_SIGN_STYLE=Automatic</code>, <code>DEVELOPMENT_TEAM=&lt;id&gt;</code>, <code>CODE_SIGN_IDENTITY=Apple Development</code>.</p>
 <p>For an install the build first targets the device itself, <code>-destination id=&lt;udid&gt;</code> with <code>-allowProvisioningDeviceRegistration</code>, so Xcode registers the device with the team; a free team&#39;s profile lists only devices registered that way. xcodebuild only lists a device it already holds a connection to, though, and a phone devicectl reaches over Wi-Fi was missing from <code>xcodebuild -showdestinations</code> on Xcode 27.2, failing the build with &quot;Unable to find a destination matching the provided destination specifier&quot;. On that error the build is retried for <code>generic/platform=iOS</code>, and then the team&#39;s profile has to list the device already. A paid team&#39;s usually does; with a free team, open Xcode → Window → Devices and Simulators with the device connected once. The app comes out of <code>Build/Products/Release-iphoneos</code>.</p>
 <p>There is no option for choosing a keychain identity by name or SHA-1. Automatic signing picks the identity, and naming one would mean manual signing with a hand-picked profile, which <code>-allowProvisioningUpdates</code> no longer maintains.</p>
-<p>A free personal team&#39;s profile expires after about 7 days, after which the app stops launching. The run prints the same re-run reminder as the macOS path after every install and every signed <code>.ipa</code>.</p>
+<p>A free personal team&#39;s profile expires after about 7 days, after which the app stops launching. After a device install the run reads the built app&#39;s profile and prints the re-run reminder only when it isn&#39;t a paid team&#39;s (or can&#39;t be read); every signed <code>.ipa</code> gets the reminder.</p>
 <h3 id="installing-and-verifying"><a class="anchor" href="#installing-and-verifying" aria-hidden="true" tabindex="-1">#</a>Installing and verifying</h3>
 <p>After <code>verifyBuiltBundleId</code>, which already handles the flat iOS bundle layout, the app is moved next to the project (<code>&lt;output&gt;/&lt;App&gt;.app</code>) and installed with <code>xcrun devicectl device install app --device &lt;udid&gt; &lt;app&gt;</code>, which replaces an earlier install of the same bundle id. A failed install prints devicectl&#39;s error on one <code>✗</code> line, keeps the app, prints the <code>devicectl</code> command to retry with, and exits <code>1</code>. <code>devicectlError()</code> builds that line from the JSON: each <code>NSLocalizedDescription</code> down the <code>NSUnderlyingError</code> chain, then the innermost <code>NSLocalizedRecoverySuggestion</code>. The run prints <code>Installed on &quot;&lt;name&gt;&quot; (&lt;udid&gt;)</code>, never <code>Installed →</code> or <code>Installed:</code>, because the Viaduct app reads those two as a local app path to open.</p>
 <p><code>--verify</code> runs <code>devicectl device info apps --device &lt;udid&gt; --bundle-id &lt;id&gt;</code> and fails the run unless the app is listed. What is left happens on the device: Settings → Apps → Safari → Extensions, turn the extension on, and set its website access to Allow when it has content scripts, since Safari on iOS also defaults to Ask.</p>
+<h3 id="developer-mode"><a class="anchor" href="#developer-mode" aria-hidden="true" tabindex="-1">#</a>Developer Mode</h3>
+<p><code>parseDeviceList()</code> also reads Developer Mode, from <code>state.developerModeStatus</code> (a one-key dictionary, <code>{&quot;enabled&quot;: {…}}</code>) or the deprecated <code>deviceProperties.developerModeStatus</code> string. An <code>--install</code> onto a device that reports it off stops before the build with exit <code>1</code>: devicectl installs a team-signed app without Developer Mode, but the app never opens. A device that doesn&#39;t report it is tried as before.</p>
+<h3 id="install-result-file"><a class="anchor" href="#install-result-file" aria-hidden="true" tabindex="-1">#</a>Install result file</h3>
+<p><code>--result &lt;file&gt;</code> is written once, by <code>report()</code> in <code>main()</code>, on every path an iOS install can end: the device listing failed, no usable device, Developer Mode off, the conversion threw, the build failed, the install failed, <code>--verify</code> didn&#39;t find the app, a signal, or success. It is there for Viaduct for macOS, which keeps installs on a phone current and needs to know what happened without reading the log.</p>
+<p>On success, <code>readProvision()</code> (<code>src/build/provision.ts</code>) decodes the built app&#39;s <code>embedded.mobileprovision</code> with <code>security cms -D</code> and reads <code>CreationDate</code>, <code>ExpirationDate</code> and <code>TeamIdentifier.0</code> with <code>plutil -extract</code> (the certificate data in the profile won&#39;t convert to JSON). A profile valid for 30 days or more is a paid team&#39;s, anything shorter a free team&#39;s, the same line the app draws. <code>version</code> is the manifest&#39;s <code>version</code>, not the bundle version, which is a build stamp.</p>
+<p>On failure, <code>classifyIosError()</code> (<code>src/build/ios-result.ts</code>) turns what stopped the run into an <code>errorKind</code>. Before the build it goes by the device&#39;s state; after, by the text xcodebuild or devicectl printed:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>errorKind</th>
+<th>When</th>
+<th>What the app does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>unreachable</code></td>
+<td>device not paired or not reachable, or devicectl lost the connection or timed out</td>
+<td>retries quietly</td>
+</tr>
+<tr>
+<td><code>locked</code></td>
+<td>device locked, including devicectl&#39;s &quot;developer disk image could not be mounted&quot;</td>
+<td>retries quietly</td>
+</tr>
+<tr>
+<td><code>developerModeOff</code></td>
+<td>Developer Mode off, or devicectl says so</td>
+<td>tells the user</td>
+</tr>
+<tr>
+<td><code>appLimit</code></td>
+<td>a free team&#39;s 3 apps per device, or its 10 new App IDs a week</td>
+<td>tells the user</td>
+</tr>
+<tr>
+<td><code>signing</code></td>
+<td><code>SIGNING_FAILURE</code> in the build output, or a dangling <code>.mobileprovision</code> input path</td>
+<td>tells the user</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>any other xcodebuild failure</td>
+<td>tells the user</td>
+</tr>
+<tr>
+<td><code>other</code></td>
+<td>anything else, including a device listing that failed</td>
+<td>tells the user</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>buildIosApp()</code> returns <code>{ failure }</code> with <code>xcodebuildDiagnostics()</code> on a failed build, and the conversion carries it, or devicectl&#39;s install error, on <code>ConvertResult.iosFailure</code>. The result&#39;s <code>error</code> is the first line of that text.</p>
 <h3 id="ipa-export"><a class="anchor" href="#ipa-export" aria-hidden="true" tabindex="-1">#</a>.ipa export</h3>
 <p><code>--ipa &lt;file.ipa&gt;</code> builds for <code>generic/platform=iOS</code> (or for <code>--device</code>, to register it) and <code>packageIpa()</code> moves the app into a <code>Payload/</code> directory inside DerivedData and zips it with <code>ditto -c -k --norsrc --noextattr --noacl --keepParent</code>. Those flags keep Finder info, quarantine and ACLs out of the archive, so it unpacks into a bundle <code>codesign --verify --deep --strict</code> accepts. A signed <code>.ipa</code> carries the development profile and installs on the devices that profile lists, from Finder or Apple Configurator. <code>--unsigned</code> builds with <code>CODE_SIGNING_ALLOWED=NO</code>, so the app has no signature and no embedded profile; it is for tools that sign it themselves, and no device installs it as it is. <code>--ipa</code> is a separate flag rather than an <code>-o</code> ending in <code>.ipa</code> because <code>-o</code> is the directory holding the project, the staged extension and the report.</p>
 <h3 id="cancelling-a-build-or-an-install"><a class="anchor" href="#cancelling-a-build-or-an-install" aria-hidden="true" tabindex="-1">#</a>Cancelling a build or an install</h3>
@@ -304,19 +356,19 @@ viaduct &lt;input&gt; [options]</code></pre></div>
       <a class="pager-prev" href="/viaduct-cli/docs/cli-reference/"><small>Previous</small>CLI Reference</a>
       <a class="pager-next" href="/viaduct-cli/docs/tested-extensions/"><small>Next</small>Tested Extensions</a>
     </nav>
-    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Build-and-Install" rel="noopener">This page on GitHub</a></p>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/Build-and-Install" rel="noopener">This page on GitHub</a></p>
   </main>
   <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#requirements">Requirements</a></li><li><a href="#packaging">Packaging</a></li><li><a href="#bundle-identifier-patching">Bundle-identifier patching</a></li><li><a href="#native-messaging-handler-cors-proxy-and-downloads-writer">Native-messaging handler, CORS proxy, and downloads writer</a></li><li><a href="#signing-modes">Signing modes</a></li><li><a href="#install">Install</a></li><li><a href="#verify">Verify</a></li><li><a href="#iphone-and-ipad">iPhone and iPad</a></li><li><a href="#temp-load">Temp-load</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Viaduct CLI</p>
     <nav aria-label="Footer">
       <a href="/viaduct-cli/">Viaduct CLI</a>
       <a href="/viaduct-cli/docs/">Docs</a>
-      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI">GitHub</a>
       <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
       <a href="/viaduct/">Viaduct for Mac</a>
       <a href="/viaduct/security.html">Security</a>

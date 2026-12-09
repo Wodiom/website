@@ -42,7 +42,7 @@
       <a href="/viaduct/">Viaduct for Mac</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
       <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
     </div>
   </nav>
@@ -73,7 +73,7 @@
 </blockquote>
 <h2 id="what-is-viaduct"><a class="anchor" href="#what-is-viaduct" aria-hidden="true" tabindex="-1">#</a>What is viaduct</h2>
 <p><strong>viaduct</strong> is a macOS-only command-line tool that turns a Chrome extension into a <strong>Safari Web Extension</strong> ready for local development or CI. Given a <code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, an unpacked extension directory, or a Chrome Web Store / direct-download URL, it: extracts the bundle, <strong>analyzes</strong> it for APIs Safari doesn&#39;t implement, <strong>stages</strong> a clean copy of the referenced assets, <strong>rewrites the manifest</strong> (strips unsupported permissions, retargets keys, converts the MV3 service worker into a non-persistent background page), <strong>injects a runtime compatibility shim</strong> that backfills or emulates missing <code>chrome.*</code> APIs, and then drives Apple&#39;s <code>safari-web-extension-packager</code> + <code>xcodebuild</code> to produce (and optionally install into Safari) a signed host app with an embedded <code>.appex</code>. It leans on macOS system binaries throughout, <code>xcrun</code>, <code>xcodebuild</code>, <code>ditto</code>, <code>pluginkit</code>, <code>plutil</code>, <code>lsregister</code>, <code>osascript</code>, which is why the package is pinned to <code>os: [&quot;darwin&quot;]</code>.</p>
-<p>Viaduct.app, the Mac app, runs the same <code>dist/cli.js</code> and reads its stdout. Since 1.6 it converts for Safari only. Firefox conversion is a separate tool, <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a>, which the Lavaduct app runs. Up to 1.18.0 this code shipped as <code>@magicelk235/viaduct</code>; 1.18.1 to 1.18.3 published it as <code>@magicelk235/aqueduct</code> (<code>a07965f</code>), with <code>@magicelk235/viaduct</code> 2.x as a front end that routed Safari conversions to it; 3.0 merged it back (<code>6993d92</code>) and publishes it as <code>@wodiom/viaduct</code>.</p>
+<p>Viaduct.app, the Mac app, runs the same <code>dist/cli.js</code> and reads its stdout. Since 2.0 it converts for Safari only. Firefox conversion is a separate tool, <a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a>, which the Lavaduct app runs. Up to 1.18.0 this code shipped as <code>@magicelk235/viaduct</code>; 1.18.1 to 1.18.3 published it as <code>@magicelk235/aqueduct</code> (<code>a07965f</code>), with <code>@magicelk235/viaduct</code> 2.x as a front end that routed Safari conversions to it; 3.0 merged it back (<code>6993d92</code>) and publishes it as <code>@wodiom/viaduct</code>.</p>
 <h2 id="tech-stack"><a class="anchor" href="#tech-stack" aria-hidden="true" tabindex="-1">#</a>Tech stack</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -406,19 +406,19 @@ buildXcodeProject → verifyBuiltBundleId   build/packager → xcodebuild, then 
       <a class="pager-prev" href="/viaduct-cli/docs/"><small>Previous</small>Overview</a>
       <a class="pager-next" href="/viaduct-cli/docs/conversion-pipeline/"><small>Next</small>Conversion Pipeline</a>
     </nav>
-    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Architecture" rel="noopener">This page on GitHub</a></p>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/Architecture" rel="noopener">This page on GitHub</a></p>
   </main>
   <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-is-viaduct">What is viaduct</a></li><li><a href="#tech-stack">Tech stack</a></li><li><a href="#source-layout">Source layout</a></li><li><a href="#the-conversion-pipeline">The conversion pipeline</a></li><li><a href="#key-architectural-decisions--invariants">Key architectural decisions &amp; invariants</a></li><li><a href="#build-model">Build model</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Viaduct CLI</p>
     <nav aria-label="Footer">
       <a href="/viaduct-cli/">Viaduct CLI</a>
       <a href="/viaduct-cli/docs/">Docs</a>
-      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI">GitHub</a>
       <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
       <a href="/viaduct/">Viaduct for Mac</a>
       <a href="/viaduct/security.html">Security</a>

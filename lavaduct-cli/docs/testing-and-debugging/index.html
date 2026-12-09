@@ -42,7 +42,7 @@
       <a href="/lavaduct/">Lavaduct app</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="https://github.com/Wodiom/Lavaduct" class="btn-ghost btn-sm nav-download">GitHub</a>
       <a href="/lavaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
     </div>
   </nav>
@@ -354,7 +354,7 @@ node --test --test-name-pattern &quot;sidebar&quot; &quot;test/*.test.js&quot;</
 <p><code>.github/workflows/test.yml</code> runs on every push to <code>main</code> and every pull request, on <code>macos-latest</code>, <code>windows-latest</code> and <code>ubuntu-latest</code> with <code>fail-fast: false</code>. It installs Node 22 and Firefox Nightly (<code>browser-actions/setup-firefox</code>, <code>latest-nightly</code>), then runs <code>npm ci</code>, <code>npm run typecheck</code> and <code>npm test</code>. A skipped test passes CI. Each job stops after 30 minutes, so a test file that never exits fails the run instead of holding it for GitHub&#39;s six-hour limit (<code>d7a8966</code>).</p>
 <p><code>.gitattributes</code> checks every file out with LF line endings, Windows included (<code>c772cab</code>). The shim and the page bridge are spliced together at marker lines that end in <code>\n</code>, and a CRLF checkout drops the spliced code without an error. See <a href="/lavaduct-cli/docs/architecture/">Architecture</a>.</p>
 <p><code>.github/workflows/publish.yml</code> runs when a GitHub release is published. On <code>macos-latest</code> it updates npm (trusted publishing needs a recent one), runs <code>npm ci</code> and <code>npm test</code>, then <code>npm publish --provenance --access public</code>, authenticated through OIDC (<code>id-token: write</code>) rather than a stored token. Both workflows came in <code>f9b5a22</code>.</p>
-<p>For that to work, the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>magicelk235/Lavaduct</code>, workflow <code>publish.yml</code>, no environment, with <strong>Allow npm publish</strong> checked. Without the publisher npm refuses the upload with <code>E404 … could not be found or you do not have permission</code>. Without <strong>Allow npm publish</strong> the trusted publisher may only run <code>npm stage publish</code>, which leaves each version waiting for approval on npmjs.com. The publisher was added on 2026-11-09 for v0.1.1, on <code>@magicelk235/lavaduct</code>. npm only lets a trusted publisher be added to a package that already exists, so <code>@wodiom/lavaduct</code> needs one first version published by hand before <code>publish.yml</code> can take over, and the trusted publisher added to it after that.</p>
+<p>For that to work, the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>Wodiom/Lavaduct</code>, workflow <code>publish.yml</code>, no environment, with <strong>Allow npm publish</strong> checked. Without the publisher npm refuses the upload with <code>E404 … could not be found or you do not have permission</code>. Without <strong>Allow npm publish</strong> the trusted publisher may only run <code>npm stage publish</code>, which leaves each version waiting for approval on npmjs.com. The publisher was added on 2026-11-09 for v0.1.1, on <code>@magicelk235/lavaduct</code>. npm only lets a trusted publisher be added to a package that already exists, so <code>@wodiom/lavaduct</code> needs one first version published by hand before <code>publish.yml</code> can take over, and the trusted publisher added to it after that.</p>
 <p><strong>What failed at v0.1.0.</strong> The <em>Test</em> run for the tagged commit <code>7b8cd0c</code> passed on macOS, failed on Linux, and hung on Windows until GitHub&#39;s six-hour limit. There were five separate causes:</p>
 <ul>
 <li>Linux ran the live tests on Nightly 162. Since Firefox 162 (bug 2061903) a structured clone&#39;s header carries the format version, and the decoder refused every value Nightly wrote with &quot;invalid scope (589827)&quot;. <code>firefox-debugger</code> and <code>firefox-framed-site</code> read their results back with <code>readDebugLog</code>, so both waited a minute and found nothing. Fixed in <code>c48ff2e</code>; see <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> O4.</li>
@@ -446,19 +446,19 @@ lavaduct --logs &lt;add-on ID&gt; --profile /path/to/profile</code></pre></div>
       <a class="pager-prev" href="/lavaduct-cli/docs/firefox-quirks/"><small>Previous</small>Firefox Quirks</a>
       <a class="pager-next" href="/lavaduct-cli/docs/release-history/"><small>Next</small>Release History</a>
     </nav>
-    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Lavaduct/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Lavaduct/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
   </main>
   <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#what-the-suite-covers">What the suite covers</a></li><li><a href="#the-helpers">The helpers</a></li><li><a href="#tests-that-need-a-real-firefox">Tests that need a real Firefox</a></li><li><a href="#ci">CI</a></li><li><a href="#writing-a-test">Writing a test</a></li><li><a href="#debugging-a-converted-add-on">Debugging a converted add-on</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/magicelk235/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
+<script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/Wodiom/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Lavaduct CLI</p>
     <nav aria-label="Footer">
       <a href="/lavaduct-cli/">Lavaduct CLI</a>
       <a href="/lavaduct-cli/docs/">Docs</a>
-      <a href="https://github.com/magicelk235/Lavaduct">GitHub</a>
+      <a href="https://github.com/Wodiom/Lavaduct">GitHub</a>
       <a href="https://www.npmjs.com/package/@wodiom/lavaduct">npm</a>
       <a href="/lavaduct/">Lavaduct app</a>
       <a href="/lavaduct/security.html">Security</a>

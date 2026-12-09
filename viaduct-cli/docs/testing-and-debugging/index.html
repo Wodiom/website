@@ -42,7 +42,7 @@
       <a href="/viaduct/">Viaduct for Mac</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
       <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
     </div>
   </nav>
@@ -85,7 +85,7 @@ npm run typecheck # tsc --noEmit — types only, no build</code></pre></div>
 </ol>
 <p><code>npm run typecheck</code> runs <code>tsc --noEmit</code> and is the fast &quot;did I break the types&quot; check, it does not emit <code>dist/</code> and does not run any test.</p>
 <p>CI runs the same two commands. The <em>Conversion regression</em> workflow (<code>.github/workflows/conversion-regression.yml</code>) runs on every push to <code>main</code> and every pull request: its <em>Build, typecheck, test</em> job runs <code>npm run typecheck</code> then <code>npm test</code>, and its <em>Corpus analyze</em> job builds and runs <code>--analyze --json</code> over two synthesized extensions, one MV2 and one MV3, failing if either stops being convertible or reports a blocking issue. <em>Publish to npm</em> (<code>.github/workflows/publish.yml</code>) runs <code>npm test</code> again before it publishes a release.</p>
-<p><em>Publish to npm</em> authenticates through npm&#39;s trusted publishing (OIDC, <code>id-token: write</code>) rather than a stored token, so the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>magicelk235/Viaduct-CLI</code>, workflow <code>publish.yml</code>. npm only lets a trusted publisher be added to a package that already exists, so the first <code>@wodiom/viaduct</code> version, 3.0.0, is published by hand and the publisher is added after that. Every later release goes through the workflow.</p>
+<p><em>Publish to npm</em> authenticates through npm&#39;s trusted publishing (OIDC, <code>id-token: write</code>) rather than a stored token, so the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>Wodiom/Viaduct-CLI</code>, workflow <code>publish.yml</code>. npm only lets a trusted publisher be added to a package that already exists, so the first <code>@wodiom/viaduct</code> version, 3.0.0, is published by hand and the publisher is added after that. Every later release goes through the workflow.</p>
 <hr>
 <h2 id="the-test-suite"><a class="anchor" href="#the-test-suite" aria-hidden="true" tabindex="-1">#</a>The test suite</h2>
 <p><code>test/</code> holds <strong>110 <code>*.test.js</code> files, about 570 <code>test(...)</code> cases in total</strong>. Most are named after the behavior they pin (<code>tabs-get-current-non-tab.test.js</code>, <code>dnr-partial-rules.test.js</code>). The tables below are a selection, grouped by the subsystem each exercises:</p>
@@ -437,19 +437,19 @@ remains unverified. A wrong platform claim in the wiki is more expensive than a 
       <a class="pager-prev" href="/viaduct-cli/docs/safari-quirks/"><small>Previous</small>Safari Quirks</a>
       <a class="pager-next" href="/viaduct-cli/docs/release-history/"><small>Next</small>Release History</a>
     </nav>
-    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
   </main>
   <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#the-test-suite">The test suite</a></li><li><a href="#the-corpus">The corpus</a></li><li><a href="#live-safari-debug-protocol">Live-Safari debug protocol</a></li><li><a href="#when-each-attempt-costs-someone-a-reinstall">When each attempt costs someone a reinstall</a></li><li><a href="#per-extension-reports-local-only">Per-extension reports (local-only)</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Viaduct CLI</p>
     <nav aria-label="Footer">
       <a href="/viaduct-cli/">Viaduct CLI</a>
       <a href="/viaduct-cli/docs/">Docs</a>
-      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI">GitHub</a>
       <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
       <a href="/viaduct/">Viaduct for Mac</a>
       <a href="/viaduct/security.html">Security</a>

@@ -42,7 +42,7 @@
       <a href="/viaduct/">Viaduct for Mac</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
       <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
     </div>
   </nav>
@@ -69,8 +69,8 @@
     <article class="prose">
       <h1>CLI Reference</h1>
 <p><code>viaduct</code> is the command-line interface that converts a Chrome extension into a Safari Web Extension. This page documents every flag, its default, the standalone modes, exit codes, and copy-paste recipes.</p>
-<p>It is installed with <code>npm install -g @wodiom/viaduct</code> and converts for Safari only. Firefox conversion moved to <a rel="noopener" href="https://github.com/magicelk235/Lavaduct">lavaduct</a> in 3.0; see <a href="#browser"><code>--browser</code></a>.</p>
-<p>All flags on this page are parsed in <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/blob/main/src/cli.ts"><code>src/cli.ts</code></a> via Node&#39;s <code>node:util</code> <code>parseArgs</code>. Where the <code>## Options</code> block in the <a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI/blob/main/README.md">README</a> and <code>cli.ts</code> disagree, this page follows <code>cli.ts</code> and calls out the discrepancy.</p>
+<p>It is installed with <code>npm install -g @wodiom/viaduct</code> and converts for Safari only. Firefox conversion moved to <a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a> in 3.0; see <a href="#browser"><code>--browser</code></a>.</p>
+<p>All flags on this page are parsed in <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/src/cli.ts"><code>src/cli.ts</code></a> via Node&#39;s <code>node:util</code> <code>parseArgs</code>. Where the <code>## Options</code> block in the <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/README.md">README</a> and <code>cli.ts</code> disagree, this page follows <code>cli.ts</code> and calls out the discrepancy.</p>
 <h2 id="synopsis"><a class="anchor" href="#synopsis" aria-hidden="true" tabindex="-1">#</a>Synopsis</h2>
 <div class="code"><pre><code class="language-bash">viaduct &lt;input&gt; [options]
 viaduct &lt;in1&gt; &lt;in2&gt; …              # batch: several inputs in one run
@@ -297,6 +297,12 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td>off</td>
 <td>With <code>--ipa</code>: build with code signing off (<code>CODE_SIGNING_ALLOWED=NO</code>), for an <code>.ipa</code> you sign with your own tooling. No device installs it as it is, so it is never the default and needs this flag. Rejects <code>--team</code> and <code>--device</code> (exit <code>2</code>); a <code>team</code> from a config file is dropped with a warning instead. Not persistable.</td>
 </tr>
+<tr>
+<td><code>--result</code></td>
+<td><code>&lt;file&gt;</code></td>
+<td>none</td>
+<td>With <code>--platforms ios --install</code>: write the outcome of the install to <code>&lt;file&gt;</code> as one JSON object, however the run ends. Success: <code>{ok: true, bundleId, version, teamId, account, profileExpires, device}</code>, where <code>version</code> is the manifest version, <code>account</code> is <code>free</code> (7-day profile) or <code>paid</code>, and <code>profileExpires</code> is ISO 8601 (<code>teamId</code>, <code>account</code> and <code>profileExpires</code> are <code>null</code> when the profile can&#39;t be read). Failure: <code>{ok: false, errorKind, error, device}</code>, with <code>errorKind</code> one of <code>locked</code>, <code>unreachable</code>, <code>developerModeOff</code>, <code>appLimit</code>, <code>signing</code>, <code>build</code>, <code>other</code>. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>. Without <code>--platforms ios --install</code> exit <code>2</code>; in a batch exit <code>2</code>. Not persistable.</td>
+</tr>
 </tbody></table>
 </div>
 <blockquote>
@@ -409,6 +415,12 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td>Standalone mode, verify local toolchain (<code>xcrun</code>, <code>safari-web-extension-packager</code>, <code>xcodebuild</code>, <code>plutil</code>, <code>pluginkit</code>, <code>ditto</code>, <code>osascript</code>, <code>lsregister</code>), then check for <code>devicectl</code> and list the paired iPhones and iPads (name, model, OS, UDID, and whether each is reachable and unlocked). See <a href="#standalone-modes">Standalone modes</a>.</td>
 </tr>
 <tr>
+<td><code>--devices</code></td>
+<td></td>
+<td>,</td>
+<td>Standalone mode, list the paired iPhones and iPads. With <code>--json</code>, a JSON array of <code>{udid, name, model, connection, locked, developerMode}</code>: <code>connection</code> is <code>usb</code>, <code>wifi</code> or <code>unavailable</code>; <code>locked</code> is only known for a connected device and <code>developerMode</code> when devicectl reports it, <code>null</code> otherwise. See <a href="#standalone-modes">Standalone modes</a>.</td>
+</tr>
+<tr>
 <td><code>--logs</code></td>
 <td><code>&lt;name&gt;</code></td>
 <td>,</td>
@@ -465,7 +477,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 </tbody></table>
 </div>
 <h2 id="standalone-modes"><a class="anchor" href="#standalone-modes" aria-hidden="true" tabindex="-1">#</a>Standalone modes</h2>
-<p>These modes run before the conversion path and do not take an input archive the usual way. They are checked in <code>main()</code> in this order: <code>--version</code>, <code>--help</code>, <code>--doctor</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>. The first one present wins.</p>
+<p>These modes run before the conversion path and do not take an input archive the usual way. They are checked in <code>main()</code> in this order: <code>--version</code>, <code>--help</code>, <code>--doctor</code>, <code>--devices</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>. The first one present wins.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -488,6 +500,11 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--doctor</code></td>
 <td>Runs the toolchain checks listed under <a href="#diagnostics">Diagnostics</a>; prints <code>ok</code>/<code>fail</code> per tool with an install hint. Then reports <code>devicectl</code> and the paired iPhones and iPads; a missing <code>devicectl</code> (Xcode before 15) or an unreadable device list is a warning, since only an iOS device install needs them.</td>
 <td><code>0</code> if <strong>all</strong> toolchain checks pass, <code>1</code> if any fail. The iOS lines never change the exit code.</td>
+</tr>
+<tr>
+<td><code>--devices</code></td>
+<td>Lists the paired iPhones and iPads with their connection, lock state and Developer Mode; <code>--json</code> prints them as an array. Takes no input and no option besides <code>--json</code>, <code>-q</code> and <code>-v</code> (exit <code>2</code>). A devicectl failure prints <code>{&quot;error&quot;: &quot;…&quot;}</code> with <code>--json</code>.</td>
+<td><code>0</code>, or <code>1</code> when devices can&#39;t be listed. No devices is <code>[]</code> and <code>0</code>.</td>
 </tr>
 <tr>
 <td><code>--list</code></td>
@@ -547,11 +564,11 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 </tr>
 <tr>
 <td><code>1</code></td>
-<td>Runtime failure or blocking result: conversion didn&#39;t complete, an input that doesn&#39;t exist or couldn&#39;t be downloaded, a blocking issue count <code>&gt; 0</code> without <code>--force</code>, <code>--analyze</code> found blocking issues, an install/verify the user requested didn&#39;t land, a team that reached <code>xcodebuild</code> but produced an ad-hoc (or wrong-team, or unsigned) bundle, <code>--doctor</code> failed a check, <code>--uninstall</code> or <code>--logs</code> failed (including an empty name), an iOS device build with no team that can sign, no usable iPhone or iPad (or several) for <code>--install</code>, a device install or on-device <code>--verify</code> that failed, or (in batch) any input failed.</td>
+<td>Runtime failure or blocking result: conversion didn&#39;t complete, an input that doesn&#39;t exist or couldn&#39;t be downloaded, a blocking issue count <code>&gt; 0</code> without <code>--force</code>, <code>--analyze</code> found blocking issues, an install/verify the user requested didn&#39;t land, a team that reached <code>xcodebuild</code> but produced an ad-hoc (or wrong-team, or unsigned) bundle, <code>--doctor</code> failed a check, <code>--uninstall</code> or <code>--logs</code> failed (including an empty name), an iOS device build with no team that can sign, no usable iPhone or iPad (or several) for <code>--install</code>, a device with Developer Mode off for <code>--install</code>, a device install or on-device <code>--verify</code> that failed, or (in batch) any input failed.</td>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td>Usage error: unknown/invalid flag, invalid <code>--platforms</code>/<code>--bundle-id</code>/<code>--min-safari</code>/<code>--team</code>, a <code>--browser</code> other than <code>safari</code>, illegal flag combination (<code>--install</code> with <code>--no-build</code>/<code>--temp-load</code>, <code>--verify</code> without <code>--install</code>, <code>--debug</code> with <code>--no-shim</code>, <code>--json</code>/<code>--report</code> without <code>--analyze</code>, <code>--ipa</code>/<code>--device</code>/<code>--unsigned</code> without <code>--platforms ios</code>, <code>--ipa</code> with <code>--install</code> or a path not ending in <code>.ipa</code>, <code>--device</code> without <code>--install</code>/<code>--ipa</code>, <code>--unsigned</code> without <code>--ipa</code> or with <code>--team</code>/<code>--device</code>), missing <code>&lt;input&gt;</code>, a bad <code>--config</code>/batch flag. An unknown flag or a missing <code>&lt;input&gt;</code> also prints the help text.</td>
+<td>Usage error: unknown/invalid flag, invalid <code>--platforms</code>/<code>--bundle-id</code>/<code>--min-safari</code>/<code>--team</code>, a <code>--browser</code> other than <code>safari</code>, illegal flag combination (<code>--install</code> with <code>--no-build</code>/<code>--temp-load</code>, <code>--verify</code> without <code>--install</code>, <code>--debug</code> with <code>--no-shim</code>, <code>--json</code> without <code>--analyze</code> or <code>--devices</code>, <code>--report</code> without <code>--analyze</code>, <code>--result</code> without <code>--platforms ios --install</code> or in a batch, <code>--devices</code> with an input or another option, <code>--ipa</code>/<code>--device</code>/<code>--unsigned</code> without <code>--platforms ios</code>, <code>--ipa</code> with <code>--install</code> or a path not ending in <code>.ipa</code>, <code>--device</code> without <code>--install</code>/<code>--ipa</code>, <code>--unsigned</code> without <code>--ipa</code> or with <code>--team</code>/<code>--device</code>), missing <code>&lt;input&gt;</code>, a bad <code>--config</code>/batch flag. An unknown flag or a missing <code>&lt;input&gt;</code> also prints the help text.</td>
 </tr>
 <tr>
 <td><code>130</code></td>
@@ -614,19 +631,19 @@ viaduct --list</code></pre></div>
       <a class="pager-prev" href="/viaduct-cli/docs/conversion-pipeline/"><small>Previous</small>Conversion Pipeline</a>
       <a class="pager-next" href="/viaduct-cli/docs/build-and-install/"><small>Next</small>Build and Install</a>
     </nav>
-    <p class="docs-foot"><a rel="noopener" href="https://github.com/magicelk235/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/magicelk235/Viaduct-CLI/wiki/CLI-Reference" rel="noopener">This page on GitHub</a></p>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/CLI-Reference" rel="noopener">This page on GitHub</a></p>
   </main>
   <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#synopsis">Synopsis</a></li><li><a href="#options">Options</a></li><li><a href="#standalone-modes">Standalone modes</a></li><li><a href="#exit-codes">Exit codes</a></li><li><a href="#common-recipes">Common recipes</a></li><li><a href="#see-also">See also</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
-<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/magicelk235/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <noscript>
   <footer class="foot">
     <p><a href="/">Wodiom</a> · Viaduct CLI</p>
     <nav aria-label="Footer">
       <a href="/viaduct-cli/">Viaduct CLI</a>
       <a href="/viaduct-cli/docs/">Docs</a>
-      <a href="https://github.com/magicelk235/Viaduct-CLI">GitHub</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI">GitHub</a>
       <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
       <a href="/viaduct/">Viaduct for Mac</a>
       <a href="/viaduct/security.html">Security</a>
