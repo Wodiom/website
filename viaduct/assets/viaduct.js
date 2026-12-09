@@ -65,14 +65,18 @@
     var shot = document.getElementById('flip-shot');
     var btn = document.getElementById('flip-btn');
     if (!shot || !btn) return;
+    var phoneQuery = matchMedia('(max-width: 720px) and (orientation: portrait), (max-width: 720px) and (min-height: 501px)');
+    var sidewaysQuery = matchMedia('(orientation: landscape) and (max-height: 500px)');
     function measure() {
       var w = shot.clientWidth, h = shot.clientHeight;
       if (!w || !h) return;
       var cx = btn.offsetLeft + btn.offsetWidth / 2;
       var cy = btn.offsetTop + btn.offsetHeight / 2;
       var font = parseFloat(getComputedStyle(btn).fontSize) || 14;
-      var phone = innerWidth <= 720;
-      var target = phone ? 24 : Math.min(46, Math.max(28, innerWidth * 0.03));
+      var phone = phoneQuery.matches;
+      // Sideways, the capture is only a few hundred pixels wide, so the
+      // button grows in proportion to it rather than to the window.
+      var target = phone ? 24 : sidewaysQuery.matches ? Math.max(16, w * 0.04) : Math.min(46, Math.max(28, innerWidth * 0.03));
       var ty = phone ? h * 0.42 : h * 0.5;
       btn.style.setProperty('--lx', (w / 2 - cx).toFixed(1) + 'px');
       btn.style.setProperty('--ly', (ty - cy).toFixed(1) + 'px');

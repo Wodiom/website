@@ -398,11 +398,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 /* On a phone the store act uses a tighter crop of the same capture (the
    title block, which has no banner), with the nag card above it and the
-   button below it in markup, so every part is still legible at phone width. */
-@media (max-width: 720px) {
-  .hero { padding: 96px 20px 72px; }
-  .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
-  .br-wide { display: none; }
+   button below it in markup, so every part is still legible at phone width.
+   A phone held sideways keeps the full capture instead (see below), so this
+   query leaves out short landscape screens; viaduct.js measures the lifted
+   button with the same query. */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 720px) and (min-height: 501px) {
   .flip__stage { padding: 76px 20px 24px; }
   .flip__layout { width: 100%; gap: 22px; }
   .flip__shot { display: flex; flex-direction: column; align-items: center; container-type: normal; --shift: 0px; }
@@ -416,6 +416,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .flip__lede { font-size: 1.2rem; }
   .flip__copy h2 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
   .flip__copy p { font-size: 16px; margin-top: 12px; }
+}
+@media (max-width: 720px) {
+  .hero { padding: 96px 20px 72px; }
+  .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .br-wide { display: none; }
   .install__caps p { font-size: 16px; max-width: none; }
   .fix { grid-template-columns: 1fr; padding: 22px 0; }
   .fix b { grid-row: auto; margin-bottom: 6px; }
@@ -424,6 +429,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .eng__cell { padding-right: 12px; }
   .eng__cell + .eng__cell { padding-left: 12px; }
   .foot { justify-content: center; text-align: center; }
+}
+/* A phone held sideways has well under 500px of height, so the store act and
+   the install clip sit beside their copy instead of above it. Stacked, both
+   had to shrink to a sliver to fit the pinned stage. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .flip__stage { padding: 68px 24px 16px; }
+  .flip__layout { width: min(1180px, 100%); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 24px; }
+  .flip__lede { font-size: 1.1rem; }
+  .flip__copy h2 { font-size: 1.35rem; }
+  .flip__copy p { font-size: 14px; line-height: 1.5; margin-top: 8px; }
+  .install__stage { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-content: center; gap: 24px; padding: 68px 24px 16px; }
+  .install__frame { width: min(100%, (100svh - 96px) * (var(--ar)) + 14px); justify-self: end; order: 0; }
+  .install__copy h2 { font-size: 1.35rem; margin-bottom: 10px; }
+  .install__caps p { font-size: 14px; line-height: 1.5; }
 }
 
 /* ------------------------------------------------------- reduced motion --
