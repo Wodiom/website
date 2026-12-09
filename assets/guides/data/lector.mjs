@@ -1,5 +1,5 @@
 // Lector guides and comparison pages. Facts come from the Lector README and
-// /lector/index.html (version 1.1.0); competitor facts were checked on their own
+// /lector/index.html (version 1.2.0); competitor facts were checked on their own
 // sites on December 1, 2026. Build with: node assets/guides/build.mjs
 
 const UPDATED = '2026-12-01';
@@ -251,7 +251,7 @@ export default {
         },
       ],
       faq: [
-        ['Does it translate automatically as the dialogue advances?', '<p>Each <kbd>⌘⇧1</kbd> translates once. The Translate plan includes a live translation mode (<kbd>⌘⇧9</kbd>) that is still in beta: it can misread stylized fonts and miss lines that are on screen for less than about a second.</p>'],
+        ['Does it translate automatically as the dialogue advances?', '<p>No. Each <kbd>⌘⇧1</kbd> translates what\'s on screen once, so press it again when the dialogue changes.</p>'],
         ['Will it work with Steam games or games in CrossOver?', "<p>Lector reads what's on screen, so how the game runs doesn't matter, as long as macOS can capture the window.</p>"],
         ['Which plan suits a long game?', '<p>The free plan has 10 translations a month and Text has 30. For a story-heavy game, Translate ($15 once) is the one with unlimited translations.</p>'],
       ],
