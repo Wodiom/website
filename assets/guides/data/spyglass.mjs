@@ -2,7 +2,7 @@
 // and the competitor sources linked on each page. Don't add features from the unreleased main branch.
 
 const UPDATED = '2026-12-01';
-const DMG = 'https://github.com/magicelk235/spyglass/releases/latest/download/Spyglass.dmg';
+const DMG = 'https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg';
 
 const shot = (name, alt, caption) => ({ src: `/spyglass/assets/formats/${name}-2000.webp`, w: 2000, h: 1250, alt, ...(caption ? { caption } : {}) });
 
@@ -25,7 +25,7 @@ export default {
     ['Security', '/spyglass/security.html'],
     ['License', '/spyglass/license.html'],
     ['Contact', 'mailto:support@wodiom.com'],
-    ['Source', 'https://github.com/magicelk235/spyglass'],
+    ['Source', 'https://github.com/Wodiom/spyglass'],
   ],
 
   hub: {

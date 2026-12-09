@@ -15,11 +15,11 @@ export default {
   og: '/lavaduct/assets/lavaduct-og.jpg',
   ogAlt: "Lavaduct's window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox",
   primary: { label: 'Start using', href: '/lavaduct-cli/docs/' },
-  secondary: { label: 'GitHub', href: 'https://github.com/magicelk235/Lavaduct' },
+  secondary: { label: 'GitHub', href: 'https://github.com/Wodiom/Lavaduct' },
   pitch: 'A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.',
   footerLinks: [
     ['Docs', '/lavaduct-cli/docs/'],
-    ['GitHub', 'https://github.com/magicelk235/Lavaduct'],
+    ['GitHub', 'https://github.com/Wodiom/Lavaduct'],
     ['npm', 'https://www.npmjs.com/package/@wodiom/lavaduct'],
     ['Lavaduct app', '/lavaduct/'],
     ['Security', '/lavaduct/security.html'],
@@ -351,7 +351,7 @@ lavaduct ./my-extension.zip --data-collection none --install</code></pre>
               ['Signing and install', 'Not mentioned; load it yourself in <code>about:debugging</code>', '<code>--sign amo</code>, <code>unsigned</code> or <code>temporary</code>, with <code>--install</code>, <code>--firefox</code>, <code>--profile</code>'],
               ['CI', 'Differential e2e tests of the converter itself', '<code>--strict</code>, <code>--headless</code> load check, exit codes 0, 1, 2'],
             ],
-            note: 'Checked December 1, 2026 on <a href="https://github.com/OtsoBear/chrome2moz">github.com/OtsoBear/chrome2moz</a> (README and source; the repository has no LICENSE file, its README states MIT) and in the <a href="https://github.com/magicelk235/Lavaduct">Lavaduct README</a>.',
+            note: 'Checked December 1, 2026 on <a href="https://github.com/OtsoBear/chrome2moz">github.com/OtsoBear/chrome2moz</a> (README and source; the repository has no LICENSE file, its README states MIT) and in the <a href="https://github.com/Wodiom/Lavaduct">Lavaduct README</a>.',
           },
         },
         {

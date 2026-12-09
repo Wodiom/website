@@ -669,7 +669,7 @@ function chrome(inner, updated) {
       <a href="/viaduct-cli/">CLI</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/magicelk235/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-sm nav-download">Download</a>
+      <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-sm nav-download">Download</a>
       <a href="/viaduct/#pricing" class="btn-teal btn-sm">Buy</a>
     </div>
   </nav>

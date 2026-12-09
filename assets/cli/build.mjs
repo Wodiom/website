@@ -65,7 +65,7 @@ const PRODUCTS = [
     // Pages that still link to the Aqueduct wiki mean these docs.
     aliases: ['aqueduct'],
     env: 'WIKI_VIADUCT_CLI',
-    github: 'https://github.com/magicelk235/Viaduct-CLI',
+    github: 'https://github.com/Wodiom/Viaduct-CLI',
     npm: 'https://www.npmjs.com/package/@wodiom/viaduct',
     mark: { src: '/viaduct/assets/viaduct-appicon.png', w: 21, h: 21, word: 'Viaduct' },
     favicon: '/viaduct/assets/viaduct-icon-dark.png',
@@ -83,7 +83,7 @@ const PRODUCTS = [
     wiki: 'Lavaduct',
     aliases: [],
     env: 'WIKI_LAVADUCT',
-    github: 'https://github.com/magicelk235/Lavaduct',
+    github: 'https://github.com/Wodiom/Lavaduct',
     npm: 'https://www.npmjs.com/package/@wodiom/lavaduct',
     mark: { src: '/lavaduct/assets/lavaduct-mark.png', w: 25, h: 24, word: 'Lavaduct' },
     favicon: '/lavaduct/assets/lavaduct-appicon-dark-320.png',
@@ -130,7 +130,7 @@ function fetchWiki(p) {
   const dir = path.join(os.tmpdir(), 'wodiom-cli-wikis', p.wiki);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(path.dirname(dir), { recursive: true });
-  execFileSync('git', ['clone', '--quiet', '--depth', '1', `https://github.com/magicelk235/${p.wiki}.wiki.git`, dir], { stdio: 'inherit' });
+  execFileSync('git', ['clone', '--quiet', '--depth', '1', `https://github.com/Wodiom/${p.wiki}.wiki.git`, dir], { stdio: 'inherit' });
   return dir;
 }
 
@@ -217,7 +217,7 @@ async function renderDiagrams(p, sources) {
 // --------------------------------------------------------------- markdown --
 // Turns a wiki href into a site URL when it points at one of the wikis.
 function resolveHref(href, p) {
-  const abs = /^https?:\/\/github\.com\/magicelk235\/([^/]+)\/wiki\/?([^#?]*)(?:#(.*))?$/i.exec(href);
+  const abs = /^https?:\/\/github\.com\/(?:magicelk235|Wodiom)\/([^/]+)\/wiki\/?([^#?]*)(?:#(.*))?$/i.exec(href);
   if (abs) {
     const repo = abs[1].toLowerCase();
     const target = PRODUCTS.find((t) => t.wiki.toLowerCase() === repo || t.aliases.includes(repo));

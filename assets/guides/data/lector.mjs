@@ -13,7 +13,7 @@ export default {
   icon: '/lector/assets/lector-appicon-dark-320.png',
   og: '/lector/assets/lector-og.jpg',
   ogAlt: "Japanese Wikipedia on a Mac, with Lector's English translation painted over the article",
-  primary: { label: 'Download', href: 'https://github.com/magicelk235/Lector/releases/latest/download/Lector.dmg' },
+  primary: { label: 'Download', href: 'https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg' },
   secondary: { label: 'Pricing', href: '/lector/#pricing' },
   pitch: "A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.",
   footerLinks: [
@@ -23,7 +23,7 @@ export default {
     ['Security', '/lector/security.html'],
     ['License', '/lector/license.html'],
     ['Contact', 'mailto:support@wodiom.com'],
-    ['Source', 'https://github.com/magicelk235/Lector'],
+    ['Source', 'https://github.com/Wodiom/Lector'],
   ],
 
   hub: {
