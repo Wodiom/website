@@ -141,19 +141,20 @@
     <h2>Scope</h2>
     <p>
       Viaduct wraps the
-      <a href="https://www.npmjs.com/package/@magicelk235/viaduct" rel="noopener">@magicelk235/viaduct</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct" rel="noopener">@wodiom/viaduct</a>
       command-line tool, which it downloads from npm and keeps up to date. It
       can download extensions from the Chrome Web Store, sign them with your
       local Apple identity, read extension settings from your Chromium browser
-      profiles, and update itself through Sparkle. On its first launch it also
+      profiles, build, sign and install extensions on paired iPhones and iPads,
+      and update itself through Sparkle. On its first launch it also
       removes what an earlier version set up for Firefox: it unregisters the
       <code>ViaductHelper</code> login item and deletes the native messaging
       manifest in <code>~/Library/Application Support/Mozilla/NativeMessagingHosts/</code>.
     </p>
     <p>
       Reports touching any of these paths (CLI invocation, code signing, the
-      <code>viaduct://</code> URL scheme, browser profile reads, that Firefox
-      cleanup, or either update flow) are in scope. Vulnerabilities in the
+      <code>viaduct://</code> URL scheme, browser profile reads, device
+      installs, that Firefox cleanup, or either update flow) are in scope. Vulnerabilities in the
       upstream CLI package itself should be reported against that package.
     </p>
 

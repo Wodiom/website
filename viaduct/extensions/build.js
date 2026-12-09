@@ -1032,7 +1032,7 @@ const GUIDES = [
         ['Safari, with Viaduct', 'Any Chrome extension, converted and signed on your Mac'],
       ].map(([b, c]) => [esc(b), c]))],
       ['What the phone needs', `
-    <p>It has to be paired with the Mac, have Developer Mode on, and be unlocked and in reach (by cable or on the same Wi-Fi) when Viaduct gets to it. If it's locked or away, Viaduct tries again later without asking you. You never open Xcode. With a free Apple ID, Apple allows 3 of these apps per device and signs each for 7 days, and Viaduct renews them before they run out: <a href="/viaduct/guides/iphone-extension-7-day-limit/">the 7-day limit on iPhone</a> explains it.</p>`],
+    <p>It has to be paired with the Mac, have Developer Mode on, and be unlocked and in reach (by cable or on the same Wi-Fi) when Viaduct gets to it. If it's locked or away, Viaduct tries again later without asking you. You open Xcode once, during setup, to add your Apple ID, and after that Viaduct runs it in the background. With a free Apple ID, Apple allows 3 of these apps per device and signs each for 7 days, and Viaduct renews them before they run out: <a href="/viaduct/guides/iphone-extension-7-day-limit/">the 7-day limit on iPhone</a> explains it.</p>`],
     ],
     faqs: [
       ['Can I install from the Chrome Web Store on the iPhone?',
@@ -1068,7 +1068,7 @@ const GUIDES = [
         'No. A free Apple ID signed in to Xcode works within those limits. A paid membership signs for a year and has no 3-app limit.'],
       ['Does the iPhone need to be jailbroken?',
         'No. The extension installs the way Xcode installs an app you are developing, which is why Developer Mode has to be on.'],
-      ['Do I have to open Xcode?', 'No. Viaduct needs it installed and signed in to your Apple ID, and runs it in the background.'],
+      ['Do I have to open Xcode?', 'Once, during setup, to add your Apple ID in Xcode → Settings → Accounts. After that Viaduct runs it in the background.'],
       PRICE_FAQ,
     ],
   },
@@ -1083,7 +1083,7 @@ const GUIDES = [
       ["<strong>Install it on the device from Viaduct.</strong> Use the phone button next to the extension in Settings → Extensions.", null],
       ['<strong>Leave Viaduct running.</strong> It opens at login and checks its devices once a day, then every hour once an install has under 2 days left.', null],
       ["<strong>Have the device unlocked and in reach now and then.</strong> By cable or on the same Wi-Fi. If it isn't, Viaduct tries again an hour later.", null],
-      ['<strong>Check the date in Settings.</strong> Under each extension, every device shows the installed version and when it renews.', null],
+      ['<strong>Check the date in Settings.</strong> Under each extension, every device shows the installed version and, as the date nears, when it renews.', null],
     ], 'Momentum renews on the iPhone in 4 days.'],
     sections: [
       ['Where the 7 days come from', `
