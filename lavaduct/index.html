@@ -30,7 +30,7 @@
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
-<link rel="stylesheet" href="./assets/lavaduct.css?v=1">
+<link rel="stylesheet" href="./assets/lavaduct.css?v=2">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
 <script>
   // The hero pins and plays only when motion is allowed; otherwise it's a
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://magicelklabs.com/lavaduct/#app",
   "name": "Lavaduct",
-  "operatingSystem": "Windows 10 or later, Linux, macOS 13 or later",
+  "operatingSystem": "Windows 10 or later, Linux on x86-64, macOS 13 or later",
   "applicationCategory": "BrowserApplication",
   "description": "Lavaduct converts Chrome extensions into Firefox add-ons and keeps them installed after Firefox quits, release Firefox included.",
   "url": "https://magicelklabs.com/lavaduct/",
@@ -250,12 +250,6 @@
         <p class="wire__to"><span class="sr">becomes </span>Event page</p>
         <p class="wire__why">Firefox runs backgrounds as event pages. The extension's pages still reach it the way they reached the worker.</p>
       </div>
-      <div class="wire wire--num">
-        <p class="wire__from">30,000 rules</p>
-        <span class="wire__line" aria-hidden="true"></span>
-        <p class="wire__to"><span class="sr">becomes </span>330,000 rules</p>
-        <p class="wire__why">Ad blockers need more blocking rules than Firefox lets an add-on turn on, so Lavaduct raises the profile's limit.</p>
-      </div>
       <div class="wire">
         <p class="wire__from"><code>chrome.offscreen</code></p>
         <span class="wire__line" aria-hidden="true"></span>
@@ -369,7 +363,7 @@
       </details>
       <details>
         <summary>What does it need?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Windows 10 or later, Linux (an AppImage or a .deb), or macOS 13 or later on Apple Silicon or Intel, with Firefox 153 or later.</p>
+        <p>Windows 10 or later, Linux on x86-64 (an AppImage or a .deb), or macOS 13 or later on Apple Silicon or Intel, with Firefox 153 or later.</p>
         <p>On a Mac, Lavaduct asks for Full Disk Access the first time it opens, because macOS keeps Firefox's profiles out of reach without it. The same permission covers its agent.</p>
       </details>
       <details>
@@ -378,7 +372,7 @@
       </details>
       <details>
         <summary>What does it send over the internet?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Converting happens on your computer. Lavaduct goes online to download extensions from the Chrome Web Store, check your license with Polar, keep its converter current from npm and look for a new version on GitHub. It has no analytics.</p>
+        <p>Converting happens on your computer. Lavaduct goes online to download extensions from the Chrome Web Store, check your license with Polar, keep its converter current from npm and look for a new version on GitHub. A problem report goes to Wodiom only when you send one. It has no analytics.</p>
       </details>
       <details>
         <summary>I used Viaduct with Firefox. What now?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>

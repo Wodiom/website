@@ -174,7 +174,7 @@
 <h2>Converting a .crx with Lavaduct</h2>
 <p>In Lavaduct, choose the .crx (a .zip or an unpacked folder works too) and press Convert &amp; Install. Lavaduct does the manifest rewrite above and more:</p>
 <ul>
-<li>It reads the public key from the CRX header, so the add-on keeps the extension's Chrome ID. Websites and desktop apps that recognize the extension by that ID keep working. A plain .zip may not carry the key.</li>
+<li>It reads the public key from the CRX header, so Lavaduct knows the extension's Chrome ID, and websites and desktop apps that recognize the extension by it keep working. A plain .zip may not carry the key.</li>
 <li>It fills in Chrome APIs Firefox lacks: side panels in the sidebar, offscreen pages in a hidden frame, <code>getAuthToken</code> through a sign-in window, and a page bridge for <code>externally_connectable</code>.</li>
 <li>It installs the result into your Firefox profile, and its agent loads it again every time Firefox starts.</li>
 </ul>

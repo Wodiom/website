@@ -157,10 +157,10 @@
 <tr><th scope="row">Release Firefox</th><td>After patching <code>omni.ja</code> with a Python script</td><td>Yes, unchanged</td></tr>
 <tr><th scope="row">Settings to change</th><td>Signature pref off, except in Floorp or Zen</td><td>None; Lavaduct writes a few <code>user.js</code> lines and removes them with the last add-on</td></tr>
 <tr><th scope="row">Install from the store page</th><td>Yes</td><td>Yes, Add to Firefox button</td></tr>
-<tr><th scope="row">Chrome API gaps</th><td>Offscreen polyfill</td><td>Side panel, offscreen, Google sign-in, page messaging, native apps, higher blocking-rule limit</td></tr>
+<tr><th scope="row">Chrome API gaps</th><td>Offscreen polyfill</td><td>Side panel, offscreen, Google sign-in, page messaging, native apps</td></tr>
 <tr><th scope="row">How add-ons stay</th><td>Installed unsigned, kept by browsers that allow it</td><td>Reloaded by the agent at each Firefox start</td></tr>
 <tr><th scope="row">Price</th><td>Free</td><td>Free for 2 conversions (removed after 7 days), then $19 once</td></tr>
-<tr><th scope="row">License</th><td>AGPL-3.0</td><td>Converter open source; app under PolyForm Shield</td></tr>
+<tr><th scope="row">License</th><td>AGPL-3.0</td><td>Source-available under PolyForm Shield (app and converter)</td></tr>
 </tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://addons.mozilla.org/firefox/addon/crxinstaller/">CRX Installer's AMO listing</a> (2.9K users, 4.73 stars from 30 reviews) and <a href="https://github.com/FoxRefire/ChromeXPIPorter">its GitHub repository</a>.</p>
 </section>
 <section>
@@ -174,7 +174,7 @@
 <section>
 <h2>Where Lavaduct fits</h2>
 <p>Lavaduct is for people who want to stay on release Firefox without touching its program files. The <code>omni.ja</code> patch changes Firefox's own code, needs write access to its install folder, and is undone whenever an update replaces that file. Lavaduct leaves the install alone.</p>
-<p>It also covers more of what Chrome extensions expect. Side panels open in Firefox's sidebar, Google sign-in through <code>getAuthToken</code> gets a sign-in window, and ad blockers get a profile limit of 330,000 blocking rules instead of Firefox's 30,000. Its converter keeps a public list of <a href="/lavaduct-cli/docs/tested-extensions/">tested extensions</a>, and when an extension can't work in Firefox, the conversion stops and says why.</p>
+<p>It also covers more of what Chrome extensions expect. Side panels open in Firefox's sidebar, and Google sign-in through <code>getAuthToken</code> gets a sign-in window. Its converter keeps a public list of <a href="/lavaduct-cli/docs/tested-extensions/">tested extensions</a>, and when an extension can't work in Firefox, the conversion stops and says why.</p>
 </section>
 <section class="faq">
 <h2>Questions</h2>

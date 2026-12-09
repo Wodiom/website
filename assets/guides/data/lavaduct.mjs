@@ -87,8 +87,8 @@ export default {
         },
         {
           h: 'What changes inside the extension',
-          html: `<p>Lavaduct rewrites the manifest and adds a small layer for the Chrome APIs Firefox lacks. A side panel opens in Firefox's sidebar. A service worker background becomes an event page. Offscreen pages run in a hidden frame, and Google sign-in through <code>getAuthToken</code> goes through Firefox's own sign-in window. Ad blockers need more blocking rules than Firefox allows an add-on, so Lavaduct raises the profile's limit from 30,000 to 330,000.</p>
-<p>It handles Manifest V2 and V3. When an extension needs something Firefox can't do, the conversion stops and says why. You don't end up with an add-on that installs and then silently fails.</p>`,
+          html: `<p>Lavaduct rewrites the manifest and adds a small layer for the Chrome APIs Firefox lacks. A side panel opens in Firefox's sidebar. A service worker background becomes an event page. Offscreen pages run in a hidden frame, and Google sign-in through <code>getAuthToken</code> goes through Firefox's own sign-in window.</p>
+<p>It handles Manifest V2 and V3. When an extension needs something Firefox can't do, the conversion stops and says why.</p>`,
         },
         {
           h: 'What it needs and costs',
@@ -193,7 +193,7 @@ export default {
         {
           h: 'Option 3: get it signed by Mozilla',
           html: `<p>With a free developer account on addons.mozilla.org you can submit the add-on as unlisted. It's signed automatically, not published, and the signed .xpi installs in release Firefox for good. <code>web-ext sign</code> does the upload from the command line.</p>
-<p>For your own add-on that's the proper route. For someone else's Chrome extension it often isn't. You upload their code under your account, so only submit what you're allowed to redistribute. Unlisted add-ons stay under <a href="https://extensionworkshop.com/documentation/publish/add-on-policies/">Mozilla's add-on policies</a> and can be reviewed and disabled later. From December 1, 2026 those policies require the source of any minified or machine-generated code, which most Chrome Web Store extensions contain and only their developer has.</p>`,
+<p>For your own add-on that's the proper route. For someone else's Chrome extension it often isn't. You upload their code under your account, so only submit what you're allowed to redistribute. Unlisted add-ons stay under <a href="https://extensionworkshop.com/documentation/publish/add-on-policies/">Mozilla's add-on policies</a> and can be reviewed and disabled later. Those policies require the source of any minified or machine-generated code, which most Chrome Web Store extensions contain and only their developer has.</p>`,
         },
         {
           h: 'Option 4: let Lavaduct reload it',
@@ -316,7 +316,7 @@ export default {
           h: 'Converting a .crx with Lavaduct',
           html: `<p>In Lavaduct, choose the .crx (a .zip or an unpacked folder works too) and press Convert &amp; Install. Lavaduct does the manifest rewrite above and more:</p>
 <ul>
-<li>It reads the public key from the CRX header, so the add-on keeps the extension's Chrome ID. Websites and desktop apps that recognize the extension by that ID keep working. A plain .zip may not carry the key.</li>
+<li>It reads the public key from the CRX header, so Lavaduct knows the extension's Chrome ID, and websites and desktop apps that recognize the extension by it keep working. A plain .zip may not carry the key.</li>
 <li>It fills in Chrome APIs Firefox lacks: side panels in the sidebar, offscreen pages in a hidden frame, <code>getAuthToken</code> through a sign-in window, and a page bridge for <code>externally_connectable</code>.</li>
 <li>It installs the result into your Firefox profile, and its agent loads it again every time Firefox starts.</li>
 </ul>
@@ -362,7 +362,7 @@ export default {
         },
         {
           h: 'What was tested, and what wasn\'t',
-          html: `<p>The tests come from Lavaduct's open-source converter, loaded as a temporary add-on in release Firefox 160 on macOS. Google Translate 2.0.18 installed and stayed enabled, its real popup rendered, and its background ran without errors. One fix was needed first: its manifest gives the author as an object, which Firefox refuses, so the converter rewrites it.</p>
+          html: `<p>The tests come from Lavaduct's converter, whose source is published, loaded as a temporary add-on in release Firefox 160 on macOS. Google Translate 2.0.18 installed and stayed enabled, its real popup rendered, and its background ran without errors. One fix was needed first: its manifest gives the author as an object, which Firefox refuses, so the converter rewrites it.</p>
 <p>The converter's <a href="${DOCS}tested-extensions/#how-to-read-a-status">Tested extensions</a> page rates it Loads, not Works. Loads means the extension installed and its interface rendered, but its main job, here translating text, sat outside what the run did. Treat it as likely to work and unproven.</p>`,
         },
         {
@@ -433,7 +433,7 @@ export default {
         },
         {
           h: 'How the tests relate to the app',
-          html: `<p>These runs used the open-source converter that Lavaduct runs underneath, with the add-on loaded as a temporary add-on over Firefox's developer tools connection, on macOS. The Lavaduct app loads your kept add-ons through that same connection. The runs didn't go through the app's keep-after-restart path, or through Windows and Linux.</p>
+          html: `<p>These runs used the converter that Lavaduct runs underneath, with the add-on loaded as a temporary add-on over Firefox's developer tools connection, on macOS. The Lavaduct app loads your kept add-ons through that same connection. The runs didn't go through the app's keep-after-restart path, or through Windows and Linux.</p>
 <p><a href="${G}google-translate-extension-firefox/">Google Translate</a> is the other named extension with a guide here, and <a href="${G}install-chrome-extensions-in-firefox/">installing Chrome extensions in Firefox</a> covers the general case.</p>`,
         },
       ],
@@ -480,7 +480,7 @@ export default {
               ['Chrome-only APIs', 'Manifest rewrite', 'Manifest rewrite plus a layer for side panels, offscreen pages, Google sign-in, page messaging and native apps'],
               ['What you install', 'A Firefox add-on', 'A desktop app for Windows, Linux or Mac, plus an optional store-button add-on'],
               ['Price', 'Free', 'Free for 2 conversions (removed after 7 days), then $19 once'],
-              ['Source', 'Open source, MPL-2.0', 'Converter open source; app source published under PolyForm Shield'],
+              ['Source', 'Open source, MPL-2.0', 'Source-available under PolyForm Shield (app and converter)'],
             ],
             note: 'Checked December 1, 2026 on <a href="https://github.com/Noitidart/Chrome-Store-Foxified">Chrome Store Foxified\'s GitHub page</a> and <a href="https://www.ghacks.net/2016/05/23/install-google-chrome-extensions-firefox/">gHacks</a>.',
           },
@@ -492,7 +492,7 @@ export default {
         },
         {
           h: 'Moving on from Foxified',
-          html: `<p>Add-ons Foxified signed under your Mozilla account years ago are ordinary signed add-ons, and they stay until you remove them or Mozilla disables them. They're also frozen at the version you converted. For anything new, paste the store link into Lavaduct or use its Add to Firefox button. Even if Foxified's signing route still ran, Mozilla's policies now ask for the source of any minified code from December 1, 2026, which most store extensions contain.</p>
+          html: `<p>Add-ons Foxified signed under your Mozilla account years ago are ordinary signed add-ons, and they stay until you remove them or Mozilla disables them. They're also frozen at the version you converted. For anything new, paste the store link into Lavaduct or use its Add to Firefox button. Even if Foxified's signing route still ran, Mozilla's policies ask for the source of any minified code, which most store extensions contain.</p>
 <p>The <a href="${G}install-chrome-extensions-in-firefox/">main guide</a> covers the free routes first.</p>`,
           media: { src: A + 'lavaduct-step-add.webp', w: 1040, h: 320, alt: 'Lavaduct\'s orange Add to Firefox button on a Chrome Web Store page.' },
         },
@@ -531,10 +531,10 @@ export default {
               ['Release Firefox', 'After patching <code>omni.ja</code> with a Python script', 'Yes, unchanged'],
               ['Settings to change', 'Signature pref off, except in Floorp or Zen', 'None; Lavaduct writes a few <code>user.js</code> lines and removes them with the last add-on'],
               ['Install from the store page', 'Yes', 'Yes, Add to Firefox button'],
-              ['Chrome API gaps', 'Offscreen polyfill', 'Side panel, offscreen, Google sign-in, page messaging, native apps, higher blocking-rule limit'],
+              ['Chrome API gaps', 'Offscreen polyfill', 'Side panel, offscreen, Google sign-in, page messaging, native apps'],
               ['How add-ons stay', 'Installed unsigned, kept by browsers that allow it', 'Reloaded by the agent at each Firefox start'],
               ['Price', 'Free', 'Free for 2 conversions (removed after 7 days), then $19 once'],
-              ['License', 'AGPL-3.0', 'Converter open source; app under PolyForm Shield'],
+              ['License', 'AGPL-3.0', 'Source-available under PolyForm Shield (app and converter)'],
             ],
             note: 'Checked December 1, 2026 on <a href="https://addons.mozilla.org/firefox/addon/crxinstaller/">CRX Installer\'s AMO listing</a> (2.9K users, 4.73 stars from 30 reviews) and <a href="https://github.com/FoxRefire/ChromeXPIPorter">its GitHub repository</a>.',
           },
@@ -550,7 +550,7 @@ export default {
         {
           h: 'Where Lavaduct fits',
           html: `<p>Lavaduct is for people who want to stay on release Firefox without touching its program files. The <code>omni.ja</code> patch changes Firefox's own code, needs write access to its install folder, and is undone whenever an update replaces that file. Lavaduct leaves the install alone.</p>
-<p>It also covers more of what Chrome extensions expect. Side panels open in Firefox's sidebar, Google sign-in through <code>getAuthToken</code> gets a sign-in window, and ad blockers get a profile limit of 330,000 blocking rules instead of Firefox's 30,000. Its converter keeps a public list of <a href="${DOCS}tested-extensions/">tested extensions</a>, and when an extension can't work in Firefox, the conversion stops and says why.</p>`,
+<p>It also covers more of what Chrome extensions expect. Side panels open in Firefox's sidebar, and Google sign-in through <code>getAuthToken</code> gets a sign-in window. Its converter keeps a public list of <a href="${DOCS}tested-extensions/">tested extensions</a>, and when an extension can't work in Firefox, the conversion stops and says why.</p>`,
         },
       ],
       faq: [

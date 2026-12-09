@@ -329,7 +329,6 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
 .wire__from { color: var(--body); }
 .wire__to { color: var(--lava); }
 .wire code { font-size: 15px; font-weight: 500; color: inherit; }
-.wire--num .wire__from, .wire--num .wire__to { font: 800 25px/1.1 var(--sc-font-display); letter-spacing: -.02em; }
 .wire__why { padding-left: 12px; font-size: 15px; line-height: 1.55; }
 .wire__line {
   position: relative; height: 1px;
@@ -491,7 +490,6 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
   .wire__line::after { right: -2px; top: auto; bottom: -4.5px; }
   .wire__to { grid-column: 2; }
   .wire__why { grid-column: 2; }
-  .wire--num .wire__from, .wire--num .wire__to { font-size: 22px; }
 }
 @media (max-width: 720px) {
   /* The rows would shrink their names to a caption here; they're drawn
