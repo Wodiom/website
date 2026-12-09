@@ -34,7 +34,7 @@
       name: "Spyglass",
       href: "/spyglass/",
       cover: "/assets/spyglass-cover.webp",
-      alt: "The Spyglass cover: Press Space, see what's inside, beside a Jupyter notebook open in Quick Look",
+      alt: "The Spyglass cover: See inside any file, with a rendered Markdown file in the lens of a brass spyglass",
       line: "Press Space on a notebook, a zip or a Google Doc and see what's inside."
     },
     {
