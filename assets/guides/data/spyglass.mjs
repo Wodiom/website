@@ -255,7 +255,7 @@ killall Finder</code></pre>
         },
         {
           h: 'What leaves your Mac',
-          html: `<p>Only the Drive plan talks to the network. It asks Google for your own documents with read-only access and keeps the sign-in token in your Keychain. There's no Spyglass server in between. The free card and all other format previews never go online.</p>`,
+          html: `<p>Format previews and the free card never go online. The Drive plan asks Google for your own documents with read-only access and keeps the sign-in token in your Keychain. Apart from that, Spyglass only checks your license key with Polar and looks for updates on GitHub. There's no Spyglass server.</p>`,
         },
         {
           h: 'Cost',
