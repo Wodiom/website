@@ -18,6 +18,7 @@ export default {
   secondary: { label: 'GitHub', href: 'https://github.com/Wodiom/Lavaduct' },
   pitch: 'A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.',
   footerLinks: [
+    ['Guides', '/lavaduct-cli/guides/'],
     ['Docs', '/lavaduct-cli/docs/'],
     ['GitHub', 'https://github.com/Wodiom/Lavaduct'],
     ['npm', 'https://www.npmjs.com/package/@wodiom/lavaduct'],
@@ -129,7 +130,7 @@ lavaduct ./my-extension.zip --install</code></pre>
             rows: [
               ['Background', '<code>background.service_worker</code>', 'Event page from <code>background.scripts</code>; a manifest with only <code>service_worker</code> is refused', 'Rewrites it to <code>scripts</code>, loads literal <code>importScripts</code> targets first, keeps <code>"type": "module"</code>'],
               ['Add-on ID', 'Derived from the packing <code>key</code>', '<code>browser_specific_settings.gecko.id</code>, required for MV3 submissions to AMO', 'Derives one from the Chrome ID and a per-user salt, or uses <code>--addon-id</code>'],
-              ['Minimum version', '<code>minimum_chrome_version</code>', '<code>gecko.strict_min_version</code>', 'Removes the Chrome key, writes 153.0 (the current ESR) or <code>--min-firefox</code>'],
+              ['Minimum version', '<code>minimum_chrome_version</code>', '<code>gecko.strict_min_version</code>', 'Removes the Chrome key, writes the current Firefox ESR or <code>--min-firefox</code>'],
               ['Blocking <code>webRequest</code>', 'Only for policy-installed extensions', 'Allowed; listeners need <code>webRequestBlocking</code>', 'Adds <code>webRequestBlocking</code> when an MV3 add-on asks for <code>webRequest</code>'],
               ['Static DNR rules', '30,000 per extension, plus up to 300,000 more from a shared pool', '30,000 per add-on, 20 enabled rulesets, 1,000 regex rules', 'Raises <code>extensions.dnr.guaranteed_minimum_static_rules</code> to 330,000 in the profile when the rulesets need it'],
               ['DNR conditions', 'Response headers, top domains, RE2 regex', 'Not supported; <code>data:</code> redirects refused', 'Drops rules Firefox can\'t evaluate, with a warning; turns <code>data:</code> redirects into packaged files'],

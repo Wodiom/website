@@ -254,7 +254,8 @@ jq '.counts' safari.json                # {"error":0,"warning":2,"info":3}</code
 <pre><code>viaduct ./my-extension --platforms ios --install --verify</code></pre>
 <p>The run picks the one paired device that is reachable over USB or Wi-Fi and unlocked. If there are none, or several, it stops before building and lists every device with what's wrong with it. Name one when you have more than one:</p>
 <pre><code>viaduct ./my-extension --platforms ios --install --device "My iPad"</code></pre>
-<p>The team comes from <code>--team</code> or is detected from your Xcode accounts and signing certificates. <code>--verify</code> asks the device whether the app actually landed. On the device, turn the extension on in Settings → Apps → Safari → Extensions. If it has content scripts, set its website access to Allow, since Safari on iOS starts at Ask.</p>`,
+<p>The team comes from <code>--team</code> or is detected from your Xcode accounts and signing certificates. <code>--verify</code> asks the device whether the app actually landed. On the device, turn the extension on in Settings → Apps → Safari → Extensions. If it has content scripts, set its website access to Allow, since Safari on iOS starts at Ask.</p>
+<p>For scripts, <code>viaduct --devices --json</code> lists the paired devices with their connection, lock state and Developer Mode. <code>--result &lt;file&gt;</code> writes one JSON object when an install ends: the team, whether it is free or paid, and when the profile expires, or an <code>errorKind</code> such as <code>locked</code> or <code>developerModeOff</code>.</p>`,
         },
         {
           h: 'An .ipa instead of an install',
@@ -281,6 +282,7 @@ viaduct ./my-extension --platforms ios --ipa MyExtension.ipa --unsigned</code></
       ],
       faq: [
         ['The install says no device is connected, but my iPhone is right here.', '<p>The run lists each paired device and its problem. "not reachable" means <code>devicectl</code> can\'t see it: plug it in by USB, or wake it on the Mac\'s Wi-Fi network. "locked" means unlock it. A phone on Wi-Fi only can drop out of reach once its screen turns off.</p>'],
+        ['The run stops with "Developer Mode is off".', '<p>A team-signed app installs with Developer Mode off but never opens, so the run stops before building. Turn it on in Settings → Privacy &amp; Security → Developer Mode on the device, restart it, and run the command again.</p>'],
         ['Why doesn\'t the iOS build fall back to ad-hoc signing like the Mac build?', '<p>An iPhone or iPad only installs an app signed by a team whose profile lists that device. With no team that can sign, the run stops before building and tells you to sign in under Xcode → Settings → Accounts.</p>'],
         ['Can I install it on a friend\'s iPhone?', '<p>Only if their device is registered in your team\'s profile. Otherwise use TestFlight.</p>'],
         ['Does the same build cover iPad?', '<p>Yes. iPadOS installs iOS apps, and Apple notes the iOS app and extension also run on visionOS.</p>'],
