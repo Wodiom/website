@@ -384,34 +384,45 @@ Spyglass: the page's own behaviour is in `spyglass/assets/spyglass.{css,js}`.
 - **Background:** the brand's Quick Look glass, obsidian `#0F1413` grading up
   to `#1B2422` behind the lens, under the film grain. Brass `#B8945F` fills
   and `#EDC371` text accents, as in the media kit's BRAND.md.
-- **The lens (`#what`, pinned, the page's peak):** the headline sits beside a
-  brass-rimmed lens with the Markdown preview already in it. Scrolling moves
-  fourteen objects (thirteen formats, then Google Drive, which ends the act)
-  through the lens: each Finder icon queues to the right and fades as it
-  crosses the rim, and as it does its real preview fades in inside the glass
-  over the previous one, settling from a 6% zoom. Each `<figure>` says where
-  the lens looks (`data-focus`, fractions of width and height) and how much it
-  magnifies (`data-zoom`, preview height over lens diameter, default 1.3).
-  Pick the focus where the circle is full of content: the list previews
-  (Archives, Packages, Folders) keep everything in their top-left corner and
-  showed an empty circle when centred, so they sit at `0 0` with zoom 1.6,
-  and the Drive card uses zoom 1 so its whole title fits. The previews live
-  inside the lens element, which clips them to its circle with
-  `overflow: hidden`. The label beside the lens follows one schema: name,
-  extensions, one fact. An index of the fourteen names along the bottom jumps
-  to each object. The lens follows the scroll linearly from the first pixel
-  to the last: objects settle through fade timing (each label holds while its
-  object is nearest the glass and swaps halfway to the next), never by
-  slowing the scroll down. Two earlier versions eased the scroll to a stop or
-  near-stop at every object and sped up between them, which felt like the
-  page sticking and then jumping. Blurred Finder icons behind the lens and
-  above it move at 0.22x and 1.05x the queue's speed for depth; the far plane
-  is masked off the text column. Their blur is baked into the sprites, never
-  a CSS `filter`: blurring 28 moving layers at runtime made Chrome drop about
-  40% of frames while scrolling the lens. Anything that moves on this page
-  animates only `transform` and `opacity`.
+- **The eyepiece (`#what`, pinned, the page's peak):** the headline sits
+  beside the brass telescope from the cover art, with the Markdown preview in
+  its eyepiece, and the telescope stays put for the whole act. Scrolling
+  moves fourteen objects (thirteen formats, then Google Drive, which ends the
+  act) into the eyepiece: each Finder icon queues to the right, slides in
+  behind the brass lip and fades as it reaches the glass, and as it does its
+  real preview fades in behind the glass over the previous one, settling from
+  a 6% zoom. The glass is an ellipse turned to the barrel's angle (44.17°);
+  the previews sit in `.gx-level`, a square turned back level inside it, and
+  the telescope (`spyglass/assets/spyglass-scope.webp`, the media kit's
+  telescope with its glass cut out) sits over both. Don't swap the eyepiece
+  for a bare circular lens: a brass-ringed circle was the previous design and
+  read as cheap ("it goes back to the circles, they still look bad"). Each
+  `<figure>` says where the glass looks (`data-focus`, fractions of width and
+  height) and how much it magnifies (`data-zoom`, preview height over the
+  lens diameter the previews are sized for, default 1.3). Pick the focus
+  where the glass is full of content: the list previews (Archives, Packages,
+  Folders) keep everything in their top-left corner, so they sit at `0 0`
+  with zoom 1.6, and the Drive card uses zoom 1 so its whole title fits.
+  Markdown sits at `0.3 0.56` so the hero opens on the README's Formats
+  table rather than a cut-off heading. The label beside the telescope
+  follows one schema: name, extensions, one fact, and both it and the
+  headline stay at 23rem or less so the barrel never runs under them. An
+  index of the fourteen names under the nav jumps to each object. The first
+  frame is the headline and the telescope alone: the index, the queue and
+  the depth plane fade in over the first scroll. The scroll moves the act
+  linearly from the first pixel to the last: objects settle through fade
+  timing (each label holds while its object is nearest the glass and swaps
+  halfway to the next), never by slowing the scroll down. Two earlier
+  versions eased the scroll to a stop or near-stop at every object and sped
+  up between them, which felt like the page sticking and then jumping.
+  Blurred Finder icons behind the telescope move at 0.22x the queue's speed
+  for depth, masked off the text column. Their blur is baked into the
+  sprites, never a CSS `filter`: blurring moving layers at runtime made
+  Chrome drop about 40% of frames while scrolling. A near plane of large
+  blurred icons along the top edge was removed: it read as smudges. Anything
+  that moves on this page animates only `transform` and `opacity`.
 
-  Keep everything in the lens moving at about scroll speed or slower. The
+  Keep everything in the glass moving at about scroll speed or slower. The
   first draft slid each preview the full width of the lens, which moved it up
   to 8x faster than the scroll: at Safari's 60Hz animation rate that is a jump
   of hundreds of pixels per frame, and the text in the screenshots strobed
@@ -436,22 +447,23 @@ decides once, before the engine mounts: it adds `html.lens.pin` (plus
 taking `data-tall-*` instead where the upright layout has its own timing. A
 rotation or resize that crosses into another mode reloads the page. Landscape
 phones and reduced motion get the same markup as a static catalogue (icon,
-label, full preview per object, under a lens showing the Markdown preview)
-with the Drive act as the three windows stacked with their captions.
+label, full preview per object, under the telescope with the Markdown preview
+in its eyepiece, sized as one piece from fractions of the sprite) with the
+Drive act as the three windows stacked with their captions.
 
 Upright, the headline and then each label take a band under the nav, and
-`spyglass.js` sizes the lens to the room left below it (`--tt`, `--r`, `--ic`
-for the icon size), left on the text column so the icons queue in from the
-right edge. The near plane passes along the bottom edge instead of the top,
-the far plane is masked off the text band, and the index is hidden. A phone
-lens is about half the desktop one, so non-card previews are drawn up to 1.6x
-closer (scaled to 240px over the lens radius) to keep their text readable; a
-tablet's lens needs no boost. In the Drive act the heading gives way to the
+`spyglass.js` sizes the telescope to the room left below it (`--tt`, `--r`,
+`--ic` for the icon size), its eyepiece in from the left edge so the brass
+isn't cut, and the icons queue in from the right edge. The far plane is
+masked off the text band, and the index is hidden. A phone's lens is about
+half the desktop one, so non-card previews are drawn up to 1.6x closer
+(scaled to 240px over the lens radius) to keep their text readable; a
+tablet's needs no boost. In the Drive act the heading gives way to the
 captions in that same band (`data-tall-cue`, span 3.2) and the windows share
 one frame below it, centred in the remaining height.
 
 At 640px and below, full screenshots would shrink past reading size, so they
-crop. In the static catalogue the hero lens is hidden and the formats become
+crop. In the static catalogue the hero telescope is hidden and the formats become
 a horizontal scroll-snap rail of window cards (surface panel, 4:3 preview
 inset 6px, icon and label, the next card peeking in), each preview starting
 at the top of the window, at the `data-focus` x, a little closer than the
@@ -696,12 +708,16 @@ scripts that make its images.
     each format, exported from macOS. Types macOS draws as a blank page get
     the extension stamped on in the system face, the way Finder labels
     SQLite or Swift.
-  - `spyglass/assets/files/soft/<name>-{far,deep,near}.webp` are those icons
-    pre-blurred for the lens's depth planes, padded so the halo isn't clipped
-    (the icon fills the middle 1/1.4 of a far or deep sprite, 1/1.5 of a near
-    one, and `spyglass.js` sizes them to match). Gaussian sigma is 6.5%
-    (far), 11% (deep) and 5.7% (near, also darkened to 62%) of the icon size,
-    matching the CSS blurs they replace.
+  - `spyglass/assets/files/soft/<name>-{far,deep}.webp` are those icons
+    pre-blurred for the depth plane, padded so the halo isn't clipped (the
+    icon fills the middle 1/1.4 of a sprite, and `spyglass.js` sizes them to
+    match). Gaussian sigma is 6.5% (far) and 11% (deep) of the icon size.
+  - `spyglass/assets/spyglass-scope.webp` (2400×2392, alpha) is the media
+    kit's `logos/spyglass-telescope-4096.png` with the eyepiece glass cut out
+    (a fitted ellipse, enlarged 2% and feathered), encoded with
+    `cwebp -q 84 -alpha_q 100 -m 6 -sharp_yuv`. The glass is centred at
+    0.8073, 0.2011 of the sprite with semi-axes 0.1802 and 0.1256 of its
+    width; `spyglass.js` and `spyglass.css` carry those numbers.
   - `viaduct/assets/viaduct-{main,developer}-dark.webp` and
     `viaduct-step-{select,convert,succeed}-dark.webp` (1800×1324).
     `viaduct-main-dark.webp` is the exception: re-encoded at 1400×848, cropped

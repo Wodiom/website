@@ -116,10 +116,14 @@
       var z = parseFloat(pv.getAttribute('data-zoom')) || 1.3;
       return { li: li, icon: li.querySelector('.gx-icon'), pv: pv, lbl: li.querySelector('.gx-lbl'), fx: f[0], fy: f[1], zoom: Math.max(z, 1), fit: pv.classList.contains('gx-pv--fit'), shown: null };
     });
-    // Every preview lives inside the lens, which clips them to its circle once,
-    // statically, instead of a clip-path recomputed every frame.
+    // Every preview lives behind the eyepiece glass, an ellipse at the
+    // barrel's angle that clips them once, statically. Inside it they sit in
+    // .gx-level, turned back level.
     var glass = sec.querySelector('.gx-lens-back.lone');
-    objs.forEach(function (o) { glass.appendChild(o.pv); });
+    var level = document.createElement('div');
+    level.className = 'gx-level';
+    glass.appendChild(level);
+    objs.forEach(function (o) { level.appendChild(o.pv); });
     // In the lens every preview counts as on screen, so loading="lazy" alone
     // fetched all thirteen at once. Previews further along stay out of
     // layout, and their lazy images unrequested, until the lens is two
@@ -127,15 +131,21 @@
     objs.forEach(function (o, k) { o.near = k < 2; if (!o.near) o.pv.style.display = 'none'; });
     var links = Array.prototype.slice.call(sec.querySelectorAll('.gx-index a'));
     var far = Array.prototype.slice.call(sec.querySelectorAll('.gx-far img'));
-    var near = Array.prototype.slice.call(sec.querySelectorAll('.gx-near img'));
     var n = objs.length;
+    var farBox = sec.querySelector('.gx-far');
+    var index = sec.querySelector('.gx-index');
+    var scope = sec.querySelector('.gx-scope.lone');
+    // Where the glass sits in spyglass-scope.webp: its centre as fractions of
+    // the sprite's width and height, and its semi-axes as fractions of its
+    // width (the cut-out is a touch larger than the glass it replaced).
+    var SCOPE = { cx: 0.8073, cy: 0.2011, a: 0.1802, b: 0.1256, ar: 2392 / 2400 };
     // t runs from T0 to T1 in step with the scroll, at one speed the whole
     // way. T0 < 0 so the first scroll already moves the queue while the
     // headline steps aside; T1 leaves the last object a little settled room.
     var T0 = -0.6, T1 = n - 1 + 0.25;
 
     var W, H, r, lx, ly, si, ic, drift, top, travel;
-    var farPos = [], nearPos = [];
+    var farPos = [];
     var lastY = -1, dirty = true, current = -1;
 
     // A fixed scatter, so the field looks the same on every visit.
@@ -146,8 +156,9 @@
       var col, tb = 0;
       if (tall) {
         // Upright: the headline and then each label take a band under the
-        // nav, and the lens fills the space below it, against the text
-        // column, so the icons queue in from the right edge.
+        // nav, and the telescope fills the space below it, its eyepiece far
+        // enough in that the brass isn't cut by the edge. The icons queue in
+        // from the right.
         col = 24;
         var tt = Math.round(nav.getBoundingClientRect().bottom + 20);
         stage.style.setProperty('--tt', tt + 'px');
@@ -156,7 +167,7 @@
         tb = tt + th;
         var pad = 24;
         r = Math.round(Math.max(Math.min(W * 0.37, (H - tb - pad - 20) / 2, 300), W * 0.26));
-        lx = col + r;
+        lx = Math.round(col + r * 1.25);
         ly = Math.round(Math.max(tb + 20 + r, (tb + H - pad) / 2));
         si = r * 1.1;
         ic = Math.round(Math.min(Math.max(r * 0.48, 52), 96));
@@ -164,14 +175,15 @@
         r = Math.round(Math.min(H * 0.29, W * 0.2, 300));
         // Text column on the site's 1152px grid, so the headline lines up with every section below.
         col = Math.round(Math.max(24, W / 2 - 552));
-        // The lens sits right of the headline at its natural width, so
-        // "See what's inside." never wraps onto a third line.
+        // The eyepiece sits right of the headline at its natural width, so
+        // the headline never wraps onto a third line, and far enough out that
+        // the barrel, which runs down and left from it, clears the copy.
         var h1 = intro.querySelector('h1');
         h1.style.width = 'max-content';
         var textW = Math.max(h1.getBoundingClientRect().width, 360);
         h1.style.width = '';
-        lx = Math.round(Math.max(W * 0.63, col + textW + 56 + r));
-        ly = Math.round(H * 0.5);
+        lx = Math.round(Math.max(W * 0.72, col + textW + 56 + r * 1.2));
+        ly = Math.round(H * 0.43);
         si = r * 1.25;
         ic = 120;
       }
@@ -181,6 +193,16 @@
       stage.style.setProperty('--r', r + 'px');
       stage.style.setProperty('--col', col + 'px');
       stage.style.setProperty('--ic', ic + 'px');
+      // The glass: the previews are sized for a lens of radius r, and the
+      // eyepiece shows the middle of that. The telescope is scaled so its
+      // cut-out sits just inside the glass, centred on the lens.
+      var ga = r * (tall ? 0.87 : 0.76), gb = ga * SCOPE.b / SCOPE.a;
+      stage.style.setProperty('--ga', (ga * 1.03).toFixed(1) + 'px');
+      stage.style.setProperty('--gb', (gb * 1.03).toFixed(1) + 'px');
+      var sw = ga / SCOPE.a, sh = sw * SCOPE.ar;
+      scope.style.width = sw.toFixed(1) + 'px';
+      scope.style.left = (lx - SCOPE.cx * sw).toFixed(1) + 'px';
+      scope.style.top = (ly - SCOPE.cy * sh).toFixed(1) + 'px';
       // Size each preview for its zoom, and keep its focus point far enough
       // inside that the glass is always full. A phone's lens is half the
       // desktop one, so its screenshots are drawn closer to keep their text
@@ -203,23 +225,13 @@
         var fade = (lx - r - 40) / W * 100;
         mask = 'linear-gradient(to right, transparent ' + (fade - 6).toFixed(1) + '%, #000 ' + (fade + 8).toFixed(1) + '%)';
       }
-      sec.querySelector('.gx-far').style.webkitMaskImage = mask;
-      sec.querySelector('.gx-far').style.maskImage = mask;
+      farBox.style.webkitMaskImage = farBox.style.maskImage = mask;
       farPos = far.map(function (img, i) {
         var s = Math.round(34 + rand(i) * 40);
         // Sprites are padded 1.4x around the icon so the baked blur isn't clipped.
         img.style.width = img.style.height = Math.round(s * 1.4) + 'px';
         var y = tall ? tb + rand(i + 80) * (H - tb - s - 20) : 90 + rand(i + 80) * (H - 240 - s);
         return { x: rand(i + 40) * (W + 400), y: y, s: s };
-      });
-      // Near plane: big, out-of-focus icons passing just under the top edge,
-      // clear of the labels and the index. Upright, the labels own the top,
-      // so they pass along the bottom edge instead.
-      nearPos = near.map(function (img, i) {
-        var s = Math.round(r * (0.9 + rand(i + 7) * 0.4));
-        img.style.width = img.style.height = Math.round(s * 1.5) + 'px';
-        var dip = 0.5 + rand(i + 11) * 0.12;
-        return { x: (i + rand(i + 3) * 0.5) * (W + s * 2) / near.length, y: tall ? H - s * (1.15 - dip) : -s * dip, s: s };
       });
       var rect = sec.getBoundingClientRect();
       top = rect.top + scrollY;
@@ -246,12 +258,20 @@
       var io0 = smooth((t - T0 - 0.04) / 0.16);
       intro.style.opacity = (1 - io0).toFixed(3);
       intro.style.visibility = io0 > 0.99 ? 'hidden' : '';
+      // The first frame is the headline and the telescope alone; the depth
+      // plane, the queue and the index arrive as the act starts moving.
+      var act = smooth((t - T0 - 0.1) / 0.35);
+      farBox.style.opacity = act.toFixed(3);
+      index.style.opacity = act.toFixed(3);
+      index.style.visibility = act < 0.02 ? 'hidden' : '';
 
       for (var k = 0; k < n; k++) {
         var o = objs[k];
         var xi = (k - t) * si;
-        // The first object's preview is already in the glass, so its icon never queues.
-        var io = k === 0 || xi <= 0 ? 0 : clamp01((xi - r * 0.55) / (r * 0.5)) * clamp01(1 - (xi - (W - lx)) / 160);
+        // The first object's preview is already in the glass, so its icon
+        // never queues. The others slide in behind the eyepiece's lip and
+        // fade as they reach the glass.
+        var io = k === 0 || xi <= 0 ? 0 : act * clamp01((xi - r * 0.55) / (r * 0.5)) * clamp01(1 - (xi - (W - lx)) / 160);
         o.icon.style.opacity = io.toFixed(3);
         o.icon.style.transform = 'translate3d(' + (lx + xi - ic / 2).toFixed(1) + 'px,' + (ly - ic / 2) + 'px,0)';
 
@@ -285,10 +305,6 @@
       for (var i = 0; i < far.length; i++) {
         var fp = farPos[i];
         far[i].style.transform = 'translate3d(' + (wrap(fp.x - t * si * 0.22, fm) - 200).toFixed(1) + 'px,' + fp.y.toFixed(1) + 'px,0)';
-      }
-      for (var j = 0; j < near.length; j++) {
-        var np = nearPos[j], nm = W + np.s * 2;
-        near[j].style.transform = 'translate3d(' + (wrap(np.x - t * si * 1.05, nm) - np.s).toFixed(1) + 'px,' + np.y.toFixed(1) + 'px,0)';
       }
 
       var cur = Math.round(t);

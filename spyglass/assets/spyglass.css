@@ -135,8 +135,8 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(15, 20, 19, .58); }
   background: linear-gradient(to bottom, transparent, var(--canvas));
 }
 
-/* Depth planes. Static: hidden, the catalogue does the work. */
-.gx-far, .gx-near { display: none; }
+/* Depth plane. Static: hidden, the catalogue does the work. */
+.gx-far { display: none; }
 
 /* Title block */
 .gx-intro { padding: 132px 24px 0; max-width: 1152px; margin: 0 auto; }
@@ -146,25 +146,30 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(15, 20, 19, .58); }
 .gx-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
 .gx-req { font-size: 14px; color: var(--mute); }
 
-/* The lens: a brass-rimmed objective. The back disc sits under the previews,
-   the rim and the glass highlight sit over them. */
-.gx-lens-back, .gx-lens-rim { border-radius: 50%; pointer-events: none; }
-.gx-lens-back { background: #1E1E1E; box-shadow: 0 34px 80px -20px rgba(2, 6, 5, .8), 0 12px 30px -12px rgba(2, 6, 5, .7); }
+/* The telescope from the cover art, with a preview in its eyepiece. The
+   glass is an ellipse turned to the barrel's angle (44.17deg): the preview
+   sits behind it, turned back level, and the telescope, with that glass cut
+   out of it (spyglass-scope.webp), sits over both. The back holds the
+   preview; the rim over it is the glass itself, darker where it curves away
+   and lit from above. */
+.gx-lens-back, .gx-lens-rim { position: absolute; border-radius: 50%; rotate: 44.17deg; pointer-events: none; }
+.gx-lens-back { overflow: hidden; isolation: isolate; background: #1E1E1E; }
 .gx-lens-rim {
-  box-shadow:
-    inset 0 0 0 1px rgba(251, 222, 162, .55),
-    inset 0 0 0 9px #1A1C1B,
-    inset 0 0 0 10px rgba(184, 148, 95, .7),
-    inset 0 0 24px 10px rgba(0, 0, 0, .45),
-    0 0 0 1px rgba(184, 148, 95, .35);
-  background: linear-gradient(155deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 34%);
+  box-shadow: inset 0 0 var(--gi) rgba(2, 6, 5, .65);
+  background:
+    radial-gradient(55% 45% at 30% 16%, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03) 55%, transparent 75%),
+    radial-gradient(closest-side, transparent 62%, rgba(2, 6, 5, .38) 100%);
 }
+.gx-scope { position: absolute; left: 0; top: 0; height: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 30px 50px rgba(2, 6, 5, .7)); }
 
-/* Static lens: one disc after the title showing the Markdown preview. */
-.gx-lens { position: relative; width: min(78vw, 420px); aspect-ratio: 1; margin: 48px auto 0; }
-.gx-lens .gx-lens-back, .gx-lens .gx-lens-rim { position: absolute; inset: 0; }
-.gx-lens .gx-lens-back { overflow: hidden; }
-.gx-lens .gx-lens-back img { position: absolute; height: 100%; width: auto; max-width: none; left: 50%; top: 0; translate: -50% 0; }
+/* Static: the whole telescope after the title, sized as one piece. Every
+   position is a fraction of the sprite's width: the glass is centred at
+   80.73% across and 20.04% down, with semi-axes of 18.56% and 12.94% (the
+   cut-out plus 3%, tucked under the brass). */
+.gx-lens { position: relative; width: min(88vw, 560px, 90svh); aspect-ratio: 2400 / 2392; margin: 40px auto 0; container-type: inline-size; }
+.gx-lens .gx-scope { width: 100%; }
+.gx-lens .gx-lens-back, .gx-lens .gx-lens-rim { left: 62.17cqw; top: 7.1cqw; width: 37.12cqw; height: 25.88cqw; --gi: 4cqw; }
+.gx-lens .gx-lens-back img { position: absolute; left: 50%; top: 50%; width: 64cqw; height: auto; max-width: none; transform: translate(-50%, -50%) rotate(-44.17deg) translate(12.8cqw, -2.4cqw); }
 
 /* Static catalogue */
 .gx-index, .gx-pager { display: none; }
@@ -191,19 +196,16 @@ html.lens .gx-intro {
 html.lens .gx-intro h1 { font-size: clamp(2.6rem, 4.3vw, 4.1rem); }
 html.lens .gx-lens { display: none; }
 
-html.lens .gx-far, html.lens .gx-near { display: block; position: absolute; inset: 0; pointer-events: none; }
-.gx-far { z-index: 1; }
-.gx-near { z-index: 8; }
+html.lens .gx-far { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 /* The blur is baked into these sprites (assets/files/soft/). A CSS filter on
-   moving layers made Chrome re-filter all 28 every frame and drop ~40% of
+   moving layers made Chrome re-filter them every frame and drop ~40% of
    frames while scrolling. Keep these to transform and opacity only. */
-.gx-far img, .gx-near img { position: absolute; left: 0; top: 0; will-change: transform; }
-.gx-far img { opacity: .3; }
+.gx-far img { position: absolute; left: 0; top: 0; will-change: transform; opacity: .3; }
 .gx-far img.deep { opacity: .18; }
-.gx-near img { opacity: .55; }
 
+/* The telescope fills the bottom of the frame, so the index sits under the nav. */
 html.lens .gx-index {
-  display: flex; position: absolute; z-index: 9; left: 0; right: 0; bottom: 26px;
+  display: flex; position: absolute; z-index: 9; left: 0; right: 0; top: 80px;
   justify-content: center; flex-wrap: wrap; gap: 4px 20px; padding: 0 32px;
 }
 .gx-index a {
@@ -216,13 +218,18 @@ html.lens .gx-index {
 }
 .gx-index a[aria-current="true"]::after { transform: none; }
 
+/* Pinned: the glass is laid out by spyglass.js around the lens centre
+   (--lx, --ly) with semi-axes --ga and --gb. The previews sit in .gx-level,
+   a square of the preview size turned back level inside it. */
+.gx-lens-back.lone, .gx-lens-rim.lone, .gx-scope.lone { display: none; }
 html.lens .gx-lens-back.lone, html.lens .gx-lens-rim.lone {
-  display: block; position: absolute; left: calc(var(--lx) - var(--r)); top: calc(var(--ly) - var(--r));
-  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  display: block; left: calc(var(--lx) - var(--ga)); top: calc(var(--ly) - var(--gb));
+  width: calc(var(--ga) * 2); height: calc(var(--gb) * 2);
 }
-.gx-lens-back.lone, .gx-lens-rim.lone { display: none; }
-html.lens .gx-lens-back.lone { z-index: 2; overflow: hidden; isolation: isolate; }
-html.lens .gx-lens-rim.lone { z-index: 7; }
+html.lens .gx-lens-back.lone { z-index: 2; }
+html.lens .gx-lens-rim.lone { z-index: 6; --gi: calc(var(--gb) * .3); }
+html.lens .gx-scope.lone { display: block; z-index: 7; }
+.gx-level { position: absolute; left: calc(50% - var(--r)); top: calc(50% - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); rotate: -44.17deg; }
 
 html.lens .gx-objs { position: absolute; inset: 0; padding: 0; margin: 0; max-width: none; display: block; z-index: 3; }
 html.lens .gx-obj { position: static; display: block; }
@@ -241,6 +248,8 @@ html.lens .gx-lbl {
 html.lens .gx-lbl h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
 html.lens .gx-lbl .fact { font-size: 17px; margin-top: 14px; }
 html.lens .gx-lbl .ext { font-size: 12.5px; margin-top: 10px; }
+/* The barrel climbs through the right of the text column; keep the copy left of it. */
+html.lens:not(.tall) .gx-intro, html.lens:not(.tall) .gx-lbl { width: min(calc(var(--lx) - var(--r) - var(--col) - 56px), 23rem); }
 
 /* Upright lens (html.tall: phones and tablets held portrait). The headline,
    then each label, take a band under the nav; spyglass.js sizes the lens to
