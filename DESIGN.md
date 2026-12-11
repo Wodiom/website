@@ -584,7 +584,7 @@ came from. The Ready list shows each app's icon beside the one it would get,
 and nothing changes until Apply. The icon is a Finder custom icon, so the app
 itself isn't edited; it shows only in the Dark style, is put back after an app
 update, and can be reverted for one app or all. New apps can get one as they
-are installed. Made on the Mac, no AI and no network. $7 one-time, 3 Macs, no
+are installed. Made on the Mac, no AI and no network. $9 one-time, 3 Macs, no
 trial: the app asks for the key before it changes an icon. Needs Full Disk
 Access. macOS 26+. No media kit yet: facts come from the app repo
 (Wodiom/Lampblack), and its `website/` folder holds the page's brief and the

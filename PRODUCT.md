@@ -54,7 +54,7 @@ CLI.
   Viaduct keys that covered Firefox and Gumroad Viaduct keys unlock Lavaduct.
 - Lampblack: free download from GitHub (`Wodiom/Lampblack`, the DMG at
   `/releases/latest/download/Lampblack.dmg`) and one Polar checkout link as
-  Polar's embedded checkout, set up as Lector's: $7 once,
+  Polar's embedded checkout, set up as Lector's: $9 once,
   `data-product="Lampblack"`, on the one price card. There is no trial; the app
   asks for the key before it changes an icon. Nav and hero Buy links go to
   `/lampblack/#pricing`.
