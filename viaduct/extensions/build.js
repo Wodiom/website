@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const SITE = 'https://magicelklabs.com';
+const SITE = 'https://wodiom.com';
 const ROOT = path.join(__dirname, '..', '..');
 const STORE = (id) => `https://chromewebstore.google.com/detail/${id}`;
 

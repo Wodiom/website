@@ -1,9 +1,9 @@
-# magicelklabs.com
+# wodiom.com
 
 ## What this is
 
 The public website of Wodiom, a studio selling focused,
-native Mac apps. Static HTML on GitHub Pages (custom domain magicelklabs.com),
+native Mac apps. Static HTML on GitHub Pages (custom domain wodiom.com),
 zero build step except `viaduct/extensions/build.js`, `assets/guides/build.mjs`
 and `assets/cli/build.mjs`.
 
@@ -68,9 +68,10 @@ CLI.
   the links carry `data-polar-checkout` (dark theme) and the page loads the
   pinned `/assets/polar-checkout-0.6.0.js`, so checkout opens in an overlay on
   the page. Its CSP allows `frame-src https://buy.polar.sh https://polar.sh`,
-  and the host must stay under Polar's Settings › Embedding (magicelklabs.com
-  and localhost:4610 are listed). The plain Buy buttons scroll to the pricing
-  cards. Gumroad keys bought before the move still activate.
+  and the host must stay under Polar's Settings › Embedding (wodiom.com,
+  magicelklabs.com for old Lector builds, and localhost:4610 are listed). The
+  plain Buy buttons scroll to the pricing cards. Gumroad keys bought before the
+  move still activate.
 - Gumroad checkout is Gumroad's own page, full tab. Don't frame it (modal/iframe):
   Gumroad rejects paid orders without its `_gumroad_guid` cookie, which Safari,
   iOS browsers, Brave and Chrome incognito block in a third-party frame.
@@ -80,7 +81,7 @@ CLI.
   referrer) and adds it to every Gumroad link as `referrer=https://macapp.supply/`
   (what Gumroad's Referrers table shows) plus `utm_source`/`utm_medium`/
   `utm_campaign` (Gumroad's UTM links need all three; defaults `referral` /
-  `magicelklabs`). Polar checkout links get the same `utm_*` tags, which Polar
+  `wodiom`). Polar checkout links get the same `utm_*` tags, which Polar
   keeps in the order's metadata; with no tag, the referrer's host is the source.
 - Analytics: Umami Cloud via `/assets/analytics.js` (cookieless, no consent
   banner). Page views and sources come from Umami itself; the script adds

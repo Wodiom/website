@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viaduct CLI docs: convert Chrome extensions for Safari</title>
 <meta name="description" content="Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…">
-<link rel="canonical" href="https://magicelklabs.com/viaduct-cli/docs/">
+<link rel="canonical" href="https://wodiom.com/viaduct-cli/docs/">
 <meta property="og:title" content="Viaduct CLI docs: convert Chrome extensions for Safari">
 <meta property="og:description" content="Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://magicelklabs.com/viaduct-cli/docs/">
+<meta property="og:url" content="https://wodiom.com/viaduct-cli/docs/">
 <meta property="og:site_name" content="Wodiom">
-<meta property="og:image" content="https://magicelklabs.com/viaduct/assets/viaduct-og.jpg">
+<meta property="og:image" content="https://wodiom.com/viaduct/assets/viaduct-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070908">
 <meta name="color-scheme" content="dark">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
 <link rel="stylesheet" href="/assets/cli/cli.css?v=1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Viaduct CLI docs: convert Chrome extensions for Safari","description":"Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…","url":"https://magicelklabs.com/viaduct-cli/docs/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://magicelklabs.com/#website","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","@id":"https://magicelklabs.com/#organization","name":"Wodiom","url":"https://magicelklabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://magicelklabs.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://magicelklabs.com/viaduct-cli/docs/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Viaduct CLI docs: convert Chrome extensions for Safari","description":"Viaduct is a macOS command-line tool that converts a Google Chrome extension into a Safari Web Extension ready for local development, ad-hoc testing, or…","url":"https://wodiom.com/viaduct-cli/docs/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"}]}]}
 </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -68,7 +68,7 @@
     <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span>Docs</p>
     <article class="prose">
       <h1>Viaduct</h1>
-<p><strong>Viaduct</strong> is a macOS command-line tool that converts a Google Chrome extension into a <strong>Safari Web Extension</strong> ready for local development, ad-hoc testing, or an Xcode/TestFlight build. It extracts the extension, rewrites the manifest for Safari, injects a runtime compatibility shim for unsupported <code>chrome.*</code> APIs, and drives Apple&#39;s <code>safari-web-extension-packager</code> + <code>xcodebuild</code> to produce a signed app. <a rel="noopener" href="https://magicelklabs.com/viaduct/">Viaduct.app</a>, the Mac app, runs the same command.</p>
+<p><strong>Viaduct</strong> is a macOS command-line tool that converts a Google Chrome extension into a <strong>Safari Web Extension</strong> ready for local development, ad-hoc testing, or an Xcode/TestFlight build. It extracts the extension, rewrites the manifest for Safari, injects a runtime compatibility shim for unsupported <code>chrome.*</code> APIs, and drives Apple&#39;s <code>safari-web-extension-packager</code> + <code>xcodebuild</code> to produce a signed app. <a rel="noopener" href="https://wodiom.com/viaduct/">Viaduct.app</a>, the Mac app, runs the same command.</p>
 <div class="code"><pre><code>npm install -g @wodiom/viaduct
 viaduct &lt;input&gt; [options]</code></pre></div>
 <ul>

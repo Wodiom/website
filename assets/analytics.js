@@ -7,7 +7,7 @@
  * script-src and https://gateway.umami.is (where hits are sent) in connect-src,
  * plus the Google hosts every page's CSP already lists (README.md, Analytics).
  *
- * The Google tag is container GTM-PKW9ZDW9. It loads on magicelklabs.com
+ * The Google tag is container GTM-PKW9ZDW9. It loads on wodiom.com
  * only, like Umami, so local previews send Google nothing. A Buy click sends
  * the Ads conversion in GOOGLE_ADS_BUY. The link is left to open by itself:
  * the checkout is an overlay or a new page, so the click handler must not
@@ -36,13 +36,13 @@
   var tracker = document.createElement("script");
   tracker.src = "https://cloud.umami.is/script.js";
   tracker.setAttribute("data-website-id", "e68f6430-d62b-4fdb-a63a-26d118ca8721");
-  tracker.setAttribute("data-domains", "magicelklabs.com");
+  tracker.setAttribute("data-domains", "wodiom.com");
   document.head.appendChild(tracker);
 
   var GOOGLE_TAG = "GTM-PKW9ZDW9";
   var GOOGLE_ADS_BUY = "AW-18552671806/Gaa7CJHmibQdEL6czY5F";
   var gtag = null;
-  if (location.hostname === "magicelklabs.com") {
+  if (location.hostname === "wodiom.com") {
     var gtm = document.createElement("script");
     gtm.async = true;
     gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + GOOGLE_TAG;

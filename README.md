@@ -1,6 +1,6 @@
 # Wodiom
 
-The website for Wodiom, a studio building native Mac apps. It's live at [magicelklabs.com](https://magicelklabs.com).
+The website for Wodiom, a studio building native Mac apps. It's live at [wodiom.com](https://wodiom.com).
 
 The site is static: hand-written HTML, no framework and no bundler. GitHub Pages serves it straight from `main`. The Spyglass, Viaduct, Lector and Lampblack pages use plain CSS on the scroll-craft engine (see DESIGN.md, Motion).
 
@@ -74,10 +74,10 @@ The script clones both wikis into the system temp folder (or reads local checkou
 
 Visits are counted with [Umami Cloud](https://cloud.umami.is), which uses no cookies, so the site has no consent banner. Every page loads `/assets/analytics.js` in its `<head>`. That file holds the website ID, loads Umami's tracker, and sends a `Buy` event for clicks on `gumroad.com/l/…` and `buy.polar.sh/…` links and a `Download` event for clicks on GitHub release links, each tagged with the product. A new Polar checkout link needs its product name in the file's `POLAR_CHECKOUTS` table. A new page needs the same `<script defer src="/assets/analytics.js"></script>` tag, and if it has a Content-Security-Policy, `https://cloud.umami.is` in `script-src` and `https://gateway.umami.is` in `connect-src`. The extension guides get both from `viaduct/extensions/build.js`.
 
-Only `magicelklabs.com` is counted, so local previews send nothing. To stop counting your own visits on the live site, run `localStorage.setItem("umami.disabled", 1)` in that browser's console.
+Only `wodiom.com` is counted, so local previews send nothing. To stop counting your own visits on the live site, run `localStorage.setItem("umami.disabled", 1)` in that browser's console.
 
-The same file loads the Google tag (container `GTM-PKW9ZDW9`) and reports each Buy click to Google Ads as a conversion. Google sets cookies for this, and the site shows no consent banner. Like Umami it runs on `magicelklabs.com` only. Every page's CSP lists the Google hosts it needs: `www.googletagmanager.com`, `www.googleadservices.com`, `www.google.com` and `googleads.g.doubleclick.net` in `script-src`; those plus `ad.doubleclick.net` and `pagead2.googlesyndication.com` in `img-src` and `connect-src`; `www.googletagmanager.com` and `td.doubleclick.net` in `frame-src`. The guides take theirs from the `CSP` constant in `build.js`.
+The same file loads the Google tag (container `GTM-PKW9ZDW9`) and reports each Buy click to Google Ads as a conversion. Google sets cookies for this, and the site shows no consent banner. Like Umami it runs on `wodiom.com` only. Every page's CSP lists the Google hosts it needs: `www.googletagmanager.com`, `www.googleadservices.com`, `www.google.com` and `googleads.g.doubleclick.net` in `script-src`; those plus `ad.doubleclick.net` and `pagead2.googlesyndication.com` in `img-src` and `connect-src`; `www.googletagmanager.com` and `td.doubleclick.net` in `frame-src`. The guides take theirs from the `CSP` constant in `build.js`.
 
 ## Deployment
 
-Pushing to `main` publishes automatically through GitHub Pages. The custom domain comes from the `CNAME` file (`magicelklabs.com`), and `.nojekyll` tells Pages to serve the files as-is instead of running them through Jekyll.
+Pushing to `main` publishes automatically through GitHub Pages. The custom domain comes from the `CNAME` file (`wodiom.com`), and `.nojekyll` tells Pages to serve the files as-is instead of running them through Jekyll.

@@ -27,7 +27,7 @@ import { Marked, Renderer } from './vendor/marked.esm.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
-const SITE = 'https://magicelklabs.com';
+const SITE = 'https://wodiom.com';
 const STUDIO = 'Wodiom';
 const CSS = '/assets/cli/cli.css?v=1';
 const JS = '/assets/cli/cli.js?v=1';

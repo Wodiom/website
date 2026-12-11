@@ -1,7 +1,7 @@
 Contact: mailto:support@wodiom.com
 Expires: 2027-08-21T00:00:00Z
 Preferred-Languages: en
-Canonical: https://magicelklabs.com/.well-known/security.txt
-Policy: https://magicelklabs.com/spyglass/security.html
-Policy: https://magicelklabs.com/viaduct/security.html
-Policy: https://magicelklabs.com/lector/security.html
+Canonical: https://wodiom.com/.well-known/security.txt
+Policy: https://wodiom.com/spyglass/security.html
+Policy: https://wodiom.com/viaduct/security.html
+Policy: https://wodiom.com/lector/security.html

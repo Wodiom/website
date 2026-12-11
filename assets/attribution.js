@@ -11,11 +11,11 @@
  * Every gumroad.com/l/<product> link then carries it to Gumroad:
  *   - referrer=https://<source>/  Gumroad's Analytics > Referrers shows the
  *     host of this URL, so the sale is credited to macapp.supply instead of
- *     magicelklabs.com. Gumroad keeps it through the ?wanted=true redirect and
+ *     wodiom.com. Gumroad keeps it through the ?wanted=true redirect and
  *     the product page's own checkout button.
  *   - utm_source/utm_medium/utm_campaign  Gumroad's UTM links only record a
  *     visit when all three are present, so medium and campaign default to
- *     "referral" and "magicelklabs" when the inbound link had only ?ref=.
+ *     "referral" and "wodiom" when the inbound link had only ?ref=.
  * Every buy.polar.sh/<checkout link> carries the same utm_* tags, which Polar
  * stores in the order's metadata. Polar has no referrer field, so a visit
  * that only came from another site is tagged with that site's host.
@@ -83,7 +83,7 @@
     if (tag) {
       url.searchParams.set("utm_source", tag);
       url.searchParams.set("utm_medium", visit.utm_medium || "referral");
-      url.searchParams.set("utm_campaign", visit.utm_campaign || "magicelklabs");
+      url.searchParams.set("utm_campaign", visit.utm_campaign || "wodiom");
       if (visit.utm_term) url.searchParams.set("utm_term", visit.utm_term);
       if (visit.utm_content) url.searchParams.set("utm_content", visit.utm_content);
     }

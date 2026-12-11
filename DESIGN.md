@@ -1,6 +1,6 @@
 # Wodiom — Design System
 
-The brand and visual rules for magicelklabs.com. Follow this when editing any
+The brand and visual rules for wodiom.com. Follow this when editing any
 page under this site. The voice is **built, precise, structural** (the studio
 sells small engineered tools; Viaduct is literally named after a bridge).
 
