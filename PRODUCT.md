@@ -9,7 +9,7 @@ and `assets/cli/build.mjs`.
 
 ## Register
 
-Brand / marketing. Design IS the product here: the site must sell $7–$19
+Brand / marketing. Design IS the product here: the site must sell $9–$19
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
 five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
