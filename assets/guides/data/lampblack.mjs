@@ -18,7 +18,7 @@ export default {
   ogAlt: 'Lampblack: dark icons for the apps that never got one, above a Dock in the Dark icon style.',
   primary: { label: 'Download', href: 'https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg' },
   secondary: { label: 'Pricing', href: '/lampblack/#pricing' },
-  pitch: 'Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. $7 once, for macOS 26 or later.',
+  pitch: 'Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. $9 once, for macOS 26 or later.',
   footerLinks: [
     ['Guides', '/lampblack/guides/'],
     ['Privacy', '/lampblack/privacy.html'],
@@ -74,7 +74,7 @@ export default {
         },
         {
           h: 'What you can do about the bright ones',
-          html: `<h3>Ask the developer</h3><p>The proper fix is a dark icon inside the app. Developers who build their icon in Apple's Icon Composer can add the dark variant there. A short request on the app's support page or issue tracker, with a screenshot of your Dock, is often enough to get it on the list.</p><h3>Paste a dark icon yourself</h3><p>Finder can give any app a custom icon: select the app, press <kbd>⌘</kbd><kbd>I</kbd>, click the small icon at the top of the Get Info window and paste an image. Two limits matter here. The custom icon is one image, so a dark one stays dark when you go back to the Default style. And an app update that replaces the app removes it. <a href="${G}custom-app-icon-light-dark-mac/">Custom icons in light and dark</a> covers this in detail.</p><h3>Use Lampblack</h3><p><a href="${P}">Lampblack</a> lists the apps macOS leaves bright and makes each one a dark icon from its own logo, set on the same dark plate macOS uses. You pick which apps get one. It shows those icons only while the Dark style is on, swaps them when you change style, and puts them back after app updates. It costs $7 once and needs macOS 26 or later.</p><p>If you would rather give apps a different design than a dark version of their own, an icon swapper such as Replacicon is the better tool. See <a href="${VS}replacicon/">Lampblack vs Replacicon</a>.</p>`,
+          html: `<h3>Ask the developer</h3><p>The proper fix is a dark icon inside the app. Developers who build their icon in Apple's Icon Composer can add the dark variant there. A short request on the app's support page or issue tracker, with a screenshot of your Dock, is often enough to get it on the list.</p><h3>Paste a dark icon yourself</h3><p>Finder can give any app a custom icon: select the app, press <kbd>⌘</kbd><kbd>I</kbd>, click the small icon at the top of the Get Info window and paste an image. Two limits matter here. The custom icon is one image, so a dark one stays dark when you go back to the Default style. And an app update that replaces the app removes it. <a href="${G}custom-app-icon-light-dark-mac/">Custom icons in light and dark</a> covers this in detail.</p><h3>Use Lampblack</h3><p><a href="${P}">Lampblack</a> lists the apps macOS leaves bright and makes each one a dark icon from its own logo, set on the same dark plate macOS uses. You pick which apps get one. It shows those icons only while the Dark style is on, swaps them when you change style, and puts them back after app updates. It costs $9 once and needs macOS 26 or later.</p><p>If you would rather give apps a different design than a dark version of their own, an icon swapper such as Replacicon is the better tool. See <a href="${VS}replacicon/">Lampblack vs Replacicon</a>.</p>`,
         },
       ],
       faq: [
@@ -192,7 +192,7 @@ export default {
       h1: 'Lampblack vs Replacicon',
       crumb: 'Lampblack vs Replacicon',
       updated: '2026-12-01',
-      answer: `<p>They solve different problems. Replacicon ($7.99 once) lets you pick a new icon for an app from thousands of community designs or your own files. Lampblack ($7 once) makes a dark version of each app's own icon, only for the apps macOS leaves bright, and shows it only in the Dark icon style. Want a different look? Replacicon. Want your apps' real icons, dark? Lampblack.</p>`,
+      answer: `<p>They solve different problems. Replacicon ($7.99 once) lets you pick a new icon for an app from thousands of community designs or your own files. Lampblack ($9 once) makes a dark version of each app's own icon, only for the apps macOS leaves bright, and shows it only in the Dark icon style. Want a different look? Replacicon. Want your apps' real icons, dark? Lampblack.</p>`,
       sections: [
         {
           h: 'Try the free route first',
@@ -204,7 +204,7 @@ export default {
           table: {
             head: ['', 'Lampblack', 'Replacicon'],
             rows: [
-              ['Price', '$7 once, license for 3 Macs', '$7.99 once'],
+              ['Price', '$9 once, license for 3 Macs', '$7.99 once'],
               ['Free trial', 'None', 'Not listed'],
               ['Runs on', 'macOS 26 Tahoe or later', 'macOS 13 Ventura or later, macOS 27 supported'],
               ['Where new icons come from', 'Made on your Mac from each app\'s own icon, or an image you choose; no AI', 'Online sources such as macosicons.com, your own files, or Apple Intelligence and Image Playground'],
@@ -239,7 +239,7 @@ export default {
       faq: [
         ['Can Replacicon give me dark icons?', '<p>You can pick a dark design when one exists in its sources and apply it. Its site doesn\'t list swapping icons when the icon style changes, so a dark pick stays in place in the Default style too.</p>'],
         ['Does Lampblack have an icon library?', '<p>No. It makes each dark icon from the app\'s own icon on your Mac and doesn\'t download icons.</p>'],
-        ['Is either one a subscription?', '<p>No. Lampblack is $7 once with a license for three Macs. Replacicon\'s site lists a one-time payment of $7.99.</p>'],
+        ['Is either one a subscription?', '<p>No. Lampblack is $9 once with a license for three Macs. Replacicon\'s site lists a one-time payment of $7.99.</p>'],
         ['Why do some apps need either tool at all?', '<p>macOS darkens many icons in the Dark style but leaves some bright. <a href="/lampblack/guides/mac-app-icons-not-dark/">Why some app icons don\'t turn dark</a> explains it.</p>'],
       ],
       related: ['mac-app-icons-not-dark', 'custom-app-icon-light-dark-mac', 'make-app-icons-dark-mac'],
