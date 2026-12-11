@@ -13,7 +13,7 @@ export default {
   mark: { src: '/lavaduct/assets/lavaduct-mark.png', w: 25, h: 24 },
   icon: '/lavaduct/assets/lavaduct-appicon-dark-320.png',
   og: '/lavaduct/assets/lavaduct-og.jpg',
-  ogAlt: "Lavaduct's window with Google Translate installed in Firefox, beside the line: Chrome extensions, kept in Firefox",
+  ogAlt: "The Lavaduct poster: Chrome extensions, in Firefox, written inside the opening of an orange arch",
   primary: { label: 'Start using', href: '/lavaduct-cli/docs/' },
   secondary: { label: 'GitHub', href: 'https://github.com/Wodiom/Lavaduct' },
   pitch: 'A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.',

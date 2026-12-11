@@ -16,7 +16,7 @@ export default {
   mark: { src: A + 'lavaduct-mark.png', w: 25, h: 24 },
   icon: A + 'lavaduct-appicon-dark-320.png',
   og: A + 'lavaduct-og.jpg',
-  ogAlt: 'Lavaduct\'s window with Google Translate installed in Firefox, and Dark Reader and uBlock Origin Lite under Recently converted.',
+  ogAlt: 'The Lavaduct poster: Chrome extensions, in Firefox, written inside the opening of an orange arch',
   primary: { label: 'Download', href: 'https://github.com/Wodiom/Lavaduct-app/releases/latest' },
   secondary: { label: 'Pricing', href: '/lavaduct/#pricing' },
   pitch: 'Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.',

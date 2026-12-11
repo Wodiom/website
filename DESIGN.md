@@ -617,8 +617,9 @@ scripts that make its images.
   the window's `#1A1A1C`) are the Recently converted rows from the end frame;
   `lavaduct-settings.webp` (1440×1400) is Settings › Extensions with the Add
   to Firefox button on, Firefox 160.0.1 and the work profile, and `-m` its
-  right 1152px. `lavaduct-og.jpg` and `assets/lavaduct-cover.webp` are one
-  1200×630 card around the end frame.
+  right 1152px. `lavaduct-og.jpg` and `assets/lavaduct-cover.webp` are the
+  1200×630 cut of the media kit's poster (`lavaduct-og-opening`): the
+  headline "Chrome extensions, in Firefox." inside the opening of the arch.
 - `lavaduct-store.webp` (2560×712) is Dark Reader's real store page in
   Firefox with Lavaduct's button, from a throwaway profile, stitched from two
   native-resolution halves of the window; `-m` (1220×500) is its right end for

@@ -48,7 +48,7 @@
       name: "Lavaduct",
       href: "/lavaduct/",
       cover: "/assets/lavaduct-cover.webp",
-      alt: "The Lavaduct cover: Chrome extensions, kept in Firefox, beside Lavaduct's window with Google Translate installed",
+      alt: "The Lavaduct cover: Chrome extensions, in Firefox, written inside the opening of an orange arch",
       line: "Turn Chrome extensions into Firefox add-ons that stay after Firefox quits, on Windows, Linux and macOS."
     },
     {
