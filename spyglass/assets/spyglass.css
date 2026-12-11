@@ -144,7 +144,6 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(15, 20, 19, .58); }
 .gx-intro h1 em { font-style: normal; color: var(--brass-lit); }
 .gx-intro .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6; max-width: 34rem; margin-top: 20px; }
 .gx-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
-.gx-req { font-size: 14px; color: var(--mute); }
 
 /* The telescope from the cover art, with a preview in its eyepiece. The
    glass is an ellipse turned to the barrel's angle (44.17deg): the preview
