@@ -538,10 +538,10 @@ hero fields.
 **Spyglass** — Better Quick Look for your Mac, including Google Drive. Press
 Space on Markdown, code, JSON, notebooks, diffs, SQLite, TSV and JSON Lines,
 archives, packages, apps, binaries, folders, torrents or Google Drive files and
-see what's inside. CSV and `.txt` stay with Apple's preview. Every format is
-free for 7 days; Spyglass Pro is $12 once; Spyglass Drive is $4/month and
-adds rendered Google Drive previews and thumbnails. The Drive
-info card is free for everyone, and 1.0 buyers get Spyglass Drive for life.
+see what's inside. CSV and `.txt` stay with Apple's preview. Paid only, with
+no trial: Spyglass Pro is $9 once; Spyglass Drive is $4/month and
+adds rendered Google Drive previews and thumbnails. Without a key the app
+shows no previews, and 1.0 buyers get Spyglass Drive for life.
 macOS 14+.
 
 **Viaduct** — Run Chrome extensions in Safari. Drop in a `.zip`, `.crx`, or

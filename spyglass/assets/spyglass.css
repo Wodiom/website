@@ -317,7 +317,7 @@ html.tall.pin .dv-steps li {
 .faq details p a { color: var(--brass-lit); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* --------------------------------------------------------------- pricing -- */
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; }
 .plan { display: flex; flex-direction: column; padding: 28px; border-radius: var(--r-card); background: var(--canvas); border: 1px solid var(--hair); box-shadow: var(--lip); }
 .plan h3 { font-size: 19px; font-weight: 700; margin-bottom: 20px; }
 .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
@@ -333,11 +333,6 @@ html.tall.pin .dv-steps li {
 .p-row:first-child { border-top: none; }
 .p-row::before { content: "✓"; flex: none; font-size: 13px; color: var(--brass-lit); }
 .p-row b { color: var(--ink); font-weight: 600; }
-
-/* The current version, under the cards. */
-.release { margin: 28px 0 0; font-size: 14px; line-height: 1.6; color: var(--mute); }
-.release a { padding-block: 6px; color: var(--body); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(237, 195, 113, .45); }
-@media (hover: hover) { .release a:hover { color: var(--ink); text-decoration-color: var(--brass-lit); } }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-block: 80px; }

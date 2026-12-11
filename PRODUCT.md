@@ -58,8 +58,8 @@ CLI.
   `data-product="Lampblack"`, on the one price card. There is no trial; the app
   asks for the key before it changes an icon. Nav and hero Buy links go to
   `/lampblack/#pricing`.
-- Spyglass: free GitHub download (every format free for 7 days); Get Pro
-  ($12 once) and Get Drive ($4/month, 7-day trial) each open their own Polar
+- Spyglass: GitHub download that asks for a license key on first launch (no
+  trial); Get Pro ($9 once) and Get Drive ($4/month) each open their own Polar
   checkout link as Polar's embedded checkout, set up the same way as Lector's
   below. Gumroad keys bought before the move still activate.
 - Lector: free GitHub download; Buy Text, Buy Translate and the $6 Text to

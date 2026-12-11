@@ -17,7 +17,7 @@ export default {
   ogAlt: 'See inside any file: a brass spyglass with a rendered Markdown file in its lens',
   primary: { label: 'Download', href: DMG },
   secondary: { label: 'Pricing', href: '/spyglass/#pricing' },
-  pitch: 'A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. Free for 7 days, then $12 once.',
+  pitch: 'A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.',
   footerLinks: [
     ['Guides', '/spyglass/guides/'],
     ['Privacy', '/spyglass/privacy.html'],
@@ -44,7 +44,7 @@ export default {
       h1: 'The best Quick Look extensions for Mac, by file type',
       crumb: 'Best Quick Look extensions',
       updated: UPDATED,
-      answer: `<p>Choose by the files you actually press Space on. QLMarkdown is a good free pick for Markdown, and Syntax Highlight is a good free pick for source code. BetterZip's Quick Look extension lists RAR and 7z archives without a BetterZip license, and Apparency and Suspicious Package from Mothers Ruin show app signatures and installer scripts. Spyglass is for people who want one extension that covers Markdown, code, JSON, notebooks, archives, SQLite, apps, folders and Google Drive files, for $12 once after a 7-day trial.</p>`,
+      answer: `<p>Choose by the files you actually press Space on. QLMarkdown is a good free pick for Markdown, and Syntax Highlight is a good free pick for source code. BetterZip's Quick Look extension lists RAR and 7z archives without a BetterZip license, and Apparency and Suspicious Package from Mothers Ruin show app signatures and installer scripts. Spyglass is for people who want one extension that covers Markdown, code, JSON, notebooks, archives, SQLite, apps, folders and Google Drive files, for $9 once.</p>`,
       sections: [
         {
           h: 'Start with what macOS already previews',
@@ -65,7 +65,7 @@ export default {
               ['Jupyter notebooks', 'VS Code, or GitHub for notebooks in a repo', 'Cells, plots, tables, LaTeX and tracebacks, without running anything'],
               ['SQLite', '<code>sqlite3</code> in Terminal (built in)', 'Every table and view with column types and the first 500 rows'],
               ['Folders', 'Column view or the Finder preview pane', 'A Finder-style list with item count and total size'],
-              ['Google Drive files', 'Double-click to open in the browser', 'Free card with title and owner; the Drive plan renders the document'],
+              ['Google Drive files', 'Double-click to open in the browser', 'A card with title and owner on Pro; the Drive plan renders the document'],
             ],
             note: 'Competitor details checked December 1, 2026 on each linked project page.',
           },
@@ -84,7 +84,7 @@ export default {
         {
           h: 'Where Spyglass fits',
           html: `<p>Spyglass makes sense when the list of file types is long: you open READMEs, config files, notebooks, downloaded zips and Python wheels in the same afternoon, or your Finder is full of <code>.gdoc</code> files from Google Drive for desktop. It renders all of those on your Mac, and format previews never go online.</p>
-<p>Every format is free for 7 days, with no card or account. After that, Pro is $12 once for all your Macs. The Drive plan is $4 a month and adds rendered Google Docs, Sheets, Slides and Drawings. If the week ends and you don't buy, those files fall back to plain text or a short summary, and the Google Drive cards stay free.</p>`,
+<p>Pro is $9 once for all your Macs. Spyglass asks for the license key the first time you open it and shows no previews without one. The Drive plan is $4 a month and adds rendered Google Docs, Sheets, Slides and Drawings.</p>`,
           media: { src: '/spyglass/assets/settings/formats.webp', w: 999, h: 896, alt: 'Spyglass Settings, Formats pane: a switch for each kind of file, from Markdown and Jupyter notebooks to executables and folders', caption: 'Each format has its own switch in Spyglass Settings.' },
         },
       ],
@@ -206,7 +206,7 @@ killall Finder</code></pre>
         },
         {
           h: 'If Spyglass is the one not showing',
-          html: `<p>Check the steps above first. Two Spyglass-specific causes: a format can be switched off in Spyglass Settings (open it from the menu bar icon), and after the 7-day trial, unlicensed formats show plain text or a short file summary with a note instead of the full preview. Adding a Pro or Drive license under Plan in Settings brings them back. If none of this helps, email <a href="mailto:support@wodiom.com">support@wodiom.com</a> with the output of the <code>mdls</code> command for the file.</p>`,
+          html: `<p>Check the steps above first. Two Spyglass-specific causes: a format can be switched off in Spyglass Settings (open it from the menu bar icon), and without a license key Spyglass shows a note asking for one instead of the preview. Adding a Pro or Drive license under Plan in Settings fixes that. If none of this helps, email <a href="mailto:support@wodiom.com">support@wodiom.com</a> with the output of the <code>mdls</code> command for the file.</p>`,
         },
       ],
       faq: [
@@ -225,7 +225,7 @@ killall Finder</code></pre>
       h1: 'How to preview Google Docs, Sheets and Slides in Finder',
       crumb: 'Google Docs in Quick Look',
       updated: UPDATED,
-      answer: `<p>Google Drive for desktop puts a small <code>.gdoc</code>, <code>.gsheet</code> or <code>.gslides</code> file in Finder for each Google document, and Quick Look shows its raw contents: one line of JSON. The free route is to double-click the file, which opens the document in your browser. With Spyglass, Space shows a card with the title, the owner and an open button for free, and the Drive plan ($4 a month) renders Docs, Sheets, Slides and Drawings right in Quick Look.</p>`,
+      answer: `<p>Google Drive for desktop puts a small <code>.gdoc</code>, <code>.gsheet</code> or <code>.gslides</code> file in Finder for each Google document, and Quick Look shows its raw contents: one line of JSON. The free route is to double-click the file, which opens the document in your browser. With Spyglass Pro ($9 once), Space shows a card with the title, the owner and an Open button, and the Drive plan ($4 a month) renders Docs, Sheets, Slides and Drawings right in Quick Look.</p>`,
       media: { src: '/spyglass/assets/drive/stub.webp', w: 1200, h: 953, alt: 'Quick Look showing a .gdoc file as one line of JSON: a warning not to edit it, the document ID and an email address', caption: 'Without an extension: the file\'s own contents.' },
       sections: [
         {
@@ -238,13 +238,13 @@ killall Finder</code></pre>
 <p>Real Office and PDF files stored in Drive are different. They sync as normal files, and macOS's own Quick Look previews them like any other <code>.docx</code> or <code>.pdf</code>.</p>`,
         },
         {
-          h: 'Free with Spyglass: a card you can open',
-          html: `<p>Spyglass replaces the JSON with a card: the document's title, which Google app it belongs to, the owner and an Open button. It reads everything from the file itself, so it works offline and needs no Google sign-in. The card covers <code>.gdoc</code>, <code>.gsheet</code>, <code>.gslides</code>, <code>.gdraw</code>, <code>.gform</code> and <code>.gsite</code>, plus the <code>.webloc</code> bookmarks some Drive clients write. It stays free after the 7-day trial and doesn't need a license.</p>`,
-          media: { src: '/spyglass/assets/drive/card.webp', w: 1200, h: 953, alt: 'The free Spyglass card for a Google Doc: its title, Google Docs, the owner and an Open in Google Docs button' },
+          h: 'With Spyglass Pro: a card you can open',
+          html: `<p>Spyglass replaces the JSON with a card: the document's title, which Google app it belongs to, the owner and an Open button. It reads everything from the file itself, so it works offline and needs no Google sign-in. The card covers <code>.gdoc</code>, <code>.gsheet</code>, <code>.gslides</code>, <code>.gdraw</code>, <code>.gform</code> and <code>.gsite</code>, plus the <code>.webloc</code> bookmarks some Drive clients write. It comes with Pro and with the Drive plan.</p>`,
+          media: { src: '/spyglass/assets/drive/card.webp', w: 1200, h: 953, alt: 'The Spyglass card for a Google Doc: its title, Google Docs, the owner and an Open in Google Docs button' },
         },
         {
           h: 'Drive plan: the document itself',
-          html: `<p>On the Drive plan, Spyglass fetches Docs, Sheets, Slides and Drawings from your Drive with read-only access and draws them in Quick Look. The first page also becomes the file's thumbnail in Finder, so icon view shows real covers instead of identical blue icons. Google can't export Forms and Sites, so those keep the free card.</p>
+          html: `<p>On the Drive plan, Spyglass fetches Docs, Sheets, Slides and Drawings from your Drive with read-only access and draws them in Quick Look. The first page also becomes the file's thumbnail in Finder, so icon view shows real covers instead of identical blue icons. Google can't export Forms and Sites, so those keep the card.</p>
 <p>To set it up:</p>
 <ol>
 <li>Click the Spyglass icon in the menu bar and choose Settings.</li>
@@ -255,15 +255,15 @@ killall Finder</code></pre>
         },
         {
           h: 'What leaves your Mac',
-          html: `<p>Format previews and the free card never go online. The Drive plan asks Google for your own documents with read-only access and keeps the sign-in token in your Keychain. Apart from that, Spyglass only checks your license key with Polar and looks for updates on GitHub. There's no Spyglass server.</p>`,
+          html: `<p>Format previews and the card never go online. The Drive plan asks Google for your own documents with read-only access and keeps the sign-in token in your Keychain. Apart from that, Spyglass only checks your license key with Polar and looks for updates on GitHub. There's no Spyglass server.</p>`,
         },
         {
           h: 'Cost',
-          html: `<p>The Drive plan is $4 a month, with 7 days free (a card is required for this trial) and cancellation any time from your Polar purchases page. It includes everything in Pro, so every other format preview is unlocked too. If you cancel, Drive files go back to the free card at the end of the paid period. People who bought Spyglass 1.0 get the Drive plan free.</p>`,
+          html: `<p>The card comes with Pro, which is $9 once. The Drive plan is $4 a month, and you can cancel any time from your Polar purchases page. It includes everything in Pro, so every other format preview is unlocked too. If you cancel, Spyglass needs a Pro license once the paid period ends, and Drive files go back to the card. People who bought Spyglass 1.0 get the Drive plan free.</p>`,
         },
       ],
       faq: [
-        ['Does the Drive plan need an internet connection?', '<p>Yes, to fetch the document from Google. The free card doesn\'t: it works offline.</p>'],
+        ['Does the Drive plan need an internet connection?', '<p>Yes, to fetch the document from Google. The card doesn\'t: it works offline.</p>'],
         ['Can Spyglass change my Google documents?', '<p>No. It asks Google for read-only access, and Quick Look previews can\'t edit files.</p>'],
         ['Why do Forms and Sites only show the card?', '<p>Google doesn\'t offer an export for Forms or Sites, so there\'s nothing to render. The card still shows the title and owner and opens the file.</p>'],
       ],
@@ -321,8 +321,8 @@ killall Finder</code></pre>
         {
           h: 'Opening one without internet',
           html: `<p>You can't read the document offline from the <code>.gdoc</code> alone, since the text isn't on your Mac. What you can see offline is what the file names: its title (the file name), the account email and the document ID.</p>
-<p>On a Mac, Spyglass turns that into a readable card in Quick Look: title, Google app, owner and an Open button. The card is free and works offline. With the Drive plan, Spyglass fetches the document itself when you're online and draws it in Quick Look. More on that in <a href="/spyglass/guides/google-docs-quick-look-mac/">previewing Google Docs in Finder</a>.</p>`,
-          media: { src: '/spyglass/assets/drive/card.webp', w: 1200, h: 953, alt: 'The free Spyglass card for a .gdoc file: the title, Google Docs, the owner and an Open in Google Docs button' },
+<p>On a Mac, Spyglass turns that into a readable card in Quick Look: title, Google app, owner and an Open button. The card comes with Pro and works offline. With the Drive plan, Spyglass fetches the document itself when you're online and draws it in Quick Look. More on that in <a href="/spyglass/guides/google-docs-quick-look-mac/">previewing Google Docs in Finder</a>.</p>`,
+          media: { src: '/spyglass/assets/drive/card.webp', w: 1200, h: 953, alt: 'The Spyglass card for a .gdoc file: the title, Google Docs, the owner and an Open in Google Docs button' },
         },
         {
           h: 'Converting a .gdoc to Word or PDF',
@@ -385,7 +385,7 @@ graph LR
           html: `<ul>
 <li>Only Markdown, and you want themes or custom CSS: QLMarkdown.</li>
 <li>Obsidian-style <code>[[wikilinks]]</code> or emoji shortcodes: QLMarkdown supports both; Spyglass doesn't.</li>
-<li>Markdown plus code, JSON, notebooks, zips or Google Drive files from one extension: Spyglass. It's free for 7 days, then $12 once.</li>
+<li>Markdown plus code, JSON, notebooks, zips or Google Drive files from one extension: Spyglass, for $9 once.</li>
 </ul>
 <p>Don't run both for Markdown. macOS uses one extension per file type, so one of them would silently lose. If <code>.md</code> files still look like raw text after installing either, see <a href="/spyglass/guides/quick-look-wrong-preview-fix/">fixing the wrong preview</a>.</p>`,
         },
@@ -437,7 +437,7 @@ graph LR
         },
         {
           h: 'Cost and overlap',
-          html: `<p>Spyglass is free for 7 days, then $12 once for all your Macs. Both Spyglass and Syntax Highlight claim source code types, and macOS uses one extension per type, so keep one of them switched on for code. Plain text files with no extension at all (a <code>LICENSE</code>, say) are a separate problem that neither solves; QLStephenSwift is the free fix, as the <a href="/spyglass/guides/quick-look-plugins-not-working-sequoia/">Sequoia guide</a> explains.</p>`,
+          html: `<p>Spyglass is $9 once for all your Macs. Both Spyglass and Syntax Highlight claim source code types, and macOS uses one extension per type, so keep one of them switched on for code. Plain text files with no extension at all (a <code>LICENSE</code>, say) are a separate problem that neither solves; QLStephenSwift is the free fix, as the <a href="/spyglass/guides/quick-look-plugins-not-working-sequoia/">Sequoia guide</a> explains.</p>`,
         },
       ],
       faq: [
@@ -488,7 +488,7 @@ head -1 events.jsonl | jq .</code></pre>
         },
         {
           h: 'Old JSON plugins',
-          html: `<p>If you used QuickLookJSON or a similar <code>.qlgenerator</code>, it stopped working on macOS 15 Sequoia, and Homebrew disabled the <code>quicklook-json</code> cask on December 23, 2025. Spyglass is a modern extension, so it runs on Sonoma, Sequoia, Tahoe and later. It's free for 7 days, then $12 once.</p>`,
+          html: `<p>If you used QuickLookJSON or a similar <code>.qlgenerator</code>, it stopped working on macOS 15 Sequoia, and Homebrew disabled the <code>quicklook-json</code> cask on December 23, 2025. Spyglass is a modern extension, so it runs on Sonoma, Sequoia, Tahoe and later. It's $9 once for all your Macs.</p>`,
         },
       ],
       faq: [
@@ -637,7 +637,7 @@ jq -r '.cells[] | select(.cell_type == "markdown") | .source | join("")' analysi
 <li>It's already public on GitHub: click it there.</li>
 <li>You want to check what's in a folder of notebooks, quickly and privately: Quick Look with Spyglass, using the arrow keys to move between files.</li>
 </ul>
-<p>Spyglass is free for 7 days, then $12 once, and the same install covers Python scripts, CSV-like TSV data, JSON and the zips notebooks often arrive in.</p>`,
+<p>Spyglass is $9 once, and the same install covers Python scripts, CSV-like TSV data, JSON and the zips notebooks often arrive in.</p>`,
         },
       ],
       faq: [
@@ -690,7 +690,7 @@ find ~/Downloads/project -type f | wc -l</code></pre>
         {
           h: 'Privacy and limits',
           html: `<p>Spyglass reads the folder listing on your Mac and sends nothing anywhere. It shows visible items only, the same ones Finder shows by default, so dotfiles are left out; use <code>ls -A</code> when you need them. Packages that Finder treats as single files, such as apps, appear as one item with their size.</p>
-<p>Folder previews are part of Pro: free for 7 days, then $12 once. If you don't need more than the count and size, the built-in preview already gives you those.</p>`,
+<p>Folder previews are part of Pro, which is $9 once. If you don't need more than the count and size, the built-in preview already gives you those.</p>`,
         },
       ],
       faq: [
@@ -736,7 +736,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
         },
         {
           h: 'When you need a real database browser',
-          html: `<p>To run queries, edit rows, or export to CSV, use a full app. <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> is free and open source. Quick Look is for looking; Spyglass is free for 7 days, then $12 once, and the same install covers JSON Lines and TSV exports as sortable tables.</p>`,
+          html: `<p>To run queries, edit rows, or export to CSV, use a full app. <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> is free and open source. Quick Look is for looking; Spyglass is $9 once, and the same install covers JSON Lines and TSV exports as sortable tables.</p>`,
         },
       ],
       faq: [
@@ -757,7 +757,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
       h1: 'Spyglass vs Peek',
       crumb: 'Spyglass vs Peek',
       updated: UPDATED,
-      answer: `<p>Peek is a $7.99 Mac App Store extension focused on text: Markdown and source code with search, jump to line and over 70 themes. Its latest listed version, 2.6.4, is from April 2022. Spyglass covers the files Peek doesn't list, such as archives, SQLite, notebooks, apps, folders and Google Drive files, for $12 once after a 7-day trial. For Markdown and code alone, Peek is cheaper and has more reading tools.</p>`,
+      answer: `<p>Peek is a $7.99 Mac App Store extension focused on text: Markdown and source code with search, jump to line and over 70 themes. Its latest listed version, 2.6.4, is from April 2022. Spyglass covers the files Peek doesn't list, such as archives, SQLite, notebooks, apps, folders and Google Drive files, for $9 once. For Markdown and code alone, Peek is cheaper and has more reading tools.</p>`,
       sections: [
         {
           h: 'Side by side',
@@ -765,7 +765,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
           table: {
             head: ['', 'Peek', 'Spyglass'],
             rows: [
-              ['Price', '$7.99 once, Mac App Store', 'Free for 7 days, then $12 once; Drive plan $4/month'],
+              ['Price', '$7.99 once, Mac App Store', '$9 once; Drive plan $4/month'],
               ['Requires', 'macOS 10.15 or later', 'macOS 14 or later'],
               ['Latest version', '2.6.4, April 2, 2022', '2.1.0, November 8, 2026'],
               ['Markdown', 'GitHub-style, table of contents, MathJax, Mermaid, TextBundle', 'GitHub-style, alerts, math, Mermaid, images next to the file'],
@@ -776,7 +776,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
               ['Archives and packages', 'Not listed', 'zip, tar, gz, bz2, xz, ISO; .jar, .apk, .whl and more'],
               ['Notebooks, SQLite, folders', 'Not listed', 'Yes'],
               ['Apps and binaries', 'Not listed', 'Version, signature, entitlements, architectures'],
-              ['Google Drive files', 'Not listed', 'Free card; rendered documents on the Drive plan'],
+              ['Google Drive files', 'Not listed', 'A card on Pro; rendered documents on the Drive plan'],
               ['Sharing', 'Family Sharing', 'One license covers all your Macs'],
             ],
             note: 'Checked December 1, 2026 on the <a href="https://apps.apple.com/us/app/peek-a-quick-look-extension/id1554235898">Peek App Store listing</a> and <a href="https://www.bigzlabs.com/peek.html">bigzlabs.com/peek</a>.',
@@ -800,7 +800,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
       ],
       faq: [
         ['Is Peek still updated?', '<p>Its App Store listing shows version 2.6.4 from April 2, 2022 as the latest release, as of December 1, 2026.</p>'],
-        ['Can I try Spyglass before paying?', '<p>Yes. Every format is free for 7 days from the first launch, with no card or account.</p>'],
+        ['Can I try Spyglass before paying?', '<p>No. Spyglass asks for a license key the first time you open it and shows no previews without one. Pro is $9 once for all your Macs.</p>'],
         ['Does Spyglass have a preview size limit like Peek?', '<p>Peek lets you set a limit between 5 KB and 1 MB. Spyglass has no such setting; it caps some formats instead, such as 500 rows per SQLite table and 10,000 rows for JSON Lines.</p>'],
       ],
       related: ['glance', 'qlmarkdown', 'best-quick-look-extensions-mac', 'quick-look-syntax-highlighting-mac'],
@@ -814,7 +814,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
       h1: 'Spyglass vs Glance, the Quick Look plugin',
       crumb: 'Spyglass vs Glance',
       updated: UPDATED,
-      answer: `<p>This compares chamburr's Glance, the free, MIT-licensed all-in-one Quick Look app on GitHub, not glance.md, which is a different Markdown app. Glance previews code, Markdown, zip, tar and 7z archives, notebooks and TSV files. It isn't notarized, and Homebrew disabled its official cask on September 1, 2026 because it fails the Gatekeeper check. Spyglass is notarized, covers all of those except 7z, loads local images in Markdown, and adds SQLite, apps, folders and Google Drive files for $12 once.</p>`,
+      answer: `<p>This compares chamburr's Glance, the free, MIT-licensed all-in-one Quick Look app on GitHub, not glance.md, which is a different Markdown app. Glance previews code, Markdown, zip, tar and 7z archives, notebooks and TSV files. It isn't notarized, and Homebrew disabled its official cask on September 1, 2026 because it fails the Gatekeeper check. Spyglass is notarized, covers all of those except 7z, loads local images in Markdown, and adds SQLite, apps, folders and Google Drive files for $9 once.</p>`,
       sections: [
         {
           h: 'Side by side',
@@ -822,7 +822,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
           table: {
             head: ['', 'Glance (chamburr)', 'Spyglass'],
             rows: [
-              ['Price', 'Free, MIT license', 'Free for 7 days, then $12 once'],
+              ['Price', 'Free, MIT license', '$9 once'],
               ['Notarized by Apple', 'No; the README has you remove the quarantine flag', 'Yes, signed with a Developer ID'],
               ['Homebrew', 'Official cask disabled September 1, 2026; install from <code>chamburr/tap/glance</code>', '<code>brew install --cask magicelk235/magicelklabs/spyglass</code>'],
               ['Latest version', '1.5.4', '2.1.0, November 8, 2026'],
@@ -873,11 +873,11 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
     {
       slug: 'qlmarkdown',
       title: 'QLMarkdown alternative? When Spyglass makes sense',
-      description: 'QLMarkdown is a free, notarized Markdown extension for Quick Look. When it is the right choice, and when Spyglass is worth $12 for code, JSON, zips and more.',
+      description: 'QLMarkdown is a free, notarized Markdown extension for Quick Look. When it is the right choice, and when Spyglass is worth $9 for code, JSON, zips and more.',
       h1: 'Spyglass vs QLMarkdown',
       crumb: 'Spyglass vs QLMarkdown',
       updated: UPDATED,
-      answer: `<p>If Markdown is all you want in Quick Look, use QLMarkdown. It's free, notarized, actively maintained and more configurable than Spyglass for Markdown. Spyglass makes sense when you also want code, JSON, notebooks, archives, SQLite, apps and Google Drive files from one extension, for $12 once after a 7-day trial.</p>`,
+      answer: `<p>If Markdown is all you want in Quick Look, use QLMarkdown. It's free, notarized, actively maintained and more configurable than Spyglass for Markdown. Spyglass makes sense when you also want code, JSON, notebooks, archives, SQLite, apps and Google Drive files from one extension, for $9 once.</p>`,
       sections: [
         {
           h: 'Side by side',
@@ -885,7 +885,7 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
           table: {
             head: ['', 'QLMarkdown', 'Spyglass'],
             rows: [
-              ['Price', 'Free, GPL-3.0', 'Free for 7 days, then $12 once'],
+              ['Price', 'Free, GPL-3.0', '$9 once'],
               ['Requires', 'macOS 12 or later', 'macOS 14 or later'],
               ['Notarized', 'Yes', 'Yes'],
               ['Homebrew', '<code>brew install --cask qlmarkdown</code>, version 1.5.7', '<code>brew install --cask magicelk235/magicelklabs/spyglass</code>'],

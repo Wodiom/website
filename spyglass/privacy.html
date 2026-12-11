@@ -52,7 +52,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
 footer a{text-decoration:none}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Spyglass","description":"How Spyglass handles your files and data: previews are made on your Mac, Google Drive access is read-only and only on the Drive plan, and the only usage data shared is a few counts in the checkout link when you press Buy.","url":"https://magicelklabs.com/spyglass/privacy.html","inLanguage":"en","dateModified":"2026-10-20","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://magicelklabs.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://magicelklabs.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Spyglass","description":"How Spyglass handles your files and data: previews are made on your Mac, Google Drive access is read-only and only on the Drive plan, and the only usage data shared is a few counts in the checkout link when you press Buy.","url":"https://wodiom.com/spyglass/privacy.html","inLanguage":"en","dateModified":"2026-12-10","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://wodiom.com/"}}
 </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -62,7 +62,7 @@ footer a{text-decoration:none}
   <a class="back" href="./">← Spyglass</a>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: November 8, 2026</p>
+  <p class="updated">Last updated: December 10, 2026</p>
 
   <p>Spyglass is a macOS app that shows Quick&nbsp;Look previews for Markdown, source code, notebooks, archives, Google&nbsp;Drive files and other file types. This policy explains what data it accesses and how that data is handled. In short: previews are made on your Mac, Spyglass has no server, and it only goes online to check a license key with Polar (or Gumroad, for older keys), to look for updates on GitHub and, on the Spyglass&nbsp;Drive plan, to fetch your own documents from Google.</p>
 
@@ -77,10 +77,10 @@ footer a{text-decoration:none}
 
   <h2>Usage counts and the Buy button</h2>
   <p>Spyglass keeps a tally of how many previews it showed on your Mac in the last seven days, grouped by format (for example, 12 Markdown and 4 Google&nbsp;Drive). It stores only those numbers, never file names or contents, and shows them in Spyglass Settings.</p>
-  <p>When you press a Buy button in the app, it opens Polar checkout with a few of those numbers in the link: which button you pressed, how far into the free trial you are, your most-used format, and a rough range for this week's previews (such as "10-49"). Polar keeps them with the checkout, and with the order if you buy, so we can see which kinds of use lead to a purchase. Nothing is sent at any other time, and the tally never leaves your Mac otherwise.</p>
+  <p>When you press a Buy button in the app, it opens Polar checkout with a few of those numbers in the link: which button you pressed, your most-used format, and a rough range for this week's previews (such as "10-49"). Polar keeps them with the checkout, and with the order if you buy, so we can see which kinds of use lead to a purchase. Nothing is sent at any other time, and the tally never leaves your Mac otherwise.</p>
 
   <h2>What Google data Spyglass accesses</h2>
-  <p>Spyglass accesses your Google data <strong>only if you are on the Spyglass&nbsp;Drive plan (or use a Spyglass&nbsp;1.0 key) and sign in with Google</strong>. The free Google&nbsp;Drive info card and every format preview need no account and access no Google data at all. When you do sign in, Spyglass requests:</p>
+  <p>Spyglass accesses your Google data <strong>only if you are on the Spyglass&nbsp;Drive plan (or use a Spyglass&nbsp;1.0 key) and sign in with Google</strong>. The Google&nbsp;Drive info card and every format preview need no Google account and access no Google data at all. When you do sign in, Spyglass requests:</p>
   <ul>
     <li><strong>Google&nbsp;Drive, read-only.</strong> The scope is <code>https://www.googleapis.com/auth/drive.readonly</code>. Spyglass reads your documents so they can be exported and shown as previews. It cannot create, edit, delete, move, or share your files.</li>
     <li><strong>Your account email.</strong> Read once so the app can display which Google account is signed in.</li>
@@ -104,7 +104,7 @@ footer a{text-decoration:none}
   <ul>
     <li><strong>Access and refresh tokens</strong> are stored in your macOS Keychain so you don't have to sign in repeatedly.</li>
     <li><strong>Rendered PDF exports</strong> are cached in <code>~/Library/Group Containers/V8K8L3ZSD5.com.spyglass.shared/previews</code>. They stay there until you delete that folder, and Spyglass shows them only while your plan includes Drive previews.</li>
-    <li><strong>Your license key</strong> and the date your trial started are kept in the app's settings.</li>
+    <li><strong>Your license key</strong> is kept in the app's settings.</li>
     <li><strong>The weekly preview tally</strong> is kept in the Quick&nbsp;Look extension's container and holds only the last seven days.</li>
     <li>All of this lives only on your device.</li>
   </ul>
