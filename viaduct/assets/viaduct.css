@@ -305,8 +305,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    tall, so the copy sits centred beside it instead of sticking. */
 .devices__grid { display: grid; grid-template-columns: minmax(0, 1fr) min(480px, 45%); align-items: center; gap: clamp(40px, 5vw, 72px); }
 .devices__copy p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; max-width: 48ch; }
-.devices__link { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(45, 212, 191, .55); }
-@media (hover: hover) { .devices__link:hover { text-decoration-color: var(--teal); } }
 .devices__slot img { display: block; width: 100%; height: auto; }
 
 /* ------------------------------------------------------------- features -- */
@@ -361,11 +359,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .plan--pro .btn-teal { background: var(--band-ink); color: var(--band-bot); box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .55); }
 @media (hover: hover) { .plan--pro .btn-teal:hover { background: #fff; } }
 @media (min-width: 721px) { .plan--pro { margin-block: -12px; padding-block: 40px; } }
-/* The Firefox line: small, centred and quiet, so it reads as a pointer and
-   not a third offer. */
-.plans__aside { margin: 40px auto 0; max-width: 60ch; text-align: center; font-size: 15px; line-height: 1.6; color: var(--body); }
-.plans__aside a { color: var(--ink); text-decoration-color: rgba(45, 212, 191, .55); }
-@media (hover: hover) { .plans__aside a:hover { text-decoration-color: var(--teal); } }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-bottom: 40px; }
@@ -380,6 +373,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .chev { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
 .faq details[open] .chev { transform: rotate(180deg); }
 .faq details p { margin: 0 0 20px; font-size: 15px; line-height: 1.65; }
+.faq details p a { color: var(--ink); text-decoration-color: rgba(45, 212, 191, .55); }
+@media (hover: hover) { .faq details p a:hover { text-decoration-color: var(--teal); } }
 
 /* ---------------------------------------------------------------- footer -- */
 .foot { border-top: 1px solid var(--hair); padding: 40px 24px 56px; font-size: 14px; color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; max-width: 1080px; margin-inline: auto; }
@@ -424,7 +419,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .install__caps p { font-size: 16px; max-width: none; }
   .fix { grid-template-columns: 1fr; padding: 22px 0; }
   .fix b { grid-row: auto; margin-bottom: 6px; }
-  .plans__aside { margin-top: 28px; }
   .plans { grid-template-columns: 1fr; }
   .eng__cell { padding-right: 12px; }
   .eng__cell + .eng__cell { padding-left: 12px; }
