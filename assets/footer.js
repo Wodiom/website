@@ -62,7 +62,7 @@
       name: "Lampblack",
       href: "/lampblack/",
       cover: "/assets/lampblack-cover.webp",
-      alt: "The Lampblack cover: Dark icons for the apps that never got one, over a Dock where Google Drive's icon has gone dark",
+      alt: "The Lampblack cover: Your whole Dock, dark, over a magnified Dock of dark icons with Lampblack’s lamp in the middle",
       line: "Give a dark icon to the apps macOS leaves bright in the Dark icon style."
     }
   ];

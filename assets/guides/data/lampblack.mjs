@@ -15,7 +15,7 @@ export default {
   mark: { src: '/lampblack/assets/lampblack-mark.png', w: 28, h: 28 },
   icon: '/lampblack/assets/lampblack-appicon-dark-320.png',
   og: '/lampblack/assets/lampblack-og.jpg',
-  ogAlt: 'Lampblack: dark icons for the apps that never got one, above a Dock in the Dark icon style.',
+  ogAlt: 'Lampblack for Mac: Your whole Dock, dark. Dark icons for the apps that don’t ship one. Below, a magnified Dock of dark icons with Lampblack’s lamp in the middle.',
   primary: { label: 'Download', href: 'https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg' },
   secondary: { label: 'Pricing', href: '/lampblack/#pricing' },
   pitch: 'Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. $9 once, for macOS 26 or later.',
