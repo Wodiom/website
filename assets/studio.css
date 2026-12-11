@@ -1,7 +1,8 @@
 /* The studio pages: /, /about/ and 404.
 
    Each page is a drawing sheet: ruled frames on warm charcoal, one line
-   colour, no accent. The app objects on the home page are the only colour.
+   colour and one accent, brass, kept to the pillar numbers and the platform
+   lines. The app objects and posters are the only other colour.
    Dark is the only mode. Linked as /assets/studio.css?v=N; bump N when this
    file changes. */
 
@@ -20,6 +21,7 @@
   --wash:rgba(245,239,228,.06);     /* hover tint on a link cell */
   --rule:.8px solid var(--ink);     /* a line between two cells */
   --label:270px;                    /* the name's cell, and the label column under it */
+  --brass:#C9A46A;                  /* the one accent, from the mark's palette */
 }
 
 *{box-sizing:border-box}
@@ -36,7 +38,9 @@ img,svg{display:block}
 
 .page{max-width:1252px;margin:0 auto}
 .frame{border:1.2px solid var(--ink);border-radius:16px;overflow:hidden}
-.frame + .frame{margin-top:12px}
+/* About and 404 make <main> the frame itself; the home page wraps two frames
+   in it. Either way every frame sits 12px below the one before it. */
+.page > * + *,main:not(.frame) > * + *{margin-top:12px}
 
 /* A link that fills a cell. The left padding makes up for the tracking that
    trails the last letter, so the word sits in the middle. */
@@ -48,37 +52,53 @@ img,svg{display:block}
 /* ── Title block: the name, the page's heading, two links ───────────── */
 .tb{display:grid;grid-template-columns:var(--label) 1fr auto}
 .tb .brand{display:flex;align-items:center;min-height:104px;padding-left:22px}
-.tb .brand svg{height:38px;width:auto}
+.tb .brand svg{height:32px;width:auto}
 .tb .head{display:flex;align-items:center;padding:14px 20px;border-left:var(--rule)}
 .tb h1{margin:0;font-weight:300;font-size:28px;line-height:1.12;letter-spacing:.085em;text-transform:uppercase}
 .tb nav{display:grid;grid-template-columns:112px 112px}
 .tb nav a{border-left:var(--rule)}
 .tb nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
-/* ── Home: the mark as a drawing, and the apps ──────────────────────── */
-/* The sheet is as tall as the drawing until the apps outgrow it. From then on
-   the drawing stays where it is, in the middle of the window, and the apps
-   scroll past it. overflow:clip keeps the rounded corners without making the
-   frame a scroll container, which would stop the drawing from sticking.
-   --draw-h is the drawing's height: its column is 700/1252 of the sheet and
-   its shape is 700 by 650, so 650/1252 of the sheet's inner width. */
-.sheet{
-  display:grid;grid-template-columns:700fr 552fr;overflow:clip;
-  --draw-h:calc((min(100vw - 28px,1252px) - 2.4px)*.5192)
-}
-.draw{
-  width:100%;height:auto;align-self:start;
-  position:sticky;top:max(14px,calc((100vh - var(--draw-h))/2))
-}
+/* ── Home: the studio ───────────────────────────────────────────────── */
+.studio .lede{display:grid;grid-template-columns:1fr minmax(0,470px)}
+.say{display:flex;flex-direction:column;justify-content:center;padding:56px 40px 56px 26px}
+.say h2{margin:0;font-weight:300;font-size:clamp(36px,4.3vw,58px);line-height:1.06;letter-spacing:-.012em;max-width:15ch}
+.say p{margin:26px 0 0;font-size:18px;line-height:1.55;color:var(--soft);max-width:44ch}
+.draw{width:100%;height:auto;padding:22px 30px;border-left:var(--rule)}
 .ol{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
 .cl{fill:none;stroke:var(--ink);stroke-width:.6;stroke-dasharray:13 3 2 3;opacity:.7}
 
-.apps{list-style:none;margin:0;padding:10px 34px 10px 8px;display:flex;flex-direction:column;justify-content:space-around}
-.app{display:grid;grid-template-columns:176px 1fr;align-items:center;gap:30px}
-.app .view{display:flex;align-items:center;justify-content:center;height:176px}
-.app img{height:140px;width:auto;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
-.app h2{margin:0;font-weight:400;font-size:23px;line-height:1.2;letter-spacing:.17em;text-transform:uppercase}
-.app p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--soft);max-width:31ch}
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+.pillars > li{padding:30px 32px 34px 26px}
+.pillars > li:nth-child(even){border-left:var(--rule)}
+.pillars > li:nth-child(n+3){border-top:var(--rule)}
+.n{display:block;color:var(--brass);font-size:13px;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+.pillars h3{margin:14px 0 0;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase}
+.pillars > li > p{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--soft);max-width:46ch}
+.proof{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.proof li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.proof img{width:44px;height:44px;object-fit:contain}
+.proof p{margin:0;font-size:15px;line-height:1.45;color:var(--soft)}
+.proof a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ── Home: the apps, as their posters ───────────────────────────────── */
+.bar{margin:0;padding:18px 22px;border-bottom:var(--rule);font-weight:400;font-size:15px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+.covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.covers > li{padding:22px 22px 28px}
+.covers > li:nth-child(even){border-left:var(--rule)}
+.covers > li:nth-child(n+3){border-top:var(--rule)}
+.covers > .dev:nth-child(odd){grid-column:1 / -1}
+.cover{display:block}
+.cover img{width:100%;height:auto;border-radius:10px;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.covers h3{margin:20px 0 0;font-weight:400;font-size:21px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase}
+.covers p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--soft);max-width:46ch}
+.where{display:block;margin-top:14px;color:var(--brass);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.dev{display:flex;flex-direction:column;justify-content:center}
+.dev > h3{margin-top:0}
+.cli{display:block;margin-top:24px;padding-top:20px;border-top:var(--rule)}
+.cli b{display:block;font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.cli span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--soft)}
+.cli code{display:inline-block;margin-top:12px;padding:7px 11px;border:var(--rule);border-radius:8px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 
 /* ── About and 404: rows of a label and its text ────────────────────── */
 .notes > section{display:grid;grid-template-columns:var(--label) 1fr}
@@ -89,6 +109,7 @@ img,svg{display:block}
 .notes .body > * + *,.notes li + li{margin-top:14px}
 .notes ul{list-style:none;padding:0}
 .notes .body a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.notes .body b{font-weight:500;color:var(--ink)}
 
 .lost{display:grid;grid-template-columns:1fr 224px}
 .lost p{margin:0;padding:34px 22px;font-size:17px;line-height:1.6;color:var(--soft)}
@@ -101,8 +122,8 @@ img,svg{display:block}
 
 @media (hover:hover){
   .cell:hover,.cb a:hover{background:var(--wash)}
-  .app:hover img{transform:translateY(-5px) rotate(-2deg)}
-  .app:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+  .cover:hover img{transform:translateY(-2px)}
+  .cover:hover h3,.cli:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 }
 
 /* The outline draws itself once. Without the animation the lines are simply
@@ -116,30 +137,37 @@ img,svg{display:block}
   }
 }
 @media (prefers-reduced-motion:reduce){
-  .app img{transition:none}
+  .cover img{transition:none}
 }
 
 /* ── Phones and narrow windows: the frames stack ────────────────────── */
 @media (max-width:900px){
   .tb{grid-template-columns:1fr}
   .tb .brand{min-height:0;padding:18px 20px 14px}
-  .tb .brand svg{height:35px}
+  .tb .brand svg{height:28px}
   .tb .head{border-left:0;border-top:var(--rule);padding:16px 20px}
   .tb h1{font-size:21px}
   .tb nav{grid-template-columns:1fr 1fr;border-top:var(--rule)}
   .tb nav a{min-height:50px}
   .tb nav a:first-child{border-left:0}
 
-  .sheet{grid-template-columns:1fr}
-  .draw{position:static}
-  .apps{order:-1;padding:8px 18px 18px;border-bottom:var(--rule)}
-  .app{grid-template-columns:112px 1fr;gap:18px;padding:10px 0}
-  .app .view{height:112px}
-  .app img{height:88px}
-  .app h2{font-size:18px}
-  .app p{font-size:14px}
+  .studio .lede{grid-template-columns:1fr}
+  .say{padding:30px 20px 28px}
+  .say h2{font-size:clamp(31px,8.6vw,40px)}
+  .say p{font-size:16px;margin-top:18px}
+  .draw{border-left:0;border-top:var(--rule);padding:18px max(18%,calc(50% - 190px)) 14px}
   .ol{stroke-width:2.6}
   .cl{stroke-width:1.1}
+
+  .pillars,.covers{grid-template-columns:1fr}
+  .pillars > li{padding:24px 20px 28px}
+  .covers > li{padding:18px 18px 24px}
+  .pillars > li:nth-child(even),.covers > li:nth-child(even){border-left:0}
+  .pillars > li + li,.covers > li + li{border-top:var(--rule)}
+  .pillars h3,.covers h3{font-size:18px}
+  .proof li{grid-template-columns:38px 1fr;gap:12px}
+  .proof img{width:38px;height:38px}
+  .bar{padding:16px 20px}
 
   .notes > section{grid-template-columns:1fr}
   .notes h2{padding:20px 20px 0}

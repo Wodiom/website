@@ -6,9 +6,11 @@ sells small engineered tools; Viaduct is literally named after a bridge).
 
 ## Name
 
-Always **Wodiom**: one word, capital W. In the title block of the studio pages
-the name is a drawing in capitals (WODIOM); everywhere else, titles, alt text
-and structured data included, it is written Wodiom.
+Always **Wodiom**: one word, capital W. The wordmark in the studio pages'
+title block is "Wodiom" in Satoshi Bold (Fontshare, ITF Free Font License,
+which allows wordmarks), tracked `-.025em` and outlined to one SVG path, so
+no font file loads. Its height is 32px, or 28px under 900px. Everywhere else
+(titles, alt text and structured data included) the name is written Wodiom.
 
 The studio used to be Magicelk Labs. That name survives in three places on
 purpose: "Wodiom, formerly Magicelk Labs" in each app's Terms, one line on
@@ -239,25 +241,43 @@ One stylesheet, `assets/studio.css`, and no script of their own.
 - **Title block.** Every studio page opens with the same frame: the name, the
   page's `<h1>`, and two link cells, Apps and About. The name's cell is 270px
   wide (`--label`), and the label column on About sits under it.
-- **Home.** One sheet in two halves. Left: the mark as a line drawing with
-  its axis and a cross on each pin. Right: the apps, one row each, the app's
-  object, its name, one sentence; the row is the link. Under 900px the apps
-  come first and the drawing follows. Above 900px the sheet is as tall as
-  the drawing until the apps outgrow it; from then on the drawing is
-  `position:sticky`, held in the middle of the window, and the apps scroll
-  past it. That is why `.sheet` clips with `overflow:clip`, not `hidden`.
+- **Home.** The studio, then its apps, as two frames inside `<main>`.
+  - **Studio frame.** Top: the `<h2>` "Software that takes the friction out
+    of your work." and one line about the studio, beside the mark as a line
+    drawing (its axis and a cross on each pin), not sticky. Below: four
+    pillars two by two (Friction removed, Finished down to the details,
+    Independent, Wherever you work), each a brass number, a heading and one
+    sentence. Under a pillar sit proof rows: an app's object at 44px and one
+    line naming that app, linked, with a fact from its own page.
+  - **Apps frame** (`#apps`): an "Apps" bar, then each app's poster
+    (`assets/<app>-cover.webp`) with its name, its sentence and a brass
+    platform line ("Mac · Windows · Linux"); the whole cell is the link. Two
+    across; the last cell is For developers, Viaduct CLI and Lavaduct CLI
+    with their `npm i -g` lines, and spans both columns when the app count
+    is even.
+  - Under 900px everything is one column and the drawing follows the
+    headline.
 - **About and 404.** Rows of a label and its text (`.notes`), or one sentence
-  and a Home cell (`.lost`).
+  and a Home cell (`.lost`). About has Studio, How we choose, What we hold
+  to (the four pillars at length), Apps (with the two CLIs) and Contact.
 - **Contact row.** The last frame on each: the support address, then the
   social accounts as cells; three across under 900px.
 
-What stays off these pages: dimensions, part codes, tables, captions, small
-muted print, a second colour, a closing band. And nothing that goes stale
-with a release: no app count, version, date or copyright year.
+The pillars speak for the studio, never for what the apps do: the studio
+will ship apps that run on every OS, use other toolkits, sync to a cloud or
+need an account (Lantern does all four). So no "one job", "on your
+computer", "no accounts" or "native" claim as a pillar; a fact like that
+goes in a proof row under the app it is true of.
 
-To add an app, copy one `<li>` in `index.html`, change the object, the name,
-the sentence and the href, and add its row to About. The object is
-`assets/<app>-tool.webp` (see Assets).
+What stays off these pages: dimensions, part codes, tables, captions, a
+second accent, a closing band. Brass (`--brass`, `#C9A46A`) is the one
+accent, and only on the pillar numbers and the platform lines. And nothing
+that goes stale with a release: no app count, version, date or copyright
+year.
+
+To add an app: one poster `<li>` before the developer cell in `index.html`
+(its cover, name, sentence, platforms and href), its proof rows under the
+pillars it shows, and its row on About.
 
 ### More from Wodiom
 
@@ -268,7 +288,7 @@ from its own `APPS` list minus the app named by `data-product`. Each cover is
 a 1200x630 webp in `assets/<app>-cover.webp`, two across and one across under
 820px, with the app name and one sentence under it; hover is a 2px lift.
 Legal pages and the extension guides do not carry it. A new app is one entry
-in `APPS` plus its row on the home page. The footer's "Wodiom" links home.
+in `APPS` plus its poster on the home page. The footer's "Wodiom" links home.
 
 ## Motion
 
@@ -276,8 +296,8 @@ The studio pages barely move. On the home page the mark's outline draws
 itself once on load: each contour is its own `<path pathLength="1">`, and a
 0.9s CSS animation in `assets/studio.css` runs its dash offset from 1 to 0.
 The dashes exist only inside the keyframes, so under reduced motion, or
-where the animation does not run, the lines are simply there. Hovering an
-app row lifts its object 5px and turns it 2°. No script, nothing loops.
+where the animation does not run, the lines are simply there. Hovering a
+poster lifts it 2px and underlines the app's name. No script, nothing loops.
 
 There is no shared motion runtime. `assets/motion.js` and its `data-mm-*`
 attributes (GSAP, ScrollTrigger, SplitText and Lenis from a CDN) belonged to
