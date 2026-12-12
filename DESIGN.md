@@ -291,11 +291,24 @@ pillars it shows, and its row on About.
 Each product page ends with the other apps as covers, between the FAQ
 and the footer, so a visitor on one app can find the rest.
 `assets/footer.js` renders it when the script tag carries `data-more="1"`,
-from its own `APPS` list minus the app named by `data-product`. Each cover is
-a 1200x630 webp in `assets/<app>-cover.webp`, two across and one across under
-820px, with the app name and one sentence under it; hover is a 2px lift.
-Legal pages and the extension guides do not carry it. A new app is one entry
-in `APPS` plus its poster on the home page. The footer's "Wodiom" links home.
+from its own `APPS` list minus the app named by `data-product`, under a
+centred heading. Each app is a rounded `--surface` card holding its cover
+(a 1200x630 webp in `assets/<app>-cover.webp`), its name at 24px and one
+sentence; two across, one across under 760px. Cards rise in a cascade, and on
+hover a card lifts 8px with a slight tilt while its cover zooms. Legal pages
+and the extension guides do not carry it. A new app is one entry in `APPS`
+plus its poster on the home page.
+
+### Footer
+
+`assets/footer.js` draws it on every product, legal, guide and docs page:
+the product's icon, name and one line (from `PRODUCTS`), then link columns
+for the product, Legal and Wodiom (Studio and support@wodiom.com), sorted
+from `data-links`. Each link fills its row: hover lights the row in the
+accent, dims the column's other links and slides in an arrow. Under the
+columns, "Wodiom" in Satoshi Bold runs the full width at 6% white and off the
+bottom edge, with the icon's folding-rule mark standing in for the W; it
+links home and builds letter by letter when it scrolls in.
 
 ## Motion
 
