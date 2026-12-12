@@ -32,6 +32,7 @@
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
 <link rel="stylesheet" href="./assets/viaduct.css?v=31">
+<link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
@@ -363,41 +364,53 @@
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="section section--faq" aria-labelledby="faq-h">
-  <div class="wrap wrap--2">
+<section id="faq" class="section section--faq qa-section" aria-labelledby="faq-h">
+  <div class="wrap qa-wrap">
     <h2 id="faq-h" class="faq__title" data-sc-in>Questions</h2>
-    <div class="faq" data-sc-in>
+    <div class="qa">
       <details>
-        <summary>Will my Chrome extension actually work in Safari?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Most do. Before converting, Viaduct checks the extension and tells you if it can't work in Safari, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion. If the maker ships an official Safari version, Viaduct points you to it.</p>
+        <summary>Will my Chrome extension actually work in Safari?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Most do. Before converting, Viaduct checks the extension and tells you if it can't work in Safari, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion. If the maker ships an official Safari version, Viaduct points you to it.</p></div></div>
       </details>
       <details>
-        <summary>What do I need to run Viaduct?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>A Mac on macOS 13 or later, and Xcode, which is free from Apple, because Apple requires it to sign extensions. Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works), so Safari keeps your extensions on after it quits. Installing on an iPhone or iPad needs Xcode 15 or later.</p>
+        <summary>What do I need to run Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>A Mac on macOS 13 or later, and Xcode, which is free from Apple, because Apple requires it to sign extensions. Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works), so Safari keeps your extensions on after it quits. Installing on an iPhone or iPad needs Xcode 15 or later.</p></div></div>
       </details>
       <details>
-        <summary>Do I need to know how to code to use Viaduct?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>No. Drop an extension in and get it in Safari. Viaduct does the building and the signing.</p>
+        <summary>Do I need to know how to code to use Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>No. Drop an extension in and get it in Safari. Viaduct does the building and the signing.</p></div></div>
       </details>
       <details>
-        <summary>Does it work on iPhone and iPad?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Yes. Viaduct converts the extension on your Mac and installs it in Safari on an iPhone or iPad that is paired with the Mac and has Developer Mode on (Settings › Privacy &amp; Security). The device needs to be unlocked and in reach, by cable or on the same Wi-Fi; if it isn't, Viaduct tries again later. A free Apple account allows 3 of these apps per device, and they stop opening after 7 days, so Viaduct re-signs them whenever it can reach the device. A paid developer account has no 7-day limit. On the device, turn the extension on in Settings › Apps › Safari › Extensions, and if it works on web pages, set its website access to Allow.</p>
+        <summary>Does it work on iPhone and iPad?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes. Viaduct converts the extension on your Mac and installs it in Safari on an iPhone or iPad that is paired with the Mac and has Developer Mode on (Settings › Privacy &amp; Security). The device needs to be unlocked and in reach, by cable or on the same Wi-Fi; if it isn't, Viaduct tries again later. A free Apple account allows 3 of these apps per device, and they stop opening after 7 days, so Viaduct re-signs them whenever it can reach the device. A paid developer account has no 7-day limit. On the device, turn the extension on in Settings › Apps › Safari › Extensions, and if it works on web pages, set its website access to Allow.</p></div></div>
       </details>
       <details>
-        <summary>Does Viaduct work with Firefox?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>No, Viaduct is for Safari. For Firefox there's <a href="/lavaduct/">Lavaduct</a>, which brings Chrome extensions to Firefox on macOS, Windows and Linux.</p>
+        <summary>Does Viaduct work with Firefox?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>No, Viaduct is for Safari. For Firefox there's <a href="/lavaduct/">Lavaduct</a>, which brings Chrome extensions to Firefox on macOS, Windows and Linux.</p></div></div>
       </details>
       <details>
-        <summary>Does Viaduct run on an Intel Mac?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Yes. Viaduct is a universal app, so the same download runs natively on Intel and Apple Silicon. There's one build, not two, and Rosetta never comes into it.</p>
+        <summary>Does Viaduct run on an Intel Mac?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes. Viaduct is a universal app, so the same download runs natively on Intel and Apple Silicon. There's one build, not two, and Rosetta never comes into it.</p></div></div>
       </details>
       <details>
-        <summary>I already have a license key. Does it still work?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Yes. A Viaduct key from Polar or Gumroad still unlocks Viaduct. A key that covered both browsers unlocks Lavaduct too, and a key that only covered Firefox now unlocks Lavaduct instead of Viaduct.</p>
+        <summary>I already have a license key. Does it still work?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes. A Viaduct key from Polar or Gumroad still unlocks Viaduct. A key that covered both browsers unlocks Lavaduct too, and a key that only covered Firefox now unlocks Lavaduct instead of Viaduct.</p></div></div>
       </details>
       <details>
-        <summary>Why isn't Viaduct on the Mac App Store?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>The build tools Viaduct drives aren't allowed inside the App Store sandbox, so it ships as a notarized direct download instead. Same Apple notarization, just outside the store.</p>
+        <summary>Why isn't Viaduct on the Mac App Store?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>The build tools Viaduct drives aren't allowed inside the App Store sandbox, so it ships as a notarized direct download instead. Same Apple notarization, just outside the store.</p></div></div>
+      </details>
+      <details>
+        <summary>Still stuck?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in"><p>Email <a href="mailto:support@wodiom.com">support@wodiom.com</a> and we'll help.</p></div></div>
       </details>
     </div>
   </div>
@@ -406,6 +419,7 @@
 </main>
 
 <div id="site-footer"></div>
+<script src="/assets/faq.js?v=1"></script>
 <script src="/assets/footer.js" data-product="Viaduct" data-more="1" data-links-only="1" data-links="How it works|/viaduct/#how, Features|/viaduct/#features, Extensions|/viaduct/extensions/, CLI|/viaduct-cli/, Get it|/viaduct/#pricing, Privacy|/viaduct/privacy.html, Terms|/viaduct/terms.html, Security|/viaduct/security.html, License|/viaduct/license.html"></script>
 <noscript>
   <footer class="foot">

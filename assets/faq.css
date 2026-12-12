@@ -1,0 +1,57 @@
+/* Questions on the product pages: one rounded panel of rows, centered.
+ *
+ * Markup (assets/faq.js adds the motion):
+ *   <section id="faq" class="section section--faq qa-section">
+ *     <div class="wrap qa-wrap">
+ *       <h2 class="faq__title">Questions</h2>
+ *       <div class="qa">
+ *         <details>
+ *           <summary>Question<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+ *           <div class="qa-a"><div class="qa-in"><p>Answer</p></div></div>
+ *         </details>
+ *       </div>
+ *
+ * Uses the page's own tokens (--surface, --elevated, --card, --ink, --body,
+ * --hair, --accent, --canvas), so each app keeps its colour.
+ */
+.qa-wrap { max-width: 868px; }
+.qa-section .faq__title { text-align: center; }
+
+.qa { max-width: 820px; margin-inline: auto; background: var(--surface); border-radius: 24px; padding: 6px; }
+.qa details { border-radius: 18px; transition: background-color .25s; }
+.qa details + details { margin-top: 2px; }
+.qa details:not([open]) + details:not([open]) summary { box-shadow: 0 -1px 0 var(--hair); }
+.qa details[open] { background: var(--elevated); }
+.qa details.qa-closing { background: transparent; }
+
+/* The padding sits on the summary, so the whole row is the tap target. */
+.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; border-radius: 18px; list-style: none; cursor: pointer; font-weight: 600; font-size: 16.5px; line-height: 1.4; color: var(--ink); transition: background-color .2s, scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:active { scale: .985; }
+@media (hover: hover) { .qa details:not([open]) summary:hover { background: rgba(255, 255, 255, .025); } }
+
+.qa-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--card); display: grid; place-items: center; transition: rotate .6s cubic-bezier(.34, 1.56, .64, 1), scale .35s cubic-bezier(.34, 1.56, .64, 1), background-color .25s; }
+.qa-ic svg { width: 14px; height: 14px; fill: none; stroke: var(--body); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qa details[open]:not(.qa-closing) .qa-ic { rotate: 180deg; background: var(--accent); }
+.qa details[open]:not(.qa-closing) .qa-ic svg { stroke: var(--canvas); }
+.qa summary:active .qa-ic { scale: .8; }
+
+.qa-a { overflow: hidden; }
+.qa-in { padding: 0 22px 22px; max-width: 68ch; }
+.qa-in p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.7; color: var(--body); }
+.qa-in p:last-child { margin-bottom: 0; }
+.qa-in a { color: var(--ink); font-weight: 500; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+@media (hover: hover) { .qa-in a:hover { text-decoration-color: var(--accent); } }
+
+/* Rows rise in when the panel scrolls into view. Only set by faq.js, so the
+   rows are visible without JavaScript. */
+.qa--wait details { opacity: 0; transform: translateY(24px) scale(.97); }
+.qa--in details { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.34, 1.56, .64, 1), background-color .25s; transition-delay: calc(var(--qa-i, 0) * 55ms); }
+
+@media (max-width: 760px) {
+  .qa summary { padding: 18px 16px; font-size: 16px; }
+  .qa-in { padding: 0 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa details, .qa summary, .qa-ic { transition: none; }
+}

@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
 <link rel="stylesheet" href="./assets/lampblack.css?v=5">
+<link rel="stylesheet" href="/assets/faq.css?v=1">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
 {
@@ -318,61 +319,78 @@
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="section section--faq" data-sc-act="flow">
-  <div class="wrap wrap--2">
+<section id="faq" class="section section--faq qa-section" data-sc-act="flow">
+  <div class="wrap qa-wrap">
     <h2 class="faq__title">Questions</h2>
-    <div class="faq">
+    <div class="qa">
       <details>
-        <summary>Which Macs does it run on?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Lampblack needs macOS 26 or later, on Apple Silicon or Intel.</p>
+        <summary>Which Macs does it run on?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Lampblack needs macOS 26 or later, on Apple Silicon or Intel.</p></div></div>
       </details>
       <details>
-        <summary>Doesn't macOS make icons dark by itself?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">For most apps, yes. Since macOS 26 the system makes its own dark version of many icons that ship without one. It leaves others bright, and those are the apps Lampblack lists.</p>
+        <summary>Doesn't macOS make icons dark by itself?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">For most apps, yes. Since macOS 26 the system makes its own dark version of many icons that ship without one. It leaves others bright, and those are the apps Lampblack lists.</p></div></div>
       </details>
       <details>
-        <summary>How many Macs does a license cover?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Three. To move it, choose Remove License in Lampblack's Settings on the Mac you're leaving, or free that Mac in Polar's customer portal.</p>
+        <summary>How many Macs does a license cover?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Three. To move it, choose Remove License in Lampblack's Settings on the Mac you're leaving, or free that Mac in Polar's customer portal.</p></div></div>
       </details>
       <details>
-        <summary>Is there a free trial?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">No. Lampblack asks for a license key the first time you open it and changes nothing without one.</p>
+        <summary>Is there a free trial?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">No. Lampblack asks for a license key the first time you open it and changes nothing without one.</p></div></div>
       </details>
       <details>
-        <summary>Why does it ask for Full Disk Access?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">macOS stops a background helper from writing into a notarized app, a custom icon included, unless the app it belongs to has Full Disk Access. Lampblack uses it only to set icons.</p>
+        <summary>Why does it ask for Full Disk Access?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">macOS stops a background helper from writing into a notarized app, a custom icon included, unless the app it belongs to has Full Disk Access. Lampblack uses it only to set icons.</p></div></div>
       </details>
       <details>
-        <summary>Why does it install a helper?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Many apps belong to the system rather than to your account, so setting their icon takes administrator rights. You allow the helper once in System Settings › Login Items.</p>
+        <summary>Why does it install a helper?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Many apps belong to the system rather than to your account, so setting their icon takes administrator rights. You allow the helper once in System Settings › Login Items.</p></div></div>
       </details>
       <details>
-        <summary>Does it keep running?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Yes, in the background from login, with no Dock icon and no menu bar item. That's how it swaps icons when you change the icon style and puts one back after an update.</p>
+        <summary>Does it keep running?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Yes, in the background from login, with no Dock icon and no menu bar item. That's how it swaps icons when you change the icon style and puts one back after an update.</p></div></div>
       </details>
       <details>
-        <summary>Will the Dock restart?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Once, when an icon changes for an app that's in the Dock. The Dock doesn't pick up a new custom icon any other way.</p>
+        <summary>Will the Dock restart?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Once, when an icon changes for an app that's in the Dock. The Dock doesn't pick up a new custom icon any other way.</p></div></div>
       </details>
       <details>
-        <summary>Which apps does it skip?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Apple's own apps, apps with a dark icon of their own, apps macOS already darkens by itself, and apps where you set a custom icon yourself. You can include those last ones from the Custom Icons list.</p>
+        <summary>Which apps does it skip?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Apple's own apps, apps with a dark icon of their own, apps macOS already darkens by itself, and apps where you set a custom icon yourself. You can include those last ones from the Custom Icons list.</p></div></div>
       </details>
       <details>
-        <summary>What if an icon comes out wrong?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Lampblack leaves the ones it isn't sure about unticked and says why. Anything already applied can be reverted from the Applied list.</p>
+        <summary>What if an icon comes out wrong?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Lampblack leaves the ones it isn't sure about unticked and says why. Anything already applied can be reverted from the Applied list.</p></div></div>
       </details>
       <details>
-        <summary>Can I use my own icon?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Yes, for any app. Right-click it in Lampblack and choose Use Your Own Icon, or drop an image or another app onto it. Give it a dark icon, a light one, or both. A bare logo goes on macOS's plate, and with only a light icon Lampblack makes the dark one. Your icon stays through app updates. A light icon of your own also shows in the Clear and Tinted styles, exactly as you made it.</p>
+        <summary>Can I use my own icon?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Yes, for any app. Right-click it in Lampblack and choose Use Your Own Icon, or drop an image or another app onto it. Give it a dark icon, a light one, or both. A bare logo goes on macOS's plate, and with only a light icon Lampblack makes the dark one. Your icon stays through app updates. A light icon of your own also shows in the Clear and Tinted styles, exactly as you made it.</p></div></div>
       </details>
       <details>
-        <summary>Does it work with the Clear and Tinted styles?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Lampblack's icons are for the Dark style. In Clear and Tinted it takes them off, and macOS gives each app's own icon the glass or the tint, as it does for every app.</p>
+        <summary>Does it work with the Clear and Tinted styles?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Lampblack's icons are for the Dark style. In Clear and Tinted it takes them off, and macOS gives each app's own icon the glass or the tint, as it does for every app.</p></div></div>
       </details>
       <details>
-        <summary>How does it update?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="body">Lampblack asks once whether it may check for updates. After that it checks every day and installs a new version in the background. You can turn that off in Settings.</p>
+        <summary>How does it update?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p class="body">Lampblack asks once whether it may check for updates. After that it checks every day and installs a new version in the background. You can turn that off in Settings.</p></div></div>
+      </details>
+      <details>
+        <summary>Still stuck?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in"><p>Email <a href="mailto:support@wodiom.com">support@wodiom.com</a> and we'll help.</p></div></div>
       </details>
     </div>
     <p class="marks">App names and icons are trademarks of their respective owners.</p>
@@ -403,6 +421,7 @@
 
 <script src="./assets/scrollcraft.js?v=1"></script>
 <script src="./assets/lampblack.js?v=3"></script>
+<script src="/assets/faq.js?v=1"></script>
 <script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Guides|/lampblack/guides/, Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
 <script src="/assets/attribution.js"></script>
 </body>

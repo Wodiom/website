@@ -160,11 +160,18 @@ scheme is a bug.
   cards, one centred line in body text sends Firefox users to Lavaduct (the
   Firefox app, on its own page at `/lavaduct/`); it has no price or button,
   so it can't read as a third offer.
-- **FAQ rows.** Spyglass, Lector, Viaduct and the extension guides end their
-  content on a FAQ of `<details>` rows split by hairlines, each with a chevron
-  that turns when it opens. The vertical padding sits on the `<summary>`, not
-  on the `<details>`, so a tap anywhere in the row opens it. With the padding
-  on `<details>`, only the 26px line of text took the tap.
+- **FAQ rows.** The extension guides end their content on a FAQ of
+  `<details>` rows split by hairlines, each with a chevron that turns when it
+  opens. The vertical padding sits on the `<summary>`, not on the
+  `<details>`, so a tap anywhere in the row opens it. With the padding on
+  `<details>`, only the 26px line of text took the tap.
+- **Questions on product pages.** The five product pages use
+  `assets/faq.css` and `assets/faq.js` instead: a centred "Questions" over one
+  rounded `--surface` panel of rows, 820px wide. The open row lifts onto
+  `--elevated` and its round chevron button flips and fills with the page's
+  accent. The last row is always "Still stuck?", answered with
+  support@wodiom.com. Rows rise in a stagger when the panel scrolls in; an
+  answer slides open and its paragraphs spring in after it.
 - **Film grain.** `body::after` at roughly 3% opacity over the whole page, so
   large near-black areas do not band. Product pages only; the studio pages
   are flat.
