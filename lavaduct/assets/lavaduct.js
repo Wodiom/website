@@ -304,4 +304,210 @@
     sync();
     requestAnimationFrame(function () { cv.classList.add('lit'); });
   })();
+
+  /* ---- Download picker -----------------------------------------------------------
+     A Download link marked data-dl-open opens #dl instead of the GitHub
+     release, with the visitor's OS chosen. The card grows out of the button
+     that opened it (a translate plus a clip from the button's size to the
+     card's) and shrinks back into it on close; on phones it's a sheet that
+     rises from the bottom. Clicking a file link doesn't stop it: the browser
+     downloads it, and the pane flips to is-done to show the next step.
+     A modified click (new tab, save link) still opens the release page. */
+  (function () {
+    var dlg = document.getElementById('dl');
+    if (!dlg || typeof dlg.showModal !== 'function' || !dlg.animate) return;
+    var card = dlg.querySelector('.dl__card');
+    var scrim = dlg.querySelector('.dl__scrim');
+    var parts = dlg.querySelectorAll('.dl__part');
+    var seg = dlg.querySelector('.dl__os');
+    var tabs = [].slice.call(seg.querySelectorAll('[data-os]'));
+    var body = dlg.querySelector('.dl__body');
+    var EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    var opener = null, closing = null, os = null, paneAnims = [];
+
+    var sheet = function () { return matchMedia('(max-width: 560px)').matches; };
+
+    // The visitor's OS. iPadOS reports itself as a Mac, so touch gives it away.
+    var ua = navigator.userAgent;
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1);
+    var guess = phone ? 'mac' : /Win/i.test(plat) ? 'win' : /Mac/i.test(plat) ? 'mac' : /Linux|X11|CrOS/i.test(plat + ' ' + ua) ? 'linux' : 'mac';
+    if (phone) dlg.querySelector('.dl__phone').hidden = false;
+    if (/Ubuntu|Debian|Mint/i.test(ua)) setKind('deb');
+
+    function setOS(next, animate) {
+      if (next === os) return;
+      var from = tabs.findIndex(function (t) { return t.dataset.os === os; });
+      var to = tabs.findIndex(function (t) { return t.dataset.os === next; });
+      var oldPane = os && body.querySelector('[data-pane="' + os + '"]');
+      var newPane = body.querySelector('[data-pane="' + next + '"]');
+      os = next;
+      seg.style.setProperty('--i', to);
+      tabs.forEach(function (t, i) {
+        t.setAttribute('aria-checked', String(i === to));
+        t.tabIndex = i === to ? 0 : -1;
+      });
+      paneAnims.forEach(function (a) { a.finish(); });
+      paneAnims = [];
+      if (!oldPane || !animate || reduce) {
+        if (oldPane) oldPane.hidden = true;
+        newPane.hidden = false;
+        return;
+      }
+      // The old pane slides out and the new one in, toward the side of the
+      // chosen tab, while the body eases to the new pane's height.
+      var dir = to > from ? 1 : -1;
+      var h0 = body.offsetHeight;
+      oldPane.classList.add('is-leaving');
+      newPane.hidden = false;
+      var h1 = body.offsetHeight;
+      body.style.overflow = 'clip';
+      var leave = oldPane.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-24 * dir) + 'px)' }],
+        { duration: 130, easing: 'ease-in' });
+      leave.onfinish = function () { oldPane.hidden = true; oldPane.classList.remove('is-leaving'); };
+      var grow = body.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: EASE });
+      grow.onfinish = function () { body.style.overflow = ''; };
+      paneAnims = [leave, grow, newPane.animate(
+        [{ opacity: 0, transform: 'translateX(' + (32 * dir) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 460, delay: 90, easing: EASE, fill: 'backwards' })];
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { setOS(t.dataset.os, true); });
+    });
+    // Arrow keys move along the switch, as in any radio group.
+    seg.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      var i = (tabs.findIndex(function (t) { return t.dataset.os === os; }) + step + tabs.length) % tabs.length;
+      setOS(tabs[i].dataset.os, true);
+      tabs[i].focus();
+    });
+
+    // Linux: AppImage or .deb picks the file and the command shown after the
+    // download.
+    function setKind(kind) {
+      var pane = body.querySelector('[data-pane="linux"]');
+      var go = pane.querySelector('.dl__go');
+      pane.querySelector('input[value="' + kind + '"]').checked = true;
+      go.href = go.getAttribute('data-' + kind);
+      pane.querySelectorAll('[data-kind]').forEach(function (el) { el.hidden = el.dataset.kind !== kind; });
+      pane.classList.remove('is-done');
+    }
+    body.querySelectorAll('input[name="dl-kind"]').forEach(function (r) {
+      r.addEventListener('change', function () { setKind(r.value); });
+    });
+
+    body.querySelectorAll('.dl__go').forEach(function (go) {
+      go.addEventListener('click', function () { go.closest('.dl__pane').classList.add('is-done'); });
+    });
+
+    body.querySelectorAll('.dl__copy').forEach(function (btn) {
+      var timer;
+      btn.addEventListener('click', function () {
+        var code = [].find.call(btn.parentNode.querySelectorAll('code'), function (c) { return !c.hidden; });
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.textContent = 'Copied';
+          btn.classList.add('is-copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1600);
+        });
+      });
+    });
+
+    // Where the card starts and ends: over the opener if it's on screen,
+    // otherwise just a little smaller in place.
+    function collapsed() {
+      if (sheet()) return { transform: 'translateY(100%)' };
+      var c = card.getBoundingClientRect();
+      var r = opener && opener.getBoundingClientRect();
+      if (!r || !r.width || r.bottom < 0 || r.top > innerHeight) {
+        return { transform: 'scale(.94)', opacity: 0 };
+      }
+      var dx = r.left + r.width / 2 - (c.left + c.width / 2);
+      var dy = r.top + r.height / 2 - (c.top + c.height / 2);
+      var ix = Math.max(0, (c.width - r.width) / 2), iy = Math.max(0, (c.height - r.height) / 2);
+      return {
+        transform: 'translate(' + dx + 'px, ' + dy + 'px)',
+        clipPath: 'inset(' + iy + 'px ' + ix + 'px round ' + r.height / 2 + 'px)'
+      };
+    }
+    var OPEN = { transform: 'none', clipPath: 'inset(0 round 22px)', opacity: 1 };
+    function shut(from) {
+      var k = {}; for (var p in OPEN) if (p in from) k[p] = OPEN[p];
+      return k;
+    }
+
+    function open(a) {
+      if (closing) { closing.cancel(); closing = null; }
+      opener = a;
+      body.querySelectorAll('.is-done').forEach(function (p) { p.classList.remove('is-done'); });
+      dlg.showModal();
+      root.classList.add('dl-lock');
+      // Focus the card itself, so a mouse open doesn't ring the OS switch;
+      // Tab goes on to the controls.
+      card.focus({ preventScroll: true });
+      if (reduce) {
+        dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 });
+        return;
+      }
+      var from = collapsed();
+      card.animate([from, shut(from)], { duration: sheet() ? 520 : 560, easing: EASE });
+      scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out' });
+      if (!sheet() && from.clipPath) a.style.visibility = 'hidden';
+      [].forEach.call(parts, function (el, i) {
+        el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 420, delay: 140 + i * 45, easing: EASE, fill: 'backwards' });
+      });
+    }
+
+    function done() {
+      closing = null;
+      if (dlg.open) dlg.close();
+    }
+    function close() {
+      if (!dlg.open || closing) return;
+      if (reduce) {
+        closing = dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' });
+        closing.onfinish = done;
+        return;
+      }
+      // Closed mid-opening: measure the card where it ends up, not mid-flight.
+      card.getAnimations().forEach(function (an) { an.finish(); });
+      var to = collapsed();
+      [].forEach.call(parts, function (el) {
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+      });
+      scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+      closing = card.animate([shut(to), to], { duration: sheet() ? 380 : 420, easing: 'cubic-bezier(.55, 0, .25, 1)', fill: 'forwards' });
+      closing.onfinish = done;
+    }
+
+    // However the dialog closes (Esc pressed twice, close()), leave the page
+    // as it was: unlocked, the opener back, no animation still holding.
+    dlg.addEventListener('close', function () {
+      root.classList.remove('dl-lock');
+      [dlg, card, scrim].concat([].slice.call(parts)).forEach(function (el) {
+        el.getAnimations().forEach(function (an) { an.cancel(); });
+      });
+      if (opener) {
+        opener.style.visibility = '';
+        opener.focus({ preventScroll: true });
+      }
+    });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    dlg.querySelectorAll('[data-dl-close]').forEach(function (el) { el.addEventListener('click', close); });
+
+    setOS(guess, false);
+    document.querySelectorAll('a[data-dl-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(a);
+      });
+    });
+  })();
 })();

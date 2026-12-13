@@ -532,6 +532,142 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
   .brand::after, .nav-actions a::after { content: ""; position: absolute; inset: -8px; }
 }
 
+/* -------------------------------------------------------- download picker -- */
+/* A modal <dialog> that fills the window: its own scrim behind a centred
+   card, a bottom sheet on phones. lavaduct.js grows the card out of the
+   Download button that opened it and shrinks it back on close. */
+html.dl-lock { overflow: hidden; scrollbar-gutter: stable; }
+.dl {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 16px; border: 0; background: transparent; color: var(--body);
+  overflow: hidden;
+}
+.dl[open] { display: grid; place-items: center; }
+.dl::backdrop { background: transparent; }
+.dl__scrim {
+  position: absolute; inset: 0; background: rgba(10, 6, 4, .62);
+  -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
+}
+.dl__card {
+  position: relative; width: min(440px, 100%); max-height: calc(100svh - 32px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px 24px 24px; border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(239, 122, 59, .11), transparent 60%),
+    var(--elevated);
+  border: 1px solid rgba(255, 255, 255, .09); box-shadow: var(--lip);
+  outline: none;
+}
+.dl__head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.dl__head img { width: 48px; height: 48px; flex: none; }
+.dl .dl__head h2 { flex: 1; font-size: 23px; letter-spacing: -0.02em; }
+.dl__x {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin: -6px -6px 0 0;
+  border-radius: 50%; border: 1px solid var(--hair); background: rgba(255, 255, 255, .04);
+  color: var(--body); cursor: pointer; transition: background-color .2s, color .2s;
+}
+.dl__phone { margin: -6px 0 16px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+
+/* The OS switch: a lava thumb slides under the chosen segment. */
+.dl__os {
+  --i: 0;
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: 4px; border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, .28); border: 1px solid var(--hair);
+}
+.dl__thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3);
+  border-radius: var(--r-pill); background: var(--lava);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px -4px rgba(239, 122, 59, .55);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.dl__os button {
+  position: relative; height: 38px; border: 0; background: none; border-radius: var(--r-pill);
+  font: 600 14.5px/1 var(--sc-font-text); color: var(--body); cursor: pointer;
+  transition: color .25s;
+}
+.dl__os button[aria-checked="true"] { color: var(--on-lava); }
+
+.dl__body { position: relative; margin-top: 18px; }
+.dl__pane[hidden] { display: none; }
+.dl__pane.is-leaving { position: absolute; inset: 0 0 auto 0; pointer-events: none; }
+.dl__req { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: var(--body); text-align: center; }
+
+.dl__kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.dl__kind {
+  position: relative; display: grid; gap: 3px; padding: 12px 14px 12px 38px; cursor: pointer;
+  border-radius: 12px; border: 1px solid var(--hair); background: rgba(255, 255, 255, .025);
+  transition: border-color .25s, background-color .25s;
+}
+.dl__kind input { position: absolute; opacity: 0; pointer-events: none; }
+.dl__kind::before {
+  content: ""; position: absolute; left: 14px; top: 14px; width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .25); transition: border-color .25s, box-shadow .25s;
+}
+.dl__kind b { color: var(--ink); font-size: 14.5px; font-weight: 650; }
+.dl__kind span { font-size: 13px; line-height: 1.35; color: var(--mute); }
+.dl__kind:has(input:checked) { border-color: rgba(239, 122, 59, .55); background: rgba(239, 122, 59, .07); }
+.dl__kind:has(input:checked)::before { border-color: var(--lava); box-shadow: inset 0 0 0 3px var(--elevated), inset 0 0 0 8px var(--lava); }
+.dl__kind:has(input:focus-visible) { outline: 2px solid var(--lava); outline-offset: 2px; }
+
+/* The button: its label swaps for a check that draws itself once clicked. */
+.dl__go {
+  display: grid; width: 100%; height: 52px; padding: 0 20px; font-size: 16px;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), background-color .2s;
+}
+.dl__go > span {
+  grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  transition: opacity .25s, transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+.dl__go-done { opacity: 0; transform: translateY(10px); }
+.dl__go-done path { stroke-dasharray: 20; stroke-dashoffset: 20; }
+.is-done .dl__go-idle { opacity: 0; transform: translateY(-10px); }
+.is-done .dl__go-done { opacity: 1; transform: none; }
+.is-done .dl__go-done path { stroke-dashoffset: 0; transition: stroke-dashoffset .45s .15s cubic-bezier(.65, 0, .35, 1); }
+
+/* What to do with the file opens under the button once it's clicked. */
+.dl__next {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .5s cubic-bezier(.22, 1, .36, 1), opacity .35s;
+}
+.dl__next > div { overflow: hidden; min-height: 0; }
+.is-done .dl__next { grid-template-rows: 1fr; opacity: 1; transition-delay: .2s; }
+.dl__next p { margin: 16px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); text-align: center; text-wrap: balance; }
+.dl__next p[hidden], .dl__cmd code[hidden] { display: none; }
+.dl__cmd {
+  display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 6px 6px 14px;
+  border-radius: 12px; background: rgba(0, 0, 0, .35); border: 1px solid var(--hair);
+}
+.dl__cmd code {
+  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+  font-size: 12.5px; color: var(--ink); padding-block: 6px;
+}
+.dl__copy {
+  flex: none; height: 32px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--hair); background: rgba(255, 255, 255, .06); color: var(--ink);
+  font: 600 13px/1 var(--sc-font-text); transition: background-color .2s, color .2s;
+}
+.dl__copy.is-copied { color: var(--lava); }
+
+@media (hover: hover) {
+  .dl__x:hover { background: rgba(255, 255, 255, .09); color: var(--ink); }
+  .dl__os button:not([aria-checked="true"]):hover { color: var(--ink); }
+  .dl__kind:hover { border-color: rgba(255, 255, 255, .16); }
+  .dl__copy:hover { background: rgba(255, 255, 255, .1); }
+}
+
+/* Phones get a sheet from the bottom edge. */
+@media (max-width: 560px) {
+  .dl { padding: 0; }
+  .dl[open] { place-items: end stretch; }
+  .dl__card {
+    width: 100%; max-height: 92svh; border-radius: 24px 24px 0 0; border-bottom: 0;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  .dl__kinds { grid-template-columns: 1fr; }
+}
+
 /* ------------------------------------------------------- reduced motion -- */
 @media (prefers-reduced-motion: reduce) {
   .field canvas { display: none; }
@@ -539,4 +675,6 @@ html.hero-live .steps li::before { color: color-mix(in oklab, var(--lava) calc(v
   .fx__shot[data-sc-in], .plans[data-sc-stagger] > * { transform: none; }
   .btn-lava, .btn-ghost, .btn-band, .chev { transition: none; }
   .store__busy, .store__done, .state, .wire__line { transition: none; }
+  .dl__thumb, .dl__go > span, .dl__next, .is-done .dl__go-done path { transition: none; }
+  .dl__go-idle, .dl__go-done { transform: none; }
 }

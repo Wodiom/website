@@ -26,8 +26,11 @@
  *             when the link preselects a ?variant=), or on a buy.polar.sh
  *             checkout link, named by its data-product attribute
  *             (data-product="Viaduct Pro") or else from POLAR_CHECKOUTS
- *   Download  a click on a github.com/<owner>/<repo>/releases/… link (named
- *             after the file, so .../download/Viaduct.dmg is "Viaduct")
+ *   Download  a click on a github.com/<owner>/<repo>/releases/… link, named
+ *             by its data-product attribute (data-product="Lavaduct Windows")
+ *             or else after the file, so .../download/Viaduct.dmg is "Viaduct".
+ *             A link marked data-dl-open opens a download picker instead of
+ *             downloading, so it isn't counted; the file link in the picker is.
  * Both are read from the link itself, so new buttons need no extra markup,
  * apart from a new Polar checkout link, which needs a data-product attribute
  * or a line in POLAR_CHECKOUTS.
@@ -81,8 +84,9 @@
       return { name: "Buy", product: a.getAttribute("data-product") || POLAR_CHECKOUTS[path[0]] || "Polar " + path[0] };
     }
     if (host === "github.com" && path[2] === "releases") {
+      if (a.hasAttribute("data-dl-open")) return null;
       var file = path[path.length - 1];
-      return { name: "Download", product: /\.(dmg|zip|pkg)$/i.test(file) ? file.replace(/\.[^.]+$/, "") : titleCase(path[1]) };
+      return { name: "Download", product: a.getAttribute("data-product") || (/\.(dmg|zip|pkg)$/i.test(file) ? file.replace(/\.[^.]+$/, "") : titleCase(path[1])) };
     }
     return null;
   }
