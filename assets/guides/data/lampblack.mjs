@@ -46,7 +46,7 @@ export default {
       updated: '2026-12-01',
       answer: `<p>In the Dark icon style, an app's icon goes dark in one of two ways: the developer shipped a dark version, or macOS makes one. For some icons macOS makes nothing, so they keep their light look in an otherwise dark Dock. On macOS 27.3, Proton VPN, Canva, Google Drive, Zoom and Blockbench are among them.</p><p>If almost every icon is still light, the cause is simpler: Dark mode is on but the icon style isn't. Those are two separate settings.</p>`,
       media: {
-        src: '/assets/lampblack-cover.webp', w: 1200, h: 630,
+        src: '/lampblack/assets/dock-holdouts.webp', w: 1200, h: 630,
         alt: 'A Mac Dock in the Dark icon style. Proton VPN keeps its white icon and Canva its bright gradient while the icons around them are dark.',
         caption: 'Proton VPN and Canva keep their light icons in the Dark style. Most of the Dock goes dark around them.',
       },

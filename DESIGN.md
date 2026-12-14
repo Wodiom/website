@@ -679,7 +679,13 @@ scripts that make its images.
   app's Ready list captured from a focused 880×420pt window, and `-m`
   (1280×840) the same list at 640pt with the sidebar hidden, for phones.
   `lampblack-og.jpg` and `assets/lampblack-cover.webp` are one 1200×630 card
-  (`website/tools/og.sh` there).
+  (`website/tools/og.sh` there). `lampblack/assets/dock-holdouts.webp`
+  (1200×630) is the card before that one, the figure of the guide on icons
+  that stay bright: a dark Dock with Proton VPN and Canva still light.
+- No Apple app icons (Finder, Notes, Calendar, Music, Photos, Safari and the
+  rest) in any Lampblack image: Apple's trademark rules don't allow them in
+  promotion. The Dock is all third-party apps; ChatGPT, Google Docs, Figma,
+  Microsoft Word and Telegram took the places of Apple's.
 - Only show an app as staying bright after a stub of it, rendered at Dock
   size, comes out light and `lampblack-cli scan` lists it under "Needs a dark
   icon". macOS darkens many icons by itself (Slack, Visual Studio Code), some
