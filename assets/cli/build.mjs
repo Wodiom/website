@@ -69,7 +69,7 @@ const PRODUCTS = [
     npm: 'https://www.npmjs.com/package/@wodiom/viaduct',
     mark: { src: '/viaduct/assets/viaduct-appicon.png', w: 21, h: 21, word: 'Viaduct' },
     favicon: '/viaduct/assets/viaduct-icon-dark.png',
-    og: '/viaduct/assets/viaduct-og.jpg',
+    og: '/viaduct-cli/assets/viaduct-cli-og.jpg',
     theme: '#070908',
     app: ['Viaduct for Mac', '/viaduct/'],
     security: '/viaduct/security.html',
