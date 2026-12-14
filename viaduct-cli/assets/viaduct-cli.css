@@ -1,0 +1,290 @@
+/* Viaduct CLI landing page. Loads after scrollcraft.css and the shared
+   assets/cli/cli.css, and owns only this page: Lavaduct CLI and the docs keep
+   cli.css as it is.
+
+   The page is one recorded run. viaduct-cli.js picks a mode on load and puts
+   it on <html>:
+     run-pin    desktop with a fine pointer: the run is a pinned act and its
+                progress (--sc-p) is the playhead.
+     run-clock  phones and touch: no pin; the run plays on a clock once the
+                terminal is in view.
+     (neither)  reduced motion or no JavaScript: the arch is finished, the
+                report is printed in full, every output is open. */
+
+.p-viaduct {
+  --sc-canvas: var(--canvas); --sc-surface: var(--surface);
+  --sc-ink: var(--ink); --sc-ink-soft: var(--body);
+  --sc-accent: var(--accent); --sc-accent-ink: var(--on-accent);
+  --sc-font-display: var(--display); --sc-font-text: var(--text); --sc-font-mono: var(--mono);
+  --fall: cubic-bezier(.55, 0, .8, .4);
+}
+
+/* ------------------------------------------------------------- terminal -- */
+.term { position: relative; }
+.term__bar {
+  padding: 11px 18px; border-bottom: 1px solid var(--hair);
+  font: 500 11.5px/1.2 var(--mono); letter-spacing: .04em; color: var(--mute);
+}
+.term__out {
+  margin: 0; padding: 16px 20px 20px; overflow: auto;
+  font: 500 12.5px/1.62 var(--mono); color: var(--body);
+  white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .14) transparent;
+}
+.term__out:focus-visible { outline-offset: -3px; }
+.term__out .ln { display: block; min-height: 1.62em; }
+.term__out .ln.is-off { display: none; }
+.tm-ell { letter-spacing: .2em; }
+
+/* ------------------------------------------------------------------ run -- */
+/* overflow clip, not hidden: it leaves the pinned stage sticky. */
+.run { position: relative; overflow-x: clip; }
+/* The engine sets the act's height inline; it only applies while pinned. */
+html:not(.run-pin) .run.sc-act--pinned { height: auto !important; }
+html:not(.run-pin) .run.sc-act--pinned > .run__stage { height: auto; overflow: visible; }
+/* Sticky at every size (a no-op while the act is collapsed), so the engine's
+   check finds the stage pinnable. */
+.sc-act--pinned > .run__stage { position: sticky; top: 0; }
+.run__stage {
+  position: relative; max-width: 1200px; margin-inline: auto;
+  padding: 120px 24px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px;
+}
+
+/* Far plane: the next arch along the viaduct, nearly three times the size,
+   centred so the real arch stands inside its opening. */
+.ghost {
+  position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 50%; width: 280%; max-width: none; height: auto;
+  transform: translate(-50%, -62.5%);
+  font: 500 14px var(--mono); fill: var(--t2); opacity: .05; overflow: visible;
+  /* Gone by the time it reaches the copy. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
+  mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
+}
+.ghost text { white-space: pre; }
+
+.run__hero, .run__report, .run__head, .term--run { position: relative; z-index: 1; }
+.run__mark { position: relative; z-index: 0; }
+.run .arch { position: relative; }
+.run__hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); line-height: 1.02; margin-bottom: 22px; }
+.run__lede { font-size: clamp(17px, 1.6vw, 19px); max-width: 32em; margin-bottom: 30px; }
+/* The install command and Start using share one row, one height and one
+   pill shape. The command is itself the button: press it and it copies. */
+.run__cta { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.copycmd {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 52px;
+  padding: 0 18px 0 22px; border-radius: 999px; cursor: pointer;
+  font: 500 15px/1 var(--mono); color: var(--ink); text-align: left;
+  background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip);
+  transition: border-color .2s, background-color .2s, transform .2s var(--ease);
+}
+.copycmd code { font-size: inherit; color: inherit; white-space: nowrap; }
+.copycmd__prompt { color: var(--accent); }
+.copycmd__ic { position: relative; flex: none; width: 18px; height: 18px; margin-left: 6px; color: var(--mute); transition: color .2s; }
+.copycmd__ic svg {
+  position: absolute; inset: 0; width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity .2s, transform .3s var(--ease);
+}
+.copycmd__done { opacity: 0; transform: scale(.6); }
+.copycmd__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) {
+  .copycmd:hover { background: var(--elevated); border-color: rgba(255, 255, 255, .16); }
+  .copycmd:hover .copycmd__ic { color: var(--ink); }
+}
+.copycmd:active { transform: scale(.98); }
+.copycmd.is-done { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.copycmd.is-done .copycmd__ic { color: var(--accent-press); }
+.copycmd.is-done .copycmd__copy { opacity: 0; transform: scale(.6); }
+.copycmd.is-done .copycmd__done { opacity: 1; transform: none; }
+.copycmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Without JavaScript it can't copy, so it's just the command. */
+.no-js .copycmd { cursor: text; user-select: text; }
+.no-js .copycmd__ic { display: none; }
+.run__cta .btn-lg { min-height: 52px; padding-inline: 28px; }
+
+.run__head { max-width: 640px; }
+.run__head h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: 12px; }
+.run__head p { font-size: 16.5px; }
+.run__head code { white-space: nowrap; }
+.run__head + .term { margin-top: 28px; }
+
+/* The heading's four lines share one cell, so swapping them never moves the
+   terminal. Without motion only the first exists. */
+.run__head { display: grid; }
+.say { grid-area: 1 / 1; }
+.run__head .say__h {
+  font: 800 clamp(1.9rem, 3.4vw, 2.75rem)/1.06 var(--display); letter-spacing: -.025em;
+  color: var(--ink); text-wrap: balance; margin-bottom: 12px;
+}
+html:not(.run-pin):not(.run-clock) .say:not([data-say="0"]) { display: none; }
+:is(.run-pin, .run-clock) .say {
+  opacity: 0; transform: translateY(12px); visibility: hidden;
+  transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+}
+:is(.run-pin, .run-clock) .say.is-on {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity .45s var(--ease) .12s, transform .6s var(--ease) .12s, visibility 0s;
+}
+
+/* What the heading is talking about lights up in the report. */
+.tm-fix { color: var(--accent-press); }
+.term--run :is(.tm-loc, .tm-fixtext, .tm-ok) { border-radius: 3px; transition: color .45s var(--ease), background-color .45s var(--ease); }
+.term--run[data-stage="1"] .tm-loc { color: var(--ink); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.term--run[data-stage="2"] .tm-fixtext { color: var(--ink); }
+.term--run[data-stage="2"] .ln:not([data-mark]) .tm-ok { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.term--run[data-stage="3"] [data-mark="clean"] .tm-ok { color: var(--ink); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+.term--run .term__out { max-height: min(72vh, 760px); }
+
+/* The arch. Rows are courses of stone; .post rows are the timber centering
+   in its opening. Without a mode the arch is simply finished. */
+.run__mark { display: flex; justify-content: center; }
+.run .arch { max-width: 470px; overflow: visible; }
+.run .arch text { opacity: 1; animation: none; white-space: pre; }
+.arch .post { display: none; fill: var(--mute); }
+.arch text { transform-box: fill-box; }
+
+/* -------- both motion modes: the arch starts as an outline on its centering */
+:is(.run-pin, .run-clock) .arch .post { display: inline; opacity: .7; transition: opacity .5s var(--ease), transform .8s var(--fall); transition-delay: calc(var(--r) * 22ms); }
+:is(.run-pin, .run-clock) .arch .row {
+  opacity: .16; transform: translateY(-5px);
+  transition: opacity .32s var(--ease), transform .5s var(--ease);
+}
+:is(.run-pin, .run-clock) .arch .row.is-set { opacity: 1; transform: none; }
+/* The crown and deck wait higher up, then drop in one after another. */
+:is(.run-pin, .run-clock) .arch .row.crown { transform: translateY(-26px); }
+:is(.run-pin, .run-clock) .arch .row.crown.is-set { transform: none; transition-delay: calc((5 - var(--r)) * 75ms); transition-duration: .3s, .55s; }
+:is(.run-pin, .run-clock) .arch.is-clean .post { opacity: 0; transform: translateY(46px); transition-delay: calc(.45s + var(--r) * 22ms); }
+
+.term .tm-typed.is-typing::after, .term .tm-typed.is-idle::after {
+  content: ""; display: inline-block; width: .6em; height: 1.1em; margin-left: 1px;
+  vertical-align: -.2em; background: var(--accent);
+}
+/* In a printing terminal the caret follows the typed part, and takes no
+   width of its own, so the line never reflows as it types. */
+.term .tm-rest { visibility: hidden; }
+.term [data-print] .tm-typed:is(.is-typing, .is-idle)::after { content: none; }
+.term [data-print] .tm-typed:is(.is-typing, .is-idle) > span:first-child::after {
+  content: ""; display: inline-block; width: .6em; height: 1.1em; margin-right: -.6em;
+  vertical-align: -.2em; background: var(--accent);
+}
+.term .ln.is-new { animation: ln-in .28s var(--ease) both; }
+/* Waiting to print: invisible but still taking its line, so the terminal
+   doesn't grow as it prints. */
+.term__out .ln.is-wait { visibility: hidden; }
+@keyframes ln-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* -------- pinned: one stage, the hero lifts off and the report rises */
+@media (min-width: 1024px) {
+  .run__stage {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    column-gap: clamp(40px, 5vw, 88px); align-items: center;
+  }
+  .run__hero { grid-column: 1; grid-row: 1; }
+  .run__mark { grid-column: 2; grid-row: 1; }
+  .run__report { grid-column: 1 / -1; grid-row: 2; }
+
+  .run-pin .run__stage {
+    --hx: clamp(0, calc((var(--sc-p, 0) - .012) / .075), 1);  /* done by p .087; the script hides the hero at .09 */
+    --rx: clamp(0, calc((var(--sc-p, 0) - .035) / .08), 1);
+    height: 100svh; min-height: 600px; padding: 92px 24px 28px;
+    grid-template-rows: minmax(0, 1fr); overflow: clip;
+  }
+  .run-pin .run__hero {
+    transform: translate3d(0, calc(var(--hx) * -26vh), 0);
+    opacity: calc(1 - var(--hx));
+  }
+  .run-pin .run__report {
+    grid-column: 1; grid-row: 1; align-self: stretch;
+    display: flex; flex-direction: column; min-height: 0;
+    margin-right: -64px;  /* the terminal crosses in front of the arch's pier */
+    z-index: 2;
+    transform: translate3d(0, calc((1 - var(--rx)) * 78vh), 0);
+  }
+  .run-pin .run__head { opacity: var(--rx); }
+  .run-pin .term--run { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  /* Prints top down; the script keeps the newest line in view. */
+  .run-pin .term--run .term__out { flex: 1; min-height: 0; max-height: none; overflow: hidden; }
+  .run-pin .run__mark { transform: translate3d(0, calc(var(--sc-p, 0) * -2.5vh), 0); }
+  .run-pin .arch { width: min(100%, 500px, 66svh); }
+  /* The far arch comes toward you as the run goes on. */
+  .run-pin .ghost {
+    transform: translate(-50%, -62.5%) scale(calc(1 + var(--sc-p, 0) * .14));
+    transform-origin: 50% 62.5%;
+  }
+  .run-pin .run:not(.is-report) .run__report,
+  .run-pin .run.is-report .run__hero { pointer-events: none; }
+  .run-pin .run.is-report .run__hero { visibility: hidden; }
+}
+
+/* -------- phones and narrow windows: hero, then the report's head, the
+   arch and the terminal, one under the other. */
+@media (max-width: 1023px) {
+  .run__report { display: contents; }
+  .run__hero { order: 1; }
+  .run__head { order: 2; margin-top: 40px; }
+  .run__mark { order: 3; justify-content: flex-start; }
+  .term--run { order: 4; }
+  .run .arch { max-width: 300px; }
+  .run-clock .term--run .term__out { height: min(64svh, 520px); max-height: none; overflow: hidden; }
+  .run-clock .term--run.is-done .term__out { overflow: auto; }
+}
+
+/* ----------------------------------------------------------- the runs -- */
+.flow { padding-block: clamp(96px, 12vw, 160px) clamp(48px, 6vw, 80px); }
+.flow__title { font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 14em; margin-bottom: clamp(36px, 5vw, 56px); }
+.runs { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--hair); }
+.runs > li {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(28px, 4vw, 56px); row-gap: 28px; align-items: start;
+  padding-block: 48px; border-top: 1px solid var(--hair);
+}
+.runs__copy h3 { font: 700 22px/1.25 var(--display); letter-spacing: -.01em; margin-bottom: 10px; }
+.runs__copy p { font-size: 16px; }
+.runs__copy code { white-space: nowrap; }
+.runs__docs { display: inline-block; margin-top: 14px; font: 500 13px/1 var(--mono); }
+.runs > li > .term { grid-column: 2; grid-row: 1 / span 2; }
+.runs__shot { grid-column: 1; grid-row: 2; margin: 0; }
+.runs__shot img {
+  display: block; width: 100%; max-width: 340px; height: auto;
+  border-radius: 12px; border: 1px solid var(--hair); box-shadow: var(--lip), 0 24px 48px -28px rgba(0, 0, 0, .8);
+}
+
+/* ---------------------------------------------------------------- needs -- */
+/* Three facts beside the tool checking them itself. */
+.needs { padding-block: clamp(64px, 8vw, 112px); }
+.needs__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 72px); align-items: center; }
+.needs h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 28px; }
+.needs__list { margin: 0; border-bottom: 1px solid var(--hair); }
+.needs__list > div { padding: 20px 0 22px; border-top: 1px solid var(--hair); }
+.needs__list dt { font: 700 clamp(1.3rem, 2.2vw, 1.6rem)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); margin-bottom: 6px; }
+.needs__list dd { margin: 0; font-size: 16px; max-width: 36em; }
+.term--doctor .term__out { font-size: 13px; line-height: 1.75; }
+
+/* ------------------------------------------------------------ questions -- */
+/* The house Questions panel (assets/faq.css); only the spacing is ours. */
+.section--faq { padding-block: clamp(56px, 7vw, 96px); }
+.faq__title { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 40px; }
+
+/* ----------------------------------------------------------- responsive -- */
+@media (max-width: 900px) {
+  .runs > li { grid-template-columns: minmax(0, 1fr); }
+  .runs > li > .term, .runs__shot { grid-column: 1; grid-row: auto; }
+  .needs__grid { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+}
+@media (max-width: 640px) {
+  .run__stage { padding-top: 104px; }
+  .run .arch { max-width: 240px; }
+  .term__out { padding: 14px 14px 18px; font-size: 11.5px; }
+  .term__bar { padding-inline: 14px; }
+  .runs__copy code, .run__head code { white-space: normal; }
+  /* Command and button stack, each the full width. */
+  .copycmd, .run__cta .btn-lg { flex: 1 1 100%; }
+  .copycmd { min-width: 0; padding-left: 18px; font-size: 14px; }
+  .copycmd code { flex: 1; min-width: 0; }
+}
+/* An iPhone SE still shows the whole command. */
+@media (max-width: 360px) {
+  .copycmd { padding-inline: 16px 14px; gap: 8px; font-size: 13px; }
+}
