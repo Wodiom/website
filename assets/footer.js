@@ -60,6 +60,13 @@
       cover: "/assets/lampblack-cover.webp",
       alt: "The Lampblack cover: Your whole Dock, dark, over a magnified Dock of dark icons with Lampblack’s lamp in the middle",
       line: "Give a dark icon to the apps macOS leaves bright in the Dark icon style."
+    },
+    {
+      name: "Viaduct CLI",
+      href: "/viaduct-cli/",
+      cover: "/assets/viaduct-cli-cover.webp",
+      alt: "The Viaduct CLI cover: viaduct with a teal terminal cursor, Port your Chrome extension to Safari, in one command, and npm i -g @wodiom/viaduct",
+      line: "Port your Chrome extension to Safari and build a signed app, from your terminal."
     }
   ];
 
