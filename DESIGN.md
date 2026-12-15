@@ -326,7 +326,7 @@ There is no shared motion runtime. `assets/motion.js` and its `data-mm-*`
 attributes (GSAP, ScrollTrigger, SplitText and Lenis from a CDN) belonged to
 the old root page and were removed with it; do not bring them back.
 
-Lector, Viaduct, Spyglass and the Viaduct CLI page run their scroll acts on
+Lector, Viaduct, Spyglass and both CLI pages run their scroll acts on
 the scroll-craft engine, copied into each page's `assets/scrollcraft.{css,js}`
 and never edited; each page's own choreography is in its own
 `assets/<page>.{css,js}`. The engine publishes each act's progress as `--sc-p`
@@ -377,7 +377,38 @@ with GitHub issues and the support address. The nav has a FAQ link. Like the
 other product pages, the page ends on the Questions panel and then the
 footer, with no closing section. The
 page loads `assets/cli/cli.css` for the shared pieces and overrides it in
-`viaduct-cli/assets/viaduct-cli.css`; Lavaduct CLI and the docs are unchanged.
+`viaduct-cli/assets/viaduct-cli.css`; the docs are unchanged.
+
+Lavaduct CLI (`lavaduct-cli/`) is a diff. Its hero (the same copy-pill and
+Start using row as Viaduct CLI) sits over one pinned stage (span 4.6) holding
+two real files side by side: Dark Reader's `manifest.json` from its Web Store
+zip, and the one lavaduct staged from it, with `…` rows for keys that don't
+change. Between them runs a duct, Lavaduct's mark as its spout. The hero lifts
+off and the files rise into place; then five changes play from the act's
+progress. Each one lights its key in Chrome's file, melts it (the characters
+drop and go to ash), runs a lava stream down the duct (an SVG path drawn by
+scroll, its head a bright drop, cooling to a dark seam that stays) and pours
+the new key into Firefox's file character by character, molten, then ink.
+Keys lavaduct adds come from the spout, keys it drops drain out the duct's
+open end. The heading above follows the change on screen in seven lines that
+share one grid cell ("Dark Reader's manifest, made for Firefox.", then one per
+change, then "Convertible: no blocking issues."). Nothing moves between the
+last change and the verdict; at the verdict Chrome's file goes dim and
+Firefox's border lights. Scrolling back runs the streams back.
+`lavaduct-cli.js` picks the driver from `(min-width: 1024px) and (min-height:
+700px) and (hover: hover) and (pointer: fine)`, a clock started when the files
+are in view everywhere else. Under 1024px there is one file, Firefox's, with
+Chrome's removed lines in place (`.ln--del`, `.del-only`), so the phone sees a
+unified diff melting and pouring. Reduced motion and no JavaScript show the
+finished diff: removed keys struck, new keys underlined in lava. Then four
+real runs behind tabs ("From the first report to CI."): `--analyze`, a default
+build, `--install --headless`, `--strict` with `echo $?`. Picking a tab prints
+its run again, the way the CLI pages' terminals print; on phones the tabs are a
+sideways row of pills; without JavaScript the runs are stacked. Then the
+requirements (Node.js 22.13, Firefox, your extension) beside a recorded
+`lavaduct --doctor`, and the developer Questions panel, then the footer. The
+page loads `assets/cli/cli.css` and overrides it in
+`lavaduct-cli/assets/lavaduct-cli.css`.
 
 Lector: clips scrubbed by the wheel, the pinned example drum, the keycap
 pause. Its hero lamp is React Bits' LightRays ported to plain WebGL, and its
@@ -899,6 +930,15 @@ scripts that make its images.
   between the ones shown
   are cut to a `…` line, never rewritten. Re-record them when the output's
   wording changes.
+- Lavaduct CLI's runs were recorded with lavaduct 0.1.6 in a folder holding
+  `dark-reader.zip` and a `lavaduct.config.json` of
+  `{"addon-id": "dark-reader@example.com"}` (the default ID carries a salt
+  from the machine that ran it): `--analyze`, `--analyze --strict` with
+  `echo $?`, a default build, `--install --headless --profile ./ci-profile`
+  and `--doctor`, whose profile and file lines are cut because they name the
+  machine's folders. The stage's two manifests are Dark Reader's
+  `manifest.json` from the zip and `staged_extension/manifest.json` from the
+  build, trimmed to the keys that change and their neighbours.
 - Each CLI page's terminal holds real output of `--analyze` on Dark Reader's
   Web Store package: `viaduct dark-reader.zip --analyze`, and `lavaduct
   dark-reader.zip --addon-id dark-reader@example.com --analyze` (the default
