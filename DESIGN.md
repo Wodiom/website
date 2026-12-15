@@ -711,10 +711,14 @@ scripts that make its images.
   icon, manifest), the Dark rendition of the app's `AppIcon.icon`;
   `lector/assets/lector-mark.png` is the tablet alone, for the nav pill;
   `lector/assets/lector-slab.webp` is the tablet with its carvings filled in.
-- `lavaduct/assets/lavaduct-appicon-dark-320.png` — Lavaduct icon (the
-  824px body of the app's `app-icon.png`); `lavaduct-mark.png` is the arch
-  alone (the `AppIcon.icon` glyph), for the nav pill, and
-  `assets/lavaduct-tool.webp` the same glyph at 280px for the studio sheet.
+- `lavaduct/assets/lavaduct-appicon-dark-320.png` — Lavaduct icon: the Dark
+  rendition (charcoal tile) of the app's `AppIcon.icon`, exported at 1024 with
+  Icon Composer's `ictool --rendition Dark` and scaled to 320. The Default
+  rendition (maroon tile) and the media kit's `lavaduct-appicon-1200.png` are
+  the light one; wherever the icon shows with its tile, use the Dark one.
+  `lavaduct-mark.png` is the arch alone (the `AppIcon.icon` glyph), for the
+  nav pill, and `assets/lavaduct-tool.webp` the same glyph at 280px for the
+  studio sheet.
 - Lavaduct's captures are its own interface. The hero clip, its poster and
   end frames, the restart rows and the Settings shots come from the native Mac
   app's Debug build, driven by a local variant of its `LAVADUCT_UI_TOUR`
