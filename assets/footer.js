@@ -51,7 +51,7 @@
       name: "Lector",
       href: "/lector/",
       cover: "/assets/lector-cover.webp",
-      alt: "The Lector cover: Japanese Wikipedia on a Mac with Lector's English translation painted over the article",
+      alt: "The Lector cover: a page of Japanese text with one line repainted in English by Lector",
       line: "Press a shortcut and the text on your screen is copied, or translated in place, on your Mac."
     },
     {
