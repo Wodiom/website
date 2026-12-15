@@ -87,7 +87,7 @@ const PRODUCTS = [
     npm: 'https://www.npmjs.com/package/@wodiom/lavaduct',
     mark: { src: '/lavaduct/assets/lavaduct-mark.png', w: 25, h: 24, word: 'Lavaduct' },
     favicon: '/lavaduct/assets/lavaduct-appicon-dark-320.png',
-    og: '/lavaduct/assets/lavaduct-og.jpg',
+    og: '/lavaduct-cli/assets/lavaduct-cli-og.jpg',
     theme: '#0F0907',
     app: ['Lavaduct app', '/lavaduct/'],
     security: '/lavaduct/security.html',
