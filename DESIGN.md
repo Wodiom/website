@@ -259,9 +259,10 @@ One stylesheet, `assets/studio.css`, and no script of their own.
   - **Apps frame** (`#apps`): an "Apps" bar, then each app's poster
     (`assets/<app>-cover.webp`) with its name, its sentence and a brass
     platform line ("Mac · Windows · Linux"); the whole cell is the link.
-    Viaduct CLI has its own poster here like an app. Two across; the last
-    cell is For developers, Lavaduct CLI with its `npm i -g` line, and spans
-    both columns when the poster count is even.
+    Viaduct CLI and Lavaduct CLI have their own posters here like the apps.
+    Two across; an odd last poster takes the whole row, its cover the size
+    of the others on the left and its name, sentence and platform line on
+    the right.
   - Under 900px everything is one column and the drawing follows the
     headline.
 - **About and 404.** Rows of a label and its text (`.notes`), or one sentence
@@ -297,8 +298,8 @@ centred heading. Each app is a rounded `--surface` card holding its cover
 (a 1200x630 webp in `assets/<app>-cover.webp`), its name at 24px and one
 sentence; two across, one across under 760px. Cards rise in a cascade, and on
 hover a card lifts 8px with a slight tilt while its cover zooms. Viaduct CLI
-is in `APPS` and its page carries the strip, like the app pages. Legal
-pages, the extension guides and Lavaduct CLI do not carry it. A new app is
+and Lavaduct CLI are in `APPS` and their pages carry the strip, like the app
+pages. Legal pages and the extension guides do not carry it. A new app is
 one entry in `APPS` plus its poster on the home page, and a link in each
 product page's `<noscript>` footer.
 
@@ -783,6 +784,11 @@ scripts that make its images.
   `assets/viaduct-cli-cover.webp` is the same encode of the CLI's social card,
   `viaduct-cli/assets/viaduct-cli-og.jpg` (the "Monolith" card from the Figma
   draft "Viaduct CLI poster"); the CLI has no media kit.
+  `assets/lavaduct-cli-cover.webp` is the same encode of
+  `lavaduct-cli/assets/lavaduct-cli-og.jpg`, the owner's light card, so it is
+  the one light cover on the site. The card's 40px icon at (64, 56) was
+  swapped for the Dark rendition after export; the Figma draft still has the
+  Default one.
 - **The mark** is a folding rule opened into a W: four slotted sections on
   three pins, with a square cap cut off each free end. The brand files (kept
   outside this repo) are a trace of a bitmap. What ships here is the same W

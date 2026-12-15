@@ -67,6 +67,13 @@
       cover: "/assets/viaduct-cli-cover.webp",
       alt: "The Viaduct CLI cover: viaduct with a teal terminal cursor, Port your Chrome extension to Safari, in one command, and npm i -g @wodiom/viaduct",
       line: "Port your Chrome extension to Safari and build a signed app, from your terminal."
+    },
+    {
+      name: "Lavaduct CLI",
+      href: "/lavaduct-cli/",
+      cover: "/assets/lavaduct-cli-cover.webp",
+      alt: "The Lavaduct CLI cover: a diff on warm paper, .crx struck out on a Chrome line and .xpi added on a Firefox line, over Port your Chrome extension to Firefox and npm i -g @wodiom/lavaduct",
+      line: "Port your Chrome extension to Firefox and install it, from your terminal."
     }
   ];
 
