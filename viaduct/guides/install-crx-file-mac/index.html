@@ -316,7 +316,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <div class="demo__stage" data-sc-stage>
     <h2 id="demo-h">Install it</h2>
     <ol class="steps">
-      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free) and signing in to it with any Apple ID.</p></li>
+      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.</p></li>
       <li data-t="2.5"><button type="button" class="step__n" aria-label="Show step 2 in the recording">2</button><p><strong>Drop the .crx, .zip or folder on Viaduct.</strong> Any folder with a <code>manifest.json</code> in it works.</p></li>
       <li data-t="5.2"><button type="button" class="step__n" aria-label="Show step 3 in the recording">3</button><p><strong>Click Convert &amp; Install.</strong> Building and signing takes a minute or two.</p></li>
       <li data-t="12"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on</strong> in Safari → Settings → Extensions.</p></li>
@@ -332,7 +332,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <h2 id="what-a-crx-is-h">What a .crx is</h2>
   <div class="row__body">
 
-    <p>It's how the Chrome Web Store ships an extension: a zip of its files with a signature header on the front. Safari only runs extensions packaged inside a Mac app that Xcode has built and signed, so a <code>.crx</code> has to be converted first.</p>
+    <p>It's how the Chrome Web Store ships an extension: a zip of its files with a signature header on the front. Safari can't open that format, so a <code>.crx</code> has to be converted first.</p>
   </div>
 </section>
 
@@ -348,7 +348,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <h2 id="questions-h">Questions</h2>
   <div class="row__body">
     <details><summary>Can Safari load it without converting?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <p>Only to test it: with its developer features on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit.</p></details>
+      <p>Only to test it: with its developer features on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit. Without Xcode, Viaduct uses the same button and adds the extension back each time Safari opens.</p></details>
     <details><summary>Will it update itself?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>No. A file has nothing to check for updates, so drop each new version on Viaduct. Extensions installed from the Chrome Web Store can update weekly with a license.</p></details>
     <details><summary>What does Viaduct cost?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>

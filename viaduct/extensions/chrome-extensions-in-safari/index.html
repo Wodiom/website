@@ -322,7 +322,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <div class="demo__stage" data-sc-stage>
     <h2 id="demo-h">With Viaduct</h2>
     <ol class="steps">
-      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode, signing in to it with any Apple ID and turning on the Add to Safari button.</p></li>
+      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.</p></li>
       <li data-t="0"><button type="button" class="step__n" aria-label="Show step 2 in the recording">2</button><p><strong>Open the extension's page on the <a href="https://chromewebstore.google.com/" rel="noopener">Chrome Web Store</a> in Safari.</strong></p></li>
       <li data-t="6.2"><button type="button" class="step__n" aria-label="Show step 3 in the recording">3</button><p><strong>Click Add to Safari.</strong> Viaduct downloads, converts and signs it.</p></li>
       <li data-t="14"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.</p></li>
@@ -342,7 +342,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
       <tbody>
         <tr><th scope="row">An official Safari version</th><td data-label="Who it's for">Anyone, if one exists</td><td data-label="What you need">The App Store, or the developer's site. Some are paid.</td><td data-label="What you get">The developer's own Safari build, which can differ from the Chrome one</td></tr>
         <tr><th scope="row">Apple's packager</th><td data-label="Who it's for">Developers</td><td data-label="What you need">Xcode and the extension's files</td><td data-label="What you get">An Xcode project to build and sign yourself. Fixing what Safari doesn't support is up to you.</td></tr>
-        <tr><th scope="row">Viaduct</th><td data-label="Who it's for">Everyone else</td><td data-label="What you need">macOS 13 or later, and Xcode (free), which Viaduct runs for you</td><td data-label="What you get">The Chrome extension itself, converted, signed and installed, with fixes where Safari behaves differently</td></tr>
+        <tr><th scope="row">Viaduct</th><td data-label="Who it's for">Everyone else</td><td data-label="What you need">macOS 13 or later. Xcode (free) is recommended, and Viaduct runs it for you</td><td data-label="What you get">The Chrome extension itself, converted, signed and installed, with fixes where Safari behaves differently</td></tr>
       </tbody>
     </table>
     <p style="margin-top:20px">Check for an official version first: <a href="/viaduct/extensions/">the extension list</a> shows which popular extensions have one. For Apple's packager, <a href="/viaduct/guides/safari-web-extension-converter-alternative/">the comparison</a> has the command.</p>
@@ -355,7 +355,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     <details><summary>What won't work in Safari?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Features built on an API Safari doesn't have, such as some sign-in flows or blocking network requests. Viaduct patches many differences, but that's why <a href="/viaduct/extensions/ublock-origin/">uBlock Origin</a>, <a href="/viaduct/extensions/clearurls/">ClearURLs</a>, <a href="/viaduct/extensions/xbrowsersync/">xBrowserSync</a>, <a href="/viaduct/extensions/vimium/">Vimium</a> and <a href="/viaduct/extensions/react-developer-tools/">React Developer Tools</a> only partly work.</p></details>
     <details><summary>Can Safari load an extension without an app?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <p>Only to test it. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip. Safari removes it after 24 hours or when you quit.</p></details>
+      <p>Yes, as a temporary extension. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit. Viaduct installs extensions this way when Xcode isn't there, and adds them back each time Safari opens.</p></details>
     <details><summary>Does this work on iPhone or iPad?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Yes, with a license. Viaduct converts the extension on your Mac and installs it in Safari on your iPhone or iPad, then keeps it updated and signed. Chrome on iPhone runs no extensions. <a href="/viaduct/guides/chrome-extensions-on-iphone-ipad/">The iPhone guide</a> has the steps.</p></details>
     <details><summary>What does Viaduct cost?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>

@@ -316,7 +316,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <div class="demo__stage" data-sc-stage>
     <h2 id="demo-h">Viaduct does all of it</h2>
     <ol class="steps">
-      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free) and signing in to it with any Apple ID.</p></li>
+      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.</p></li>
       <li data-t="2.5"><button type="button" class="step__n" aria-label="Show step 2 in the recording">2</button><p><strong>Drop the extension's folder on Viaduct.</strong> Or its .zip or .crx.</p></li>
       <li data-t="5.2"><button type="button" class="step__n" aria-label="Show step 3 in the recording">3</button><p><strong>Click Convert &amp; Install.</strong> Viaduct runs Apple's packager, patches what Safari handles differently, then builds and signs the app.</p></li>
       <li data-t="12"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on.</strong> It's installed in Safari, with no Xcode project to keep.</p></li>
@@ -346,6 +346,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
       <tbody>
         <tr><th scope="row">Building</th><td data-label="Apple's packager">You open the project and build it in Xcode</td><td data-label="Viaduct">Builds it with Xcode in the background</td></tr>
         <tr><th scope="row">Signing</th><td data-label="Apple's packager">You choose a team in Xcode</td><td data-label="Viaduct">Signs with the Apple ID you added to Xcode</td></tr>
+        <tr><th scope="row">Without Xcode</th><td data-label="Apple's packager">Can't run, since it comes with Xcode</td><td data-label="Viaduct">Installs it as a temporary extension and adds it back each time Safari opens</td></tr>
         <tr><th scope="row">APIs Safari handles differently</th><td data-label="Apple's packager">Warns about manifest keys and leaves the code as it is</td><td data-label="Viaduct">Patches them while the extension runs</td></tr>
         <tr><th scope="row">Platforms</th><td data-label="Apple's packager">Mac and iOS</td><td data-label="Viaduct">Mac, plus iPhone and iPad with a license</td></tr>
         <tr><th scope="row">Sharing it</th><td data-label="Apple's packager">Yes, with an Apple Developer Program membership</td><td data-label="Viaduct">No, it builds for your own Mac, iPhone and iPad</td></tr>

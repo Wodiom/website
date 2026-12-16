@@ -72,7 +72,7 @@
     pre { background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); border-radius: 10px; padding: 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--body); white-space: pre-wrap; }
   </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Viaduct","description":"Viaduct privacy policy. Viaduct converts Chrome extensions to Safari extensions entirely on your Mac. It collects no personal data.","url":"https://wodiom.com/viaduct/privacy.html","inLanguage":"en","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Viaduct","description":"Viaduct privacy policy. Viaduct converts Chrome extensions to Safari extensions entirely on your Mac. It collects no personal data.","url":"https://wodiom.com/viaduct/privacy.html","inLanguage":"en","dateModified":"2026-12-16","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}}
   </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -98,7 +98,7 @@
   <main class="wrap">
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 11, 2026</p>
+    <p class="meta">Last updated: December 16, 2026</p>
 
     <p>
       Viaduct is a native macOS app that converts Google Chrome extensions into
@@ -118,9 +118,9 @@
     <h2>What runs on your Mac</h2>
     <p>
       When you convert an extension, Viaduct reads the extension files you point
-      it at, transforms them, and signs and installs the resulting Safari
-      extension, all on your machine, using Apple's own developer tools (Xcode)
-      and a bundled copy of the Node.js runtime. The extension source, the
+      it at, transforms them, and installs the resulting Safari extension, all
+      on your machine, using a bundled copy of the Node.js runtime and, if you
+      have it, Apple's Xcode to build and sign it. The extension source, the
       converted output, and your signing identity never leave your Mac.
     </p>
     <p>
@@ -135,6 +135,26 @@
       For each iPhone or iPad you install on, Viaduct keeps the device's name
       and identifier on this Mac so it can update and re-sign the extensions
       there.
+    </p>
+    <p>
+      Without Xcode, Safari asks for your Mac password each time it opens, and
+      Viaduct can enter it for you if you choose to save it. It's kept in your
+      login keychain as "Viaduct Safari unlock", which only Viaduct can read.
+      Viaduct, running in the background, enters it into Safari's own password
+      prompt and nowhere else, so it never leaves your Mac, and it never goes
+      into a log or a problem report. To remove it, click Remove under
+      Settings → Extensions → Without Xcode. Viaduct also deletes it when
+      Safari stops accepting it or once your extensions are rebuilt with Xcode.
+      If you delete Viaduct, the password stays in the keychain until you
+      remove it in Viaduct's Settings or in Keychain Access.
+    </p>
+    <p>
+      To work Safari without Xcode, Viaduct needs Accessibility access. On
+      macOS 27 you add Viaduct under Privacy &amp; Security → System &amp; App
+      Protection Override and pick Override System Protections, because
+      Viaduct has to send a real click to Safari. It uses that access only in
+      Safari's Settings window: to fill the password prompt, click Add
+      Temporary Extension and pick the extension's folder.
     </p>
     <p>
       If an earlier version of Viaduct kept Firefox add-ons on this Mac, the

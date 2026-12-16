@@ -316,7 +316,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <div class="demo__stage" data-sc-stage>
     <h2 id="demo-h">Keep it switched on</h2>
     <ol class="steps">
-      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode, which is free.</p></li>
+      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode, which is free and recommended.</p></li>
       <li><span class="step__n" aria-hidden="true">2</span><p><strong>Add your Apple ID in Xcode → Settings → Accounts.</strong> A free one works. Signing in under System Settings is a different thing.</p></li>
       <li data-t="6.2"><button type="button" class="step__n" aria-label="Show step 3 in the recording">3</button><p><strong>Click Add to Safari</strong> on the extension's store page. Viaduct signs it with that Apple ID.</p></li>
       <li data-t="14"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on.</strong> Signed, it stays on after Safari quits.</p></li>
@@ -332,7 +332,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <h2 id="safari-forgets-the-setting-h">Safari forgets the setting</h2>
   <div class="row__body">
 
-    <p>Without an Apple signature, an extension only loads while Allow unsigned extensions is on in Safari → Settings → Developer, and <a href="https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension" rel="noopener">Apple's documentation</a> says that setting "resets when you quit Safari". Add Temporary Extension lasts even less: 24 hours, or until you quit.</p>
+    <p>Without an Apple signature, an extension only loads while Allow unsigned extensions is on in Safari → Settings → Developer, and <a href="https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension" rel="noopener">Apple's documentation</a> says that setting "resets when you quit Safari". Add Temporary Extension lasts even less: 24 hours, or until you quit. Without Xcode, Viaduct installs extensions this way and adds them back each time Safari opens.</p>
   </div>
 </section>
 
@@ -351,6 +351,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
       <p>Xcode makes one only when you ask. In Xcode → Settings → Accounts, select your Apple ID, click Manage Certificates, click + and choose Apple Development. Then convert again.</p></details>
     <details><summary>What if I convert without an Apple ID in Xcode?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>Viaduct warns you first. If you convert anyway, the extension has no signature, and Safari turns it off every time it quits.</p></details>
+    <details><summary>Can I keep extensions on without Xcode?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <p>Yes. Viaduct adds them back each time Safari opens and can enter your Mac password when Safari asks for it. With Xcode they stay signed, so Safari never asks.</p></details>
     <details><summary>Is this the 7 days Viaduct's free plan mentions?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <p>No, that one is Viaduct's own: the free plan converts 2 extensions and removes them after 7 days, however they're signed. A license is $19 once and keeps them.</p></details>
   </div>
