@@ -69,38 +69,38 @@
   <url><loc>https://wodiom.com/viaduct/guides/iphone-extension-7-day-limit/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://wodiom.com/viaduct/guides/viaduct-vs-orion-iphone/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://wodiom.com/viaduct-cli/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/analyzer/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/architecture/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/build-and-install/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/cli-reference/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/conversion-pipeline/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/input-handling/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/limitations-and-faq/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/manifest-transform/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/oauth-bridge/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/release-history/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/runtime-shim/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/safari-quirks/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/tested-extensions/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/docs/testing-and-debugging/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/analyzer/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/architecture/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/build-and-install/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/cli-reference/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/conversion-pipeline/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/input-handling/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/limitations-and-faq/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/manifest-transform/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/oauth-bridge/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/release-history/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/runtime-shim/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/safari-quirks/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/tested-extensions/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/docs/testing-and-debugging/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct-cli/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/amo-signing/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/analyzer/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/architecture/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/cli-reference/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/conversion-pipeline/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/firefox-quirks/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/input-handling/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/install-and-profiles/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/limitations-and-faq/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/manifest-transform/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/oauth-bridge/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/release-history/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/runtime-shim/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/tested-extensions/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/docs/testing-and-debugging/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/amo-signing/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/analyzer/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/architecture/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/cli-reference/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/conversion-pipeline/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/firefox-quirks/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/input-handling/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/install-and-profiles/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/limitations-and-faq/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/manifest-transform/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/oauth-bridge/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/release-history/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/runtime-shim/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/tested-extensions/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/docs/testing-and-debugging/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/</loc><lastmod>2026-12-11</lastmod></url>
