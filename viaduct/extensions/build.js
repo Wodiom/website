@@ -1385,4 +1385,57 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`
 </urlset>\n`;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 
-console.log(`${count} extension pages, ${GUIDES.length} topic guides, the general guide, the hub and sitemap.xml written.`);
+// llms.txt (llmstxt.org): a Markdown index of the site for AI agents. Each
+// app's line is its product page's meta description, so it says what the page
+// says; the CLI docs point at the Markdown copies assets/cli/build.mjs writes.
+const APPS = ['viaduct', 'lavaduct', 'lector', 'spyglass', 'lampblack', 'viaduct-cli', 'lavaduct-cli'];
+const metaOf = (dir) => {
+  const html = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8');
+  const title = /<title>([^<]*)<\/title>/.exec(html)[1].split(/ [–—|:·-] /)[0].trim();
+  const description = /<meta name="description" content="([^"]*)"/.exec(html)[1];
+  return { title, description };
+};
+function mdDocs(dir) {
+  const docs = path.join(ROOT, dir, 'docs');
+  if (!fs.existsSync(docs)) return [];
+  return fs.readdirSync(docs).filter((f) => f.endsWith('.md')).sort((a, b) => (a === 'index.md' ? -1 : b === 'index.md' ? 1 : a.localeCompare(b))).map((f) => {
+    const h1 = /^# (.+)$/m.exec(fs.readFileSync(path.join(docs, f), 'utf8'));
+    const name = f === 'index.md' ? 'Overview' : (h1 ? h1[1].trim() : f.replace(/\.md$/, '').replace(/-/g, ' '));
+    return `- [${name}](${SITE}/${dir}/docs/${f})`;
+  });
+}
+const llms = `# Wodiom
+
+> Wodiom makes small Mac apps and browser tools: Chrome extensions in Safari and Firefox, on-screen text capture and translation, Quick Look previews and dark app icons. Support: support@wodiom.com
+
+## Apps
+
+${APPS.map((dir) => {
+  const { title, description } = metaOf(dir);
+  const legal = fs.existsSync(path.join(ROOT, dir, 'privacy.html')) ? ` Privacy: ${SITE}/${dir}/privacy.html` : '';
+  return `- [${title}](${SITE}/${dir}/): ${description}${legal}`;
+}).join('\n')}
+
+## Viaduct CLI docs
+
+${mdDocs('viaduct-cli').join('\n')}
+
+## Lavaduct CLI docs
+
+${mdDocs('lavaduct-cli').join('\n')}
+
+## Guides
+
+- [How to use Chrome extensions in Safari](${SITE}/viaduct/extensions/${GENERAL.slug}/)
+${GUIDES.map((g) => `- [${g.h1}](${SITE}/viaduct/guides/${g.slug}/): ${g.description}`).join('\n')}
+
+## Optional
+
+${EXTENSIONS.map((x) => `- [Run ${x.name} in Safari](${SITE}/viaduct/extensions/${x.slug}/)`).join('\n')}
+${guideUrls().map((u) => `- ${u}`).join('\n')}
+- [About Wodiom](${SITE}/about/)
+- [Sitemap](${SITE}/sitemap.xml)
+`;
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
+
+console.log(`${count} extension pages, ${GUIDES.length} topic guides, the general guide, the hub, sitemap.xml and llms.txt written.`);

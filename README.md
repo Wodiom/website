@@ -46,7 +46,7 @@ cd viaduct/extensions
 node build.js
 ```
 
-That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml` for the whole site. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
+That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml` and `llms.txt` for the whole site. `llms.txt` is the index for AI agents: each app's line is its product page's meta description, so a new app also needs its folder in `APPS` there. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
 
 ### Product guides and comparisons
 
@@ -69,6 +69,10 @@ node viaduct/extensions/build.js
 ```
 
 The script clones both wikis into the system temp folder (or reads local checkouts named by `WIKI_VIADUCT_CLI` and `WIKI_LAVADUCT`). A new or changed Mermaid diagram needs `mermaid-isomorphic` with Playwright's Chromium (`npm i -g mermaid-isomorphic playwright && npx playwright install chromium`); unchanged ones are reused from each tool's `docs/_diagrams/`.
+
+Each docs page is also written as Markdown (`docs/index.md`, `docs/cli-reference.md`, ...) with its wiki links made absolute, and the HTML page points to it with `<link rel="alternate" type="text/markdown">`. `llms.txt` lists these copies.
+
+`robots.txt` is written by hand. It names the AI search crawlers, the agents that fetch pages for a person and the training crawlers in their own groups, and every group carries a `Content-Signal` line. All of them are allowed, training included.
 
 ## Analytics
 

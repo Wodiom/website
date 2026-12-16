@@ -13,8 +13,11 @@
 // docs/_diagrams/ under a hash of their source and theme, so a rebuild only
 // renders new or changed diagrams. Rendering needs mermaid-isomorphic (with
 // Playwright's Chromium); see loadMermaid() for where it is looked up.
-// Afterwards run viaduct/extensions/build.js so the sitemap picks up added or
-// removed pages.
+// Each page is also written as Markdown beside its folder (docs/index.md for
+// the front page, docs/cli-reference.md and so on) with its links made
+// absolute, for agents that read Markdown; the HTML page links to it.
+// Afterwards run viaduct/extensions/build.js so the sitemap and llms.txt pick
+// up added or removed pages.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -105,6 +108,19 @@ const docsBase = (p) => `/${p.dir}/docs`;
 // The wiki's Home is the docs' front page.
 const urlOf = (p, name, hash = '') => `${docsBase(p)}/${name === 'Home' ? '' : `${name.toLowerCase()}/`}${hash ? `#${hash}` : ''}`;
 const pageLabel = (name) => (name === 'Home' ? 'Overview' : name.replace(/-/g, ' '));
+const mdUrlOf = (p, name) => `${docsBase(p)}/${name === 'Home' ? 'index' : name.toLowerCase()}.md`;
+
+// The wiki source with every wiki link turned into an absolute site URL.
+function markdownOf(p, src) {
+  const abs = (href) => (href.startsWith('/') ? `${SITE}${href}` : href);
+  return src
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => {
+      const [text, target] = b ? [a, b] : [a.split('#')[0], a];
+      const [name, hash] = target.trim().split('#');
+      return `[${text.trim()}](${abs(urlOf(p, pageName(name), hash))})`;
+    })
+    .replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${abs(resolveHref(href, p))})`);
+}
 
 // GitHub's heading anchors (github-slugger): lowercase, punctuation dropped,
 // each space a dash. The wikis link to these, so the ids have to match.
@@ -325,7 +341,7 @@ ${links.map(([l, h]) => `      <a href="${h}">${l}</a>`).join('\n')}
 </noscript>`;
 }
 
-function page(p, { title, description, canonical, body, jsonld }) {
+function page(p, { title, description, canonical, markdown, body, jsonld }) {
   return `<!doctype html>
 <html lang="en" class="p-${p.key}">
 <head>
@@ -335,6 +351,7 @@ function page(p, { title, description, canonical, body, jsonld }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
+<link rel="alternate" type="text/markdown" href="${markdown}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article">
@@ -457,6 +474,7 @@ async function main() {
         title,
         description,
         canonical,
+        markdown: mdUrlOf(p, name),
         jsonld: jsonldFor(title, description, canonical, crumbs),
         body: `<div class="docs-shell">
   ${sideNav(p, name)}
@@ -478,10 +496,12 @@ ${body}
       const dir = path.join(docs, name === 'Home' ? '' : name.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), out);
+      const source = fs.readFileSync(path.join(p.dirPath, `${name}.md`), 'utf8');
+      fs.writeFileSync(path.join(ROOT, mdUrlOf(p, name)), markdownOf(p, source));
       count++;
     }
   }
-  console.log(`${count} docs pages written to ${PRODUCTS.map((p) => `${p.dir}/docs/`).join(' and ')}.`);
+  console.log(`${count} docs pages (HTML and Markdown) written to ${PRODUCTS.map((p) => `${p.dir}/docs/`).join(' and ')}.`);
 }
 
 main().catch((err) => { console.error(err.message || err); process.exit(1); });

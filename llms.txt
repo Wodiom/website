@@ -1,0 +1,152 @@
+# Wodiom
+
+> Wodiom makes small Mac apps and browser tools: Chrome extensions in Safari and Firefox, on-screen text capture and translation, Quick Look previews and dark app icons. Support: support@wodiom.com
+
+## Apps
+
+- [Viaduct: Chrome extensions in Safari on Mac, iPhone and iPad](https://wodiom.com/viaduct/): Viaduct converts any Chrome extension into a native Safari Web Extension in one click, and can install it in Safari on your iPhone and iPad too. Privacy: https://wodiom.com/viaduct/privacy.html
+- [Lavaduct: run Chrome extensions in Firefox](https://wodiom.com/lavaduct/): Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and macOS. Privacy: https://wodiom.com/lavaduct/privacy.html
+- [Lector: OCR and screen translator for your Mac](https://wodiom.com/lector/): Lector copies the text in any part of your screen, or paints a translation over it in place, all on your Mac. Press a shortcut and draw a box. Privacy: https://wodiom.com/lector/privacy.html
+- [Spyglass: Quick Look extension for Markdown, code and zips on Mac](https://wodiom.com/spyglass/): Spyglass gives Quick Look proper previews for Markdown, code, notebooks, archives, apps, SQLite and Google Drive files on your Mac. $9 once. Privacy: https://wodiom.com/spyglass/privacy.html
+- [Lampblack: dark icons for the Mac apps macOS leaves bright](https://wodiom.com/lampblack/): Lampblack finds the apps macOS still shows with a bright icon in the Dark style and gives each one its own logo on macOS's dark plate, without changing the app. $9, one time. Privacy: https://wodiom.com/lampblack/privacy.html
+- [Viaduct CLI: port a Chrome extension to Safari from your terminal](https://wodiom.com/viaduct-cli/): Viaduct CLI converts a Chrome extension for Safari in one command, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad. Free on npm.
+- [Lavaduct CLI: port a Chrome extension to Firefox from your terminal](https://wodiom.com/lavaduct-cli/): Lavaduct CLI turns a Chrome extension into a Firefox add-on in one command, reports what Firefox handles differently, and installs it. For Windows, Linux and macOS. Free on npm.
+
+## Viaduct CLI docs
+
+- [Overview](https://wodiom.com/viaduct-cli/docs/index.md)
+- [Analyzer](https://wodiom.com/viaduct-cli/docs/analyzer.md)
+- [Architecture](https://wodiom.com/viaduct-cli/docs/architecture.md)
+- [Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install.md)
+- [CLI Reference](https://wodiom.com/viaduct-cli/docs/cli-reference.md)
+- [Conversion Pipeline](https://wodiom.com/viaduct-cli/docs/conversion-pipeline.md)
+- [Input Handling](https://wodiom.com/viaduct-cli/docs/input-handling.md)
+- [Limitations and FAQ](https://wodiom.com/viaduct-cli/docs/limitations-and-faq.md)
+- [Manifest Transform](https://wodiom.com/viaduct-cli/docs/manifest-transform.md)
+- [OAuth Bridge](https://wodiom.com/viaduct-cli/docs/oauth-bridge.md)
+- [Release History](https://wodiom.com/viaduct-cli/docs/release-history.md)
+- [Runtime Shim](https://wodiom.com/viaduct-cli/docs/runtime-shim.md)
+- [Safari Quirks](https://wodiom.com/viaduct-cli/docs/safari-quirks.md)
+- [Tested Extensions](https://wodiom.com/viaduct-cli/docs/tested-extensions.md)
+- [Testing and Debugging](https://wodiom.com/viaduct-cli/docs/testing-and-debugging.md)
+
+## Lavaduct CLI docs
+
+- [Overview](https://wodiom.com/lavaduct-cli/docs/index.md)
+- [AMO Signing](https://wodiom.com/lavaduct-cli/docs/amo-signing.md)
+- [Analyzer](https://wodiom.com/lavaduct-cli/docs/analyzer.md)
+- [Architecture](https://wodiom.com/lavaduct-cli/docs/architecture.md)
+- [CLI Reference](https://wodiom.com/lavaduct-cli/docs/cli-reference.md)
+- [Conversion Pipeline](https://wodiom.com/lavaduct-cli/docs/conversion-pipeline.md)
+- [Firefox Quirks](https://wodiom.com/lavaduct-cli/docs/firefox-quirks.md)
+- [Input Handling](https://wodiom.com/lavaduct-cli/docs/input-handling.md)
+- [Install and Profiles](https://wodiom.com/lavaduct-cli/docs/install-and-profiles.md)
+- [Limitations and FAQ](https://wodiom.com/lavaduct-cli/docs/limitations-and-faq.md)
+- [Manifest Transform](https://wodiom.com/lavaduct-cli/docs/manifest-transform.md)
+- [OAuth Bridge](https://wodiom.com/lavaduct-cli/docs/oauth-bridge.md)
+- [Release History](https://wodiom.com/lavaduct-cli/docs/release-history.md)
+- [Runtime Shim](https://wodiom.com/lavaduct-cli/docs/runtime-shim.md)
+- [Tested Extensions](https://wodiom.com/lavaduct-cli/docs/tested-extensions.md)
+- [Testing and Debugging](https://wodiom.com/lavaduct-cli/docs/testing-and-debugging.md)
+
+## Guides
+
+- [How to use Chrome extensions in Safari](https://wodiom.com/viaduct/extensions/chrome-extensions-in-safari/)
+- [Why your Safari extension stops working after 7 days](https://wodiom.com/viaduct/guides/safari-extension-7-day-limit/): Safari forgets Allow unsigned extensions every time it quits, and a free Apple ID signs in 7-day periods. What each limit does, and how Viaduct signs.
+- [Convert any Chrome extension to Safari](https://wodiom.com/viaduct/guides/chrome-extension-to-safari-converter/): Viaduct turns a Chrome extension from the Web Store, a file or your Chrome profile into a signed Safari extension and installs it. The steps, recorded.
+- [Move your Chrome extensions to Safari](https://wodiom.com/viaduct/guides/move-chrome-extensions-to-safari/): Switching from Chrome or Brave? Viaduct lists the extensions in every profile, converts the ones you pick for Safari and brings their settings along.
+- [Install a .crx file or unpacked extension in Safari on Mac](https://wodiom.com/viaduct/guides/install-crx-file-mac/): Safari can't open a .crx file. Viaduct converts a .crx, a .zip or an unpacked extension folder into a Safari extension on your Mac and installs it.
+- [An alternative to Apple's Safari extension converter](https://wodiom.com/viaduct/guides/safari-web-extension-converter-alternative/): Apple's safari-web-extension-converter gives you an Xcode project to build, sign and fix. Viaduct converts, signs and installs a Chrome extension in one go.
+- [Moving from Arc to Safari, extensions included](https://wodiom.com/viaduct/guides/arc-to-safari/): Arc stops working on December 22, 2026. Viaduct reads the extensions in your Arc profiles and converts them for Safari, with their settings.
+- [How to use Chrome extensions on iPhone and iPad](https://wodiom.com/viaduct/guides/chrome-extensions-on-iphone-ipad/): Chrome for iPhone runs no extensions. Safari runs App Store ones, Orion loads some in beta, and Viaduct sends any Chrome extension from your Mac.
+- [Install a Safari extension on iPhone without the App Store](https://wodiom.com/viaduct/guides/install-safari-extension-iphone-without-app-store/): Outside the App Store, a Safari extension has to be built, signed and installed on your iPhone or iPad with Xcode. Viaduct does all of it from your Mac.
+- [Why sideloaded extensions stop working on iPhone after 7 days](https://wodiom.com/viaduct/guides/iphone-extension-7-day-limit/): A free Apple ID signs apps on an iPhone or iPad for 7 days, 3 per device. Why a sideloaded Safari extension stops opening, and how Viaduct renews it.
+- [Viaduct vs Orion for Chrome extensions on iPhone](https://wodiom.com/viaduct/guides/viaduct-vs-orion-iphone/): Orion runs Chrome and Firefox extensions on the iPhone itself, free, in beta. Viaduct installs Chrome extensions in Safari from your Mac. How they compare.
+
+## Optional
+
+- [Run Claude in Chrome in Safari](https://wodiom.com/viaduct/extensions/claude-in-chrome/)
+- [Run uBlock Origin in Safari](https://wodiom.com/viaduct/extensions/ublock-origin/)
+- [Run Tampermonkey in Safari](https://wodiom.com/viaduct/extensions/tampermonkey/)
+- [Run Violentmonkey in Safari](https://wodiom.com/viaduct/extensions/violentmonkey/)
+- [Run MetaMask in Safari](https://wodiom.com/viaduct/extensions/metamask/)
+- [Run Return YouTube Dislike in Safari](https://wodiom.com/viaduct/extensions/return-youtube-dislike/)
+- [Run SponsorBlock in Safari](https://wodiom.com/viaduct/extensions/sponsorblock/)
+- [Run Stylus in Safari](https://wodiom.com/viaduct/extensions/stylus/)
+- [Run Dark Reader in Safari](https://wodiom.com/viaduct/extensions/dark-reader/)
+- [Run ClearURLs in Safari](https://wodiom.com/viaduct/extensions/clearurls/)
+- [Run Decentraleyes in Safari](https://wodiom.com/viaduct/extensions/decentraleyes/)
+- [Run I still don't care about cookies in Safari](https://wodiom.com/viaduct/extensions/i-still-dont-care-about-cookies/)
+- [Run Video Speed Controller in Safari](https://wodiom.com/viaduct/extensions/video-speed-controller/)
+- [Run Augmented Steam in Safari](https://wodiom.com/viaduct/extensions/augmented-steam/)
+- [Run Reddit Enhancement Suite in Safari](https://wodiom.com/viaduct/extensions/reddit-enhancement-suite/)
+- [Run Refined GitHub in Safari](https://wodiom.com/viaduct/extensions/refined-github/)
+- [Run Zotero Connector in Safari](https://wodiom.com/viaduct/extensions/zotero-connector/)
+- [Run uBlacklist in Safari](https://wodiom.com/viaduct/extensions/ublacklist/)
+- [Run Web Archives in Safari](https://wodiom.com/viaduct/extensions/web-archives/)
+- [Run User-Agent Switcher and Manager in Safari](https://wodiom.com/viaduct/extensions/user-agent-switcher/)
+- [Run xBrowserSync in Safari](https://wodiom.com/viaduct/extensions/xbrowsersync/)
+- [Run Vimium in Safari](https://wodiom.com/viaduct/extensions/vimium/)
+- [Run Enhancer for YouTube in Safari](https://wodiom.com/viaduct/extensions/enhancer-for-youtube/)
+- [Run OneTab in Safari](https://wodiom.com/viaduct/extensions/onetab/)
+- [Run React Developer Tools in Safari](https://wodiom.com/viaduct/extensions/react-developer-tools/)
+- [Run Vue.js devtools in Safari](https://wodiom.com/viaduct/extensions/vue-devtools/)
+- [Run Redux DevTools in Safari](https://wodiom.com/viaduct/extensions/redux-devtools/)
+- [Run ColorZilla in Safari](https://wodiom.com/viaduct/extensions/colorzilla/)
+- [Run Google Translate in Safari](https://wodiom.com/viaduct/extensions/google-translate/)
+- https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/
+- https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/
+- https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/
+- https://wodiom.com/lampblack/vs/replacicon/
+- https://wodiom.com/lampblack/guides/
+- https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/
+- https://wodiom.com/lavaduct-cli/guides/firefox-manifest-v3-differences/
+- https://wodiom.com/lavaduct-cli/guides/firefox-background-service-worker/
+- https://wodiom.com/lavaduct-cli/guides/sign-firefox-extension/
+- https://wodiom.com/lavaduct-cli/vs/chrome2moz/
+- https://wodiom.com/lavaduct-cli/guides/
+- https://wodiom.com/lavaduct/guides/install-chrome-extensions-in-firefox/
+- https://wodiom.com/lavaduct/guides/import-chrome-extensions-to-firefox/
+- https://wodiom.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/
+- https://wodiom.com/lavaduct/guides/install-unsigned-add-on-in-firefox/
+- https://wodiom.com/lavaduct/guides/convert-crx-to-xpi/
+- https://wodiom.com/lavaduct/guides/google-translate-extension-firefox/
+- https://wodiom.com/lavaduct/guides/claude-in-chrome-on-firefox/
+- https://wodiom.com/lavaduct/vs/chrome-store-foxified/
+- https://wodiom.com/lavaduct/vs/crx-installer/
+- https://wodiom.com/lavaduct/guides/
+- https://wodiom.com/lector/guides/copy-text-from-image-mac/
+- https://wodiom.com/lector/guides/copy-text-from-video-mac/
+- https://wodiom.com/lector/guides/translate-text-on-screen-mac/
+- https://wodiom.com/lector/guides/translate-games-mac/
+- https://wodiom.com/lector/guides/google-lens-mac/
+- https://wodiom.com/lector/guides/live-text-languages/
+- https://wodiom.com/lector/guides/hebrew-ocr-mac/
+- https://wodiom.com/lector/vs/textsniper/
+- https://wodiom.com/lector/vs/live-text/
+- https://wodiom.com/lector/guides/
+- https://wodiom.com/spyglass/guides/best-quick-look-extensions-mac/
+- https://wodiom.com/spyglass/guides/quick-look-plugins-not-working-sequoia/
+- https://wodiom.com/spyglass/guides/quick-look-wrong-preview-fix/
+- https://wodiom.com/spyglass/guides/google-docs-quick-look-mac/
+- https://wodiom.com/spyglass/guides/what-is-a-gdoc-file/
+- https://wodiom.com/spyglass/guides/quick-look-markdown-mac/
+- https://wodiom.com/spyglass/guides/quick-look-syntax-highlighting-mac/
+- https://wodiom.com/spyglass/guides/quick-look-json-yaml-mac/
+- https://wodiom.com/spyglass/guides/view-plist-file-mac/
+- https://wodiom.com/spyglass/guides/view-zip-contents-without-extracting-mac/
+- https://wodiom.com/spyglass/guides/open-ipynb-file-mac-without-jupyter/
+- https://wodiom.com/spyglass/guides/quick-look-folder-contents-mac/
+- https://wodiom.com/spyglass/guides/preview-sqlite-database-mac/
+- https://wodiom.com/spyglass/vs/peek/
+- https://wodiom.com/spyglass/vs/glance/
+- https://wodiom.com/spyglass/vs/qlmarkdown/
+- https://wodiom.com/spyglass/guides/
+- https://wodiom.com/viaduct-cli/guides/port-chrome-extension-to-safari/
+- https://wodiom.com/viaduct-cli/guides/safari-extension-ci/
+- https://wodiom.com/viaduct-cli/guides/safari-extension-iphone-ipad/
+- https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/
+- https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/
+- https://wodiom.com/viaduct-cli/guides/
+- [About Wodiom](https://wodiom.com/about/)
+- [Sitemap](https://wodiom.com/sitemap.xml)
