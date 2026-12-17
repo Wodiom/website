@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://buy.polar.sh https://polar.sh https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viaduct: Chrome extensions in Safari on Mac, iPhone and iPad</title>
-<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension in one click, and can install it in Safari on your iPhone and iPad too.">
+<meta name="description" content="Viaduct converts any Chrome extension into a native Safari Web Extension in one click, on your Mac, iPhone and iPad.">
 <link rel="canonical" href="https://wodiom.com/viaduct/">
 <meta property="og:title" content="Viaduct: run Chrome extensions in Safari">
 <meta property="og:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari on your Mac, and on your iPhone or iPad.">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=31">
+<link rel="stylesheet" href="./assets/viaduct.css?v=32">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -46,7 +46,7 @@
   "softwareRequirements": "Xcode recommended",
   "url": "https://wodiom.com/viaduct/",
   "downloadUrl": "https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg",
-  "description": "Viaduct converts any Chrome extension into a native Safari Web Extension. One click, and you never open a terminal.",
+  "description": "Viaduct converts any Chrome extension into a native Safari Web Extension on your Mac, iPhone and iPad, in one click.",
   "softwareVersion": "2.0.0",
   "datePublished": "2026-06-25",
   "dateModified": "2026-12-11",
@@ -97,8 +97,9 @@
 <section id="top" class="hero">
   <canvas class="rays" id="hero-rays" aria-hidden="true"></canvas>
   <div class="hero__inner">
-    <h1 class="rise">Run Chrome extensions<br class="br-wide"> <span class="nowrap">in <span class="teal">Safari.</span></span></h1>
-    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension on your Mac, and can put it on your iPhone and iPad too. You never have to open a terminal.</p>
+    <a class="hero__note rise" href="#faq-xcode">Now without Xcode</a>
+    <h1 class="rise" style="--rise-delay:.06s">Run Chrome extensions<br class="br-wide"> <span class="nowrap">in <span class="teal">Safari.</span></span></h1>
+    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension on your Mac, iPhone and iPad.</p>
     <div class="hero__actions rise" style="--rise-delay:.2s">
       <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-lg">Download</a>
       <a href="#pricing" class="btn-teal btn-lg">Buy</a>
@@ -374,7 +375,7 @@
         <div class="qa-a"><div class="qa-in">
         <p>Most do. Before converting, Viaduct checks the extension and tells you if it can't work in Safari, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion. If the maker ships an official Safari version, Viaduct points you to it.</p></div></div>
       </details>
-      <details>
+      <details id="faq-xcode">
         <summary>What do I need to run Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
         <p>A Mac on macOS 13 or later. Xcode is recommended: it's free from Apple, and Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works). With Xcode, your extensions stay installed, Safari never asks for your password, and they can go to an iPhone or iPad (that needs Xcode 15 or later). Without it, Viaduct adds your extensions back each time Safari opens and can enter your Mac password when Safari asks, but extensions that save files or talk to an app on your Mac lose those parts.</p></div></div>
@@ -420,7 +421,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="/assets/faq.js?v=1"></script>
+<script src="/assets/faq.js?v=2"></script>
 <script src="/assets/footer.js" data-product="Viaduct" data-more="1" data-links-only="1" data-links="How it works|/viaduct/#how, Features|/viaduct/#features, Extensions|/viaduct/extensions/, CLI|/viaduct-cli/, Get it|/viaduct/#pricing, Privacy|/viaduct/privacy.html, Terms|/viaduct/terms.html, Security|/viaduct/security.html, License|/viaduct/license.html"></script>
 <noscript>
   <footer class="foot">
