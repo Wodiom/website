@@ -101,9 +101,9 @@
   <url><loc>https://wodiom.com/lavaduct-cli/docs/runtime-shim/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct-cli/docs/tested-extensions/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct-cli/docs/testing-and-debugging/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/zoom-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/canva-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/google-drive-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
@@ -113,55 +113,55 @@
   <url><loc>https://wodiom.com/lampblack/guides/blockbench-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/superhuman-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://wodiom.com/lampblack/guides/thunderbird-dark-icon-mac/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://wodiom.com/lampblack/vs/replacicon/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lampblack/guides/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/guides/firefox-manifest-v3-differences/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/guides/firefox-background-service-worker/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/guides/sign-firefox-extension/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/vs/chrome2moz/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct-cli/guides/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/install-chrome-extensions-in-firefox/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/import-chrome-extensions-to-firefox/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/install-unsigned-add-on-in-firefox/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/convert-crx-to-xpi/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/google-translate-extension-firefox/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/claude-in-chrome-on-firefox/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/vs/chrome-store-foxified/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/vs/crx-installer/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lavaduct/guides/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/copy-text-from-image-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/copy-text-from-video-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/translate-text-on-screen-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/translate-games-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/google-lens-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/live-text-languages/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/hebrew-ocr-mac/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/vs/textsniper/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/vs/live-text/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/lector/guides/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/best-quick-look-extensions-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-plugins-not-working-sequoia/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-wrong-preview-fix/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/google-docs-quick-look-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/what-is-a-gdoc-file/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-markdown-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-syntax-highlighting-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-json-yaml-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/view-plist-file-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/view-zip-contents-without-extracting-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/open-ipynb-file-mac-without-jupyter/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/quick-look-folder-contents-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/preview-sqlite-database-mac/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/vs/peek/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/vs/glance/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/vs/qlmarkdown/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/spyglass/guides/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/guides/port-chrome-extension-to-safari/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/guides/safari-extension-ci/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/guides/safari-extension-iphone-ipad/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://wodiom.com/viaduct-cli/guides/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://wodiom.com/lampblack/vs/replacicon/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lampblack/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/guides/firefox-manifest-v3-differences/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/guides/firefox-background-service-worker/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/guides/sign-firefox-extension/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/vs/chrome2moz/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct-cli/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/install-chrome-extensions-in-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/import-chrome-extensions-to-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/install-unsigned-add-on-in-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/convert-crx-to-xpi/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/google-translate-extension-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/claude-in-chrome-on-firefox/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/vs/chrome-store-foxified/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/vs/crx-installer/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/copy-text-from-image-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/copy-text-from-video-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/translate-text-on-screen-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/translate-games-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/google-lens-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/live-text-languages/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/hebrew-ocr-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/vs/textsniper/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/vs/live-text/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/lector/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/best-quick-look-extensions-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-plugins-not-working-sequoia/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-wrong-preview-fix/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/google-docs-quick-look-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/what-is-a-gdoc-file/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-markdown-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-syntax-highlighting-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-json-yaml-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/view-plist-file-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/view-zip-contents-without-extracting-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/open-ipynb-file-mac-without-jupyter/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/quick-look-folder-contents-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/preview-sqlite-database-mac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/vs/peek/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/vs/glance/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/vs/qlmarkdown/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/spyglass/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/guides/port-chrome-extension-to-safari/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/guides/safari-extension-ci/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/guides/safari-extension-iphone-ipad/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct-cli/guides/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
