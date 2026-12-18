@@ -65,6 +65,10 @@ strong { color: var(--ink); font-weight: 600; }
 .shot { margin: 28px 0; }
 .shot img, .shot video { width: 100%; border-radius: 12px; border: 1px solid var(--hair); background: var(--surface); }
 .shot figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+.pair figure { margin: 0; padding: 22px 12px 14px; text-align: center; background: var(--surface); border: 1px solid var(--hair); border-radius: 12px; }
+.pair img { display: block; width: min(168px, 100%); height: auto; margin: 0 auto; }
+.pair figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
 
 .table-wrap { overflow-x: auto; margin: 20px 0 8px; border: 1px solid var(--hair); border-radius: 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }

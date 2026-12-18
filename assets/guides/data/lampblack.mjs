@@ -7,6 +7,148 @@ const P = '/lampblack/';
 const G = `${P}guides/`;
 const VS = `${P}vs/`;
 
+// Per-app pages. Every app was checked on macOS 27.3 (26C5047e) on December 18, 2026 with
+// lampblack-cli: `scan` for what macOS does with the icon, `layers` for the macOS Dark render
+// and Lampblack's dark icon (lampblack/assets/apps/<slug>-{macos,lampblack}.webp). Only apps the
+// scanner puts under "Needs a dark icon" and whose generated icon looks right get a page.
+const CHECKED = '2026-12-18';
+const OWN = 'Ships its own dark icon';
+const MACOS = 'macOS makes a dark version';
+const DARK_ALREADY = 'No dark icon, but its own icon is already dark';
+const bright = (key) => `Stays bright (<a href="${G}${key}-dark-icon-mac/">see its page</a>)`;
+
+const APPS = [
+  {
+    key: 'zoom', name: 'Zoom', version: '7.1.0', color: 'blue', source: 'an icon file with no dark set',
+    light: 'white Zoom wordmark on a bright blue plate',
+    dark: 'the wordmark, in Zoom blue, on the dark plate',
+    extra: '<p>In your Applications folder the app is called <strong>zoom.us</strong>, so look for that name in Finder and in Lampblack\'s list.</p>',
+    group: 'meeting and chat apps',
+    others: [['Microsoft Teams', OWN], ['Discord', OWN], ['Slack', MACOS], ['Webex', DARK_ALREADY]],
+    dev: 'Zoom',
+    related: ['superhuman', 'thunderbird'],
+  },
+  {
+    key: 'canva', name: 'Canva', version: '1.130.0', color: 'bright', source: 'an icon file with no dark set',
+    light: 'white Canva script on a teal-to-purple gradient',
+    dark: 'the Canva script, in its teal-to-purple gradient, on the dark plate',
+    group: 'design apps',
+    others: [['Figma', OWN], ['GIMP', OWN], ['Aseprite', MACOS], ['Blockbench', bright('blockbench')]],
+    dev: 'Canva',
+    related: ['blockbench', 'google-drive'],
+  },
+  {
+    key: 'google-drive', name: 'Google Drive', version: '129.0', color: 'white', source: 'an icon file with no dark set',
+    light: 'three-colored triangle on a white plate',
+    dark: 'the triangle, in its own green, blue and yellow, on the dark plate',
+    extra: '<p>Drive for desktop also puts a Google Docs app in your Applications folder. macOS does make a dark version of that one, so Docs goes dark while Drive stays white beside it.</p>',
+    group: 'cloud storage apps',
+    others: [['Google Docs (installed with Drive)', MACOS], ['Dropbox', MACOS], ['OneDrive', OWN]],
+    dev: 'Google',
+    related: ['canva', 'zoom'],
+  },
+  {
+    key: 'proton-vpn', name: 'Proton VPN', version: '6.5.2', color: 'white', source: 'an asset catalog with no dark appearance',
+    light: 'purple-to-teal triangle on a white plate',
+    dark: 'the triangle, in its purple-to-teal gradient, on the dark plate',
+    group: 'VPN apps',
+    others: [['Proton Mail (same company)', OWN], ['Surfshark', OWN], ['NordVPN', MACOS], ['Mullvad VPN', DARK_ALREADY]],
+    dev: 'Proton',
+    related: ['thunderbird', 'superhuman'],
+  },
+  {
+    key: 'postman', name: 'Postman', version: '12.41.3', color: 'orange', source: 'an icon file with no dark set',
+    light: 'white figure on an orange plate',
+    dark: 'the figure, drawn in Postman orange, on the dark plate',
+    group: 'developer tools',
+    others: [['Visual Studio Code', MACOS], ['Docker Desktop', MACOS], ['GitHub Desktop', OWN], ['Warp', OWN], ['Sublime Text', bright('sublime-text')]],
+    dev: 'Postman',
+    related: ['sublime-text', 'blockbench'],
+  },
+  {
+    key: 'sublime-text', name: 'Sublime Text', version: 'Build 4215', color: 'grey', source: 'an icon file with no dark set',
+    light: 'orange S on a mid-grey plate',
+    dark: 'the orange S on the dark plate',
+    extra: '<p>The grey plate makes it look less out of place than a white icon, but it\'s still clearly lighter than the plate macOS draws behind the dark icons around it.</p>',
+    group: 'code editors',
+    others: [['Visual Studio Code', MACOS], ['iTerm2', OWN], ['Warp', OWN], ['Zed', DARK_ALREADY], ['Postman', bright('postman')]],
+    dev: 'Sublime HQ',
+    related: ['postman', 'blockbench'],
+  },
+  {
+    key: 'blockbench', name: 'Blockbench', version: '5.2.4', color: 'blue', source: 'an icon file with no dark set',
+    light: 'white bench on a blue plate',
+    dark: 'the bench, in blue, on the dark plate',
+    extra: '<p>Lampblack\'s version draws the bench in blue rather than white. If you\'d rather have a white bench, pick a dark image of your own with Use Your Own Icon.</p>',
+    group: '3D and pixel art apps',
+    others: [['Blender', OWN], ['GIMP', OWN], ['Aseprite', MACOS], ['Canva', bright('canva')]],
+    dev: 'the Blockbench project',
+    related: ['canva', 'postman'],
+  },
+  {
+    key: 'superhuman', name: 'Superhuman', version: '1045.0.13', color: 'purple', source: 'an icon file with no dark set',
+    light: 'white envelope on a purple plate',
+    dark: 'the envelope, in purple, on the dark plate',
+    group: 'mail apps',
+    others: [['Microsoft Outlook', OWN], ['Mimestream', OWN], ['Proton Mail', OWN], ['Thunderbird', bright('thunderbird')]],
+    dev: 'Superhuman',
+    related: ['thunderbird', 'zoom'],
+  },
+  {
+    key: 'thunderbird', name: 'Thunderbird', version: '162.0', color: 'white', source: 'an icon file with no dark set',
+    light: 'blue bird wrapped around a white envelope, on a white plate',
+    dark: 'the blue bird on the dark plate',
+    extra: '<p>The envelope is white like the plate, so Lampblack treats it as plate: in the dark icon it takes on the plate\'s dark color and keeps a light outline.</p>',
+    group: 'mail apps',
+    others: [['Microsoft Outlook', OWN], ['Mimestream', OWN], ['Proton Mail', OWN], ['Superhuman', bright('superhuman')]],
+    dev: 'the Thunderbird team',
+    related: ['superhuman', 'proton-vpn'],
+  },
+];
+
+function appPage(a) {
+  const n = a.name;
+  return {
+    slug: `${a.key}-dark-icon-mac`,
+    title: `How to get a dark ${n} icon on macOS Tahoe`,
+    description: `${n} keeps its ${a.color} icon in the Dark icon style on macOS Tahoe. Why it doesn't go dark, your options, and Lampblack's dark ${n} icon.`,
+    h1: `A dark ${n} icon for your Mac`,
+    crumb: `Dark ${n} icon`,
+    blurb: `Stays ${a.color} in the Dark style. Checked with ${n} ${a.version}.`,
+    updated: CHECKED,
+    answer: `<p>${n} ships no dark icon, and macOS doesn't make one for it, so in the Dark icon style it keeps its ${a.light} while the Dock around it goes dark. macOS has no setting to change one app's icon. You can paste a dark icon in Finder yourself, or let <a href="${P}">Lampblack</a> make one from ${n}'s own logo.</p>`,
+    sections: [
+      {
+        h: `What macOS does with the ${n} icon`,
+        html: `<p>We checked ${n} ${a.version} on macOS 27.3 in December 2026. Its icon is ${a.source}, so there's no dark version for macOS to switch to. For many icons like that, macOS makes its own dark version by setting the logo on a dark plate. It leaves ${n}'s icon exactly as it is.</p>${a.extra || ''}
+<div class="pair">
+<figure><img src="${P}assets/apps/${a.key}-macos.webp" width="400" height="400" alt="${n}'s icon as macOS shows it in the Dark icon style: the ${a.light}, unchanged." loading="lazy" decoding="async"><figcaption>macOS, Dark style</figcaption></figure>
+<figure><img src="${P}assets/apps/${a.key}-lampblack.webp" width="400" height="400" alt="Lampblack's dark icon for ${n}: ${a.dark}." loading="lazy" decoding="async"><figcaption>With Lampblack</figcaption></figure>
+</div>`,
+      },
+      {
+        h: `Other ${a.group} in the Dark style`,
+        html: `<p>Checked the same day, most of them do go dark:</p>`,
+        table: {
+          head: ['App', 'In the Dark icon style'],
+          rows: [[n, 'Stays bright'], ...a.others],
+          note: 'Checked by Wodiom on macOS 27.3 on December 18, 2026. Developers change icons in updates, so an app can move from one row to another.',
+        },
+      },
+      {
+        h: `Ways to make the ${n} icon dark`,
+        html: `<h3>Ask ${a.dev}</h3><p>The real fix is a dark icon inside the app. A short request to ${a.dev}, with a screenshot of your Dock, can get it on their list.</p><h3>Paste a dark icon in Finder</h3><p>Select ${n} in Applications, press <kbd>⌘</kbd><kbd>I</kbd>, click the small icon at the top of the Get Info window and paste a dark image. It stays dark in every icon style, and the next ${n} update that replaces the app removes it. <a href="${G}custom-app-icon-light-dark-mac/">Custom icons in light and dark</a> has the details.</p><h3>Use Lampblack</h3><p><a href="${P}">Lampblack</a> lists ${n} with the other apps macOS leaves bright and makes ${a.dark}. That icon shows only while the Dark style is on. In the other styles ${n} shows its own icon again, and after an update Lampblack sets the dark one back. It's $9 once, for macOS 26 or later.</p>`,
+      },
+    ],
+    faq: [
+      [`Does ${n} have a dark mode icon?`, `<p>Not in version ${a.version}. The app ships only its light icon, and macOS 27.3 doesn't make a dark one for it.</p>`],
+      [`Does a custom icon change ${n} itself?`, `<p>No. Finder keeps the image in a hidden file inside the app's folder. ${n}'s own files and its code signature stay as they were.</p>`],
+      ['Why do most of my other icons go dark?', `<p>Those apps ship a dark icon, or macOS makes one for them. <a href="${G}mac-app-icons-not-dark/">Why some app icons don't turn dark</a> explains the difference.</p>`],
+    ],
+    related: [...a.related.map((k) => `${k}-dark-icon-mac`), 'mac-app-icons-not-dark', 'custom-app-icon-light-dark-mac'],
+  };
+}
+
 export default {
   dir: P,
   name: 'Lampblack',
@@ -30,8 +172,9 @@ export default {
   ],
   hub: {
     title: 'Dark app icons on the Mac: Lampblack guides',
-    description: 'How the Dark icon style in macOS Tahoe works, why some app icons stay bright, what custom icons can and can\'t do, and how Lampblack compares with Replacicon.',
+    description: 'How the Dark icon style in macOS Tahoe works, why some app icons stay bright, dark icons for Zoom, Canva, Google Drive and other apps, and Lampblack vs Replacicon.',
     h1: 'Guides to dark app icons on the Mac',
+    appsHeading: 'Dark icons by app',
     intro: 'Short, practical answers about the Dark icon style that arrived in macOS 26 Tahoe: how to turn it on, why a few apps ignore it, and what you can do about the ones that stay bright.',
   },
 
@@ -63,7 +206,7 @@ export default {
             rows: [
               ['A dark icon of its own', 'The developer\'s dark design', 'Finder, Chrome, Notes, Music'],
               ['No dark icon, and macOS darkens it', 'A dark version macOS makes, usually the logo on a dark plate', 'Slack, Asana, Google Docs, Visual Studio Code'],
-              ['No dark icon, and macOS leaves it', 'The light icon, unchanged', 'Proton VPN, Canva, Google Drive, Zoom, Blockbench'],
+              ['No dark icon, and macOS leaves it', 'The light icon, unchanged', `<a href="${G}proton-vpn-dark-icon-mac/">Proton VPN</a>, <a href="${G}canva-dark-icon-mac/">Canva</a>, <a href="${G}google-drive-dark-icon-mac/">Google Drive</a>, <a href="${G}zoom-dark-icon-mac/">Zoom</a>, <a href="${G}blockbench-dark-icon-mac/">Blockbench</a>`],
             ],
             note: 'Checked by Wodiom on macOS 27.3 at 256 px, the size the Dock asks for. Developers change icons in updates, so an app can move between rows.',
           },
@@ -183,6 +326,8 @@ export default {
       related: ['mac-app-icons-not-dark', 'make-app-icons-dark-mac', 'replacicon'],
     },
   ],
+
+  apps: APPS.map(appPage),
 
   vs: [
     {

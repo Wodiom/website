@@ -11,7 +11,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..');
 const SITE = 'https://wodiom.com';
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wodiom', url: `${SITE}/` };
-const CSS_V = 1;
+const CSS_V = 2;
 
 // The extension guides' policy (viaduct/extensions/build.js), Umami and the Google tag included, without
 // upgrade-insecure-requests so WebKit previews over http still load the page's assets.
@@ -162,8 +162,9 @@ ${rel}
 
 function hub(p) {
   const url = `${SITE}${p.dir}guides/`;
-  const list = (kind) => p.pages.filter((g) => g.kind === kind).map((g) => `<li><a href="${pagePath(p, g)}"><span>${esc(g.crumb || g.h1)}</span><small>${esc(g.description)}</small></a></li>`).join('\n');
+  const list = (kind) => p.pages.filter((g) => g.kind === kind).map((g) => `<li><a href="${pagePath(p, g)}"><span>${esc(g.crumb || g.h1)}</span><small>${esc(g.blurb || g.description)}</small></a></li>`).join('\n');
   const guides = list('guide');
+  const apps = list('app');
   const vs = list('vs');
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: p.hub.title, description: p.hub.description, url, inLanguage: 'en', publisher: ORG, about: { '@id': `${SITE}${p.dir}#app` },
@@ -174,6 +175,7 @@ function hub(p) {
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="${p.dir}">${esc(p.name)}</a></nav>
 <header class="lead"><h1>${p.hub.h1}</h1><div class="answer"><p>${p.hub.intro}</p></div></header>
 ${guides ? `<section class="index"><h2>Guides</h2><ul>\n${guides}\n</ul></section>` : ''}
+${apps ? `<section class="index"><h2>${esc(p.hub.appsHeading)}</h2><ul>\n${apps}\n</ul></section>` : ''}
 ${vs ? `<section class="index"><h2>Comparisons</h2><ul>\n${vs}\n</ul></section>` : ''}
 </main>
 ` + foot(p);
@@ -191,7 +193,11 @@ const urls = [];
 let count = 0, hubs = 0;
 for (const f of files) {
   const p = (await import(pathToFileURL(path.join(dataDir, f)))).default;
-  p.pages = [...(p.guides || []).map((g) => ({ ...g, kind: 'guide' })), ...(p.vs || []).map((g) => ({ ...g, kind: 'vs' }))];
+  p.pages = [
+    ...(p.guides || []).map((g) => ({ ...g, kind: 'guide' })),
+    ...(p.apps || []).map((g) => ({ ...g, kind: 'app' })),
+    ...(p.vs || []).map((g) => ({ ...g, kind: 'vs' })),
+  ];
   if (!p.pages.length) continue;
   const slugs = new Set();
   for (const g of p.pages) {

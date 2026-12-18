@@ -97,6 +97,15 @@
 - https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/
 - https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/
 - https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/
+- https://wodiom.com/lampblack/guides/zoom-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/canva-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/google-drive-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/proton-vpn-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/postman-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/sublime-text-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/blockbench-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/superhuman-dark-icon-mac/
+- https://wodiom.com/lampblack/guides/thunderbird-dark-icon-mac/
 - https://wodiom.com/lampblack/vs/replacicon/
 - https://wodiom.com/lampblack/guides/
 - https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/

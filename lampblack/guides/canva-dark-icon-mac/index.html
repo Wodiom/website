@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to get a dark Canva icon on macOS Tahoe</title>
+<meta name="description" content="Canva keeps its bright icon in the Dark icon style on macOS Tahoe. Why it doesn't go dark, your options, and Lampblack's dark Canva icon.">
+<link rel="canonical" href="https://wodiom.com/lampblack/guides/canva-dark-icon-mac/">
+<meta name="theme-color" content="#0B0A08">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lampblack/assets/lampblack-appicon-dark-320.png">
+<meta property="og:title" content="How to get a dark Canva icon on macOS Tahoe">
+<meta property="og:description" content="Canva keeps its bright icon in the Dark icon style on macOS Tahoe. Why it doesn't go dark, your options, and Lampblack's dark Canva icon.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lampblack/guides/canva-dark-icon-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lampblack/assets/lampblack-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lampblack for Mac: Your whole Dock, dark. Dark icons for the apps that don’t ship one. Below, a magnified Dock of dark icons with Lampblack’s lamp in the middle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to get a dark Canva icon on macOS Tahoe">
+<meta name="twitter:description" content="Canva keeps its bright icon in the Dark icon style on macOS Tahoe. Why it doesn't go dark, your options, and Lampblack's dark Canva icon.">
+<meta name="twitter:image" content="https://wodiom.com/lampblack/assets/lampblack-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0B0A08;--surface:#131110;--elevated:#1B1816;--card:#231F1C;--ink:#EDE6D8;--body:#B4AA9B;--mute:#8F8678;--accent:#EDE6D8;--on-accent:#14110D}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A dark Canva icon for your Mac",
+ "description": "Canva keeps its bright icon in the Dark icon style on macOS Tahoe. Why it doesn't go dark, your options, and Lampblack's dark Canva icon.",
+ "url": "https://wodiom.com/lampblack/guides/canva-dark-icon-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lampblack/guides/canva-dark-icon-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lampblack/assets/lampblack-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lampblack/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lampblack",
+   "item": "https://wodiom.com/lampblack/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lampblack/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Dark Canva icon",
+   "item": "https://wodiom.com/lampblack/guides/canva-dark-icon-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Canva have a dark mode icon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in version 1.130.0. The app ships only its light icon, and macOS 27.3 doesn't make a dark one for it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a custom icon change Canva itself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Finder keeps the image in a hidden file inside the app's folder. Canva's own files and its code signature stay as they were."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do most of my other icons go dark?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Those apps ship a dark icon, or macOS makes one for them. Why some app icons don't turn dark explains the difference."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lampblack/" class="brand" aria-label="Lampblack home"><img src="/lampblack/assets/lampblack-mark.png" width="28" height="28" alt=""><span>Lampblack</span></a>
+    <div class="nav-links"><a href="/lampblack/">The app</a><a href="/lampblack/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lampblack/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lampblack/">Lampblack</a><span>/</span><a href="/lampblack/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>A dark Canva icon for your Mac</h1>
+<div class="answer"><p>Canva ships no dark icon, and macOS doesn't make one for it, so in the Dark icon style it keeps its white Canva script on a teal-to-purple gradient while the Dock around it goes dark. macOS has no setting to change one app's icon. You can paste a dark icon in Finder yourself, or let <a href="/lampblack/">Lampblack</a> make one from Canva's own logo.</p></div>
+</header>
+
+<section>
+<h2>What macOS does with the Canva icon</h2>
+<p>We checked Canva 1.130.0 on macOS 27.3 in December 2026. Its icon is an icon file with no dark set, so there's no dark version for macOS to switch to. For many icons like that, macOS makes its own dark version by setting the logo on a dark plate. It leaves Canva's icon exactly as it is.</p>
+<div class="pair">
+<figure><img src="/lampblack/assets/apps/canva-macos.webp" width="400" height="400" alt="Canva's icon as macOS shows it in the Dark icon style: the white Canva script on a teal-to-purple gradient, unchanged." loading="lazy" decoding="async"><figcaption>macOS, Dark style</figcaption></figure>
+<figure><img src="/lampblack/assets/apps/canva-lampblack.webp" width="400" height="400" alt="Lampblack's dark icon for Canva: the Canva script, in its teal-to-purple gradient, on the dark plate." loading="lazy" decoding="async"><figcaption>With Lampblack</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Other design apps in the Dark style</h2>
+<p>Checked the same day, most of them do go dark:</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">App</th><th scope="col">In the Dark icon style</th></tr></thead><tbody>
+<tr><th scope="row">Canva</th><td>Stays bright</td></tr>
+<tr><th scope="row">Figma</th><td>Ships its own dark icon</td></tr>
+<tr><th scope="row">GIMP</th><td>Ships its own dark icon</td></tr>
+<tr><th scope="row">Aseprite</th><td>macOS makes a dark version</td></tr>
+<tr><th scope="row">Blockbench</th><td>Stays bright (<a href="/lampblack/guides/blockbench-dark-icon-mac/">see its page</a>)</td></tr>
+</tbody></table></div><p class="note">Checked by Wodiom on macOS 27.3 on December 18, 2026. Developers change icons in updates, so an app can move from one row to another.</p>
+</section>
+<section>
+<h2>Ways to make the Canva icon dark</h2>
+<h3>Ask Canva</h3><p>The real fix is a dark icon inside the app. A short request to Canva, with a screenshot of your Dock, can get it on their list.</p><h3>Paste a dark icon in Finder</h3><p>Select Canva in Applications, press <kbd>⌘</kbd><kbd>I</kbd>, click the small icon at the top of the Get Info window and paste a dark image. It stays dark in every icon style, and the next Canva update that replaces the app removes it. <a href="/lampblack/guides/custom-app-icon-light-dark-mac/">Custom icons in light and dark</a> has the details.</p><h3>Use Lampblack</h3><p><a href="/lampblack/">Lampblack</a> lists Canva with the other apps macOS leaves bright and makes the Canva script, in its teal-to-purple gradient, on the dark plate. That icon shows only while the Dark style is on. In the other styles Canva shows its own icon again, and after an update Lampblack sets the dark one back. It's $9 once, for macOS 26 or later.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Canva have a dark mode icon?</summary><div><p>Not in version 1.130.0. The app ships only its light icon, and macOS 27.3 doesn't make a dark one for it.</p></div></details>
+<details><summary>Does a custom icon change Canva itself?</summary><div><p>No. Finder keeps the image in a hidden file inside the app's folder. Canva's own files and its code signature stay as they were.</p></div></details>
+<details><summary>Why do most of my other icons go dark?</summary><div><p>Those apps ship a dark icon, or macOS makes one for them. <a href="/lampblack/guides/mac-app-icons-not-dark/">Why some app icons don't turn dark</a> explains the difference.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lampblack/assets/lampblack-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lampblack</p><p>Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. $9 once, for macOS 26 or later.</p></div>
+<div class="product-actions"><a href="/lampblack/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lampblack/releases/latest/download/Lampblack.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lampblack guides</h2><ul>
+<li><a href="/lampblack/guides/blockbench-dark-icon-mac/"><span>Dark Blockbench icon</span><small>Guide</small></a></li>
+<li><a href="/lampblack/guides/google-drive-dark-icon-mac/"><span>Dark Google Drive icon</span><small>Guide</small></a></li>
+<li><a href="/lampblack/guides/mac-app-icons-not-dark/"><span>Icons that stay bright</span><small>Guide</small></a></li>
+<li><a href="/lampblack/guides/custom-app-icon-light-dark-mac/"><span>Custom icons in light and dark</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lampblack/guides/">Guides</a> · <a href="/lampblack/privacy.html">Privacy</a> · <a href="/lampblack/terms.html">Terms</a> · <a href="/lampblack/security.html">Security</a> · <a href="/lampblack/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lampblack">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lampblack/">Lampblack</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lampblack" data-more="1" data-links-only="1" data-links="Guides|/lampblack/guides/, Privacy|/lampblack/privacy.html, Terms|/lampblack/terms.html, Security|/lampblack/security.html, License|/lampblack/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lampblack"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
