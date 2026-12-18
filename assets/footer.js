@@ -1,8 +1,7 @@
 /* Global site footer.
  *
- * One footer for the product, legal, guide and docs pages. The studio pages
- * (/, /about/ and 404) end in their own contact row instead. Drop this near
- * the end of <body>:
+ * One footer for every page: the studio pages, the product, legal and guide
+ * pages, and the docs. Drop this near the end of <body>:
  *   <script src="/assets/footer.js" data-product="Viaduct" data-links="…"></script>
  *
  * Renders link columns over a large Wodiom wordmark that runs off the bottom
@@ -18,7 +17,13 @@
  * under the product's name. Without data-links-only="1", About and GitHub
  * are added to the Wodiom column. data-contact and data-github point those
  * elsewhere. data-product names the product; its icon and line come from
- * PRODUCTS below. Nothing here carries a year.
+ * PRODUCTS below. data-title names the column data-links fills when there
+ * is no product. Nothing here carries a year.
+ *
+ * The studio pages (/, /about/, 404) use data-studio="1" instead of
+ * data-product: the first
+ * column is the studio (its icon and one line), an Apps column lists every
+ * app in APPS, and the Wodiom column carries About and the support address.
  *
  * On a product page, add data-more="1" to render a "More from Wodiom"
  * strip above the footer: every app in APPS except the one named by
@@ -104,8 +109,11 @@
   var script = document.currentScript;
   var d = script ? script.dataset : {};
 
+  var studioMode = d.studio === "1";
   var product = d.product || "";
-  var info = PRODUCTS[product];
+  var info = studioMode
+    ? { href: "/", icon: "/assets/wodiom-mark-ivory.svg", tag: "An independent software and technology studio." }
+    : PRODUCTS[product];
   var contact = d.contact || "mailto:support@wodiom.com";
   var github = d.github || "https://github.com/Wodiom";
 
@@ -121,8 +129,8 @@
       (LEGAL.test(label) ? legal : own).push({ label: label, href: href });
     });
   }
-  var studio = [{ label: "Studio", href: "/" }];
-  if (d.linksOnly !== "1") {
+  var studio = studioMode ? [{ label: "About", href: "/about/" }] : [{ label: "Studio", href: "/" }];
+  if (!studioMode && d.linksOnly !== "1") {
     studio.push({ label: "About", href: "/about/" });
     studio.push({ label: "GitHub", href: github });
   }
@@ -208,14 +216,16 @@
   }
 
   var columns = [];
-  if (own.length) columns.push(col(product || "Links", own));
+  if (studioMode) columns.push(col("Apps", APPS.map(function (app) { return { label: app.name, href: app.href }; })));
+  if (own.length) columns.push(col(product || d.title || "Links", own));
   if (legal.length) columns.push(col("Legal", legal));
   columns.push(col("Wodiom", studio));
 
-  var brandHtml = product
+  var brandName = studioMode ? "Wodiom" : product;
+  var brandHtml = brandName
     ? '<a class="mel-brand" href="' + (info ? info.href : "/") + '">' +
         (info ? '<img src="' + info.icon + '" alt="" width="40" height="40" loading="lazy" decoding="async">' : "") +
-        product + "</a>" +
+        brandName + "</a>" +
         (info ? '<p class="mel-tag">' + info.tag + "</p>" : "")
     : "";
 
