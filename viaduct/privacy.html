@@ -98,7 +98,7 @@
   <main class="wrap">
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 16, 2026</p>
+    <p class="meta">Last updated: December 18, 2026</p>
 
     <p>
       Viaduct is a native macOS app that converts Google Chrome extensions into
@@ -144,7 +144,10 @@
       prompt and nowhere else, so it never leaves your Mac, and it never goes
       into a log or a problem report. To remove it, click Remove under
       Settings → Extensions → Without Xcode. Viaduct also deletes it when
-      Safari stops accepting it or once your extensions are rebuilt with Xcode.
+      Safari turns it down or once your extensions are rebuilt with Xcode. If
+      you were typing while it went in and your keys landed in Safari's
+      password field too, Viaduct enters it once more and keeps it, since
+      Safari never judged the password itself.
       If you delete Viaduct, the password stays in the keychain until you
       remove it in Viaduct's Settings or in Keychain Access.
     </p>
@@ -155,6 +158,24 @@
       Viaduct has to send a real click to Safari. It uses that access only in
       Safari's Settings window: to fill the password prompt, click Add
       Temporary Extension and pick the extension's folder.
+    </p>
+    <p>
+      While Viaduct clicks or presses a key there, it holds back your own
+      mouse and keyboard for up to two seconds, so nothing you do lands in the
+      middle, and then puts the pointer back where it was. Before it enters
+      your password, it waits until you stop typing. To tell, it watches how
+      many keys are pressed, never which ones. Viaduct doesn't record or keep
+      any of your input.
+    </p>
+    <p>
+      Without Xcode, Viaduct also asks for Full Disk Access so it can read
+      Safari's list of extensions, which macOS keeps in Safari's own folder.
+      It reads only that list: which extensions Safari has loaded, and when
+      you uninstalled one of Viaduct's. Viaduct then stops adding that
+      extension back, shows it as "Removed in Safari" with a Restore button
+      for a week, and after that deletes its files. The record of what you
+      removed stays on your Mac. Without Full Disk Access, Viaduct still adds
+      your extensions, but it can't tell when you remove one.
     </p>
     <p>
       If an earlier version of Viaduct kept Firefox add-ons on this Mac, the
