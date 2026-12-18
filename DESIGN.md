@@ -7,9 +7,9 @@ sells small engineered tools; Viaduct is literally named after a bridge).
 ## Name
 
 Always **Wodiom**: one word, capital W. The wordmark in the studio pages'
-title block is "Wodiom" in Satoshi Bold (Fontshare, ITF Free Font License,
+nav is "Wodiom" in Satoshi Bold (Fontshare, ITF Free Font License,
 which allows wordmarks), tracked `-.025em` and outlined to one SVG path, so
-no font file loads. Its height is 32px, or 28px under 900px. Everywhere else
+no font file loads. Its height is 28px, or 24px under 640px. Everywhere else
 (titles, alt text and structured data included) the name is written Wodiom.
 
 The studio used to be Magicelk Labs. That name survives in three places on
@@ -48,9 +48,10 @@ Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lavaduct**, 
   family is Switzer, Fontshare's variable file in
   `assets/fonts/switzer-variable.woff2`. Its face is declared in
   `assets/studio.css` rather than fonts.css, because no other page uses it
-  and those pages skip fonts.css altogether. Weight 300 in capitals for the
-  page heading, 400 for everything else. Labels, links and app names are
-  capitals tracked `.16em` to `.17em`; running text is sentence case.
+  and those pages skip fonts.css altogether. Weight 420 for the panel
+  headline, 300 for the pillars, 500 for app names (sentence case), 400
+  for everything else. Labels and nav links are capitals tracked `.16em` to
+  `.17em`; running text is sentence case.
 - Emphasis inside headings: color (brass or teal) + weight. Never a second
   family, never italic.
 
@@ -81,14 +82,19 @@ raises it as the add-ons come back. `--canvas`, `--surface` and `--lava` are
 together. Its pricing band is the arch's gradient, `#AE3D1A` to `#7C1F1A`,
 with a white button in dark lava.
 
-The studio pages (`/`, `/about/`, 404) are a drawing sheet and stand apart
-from that ladder. Warm charcoal paper `#2A2622`, on the walnut side of the
-mark. One line colour, ivory `#F1E8DA`, for every rule, name and heading.
-`#B5ACA0` for running text, 6.7:1 on the paper. No accent, no surface steps,
-no shadows, no grain. The app objects on the home page are the only colour,
-so adding an app adds colour without touching the theme. The mark's maple
-`#DCC086` and walnut `#352116` appear only in the favicon and the social
-avatars. The tokens live in `assets/studio.css`.
+The studio pages (`/`, `/about/`, 404) stand apart from that ladder. Warm
+charcoal paper `#2A2622`, on the walnut side of the mark. Ivory `#F1E8DA`
+for names and headings, `#B5ACA0` for running text, 6.7:1 on the paper. No
+surface steps and no grain. The studio pages add the mark's own woods,
+chosen by the owner (direction 04, 2026-12-18): each opens on a panel that runs
+from near-black walnut `#140C08` at the top through `#241710`, `#2E1D12`,
+`#3E2717` and `#5A3C22` to `#B8925A` and maple `#DCC086` at the foot, and
+the mark inside it is maple with walnut `#352116` edges, as in the favicon.
+The light stays in the bottom fifth so the headline (cream `#FFF7EA`) and
+its line (`#D9C9B0`, 6:1 or better) always sit on dark wood. Maple is the
+home page's one accent: the mark, the pillar numbers and the platform
+lines. The covers carry the rest of the colour, so adding an app never
+touches the theme. Tokens: `assets/studio.css`.
 
 **Committed color, not timid accents.** Viaduct's brand surfaces are drenched
 in deep teal (`linear-gradient(168deg,#0F4D48,#093732)`, the `--band-top` /
@@ -137,7 +143,8 @@ scheme is a bug.
   GlassSurface displacement map (`#nav-glass`), Chromium-gated behind
   `html.glassy`, plain `backdrop-filter: blur()` everywhere else. The product
   pages draw it as a 16px-cornered bar. The studio pages have no pill: their
-  nav is two cells of the title block.
+  nav is the wordmark and two capitals links, the current page's on a soft
+  ivory pill.
   Every Viaduct page (product, extension guides, legal) loads the one copy in
   `viaduct/assets/nav.{css,js}`; `nav.js` injects the filter itself, so a page
   only needs the `<header id="nav" class="nav">` markup, the two files, and
@@ -241,52 +248,86 @@ scheme is a bug.
 
 ### The studio pages
 
-`/`, `/about/` and 404 are drawing sheets: ruled frames (1.2px ivory line,
-16px corners, 0.8px rules between cells) stacked 12px apart on the paper.
-One stylesheet, `assets/studio.css`, and no script of their own.
+One stylesheet, `assets/studio.css`, and no script of their own on any of
+them; footer.js draws the footer.
 
-- **Title block.** Every studio page opens with the same frame: the name, the
-  page's `<h1>`, and two link cells, Apps and About. The name's cell is 270px
-  wide (`--label`), and the label column on About sits under it.
-- **Home.** The studio, then its apps, as two frames inside `<main>`.
-  - **Studio frame.** Top: the `<h2>` "Software that takes the friction out
-    of your work." and one line about the studio, beside the mark as a line
-    drawing (its axis and a cross on each pin), not sticky. Below: four
-    pillars two by two (Friction removed, Finished down to the details,
-    Independent, Wherever you work), each a brass number, a heading and one
-    sentence. Under a pillar sit proof rows: an app's object at 44px and one
-    line naming that app, linked, with a fact from its own page.
-  - **Apps frame** (`#apps`): an "Apps" bar, then each app's poster
-    (`assets/<app>-cover.webp`) with its name, its sentence and a brass
-    platform line ("Mac · Windows · Linux"); the whole cell is the link.
-    Viaduct CLI and Lavaduct CLI have their own posters here like the apps.
-    Two across; an odd last poster takes the whole row, its cover the size
-    of the others on the left and its name, sentence and platform line on
-    the right.
-  - Under 900px everything is one column and the drawing follows the
-    headline.
-- **About and 404.** Rows of a label and its text (`.notes`), or one sentence
-  and a Home cell (`.lost`). About has Studio, How we choose, What we hold
-  to (the four pillars at length), Apps (each app, then Viaduct CLI and
-  Lavaduct CLI on their own rows) and Contact.
-- **Contact row.** The last frame on each: the support address, then the
-  social accounts as cells; three across under 900px.
+- **Home**. Open: no frames and no rules, sections
+  separated by space. The owner found the ruled frames "old choppy and not
+  modern" and picked comp 04 from side-by-side comps
+  (`brand/wodiom/site-concept/modern/`) on 2026-12-18, after a day on 05,
+  where the outline mark sat on the paper and the wood panel held the apps.
+  - **Nav.** The wordmark on the left, Apps and About on the right as
+    capitals, 44px tall targets.
+  - **Hero panel.** The first screen is the wood panel (`.hero`, 22px
+    corners, 10px from the window edges, at least the screen's height
+    under the nav). Inside it, centred: the mark in maple with walnut edges
+    (`.slat`, filled so folded legs hide each other), its axis dashed
+    through it in maple, then the `<h1>` "Software that takes the friction
+    out of your work." in weight 420 up to 76px, and one line about the
+    studio. A 7px grid of ivory dots at 10% grows toward the light
+    (`.hero::before`). Two lines of headline from 360px up. The mark is
+    sized by the smaller of 300px, 56vw and 44svh, so a phone on its side
+    still shows the headline. No ruler: one was tried along a panel edge,
+    drawn in and then static, and the owner had it removed.
+  - **Apps** (`#apps`). On the paper under the panel: a quiet capitals
+    title, then a bento of frames (owner's pick on 2026-12-18: comp A in
+    `brand/wodiom/site-concept/modern/apps/`, "with frames like More from
+    Wodiom"). Each app is a `--surface` (`#332D28`) frame with 28px
+    corners, its cover (`assets/<app>-cover.webp`) inset 10px with 20px
+    corners, then the app's icon at 40px (the one footer.js uses), its name
+    in sentence case at 24px, a maple platform line, and its sentence. The
+    whole frame is the link. Viaduct and Lavaduct lead (`li.lead`, half the
+    row), then Spyglass, Lector and Lampblack three across, then Viaduct CLI
+    and Lavaduct CLI as leads; leads come in pairs and the rest in threes.
+    Under 1000px two across, with the fifth card (Lampblack) taking the
+    full row; one column under 640px.
+  - **What we hold to.** A quiet capitals title, then the four pillars
+    (Friction removed, Finished down to the details, Independent, Wherever
+    you work) as a manifesto, one per row: a maple number, the pillar at up
+    to 72px in weight 300, its sentence on the right. No proof rows, icons
+    or boxes; the owner disliked the app proof rows and picked this from
+    three takes on 2026-12-17 (`brand/wodiom/site-concept/modern/pillars/`,
+    A). Below 1000px the sentence moves under the pillar, indented with it
+    past the number.
+  - **Footer.** The shared footer from `assets/footer.js` in studio mode
+    (`data-studio="1"`): the Wodiom icon (`assets/wodiom-mark-ivory.svg`, a
+    walnut W on an ivory tile, picked by the owner on 2026-12-18 because the
+    walnut tile of the touch icon sank into the charcoal), name and one
+    line, then Apps (every
+    app in `APPS`), Follow (the social accounts, from `data-links` with
+    `data-title="Follow"`), and Wodiom (About and the support address), over
+    the large wordmark. The owner asked for "the classic footer" in place of
+    the contact row (2026-12-18). Its name is set in Switzer by
+    `studio.css`, which also defines the `--body`, `--mute`, `--hair` and
+    `--accent` (maple) it reads. A `<noscript>` row carries the same links.
+- **About and 404** follow the home page (2026-12-18, owner: "update the
+  other pages of wodiom"; the ruled drawing sheet they wore is gone): the
+  same nav, then a shorter panel (`.hero.hero--page`) with a 170px mark
+  that opens on load and the page's `<h1>`, then the shared footer.
+  - **About**: "About Wodiom" in the panel, then rows of a quiet capitals
+    label and its text, 260px and the rest, 80px apart, no rules
+    (`.notes`): Studio, How we choose, What we hold to (the four pillars at
+    length), Apps (each app, then Viaduct CLI and Lavaduct CLI) and
+    Contact. Under 1000px the label sits above its text.
+  - **404**: "Page not found", its sentence and a cream "Back to home" pill
+    (`.back`) inside the panel.
 
 The pillars speak for the studio, never for what the apps do: the studio
 will ship apps that run on every OS, use other toolkits, sync to a cloud or
 need an account (Lantern does all four). So no "one job", "on your
 computer", "no accounts" or "native" claim as a pillar; a fact like that
-goes in a proof row under the app it is true of.
+belongs on the app's own page.
 
 What stays off these pages: dimensions, part codes, tables, captions, a
-second accent, a closing band. Brass (`--brass`, `#C9A46A`) is the one
-accent, and only on the pillar numbers and the platform lines. And nothing
-that goes stale with a release: no app count, version, date or copyright
-year.
+second accent, a closing band. And nothing that goes stale with a release:
+no app count, version, date or copyright year.
 
-To add an app: one poster `<li>` before the developer cell in `index.html`
-(its cover, name, sentence, platforms and href), its proof rows under the
-pillars it shows, and its row on About.
+To add an app: one `<li>` in `.covers` in `index.html` (its cover, icon,
+name, platforms, sentence and href; `class="lead"` if it joins a lead
+pair), its row on About, and a
+link in the `<noscript>` footer row of all three studio pages. Keep leads
+in pairs and the rest in threes, or a row is left part empty. The footer's
+Apps column comes from `APPS` in footer.js.
 
 ### More from Wodiom
 
@@ -305,10 +346,12 @@ product page's `<noscript>` footer.
 
 ### Footer
 
-`assets/footer.js` draws it on every product, legal, guide and docs page:
-the product's icon, name and one line (from `PRODUCTS`), then link columns
-for the product, Legal and Wodiom (Studio and support@wodiom.com), sorted
-from `data-links`. Each link fills its row: hover lights the row in the
+`assets/footer.js` draws it on the home page and every product, legal,
+guide and docs page: the product's icon, name and one line (from
+`PRODUCTS`), then link columns for the product, Legal and Wodiom (Studio and
+support@wodiom.com), sorted from `data-links`. On the home page
+`data-studio="1"` swaps the product for the studio and adds an Apps column
+(see "The studio pages"). Each link fills its row: hover lights the row in the
 accent, dims the column's other links and slides in an arrow. Under the
 columns, "Wodiom" in Satoshi Bold runs the full width at 6% white and off the
 bottom edge, with the icon's folding-rule mark standing in for the W; it
@@ -316,12 +359,29 @@ links home and builds letter by letter when it scrolls in.
 
 ## Motion
 
-The studio pages barely move. On the home page the mark's outline draws
-itself once on load: each contour is its own `<path pathLength="1">`, and a
-0.9s CSS animation in `assets/studio.css` runs its dash offset from 1 to 0.
-The dashes exist only inside the keyframes, so under reduced motion, or
-where the animation does not run, the lines are simply there. Hovering a
-poster lifts it 2px and underlines the app's name. No script, nothing loops.
+The studio pages move in CSS only, no script, and nothing loops. About and
+404 share the panel's two load moves (the rule opens, the light lands);
+the scroll-ins are the home page's.
+
+- **The rule opens.** On load the mark unfolds like the folding rule it
+  is: the inner legs swing out from the top pin (1.1s), the outer legs from
+  their own pins a beat later (1.2s), then the dashed axis fades in. The
+  headline and its line rise 14px with it.
+- **The light lands on the panel.** The panel's wood is 160% of its
+  height; it loads showing the dark top part and slides to the bottom part
+  (1.8s), so the maple rises from the foot while the rule opens, and the
+  dots fade in after it. Without the animation the wood is simply lit.
+- **Posters and pillar rows come up as they scroll in**, tied to the scroll
+  by `animation-timeline: view()` rather than a timer, with the second and
+  third poster column a little behind the first. Browsers without scroll
+  timelines show them in place.
+- **Hover** on an app frame matches More from Wodiom: it lifts 8px with a
+  .8° tilt (the other way on even cards), lightens to `--elevated`
+  (`#3B342E`) and zooms its cover 5%; pressing scales it to .97.
+
+Every animation starts from a folded or lower state and sits inside
+`prefers-reduced-motion: no-preference`, so under reduced motion, or
+without the animation, the page is simply there.
 
 There is no shared motion runtime. `assets/motion.js` and its `data-mm-*`
 attributes (GSAP, ScrollTrigger, SplitText and Lenis from a CDN) belonged to
@@ -718,8 +778,7 @@ scripts that make its images.
   rendition (maroon tile) and the media kit's `lavaduct-appicon-1200.png` are
   the light one; wherever the icon shows with its tile, use the Dark one.
   `lavaduct-mark.png` is the arch alone (the `AppIcon.icon` glyph), for the
-  nav pill, and `assets/lavaduct-tool.webp` the same glyph at 280px for the
-  studio sheet.
+  nav pill.
 - Lavaduct's captures are its own interface. The hero clip, its poster and
   end frames, the restart rows and the Settings shots come from the native Mac
   app's Debug build, driven by a local variant of its `LAVADUCT_UI_TOUR`
@@ -753,8 +812,7 @@ scripts that make its images.
 - `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, as
   macOS draws it in the Dark style; `lampblack-mark.png` is the lamp and its
   smoke alone (the logo layer the app's own generator lifts), for the nav
-  pill, and `assets/lampblack-tool.webp` the same glyph at 280px for the
-  studio sheet.
+  pill.
 - Every Lampblack image is a render or a capture, written by
   `website/tools/assets.py` in the app repo from `lampblack-cli layers`
   output; nothing is drawn. `lampblack/assets/dock/<slug>-before.webp` and
@@ -793,8 +851,10 @@ scripts that make its images.
   three pins, with a square cap cut off each free end. The brand files (kept
   outside this repo) are a trace of a bitmap. What ships here is the same W
   constructed from its measurements, so its lines are clean at any size.
-  - On the home page it is inline SVG in outline, one `<path>` per contour.
-  - The name in the title block is inline SVG too: W O D I O M built from the
+  - On the home page it is inline SVG, maple with walnut edges, one `<path>` per contour,
+    grouped by leg: `.il`/`.ir` turn on the top pin, `.ol`/`.or` on the pin
+    at the foot of their inner leg, which is what lets it unfold.
+  - The name in the studio nav is inline SVG too: W O D I O M built from the
     same sections, with a square O. It ships as paths, so there is no font to
     load.
   - `assets/favicon.svg` — the mark in maple `#DCC086` on a walnut `#352116`
@@ -802,10 +862,9 @@ scripts that make its images.
     `assets/favicon.png` (512×512) and `assets/apple-touch-icon.png`
     (180×180) are that file rendered; iOS applies its own rounded mask, so
     drawing one here would double-round it. The icon links carry `?v=N`.
-- `assets/spyglass-tool.webp`, `assets/viaduct-tool.webp` and
-  `assets/lector-tool.webp` are the app rows on the home page: the object
-  layer of each app's icon, cropped to its edges, 280px tall and drawn at
-  140px, `cwebp -q 90`. A new app needs one.
+- `assets/wodiom-mark-ivory.svg` is the footer icon on the home page: the
+  favicon's mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128
+  corners. Footer only; the favicon and touch icon stay maple on walnut.
 - `assets/og-home.jpg` (1200×630) is the studio pages' social card: the name,
   the headline and the mark as a line drawing. It names no apps, so a new app
   does not mean a new card.

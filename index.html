@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="Software that takes the friction out of your work.">
 <meta name="twitter:image" content="https://wodiom.com/assets/og-home.jpg?v=4">
 <link rel="preload" href="/assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=3">
+<link rel="stylesheet" href="/assets/studio.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,154 +79,132 @@
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
-<div class="page">
-
-  <!-- The name is "Wodiom" set in Satoshi Bold (Fontshare, ITF Free Font
-       License, which allows wordmarks), outlined to paths: no font to load. -->
-  <header class="frame tb">
+<!-- The name is "Wodiom" set in Satoshi Bold (Fontshare, ITF Free Font
+     License, which allows wordmarks), outlined to paths: no font to load. -->
+<header class="wrap nav">
     <a class="brand" href="/" aria-label="Wodiom">
       <svg viewBox="0 0 3711 757" aria-hidden="true" focusable="false" fill="currentColor"><path d="M218 744 0 13H133L249 399Q271 477 282 544Q295 473 318 399L433 13H574L687 399Q707 469 722 544Q740 459 757 400L875 13H1005L783 744H659L503 212L344 744ZM1032.5 683.5Q958 611 958 496Q958 381 1032.5 308.5Q1107 236 1222 236Q1337 236 1411.5 308.5Q1486 381 1486 496Q1486 611 1411.5 683.5Q1337 756 1222 756Q1107 756 1032.5 683.5ZM1119.5 387Q1080 429 1080 496Q1080 563 1119.5 605Q1159 647 1222 647Q1285 647 1324.5 605Q1364 563 1364 496Q1364 429 1324.5 387Q1285 345 1222 345Q1159 345 1119.5 387ZM1761 757Q1655 757 1592 686Q1529 615 1529 499Q1529 382 1593.5 308.5Q1658 235 1768 235Q1820 235 1863 255.5Q1906 276 1929 313V0H2050V744H1938L1930 667Q1908 709 1863 733Q1818 757 1761 757ZM1688 603.5Q1725 645 1788 645Q1851 645 1889.5 603.5Q1928 562 1928 495Q1928 428 1889.5 386Q1851 344 1788 344Q1725 344 1688 386Q1651 428 1651 495Q1651 562 1688 603.5ZM2213 151Q2182 151 2160 129.5Q2138 108 2138 77Q2138 46 2159.5 25Q2181 4 2213 4Q2243 4 2264.5 25Q2286 46 2286 77Q2286 108 2264.5 129.5Q2243 151 2213 151ZM2152 744V250H2274V744ZM2420.5 683.5Q2346 611 2346 496Q2346 381 2420.5 308.5Q2495 236 2610 236Q2725 236 2799.5 308.5Q2874 381 2874 496Q2874 611 2799.5 683.5Q2725 756 2610 756Q2495 756 2420.5 683.5ZM2507.5 387Q2468 429 2468 496Q2468 563 2507.5 605Q2547 647 2610 647Q2673 647 2712.5 605Q2752 563 2752 496Q2752 429 2712.5 387Q2673 345 2610 345Q2547 345 2507.5 387ZM3068 744H2946V250H3058L3068 308Q3113 235 3214 235Q3324 235 3367 329Q3386 286 3428 260.5Q3470 235 3525 235Q3614 235 3662.5 284.5Q3711 334 3711 421V744H3590V453Q3590 401 3564 373Q3538 345 3494 345Q3448 345 3419 375.5Q3390 406 3390 464V744H3268V452Q3268 401 3242.5 373.5Q3217 346 3173 346Q3127 346 3097.5 376.5Q3068 407 3068 464Z"/></svg>
     </a>
-    <div class="head">
-      <h1>Software and technology</h1>
-    </div>
     <nav aria-label="Primary">
-      <a class="cell" href="#apps">Apps</a>
-      <a class="cell" href="/about/">About</a>
+      <ul>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
     </nav>
-  </header>
+</header>
 
-  <main>
-  <!-- The studio first, then its apps. Each pillar speaks for the studio; the
-       rows under it are facts about one app, so a new app adds rows and never
-       makes a pillar untrue. -->
-  <section class="frame studio" aria-labelledby="studio-h">
-    <div class="lede">
-      <div class="say">
-        <h2 id="studio-h">Software that takes the friction out of your work.</h2>
-        <p>Wodiom is an independent studio. We build tools for people who spend their day on a computer, and we finish every detail.</p>
-      </div>
-    <svg class="draw" viewBox="0 0 700 650" role="img" aria-label="The Wodiom mark, a folding rule opened into a W, as a line drawing">
-    <g class="cl">
-    <path d="M350,64V586"/>
-    <path d="M194.9,513.8h48M218.9,489.8v48"/>
-    <path d="M326,190.3h48"/>
-    <path d="M457.1,513.8h48M481.1,489.8v48"/>
-    </g>
-    <g class="ol">
-    <path pathLength="1" d="M520.9,527L642.4,155.4L562.5,129L441.1,500.6C433.8,523 445.7,546.8 468.1,554C489.9,561.3 514.3,548.7 520.9,527Z"/>
-    <path pathLength="1" d="M388.9,206.2C398.2,184.4 387.6,160 365.8,151.4C344.1,142.2 319.6,152.7 311.1,174.5L179.7,497.9C171.1,519.7 181.7,544.1 202.8,552.7C224.6,561.9 249,551.4 258.3,529.6L388.9,206.2Z"/>
-    <path pathLength="1" d="M218.7,377.1L137.5,129L57.6,155.4L169.2,498.6L171.1,494.6L218.7,377.1Z"/>
-    <path pathLength="1" d="M355.3,315.1L430.5,501.9C431.2,500.6 431.2,499.2 431.8,497.9L471.4,377.1L400.2,202.2C399.5,204.9 398.8,207.5 398.2,209.5L355.3,315.1Z"/>
-    <path pathLength="1" d="M187.6,418.7C183,420 178.4,417.4 177.1,413.4L99.2,174.5C97.2,169.9 99.9,165.3 104.5,164C109.1,162 113.7,164.6 115,169.2L192.9,408.2C194.9,412.1 192.3,417.4 187.6,418.7Z"/>
-    <path pathLength="1" d="M595.5,164C600.1,165.3 602.8,169.9 600.8,174.5L522.9,413.4C521.6,417.4 517,420 512.4,418.7C507.7,417.4 505.1,412.1 507.1,408.2L585,169.2C586.3,164.6 590.9,162 595.5,164Z"/>
-    <path pathLength="1" d="M267.5,416.1C265.5,420.7 260.9,422.7 256.3,420.7C252.3,419.4 250.3,414.1 251.7,410.1L304.5,280.1C306.4,275.5 311.1,273.5 315.7,275.5C319.6,276.8 322.3,282.1 320.3,286.1L267.5,416.1Z"/>
-    <path pathLength="1" d="M395.5,280.1L448.3,410.1C449.7,414.1 447.7,419.4 443.7,420.7C439.1,422.7 434.5,420.7 432.5,416.1L379.7,286.1C377.7,282.1 380.4,276.8 384.3,275.5C388.9,273.5 393.6,275.5 395.5,280.1Z"/>
-    <path pathLength="1" d="M45.7,120.4L54.3,146.1L134.8,119.7L126.3,94L45.7,120.4Z"/>
-    <path pathLength="1" d="M565.2,119.7L645.7,146.1L654.3,120.4L573.7,94L565.2,119.7Z"/>
-    <path pathLength="1" d="M363.9,190.4C363.9,197.6 357.3,204.2 350,204.2C342.7,204.2 336.1,197.6 336.1,190.4C336.1,182.4 342.7,176.5 350,176.5C357.3,176.5 363.9,182.4 363.9,190.4Z"/>
-    <path pathLength="1" d="M218.7,527.6C211.4,527.6 205.5,521.7 205.5,513.8C205.5,506.5 211.4,499.9 218.7,499.9C226.6,499.9 232.5,506.5 232.5,513.8C232.5,521.7 226.6,527.6 218.7,527.6Z"/>
-    <path pathLength="1" d="M481.3,499.9C488.6,499.9 494.5,506.5 494.5,513.8C494.5,521.7 488.6,527.6 481.3,527.6C473.4,527.6 467.5,521.7 467.5,513.8C467.5,506.5 473.4,499.9 481.3,499.9Z"/>
-    </g></svg>
-    </div>
-    <ol class="pillars">
-      <li>
-        <span class="n" aria-hidden="true">01</span>
-        <h3>Friction, removed</h3>
-        <p>Each tool starts from something that wastes your time, and makes it go away.</p>
-        <ul class="proof">
-          <li><img src="/assets/lector-tool.webp" alt="" width="224" height="280" loading="lazy" decoding="async"><p><a href="/lector/">Lector</a> copies text you can't select with one shortcut.</p></li>
-          <li><img src="/assets/spyglass-tool.webp" alt="" width="281" height="280" loading="lazy" decoding="async"><p><a href="/spyglass/">Spyglass</a> opens a Google Doc that Quick Look shows as a line of JSON.</p></li>
-        </ul>
-      </li>
-      <li>
-        <span class="n" aria-hidden="true">02</span>
-        <h3>Finished, down to the details</h3>
-        <p>Nothing ships half-done, and the small things get the same care as the big ones.</p>
-        <ul class="proof">
-          <li><img src="/assets/lector-tool.webp" alt="" width="224" height="280" loading="lazy" decoding="async"><p><a href="/lector/">Lector</a> translates in place, at the size and weight of the original.</p></li>
-          <li><img src="/assets/lampblack-tool.webp" alt="" width="307" height="280" loading="lazy" decoding="async"><p><a href="/lampblack/">Lampblack</a> makes each dark icon from the app's own icon.</p></li>
-          <li><img src="/assets/viaduct-tool.webp" alt="" width="287" height="280" loading="lazy" decoding="async"><p><a href="/viaduct/">Viaduct</a> installs extensions straight from the Chrome Web Store page.</p></li>
-        </ul>
-      </li>
-      <li>
-        <span class="n" aria-hidden="true">03</span>
-        <h3>Independent</h3>
-        <p>No investors. Wodiom is paid for by the people who buy its apps, so it answers to them.</p>
-      </li>
-      <li>
-        <span class="n" aria-hidden="true">04</span>
-        <h3>Wherever you work</h3>
-        <p>Wodiom started on the Mac. The tools now go where the work is.</p>
-        <ul class="proof">
-          <li><img src="/assets/lavaduct-tool.webp" alt="" width="287" height="280" loading="lazy" decoding="async"><p><a href="/lavaduct/">Lavaduct</a> runs on Windows, Linux and macOS.</p></li>
-          <li><img src="/assets/viaduct-tool.webp" alt="" width="287" height="280" loading="lazy" decoding="async"><p><a href="/viaduct/">Viaduct</a> puts extensions in Safari on iPhone and iPad too.</p></li>
-        </ul>
-      </li>
-    </ol>
+<main>
+  <section class="hero">
+    <!-- The mark is a folding rule: four legs hinged at three pins. On load
+         it opens from a closed stack into the W while the light lands on
+         the panel. -->
+    <svg class="rule" viewBox="40 60 620 520" role="img" aria-label="The Wodiom mark, a folding rule opened into a W">
+      <path class="cl" d="M350,64V586"/>
+      <g class="leg il">
+        <path class="slat" d="M388.9,206.2C398.2,184.4 387.6,160 365.8,151.4C344.1,142.2 319.6,152.7 311.1,174.5L179.7,497.9C171.1,519.7 181.7,544.1 202.8,552.7C224.6,561.9 249,551.4 258.3,529.6L388.9,206.2Z"/>
+        <path class="slat" d="M267.5,416.1C265.5,420.7 260.9,422.7 256.3,420.7C252.3,419.4 250.3,414.1 251.7,410.1L304.5,280.1C306.4,275.5 311.1,273.5 315.7,275.5C319.6,276.8 322.3,282.1 320.3,286.1L267.5,416.1Z"/>
+        <g class="leg ol">
+          <path class="slat" d="M218.7,377.1L137.5,129L57.6,155.4L169.2,498.6L171.1,494.6L218.7,377.1Z"/>
+          <path class="slat" d="M187.6,418.7C183,420 178.4,417.4 177.1,413.4L99.2,174.5C97.2,169.9 99.9,165.3 104.5,164C109.1,162 113.7,164.6 115,169.2L192.9,408.2C194.9,412.1 192.3,417.4 187.6,418.7Z"/>
+          <path class="slat" d="M45.7,120.4L54.3,146.1L134.8,119.7L126.3,94L45.7,120.4Z"/>
+        </g>
+        <path class="slat" d="M218.7,527.6C211.4,527.6 205.5,521.7 205.5,513.8C205.5,506.5 211.4,499.9 218.7,499.9C226.6,499.9 232.5,506.5 232.5,513.8C232.5,521.7 226.6,527.6 218.7,527.6Z"/>
+      </g>
+      <g class="leg ir">
+        <path class="slat" d="M355.3,315.1L430.5,501.9C431.2,500.6 431.2,499.2 431.8,497.9L471.4,377.1L400.2,202.2C399.5,204.9 398.8,207.5 398.2,209.5L355.3,315.1Z"/>
+        <path class="slat" d="M395.5,280.1L448.3,410.1C449.7,414.1 447.7,419.4 443.7,420.7C439.1,422.7 434.5,420.7 432.5,416.1L379.7,286.1C377.7,282.1 380.4,276.8 384.3,275.5C388.9,273.5 393.6,275.5 395.5,280.1Z"/>
+        <g class="leg or">
+          <path class="slat" d="M520.9,527L642.4,155.4L562.5,129L441.1,500.6C433.8,523 445.7,546.8 468.1,554C489.9,561.3 514.3,548.7 520.9,527Z"/>
+          <path class="slat" d="M595.5,164C600.1,165.3 602.8,169.9 600.8,174.5L522.9,413.4C521.6,417.4 517,420 512.4,418.7C507.7,417.4 505.1,412.1 507.1,408.2L585,169.2C586.3,164.6 590.9,162 595.5,164Z"/>
+          <path class="slat" d="M565.2,119.7L645.7,146.1L654.3,120.4L573.7,94L565.2,119.7Z"/>
+          <path class="slat" d="M481.3,499.9C488.6,499.9 494.5,506.5 494.5,513.8C494.5,521.7 488.6,527.6 481.3,527.6C473.4,527.6 467.5,521.7 467.5,513.8C467.5,506.5 473.4,499.9 481.3,499.9Z"/>
+        </g>
+      </g>
+      <path class="slat" d="M363.9,190.4C363.9,197.6 357.3,204.2 350,204.2C342.7,204.2 336.1,197.6 336.1,190.4C336.1,182.4 342.7,176.5 350,176.5C357.3,176.5 363.9,182.4 363.9,190.4Z"/>
+    </svg>
+    <h1>Software that takes the friction out of your work.</h1>
+    <p>Wodiom is an independent studio building tools for people who spend their day on a computer.</p>
   </section>
 
-  <!-- A new app is one more <li> before the developer cell. With an even
-       number of apps that cell spans both columns. -->
-  <section class="frame shelf" id="apps" aria-labelledby="apps-h">
-    <h2 class="bar" id="apps-h">Apps</h2>
+  <!-- A new app is one more <li>. A lead (class="lead") takes half the
+       row, the others a third, so leads come in pairs and the rest in
+       threes. The icon is the one footer.js uses for the app. -->
+  <section class="wrap apps" id="apps" aria-labelledby="apps-h">
+    <h2 class="title" id="apps-h">Apps</h2>
     <ul class="covers">
-      <li><a class="cover" href="/spyglass/">
-        <img src="/assets/spyglass-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Spyglass</h3>
-        <p>Press Space on a notebook, a zip or a Google Doc and see what's inside.</p>
-        <span class="where">Mac</span>
-      </a></li>
-      <li><a class="cover" href="/viaduct/">
-        <img src="/assets/viaduct-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Viaduct</h3>
+      <li class="lead"><a class="cover" href="/viaduct/">
+        <div class="art"><img src="/assets/viaduct-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/viaduct/assets/viaduct-icon-dark.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Viaduct</h3><span class="where">Mac · iPhone · iPad</span></div>
         <p>Get Chrome extensions into Safari straight from the Chrome Web Store.</p>
-        <span class="where">Mac · iPhone · iPad</span>
       </a></li>
-      <li><a class="cover" href="/lavaduct/">
-        <img src="/assets/lavaduct-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Lavaduct</h3>
+      <li class="lead"><a class="cover" href="/lavaduct/">
+        <div class="art"><img src="/assets/lavaduct-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Lavaduct</h3><span class="where">Mac · Windows · Linux</span></div>
         <p>Turn Chrome extensions into Firefox add-ons that stay after Firefox quits.</p>
-        <span class="where">Mac · Windows · Linux</span>
+      </a></li>
+      <li><a class="cover" href="/spyglass/">
+        <div class="art"><img src="/assets/spyglass-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/spyglass/assets/spyglass-appicon-dark-320.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Spyglass</h3><span class="where">Mac</span></div>
+        <p>Press Space on a notebook, a zip or a Google Doc and see what's inside.</p>
       </a></li>
       <li><a class="cover" href="/lector/">
-        <img src="/assets/lector-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Lector</h3>
+        <div class="art"><img src="/assets/lector-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/lector/assets/lector-appicon-dark-320.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Lector</h3><span class="where">Mac</span></div>
         <p>Press a shortcut and the text on your screen is copied, or translated in place.</p>
-        <span class="where">Mac</span>
       </a></li>
       <li><a class="cover" href="/lampblack/">
-        <img src="/assets/lampblack-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Lampblack</h3>
+        <div class="art"><img src="/assets/lampblack-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/lampblack/assets/lampblack-appicon-dark-320.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Lampblack</h3><span class="where">Mac</span></div>
         <p>Give a dark icon to the apps macOS leaves bright in the Dark style.</p>
-        <span class="where">Mac</span>
       </a></li>
-      <li><a class="cover" href="/viaduct-cli/">
-        <img src="/assets/viaduct-cli-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Viaduct CLI</h3>
+      <li class="lead"><a class="cover" href="/viaduct-cli/">
+        <div class="art"><img src="/assets/viaduct-cli-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/viaduct/assets/viaduct-icon-dark.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Viaduct CLI</h3><span class="where">Mac · iPhone · iPad</span></div>
         <p>Port your Chrome extension to Safari and build a signed app, from your terminal.</p>
-        <span class="where">Mac · iPhone · iPad</span>
       </a></li>
-      <li><a class="cover" href="/lavaduct-cli/">
-        <img src="/assets/lavaduct-cli-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
-        <h3>Lavaduct CLI</h3>
+      <li class="lead"><a class="cover" href="/lavaduct-cli/">
+        <div class="art"><img src="/assets/lavaduct-cli-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>
+        <div class="meta"><img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" alt="" width="40" height="40" loading="lazy" decoding="async"><h3>Lavaduct CLI</h3><span class="where">Mac · Windows · Linux</span></div>
         <p>Port your Chrome extension to Firefox and install it, from your terminal.</p>
-        <span class="where">Mac · Windows · Linux</span>
       </a></li>
     </ul>
   </section>
-  </main>
 
-  <footer class="frame cb">
-    <a href="mailto:support@wodiom.com">support@wodiom.com</a>
-    <a href="https://x.com/Wodiom">X</a>
-    <a href="https://github.com/Wodiom">GitHub</a>
-    <a href="https://www.youtube.com/@wodiomhq">YouTube</a>
-    <a href="https://www.reddit.com/user/Wodiom/">Reddit</a>
-    <a href="https://www.instagram.com/wodiomhq/">Instagram</a>
-    <a href="https://www.linkedin.com/company/wodiom/">LinkedIn</a>
+  <!-- Each pillar speaks for the studio, never for what one app does, so a
+       new app never makes a pillar untrue. -->
+  <section class="wrap hold" aria-labelledby="hold-h">
+    <h2 class="title" id="hold-h">What we hold to</h2>
+    <ol class="pillars">
+      <li><span class="n" aria-hidden="true">01</span><h3>Friction, removed</h3><p>Each tool starts from something that wastes your time, and makes it go away.</p></li>
+      <li><span class="n" aria-hidden="true">02</span><h3>Finished, down to the details</h3><p>Nothing ships half-done, and the small things get the same care as the big ones.</p></li>
+      <li><span class="n" aria-hidden="true">03</span><h3>Independent</h3><p>No investors. Wodiom is paid for by the people who buy its apps, so it answers to them.</p></li>
+      <li><span class="n" aria-hidden="true">04</span><h3>Wherever you work</h3><p>Wodiom started on the Mac. The tools now go where the work is.</p></li>
+    </ol>
+  </section>
+</main>
+
+<noscript>
+  <footer class="wrap foot">
+    <nav aria-label="Apps and contact">
+      <a href="/spyglass/">Spyglass</a>
+      <a href="/viaduct/">Viaduct</a>
+      <a href="/lavaduct/">Lavaduct</a>
+      <a href="/lector/">Lector</a>
+      <a href="/lampblack/">Lampblack</a>
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/about/">About</a>
+      <a href="mailto:support@wodiom.com">support@wodiom.com</a>
+      <a href="https://x.com/Wodiom">X</a>
+      <a href="https://github.com/Wodiom">GitHub</a>
+      <a href="https://www.youtube.com/@wodiomhq">YouTube</a>
+      <a href="https://www.reddit.com/user/Wodiom/">Reddit</a>
+      <a href="https://www.instagram.com/wodiomhq/">Instagram</a>
+      <a href="https://www.linkedin.com/company/wodiom/">LinkedIn</a>
+    </nav>
   </footer>
-</div>
+</noscript>
+<script src="/assets/footer.js" data-studio="1" data-title="Follow" data-links="X|https://x.com/Wodiom, GitHub|https://github.com/Wodiom, YouTube|https://www.youtube.com/@wodiomhq, Reddit|https://www.reddit.com/user/Wodiom/, Instagram|https://www.instagram.com/wodiomhq/, LinkedIn|https://www.linkedin.com/company/wodiom/"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>
