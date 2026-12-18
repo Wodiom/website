@@ -766,12 +766,12 @@ function extensionPage(x) {
   const own = ownRecording(x);
   const rec = own || VIDEOS[x.offStore ? 'drop' : 'store'];
   const steps = x.offStore ? [
-    setupStep('It walks you through installing Xcode (free) and signing in to it with any Apple ID.'),
+    setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
     [`<strong>Download the .zip from <a href="${store}" rel="noopener">${esc(x.offStore.label)}</a>.</strong> It's no longer on the Chrome Web Store.`, null],
     ['<strong>Drop the .zip on Viaduct and click Convert &amp; Install.</strong> Building and signing takes a minute or two.', rec.at.drop],
     ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', rec.at.on],
   ] : [
-    setupStep('It walks you through installing Xcode (free), signing in to it with any Apple ID and turning on the Add to Safari button.'),
+    setupStep('It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.'),
     [`<strong>Open <a href="${store}" rel="noopener">${esc(x.name)} on the Chrome Web Store</a> in Safari.</strong>`, rec.at.open],
     [`<strong>Click Add to Safari${prompt ? ', then Convert Anyway' : ''}.</strong> ${prompt ? 'Viaduct first offers the official Safari version, then ' : 'Viaduct '}downloads, converts and signs it.`, rec.at.click],
     ["<strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.", rec.at.on],
@@ -852,14 +852,14 @@ const GUIDES = [
     description: 'Safari forgets Allow unsigned extensions every time it quits, and a free Apple ID signs in 7-day periods. What each limit does, and how Viaduct signs.',
     lede: "Two different limits turn off an extension that didn't come from the App Store. One resets every time Safari quits. The other runs on a 7-day clock.",
     demo: ['Keep it switched on', 'store', [
-      setupStep('It walks you through installing Xcode, which is free.'),
+      setupStep('It walks you through installing Xcode, which is free and recommended.'),
       ['<strong>Add your Apple ID in Xcode → Settings → Accounts.</strong> A free one works. Signing in under System Settings is a different thing.', null],
       ["<strong>Click Add to Safari</strong> on the extension's store page. Viaduct signs it with that Apple ID.", ST.click],
       ['<strong>Switch it on.</strong> Signed, it stays on after Safari quits.', ST.on],
     ]],
     sections: [
       ['Safari forgets the setting', `
-    <p>Without an Apple signature, an extension only loads while Allow unsigned extensions is on in Safari → Settings → Developer, and <a href="${APPLE_RUNNING}" rel="noopener">Apple's documentation</a> says that setting "resets when you quit Safari". Add Temporary Extension lasts even less: 24 hours, or until you quit.</p>`],
+    <p>Without an Apple signature, an extension only loads while Allow unsigned extensions is on in Safari → Settings → Developer, and <a href="${APPLE_RUNNING}" rel="noopener">Apple's documentation</a> says that setting "resets when you quit Safari". Add Temporary Extension lasts even less: 24 hours, or until you quit. Without Xcode, Viaduct installs extensions this way and adds them back each time Safari opens.</p>`],
       ['A free Apple ID signs for 7 days', `
     <p><a href="${APPLE_ACCOUNT}" rel="noopener">Apple's account help</a> gives a free Apple ID's personal team 10 app IDs and provisioning profiles that "expire 7 days from issuance". Apple writes that about installing apps on a device and doesn't say how it applies to Safari extensions on a Mac. If a converted extension ever stops loading, convert it again from Recently converted in Viaduct's window. On an iPhone or iPad the 7 days do apply, and <a href="/viaduct/guides/iphone-extension-7-day-limit/">the iPhone guide</a> covers them.</p>`],
     ],
@@ -868,6 +868,8 @@ const GUIDES = [
         'Xcode makes one only when you ask. In Xcode → Settings → Accounts, select your Apple ID, click Manage Certificates, click + and choose Apple Development. Then convert again.'],
       ['What if I convert without an Apple ID in Xcode?',
         'Viaduct warns you first. If you convert anyway, the extension has no signature, and Safari turns it off every time it quits.'],
+      ['Can I keep extensions on without Xcode?',
+        'Yes. Viaduct adds them back each time Safari opens and can enter your Mac password when Safari asks for it. With Xcode they stay signed, so Safari never asks.'],
       ["Is this the 7 days Viaduct's free plan mentions?",
         "No, that one is Viaduct's own: the free plan converts 2 extensions and removes them after 7 days, however they're signed. A license is $19 once and keeps them."],
     ],
@@ -878,9 +880,9 @@ const GUIDES = [
     title: 'Chrome extension to Safari converter for Mac',
     crumb: 'Chrome to Safari converter',
     description: 'Viaduct turns a Chrome extension from the Web Store, a file or your Chrome profile into a signed Safari extension and installs it. The steps, recorded.',
-    lede: 'Viaduct is a Mac app that converts a Chrome extension, builds and signs it with Xcode, and installs it in Safari.',
+    lede: 'Viaduct is a Mac app that converts a Chrome extension and installs it in Safari. With Xcode, it also builds and signs it, so it stays installed.',
     demo: ['Convert one', 'drop', [
-      setupStep('It walks you through installing Xcode (free) and signing in to it with any Apple ID.'),
+      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
       ['<strong>Drop the extension on Viaduct.</strong> A .zip, a .crx or an unpacked folder. Viaduct checks it before converting.', DR.drop],
       ['<strong>Click Convert &amp; Install.</strong> Building and signing takes a minute or two.', DR.convert],
       ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', DR.on],
@@ -893,7 +895,7 @@ const GUIDES = [
     ],
     faqs: [
       ['Do I need Xcode?',
-        'Yes. Safari only runs extensions that Xcode has built and signed. Xcode is free, and Viaduct drives it for you, so you never build anything in it yourself.'],
+        "It's recommended. Xcode is free, and Viaduct drives it for you, so you never build anything in it yourself. With it, your extensions stay installed, Safari never asks for your password, and they can go to your iPhone or iPad. Without it, Viaduct adds your extensions back each time Safari opens, and extensions that save files or talk to an app on your Mac lose those parts."],
       ['Does Viaduct upload my extension anywhere?',
         'No. It downloads from the Chrome Web Store when you install from there, and converts on your Mac.'],
       PRICE_FAQ,
@@ -931,20 +933,20 @@ const GUIDES = [
     description: "Safari can't open a .crx file. Viaduct converts a .crx, a .zip or an unpacked extension folder into a Safari extension on your Mac and installs it.",
     lede: "Safari can't open a .crx. Viaduct converts it into a Safari extension and installs it, and does the same for a .zip or an unpacked folder.",
     demo: ['Install it', 'drop', [
-      setupStep('It walks you through installing Xcode (free) and signing in to it with any Apple ID.'),
+      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
       ['<strong>Drop the .crx, .zip or folder on Viaduct.</strong> Any folder with a <code>manifest.json</code> in it works.', DR.drop],
       ['<strong>Click Convert &amp; Install.</strong> Building and signing takes a minute or two.', DR.convert],
       ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', DR.on],
     ]],
     sections: [
       ['What a .crx is', `
-    <p>It's how the Chrome Web Store ships an extension: a zip of its files with a signature header on the front. Safari only runs extensions packaged inside a Mac app that Xcode has built and signed, so a <code>.crx</code> has to be converted first.</p>`],
+    <p>It's how the Chrome Web Store ships an extension: a zip of its files with a signature header on the front. Safari can't open that format, so a <code>.crx</code> has to be converted first.</p>`],
       ['From GitHub', `
     <p>Download the project's release <code>.zip</code>, or the repository from Code → Download ZIP, and drop that on Viaduct; it finds the <code>manifest.json</code> inside. If the repository only gets one once it's built, run its build steps first and drop the folder they produce.</p>`],
     ],
     faqs: [
       ['Can Safari load it without converting?',
-        'Only to test it: with its developer features on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit.'],
+        'Only to test it: with its developer features on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit. Without Xcode, Viaduct uses the same button and adds the extension back each time Safari opens.'],
       ['Will it update itself?',
         'No. A file has nothing to check for updates, so drop each new version on Viaduct. Extensions installed from the Chrome Web Store can update weekly with a license.'],
       PRICE_FAQ,
@@ -959,7 +961,7 @@ const GUIDES = [
     lede: "Apple's tool, now called safari-web-extension-packager, wraps an extension in an Xcode project. Building it, signing it and fixing what Safari runs differently is left to you.",
     css: VS_CSS,
     demo: ['Viaduct does all of it', 'drop', [
-      setupStep('It walks you through installing Xcode (free) and signing in to it with any Apple ID.'),
+      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
       ["<strong>Drop the extension's folder on Viaduct.</strong> Or its .zip or .crx.", DR.drop],
       ["<strong>Click Convert &amp; Install.</strong> Viaduct runs Apple's packager, patches what Safari handles differently, then builds and signs the app.", DR.convert],
       ["<strong>Switch it on.</strong> It's installed in Safari, with no Xcode project to keep.", DR.on],
@@ -972,6 +974,7 @@ const GUIDES = [
       ['Side by side', waysTable('vs', 'Step', ["Apple's packager", 'Viaduct'], [
         ['Building', 'You open the project and build it in Xcode', 'Builds it with Xcode in the background'],
         ['Signing', 'You choose a team in Xcode', 'Signs with the Apple ID you added to Xcode'],
+        ['Without Xcode', "Can't run, since it comes with Xcode", 'Installs it as a temporary extension and adds it back each time Safari opens'],
         ['APIs Safari handles differently', 'Warns about manifest keys and leaves the code as it is', 'Patches them while the extension runs'],
         ['Platforms', 'Mac and iOS', 'Mac, plus iPhone and iPad with a license'],
         ['Sharing it', 'Yes, with an Apple Developer Program membership', 'No, it builds for your own Mac, iPhone and iPad'],
@@ -1225,7 +1228,7 @@ function generalPage() {
       "The developer's own Safari build, which can differ from the Chrome one"],
     ["Apple's packager", 'Developers', "Xcode and the extension's files",
       "An Xcode project to build and sign yourself. Fixing what Safari doesn't support is up to you."],
-    ['Viaduct', 'Everyone else', 'macOS 13 or later, and Xcode (free), which Viaduct runs for you',
+    ['Viaduct', 'Everyone else', 'macOS 13 or later. Xcode (free) is recommended, and Viaduct runs it for you',
       'The Chrome extension itself, converted, signed and installed, with fixes where Safari behaves differently'],
   ];
 
@@ -1245,7 +1248,7 @@ function generalPage() {
     lede: "Safari can't install from the Chrome Web Store, but most Chrome extensions still run in it once they're packaged inside a Mac app. Viaduct does that from the store page.",
   })}
 ${demoAct('With Viaduct', 'store', [
-    setupStep('It walks you through installing Xcode, signing in to it with any Apple ID and turning on the Add to Safari button.'),
+    setupStep('It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.'),
     ['<strong>Open the extension\'s page on the <a href="https://chromewebstore.google.com/" rel="noopener">Chrome Web Store</a> in Safari.</strong>', ST.open],
     ['<strong>Click Add to Safari.</strong> Viaduct downloads, converts and signs it.', ST.click],
     ["<strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.", ST.on],
@@ -1256,7 +1259,7 @@ ${faqRow([
     ["What won't work in Safari?",
       `Features built on an API Safari doesn't have, such as some sign-in flows or blocking network requests. Viaduct patches many differences, but that's why ${limited} only partly work.`],
     ['Can Safari load an extension without an app?',
-      "Only to test it. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip. Safari removes it after 24 hours or when you quit."],
+      "Yes, as a temporary extension. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit. Viaduct installs extensions this way when Xcode isn't there, and adds them back each time Safari opens."],
     ['Does this work on iPhone or iPad?',
       `Yes, with a license. Viaduct converts the extension on your Mac and installs it in Safari on your iPhone or iPad, then keeps it updated and signed. Chrome on iPhone runs no extensions. <a href="${IPHONE_GUIDE}">The iPhone guide</a> has the steps.`],
     PRICE_FAQ,

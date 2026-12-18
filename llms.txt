@@ -4,7 +4,7 @@
 
 ## Apps
 
-- [Viaduct: Chrome extensions in Safari on Mac, iPhone and iPad](https://wodiom.com/viaduct/): Viaduct converts any Chrome extension into a native Safari Web Extension in one click, and can install it in Safari on your iPhone and iPad too. Privacy: https://wodiom.com/viaduct/privacy.html
+- [Viaduct: Chrome extensions in Safari on Mac, iPhone and iPad](https://wodiom.com/viaduct/): Viaduct converts any Chrome extension into a native Safari Web Extension in one click, on your Mac, and with Xcode on your iPhone and iPad. Privacy: https://wodiom.com/viaduct/privacy.html
 - [Lavaduct: run Chrome extensions in Firefox](https://wodiom.com/lavaduct/): Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and macOS. Privacy: https://wodiom.com/lavaduct/privacy.html
 - [Lector: OCR and screen translator for your Mac](https://wodiom.com/lector/): Lector copies the text in any part of your screen, or paints a translation over it in place, all on your Mac. Press a shortcut and draw a box. Privacy: https://wodiom.com/lector/privacy.html
 - [Spyglass: Quick Look extension for Markdown, code and zips on Mac](https://wodiom.com/spyglass/): Spyglass gives Quick Look proper previews for Markdown, code, notebooks, archives, apps, SQLite and Google Drive files on your Mac. $9 once. Privacy: https://wodiom.com/spyglass/privacy.html

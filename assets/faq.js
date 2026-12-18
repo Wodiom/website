@@ -4,6 +4,14 @@
  * reduced motion on, the <details> rows open and close as usual. */
 (function () {
   var lists = document.querySelectorAll(".qa");
+  // A link to one question (#faq-xcode) opens its answer.
+  function openTarget() {
+    var id = location.hash.slice(1);
+    var d = id && document.getElementById(id);
+    if (d && d.tagName === "DETAILS") d.open = true;
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
   if (!lists.length || !("animate" in Element.prototype)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
