@@ -589,7 +589,7 @@ const CSP = "default-src 'self'; script-src 'self' https://cloud.umami.is https:
 const OG_IMAGE = `${SITE}/viaduct/assets/viaduct-og.jpg`;
 const OG_IMAGE_W = 1200;
 const OG_IMAGE_H = 630;
-const OG_IMAGE_ALT = "Viaduct's Add to Safari button and its Install on iPhone or iPad sheet, beside the line: Chrome extensions, in every Safari";
+const OG_IMAGE_ALT = "A large jigsaw piece with the Viaduct icon set into its side, carrying the line: Chrome extensions now fit in Safari";
 
 // The homepage defines this node; the pages here point at it by @id and keep the
 // name and url so each block still stands on its own.
