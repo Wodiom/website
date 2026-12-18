@@ -865,8 +865,9 @@ scripts that make its images.
 - `assets/wodiom-mark-ivory.svg` is the footer icon on the home page: the
   favicon's mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128
   corners. Footer only; the favicon and touch icon stay maple on walnut.
-- `assets/og-home.jpg` (1200×630) is the studio pages' social card: the name,
-  the headline and the mark as a line drawing. It names no apps, so a new app
+- `assets/og-home.jpg` (1200×630) is the studio pages' social card, in the
+  home page's look: the wood panel with its dots, the maple mark open, and
+  the headline in cream (2026-12-18, `?v=5`). It names no apps, so a new app
   does not mean a new card.
 - Media-kit screenshots (source: Google Drive → "My Drive/media kits", mounted
   locally) converted with `cwebp -q 82 -resize 1800 0`. Every shot is captured
