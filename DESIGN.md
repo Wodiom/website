@@ -89,7 +89,7 @@ surface steps and no grain. The studio pages add the mark's own woods,
 chosen by the owner (direction 04, 2026-12-18): each opens on a panel that runs
 from near-black walnut `#140C08` at the top through `#241710`, `#2E1D12`,
 `#3E2717` and `#5A3C22` to `#B8925A` and maple `#DCC086` at the foot, and
-the mark inside it is maple with walnut `#352116` edges, as in the favicon.
+the mark inside it is maple with walnut `#352116` edges.
 The light stays in the bottom fifth so the headline (cream `#FFF7EA`) and
 its line (`#D9C9B0`, 6:1 or better) always sit on dark wood. Maple is the
 home page's one accent: the mark, the pillar numbers and the platform
@@ -857,14 +857,18 @@ scripts that make its images.
   - The name in the studio nav is inline SVG too: W O D I O M built from the
     same sections, with a square O. It ships as paths, so there is no font to
     load.
-  - `assets/favicon.svg` — the mark in maple `#DCC086` on a walnut `#352116`
-    field, full bleed with square corners. For `<link rel="icon">` **only**.
-    `assets/favicon.png` (512×512) and `assets/apple-touch-icon.png`
-    (180×180) are that file rendered; iOS applies its own rounded mask, so
-    drawing one here would double-round it. The icon links carry `?v=N`.
+  - `assets/favicon.png` (512×512) is the Wodiom app icon (ivory folding
+    rule on a gray `#2D2B25` tile, rounded, transparent corners), resized
+    from the 1024px master `Icon-iOS-Default-1024@1x.png`. For
+    `<link rel="icon">` and the manifest. `assets/apple-touch-icon.png`
+    (180×180) is the same icon flattened onto its gray, since iOS fills
+    transparency with black before applying its own mask. The app icon is
+    used only where the mark sits on a tile; where the W stands alone (the
+    home page drawing, the wordmarks, the social card) it stays a drawing.
+    The icon links carry `?v=N`.
 - `assets/wodiom-mark-ivory.svg` is the footer icon on the home page: the
-  favicon's mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128
-  corners. Footer only; the favicon and touch icon stay maple on walnut.
+  mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128 corners.
+  Footer only.
 - `assets/og-home.jpg` (1200×630) is the studio pages' social card, in the
   home page's look: the wood panel with its dots, the maple mark open, and
   the headline in cream (2026-12-18, `?v=5`). It names no apps, so a new app
