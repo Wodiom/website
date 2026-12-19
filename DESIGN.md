@@ -290,9 +290,8 @@ them; footer.js draws the footer.
     A). Below 1000px the sentence moves under the pillar, indented with it
     past the number.
   - **Footer.** The shared footer from `assets/footer.js` in studio mode
-    (`data-studio="1"`): the Wodiom icon (`assets/wodiom-mark-ivory.svg`, a
-    walnut W on an ivory tile, picked by the owner on 2026-12-18 because the
-    walnut tile of the touch icon sank into the charcoal), name and one
+    (`data-studio="1"`): the Wodiom app icon (`assets/wodiom-appicon-160.png`),
+    name and one
     line, then Apps (every
     app in `APPS`), Follow (the social accounts, from `data-links` with
     `data-title="Follow"`), and Wodiom (About and the support address), over
@@ -866,9 +865,8 @@ scripts that make its images.
     used only where the mark sits on a tile; where the W stands alone (the
     home page drawing, the wordmarks, the social card) it stays a drawing.
     The icon links carry `?v=N`.
-- `assets/wodiom-mark-ivory.svg` is the footer icon on the home page: the
-  mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128 corners.
-  Footer only.
+- `assets/wodiom-appicon-160.png` is the footer icon on the studio pages:
+  the same app icon at 160px, drawn at 40px.
 - `assets/og-home.jpg` (1200×630) is the studio pages' social card, in the
   home page's look: the wood panel with its dots, the mark open in the app
   icon's ivory `#F1E8DA` with walnut edges, and the headline in cream

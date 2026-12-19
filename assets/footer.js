@@ -112,7 +112,7 @@
   var studioMode = d.studio === "1";
   var product = d.product || "";
   var info = studioMode
-    ? { href: "/", icon: "/assets/wodiom-mark-ivory.svg", tag: "An independent software and technology studio." }
+    ? { href: "/", icon: "/assets/wodiom-appicon-160.png", tag: "An independent software and technology studio." }
     : PRODUCTS[product];
   var contact = d.contact || "mailto:support@wodiom.com";
   var github = d.github || "https://github.com/Wodiom";
