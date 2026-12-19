@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arabic OCR on Mac: Copy Arabic Text From the Screen</title>
+<meta name="description" content="Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.">
+<link rel="canonical" href="https://wodiom.com/lector/guides/arabic-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Arabic OCR on Mac: Copy Arabic Text From the Screen">
+<meta property="og:description" content="Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lector/guides/arabic-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A page of Japanese text with one line repainted in English by Lector: Read any screen. In your language.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arabic OCR on Mac: Copy Arabic Text From the Screen">
+<meta name="twitter:description" content="Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.">
+<meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Copy and translate Arabic text on a Mac",
+ "description": "Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.",
+ "url": "https://wodiom.com/lector/guides/arabic-ocr-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lector/guides/arabic-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lector/assets/lector-og.jpg?v=2",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://wodiom.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Arabic",
+   "item": "https://wodiom.com/lector/guides/arabic-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text support Arabic on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apple's Live Text lists don't include Arabic. On macOS 27.3 the Live Text framework reports Arabic, so newer Macs may select it in Preview. Lector reads Arabic on macOS 15 and later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will copied Arabic paste in the right order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Lector copies Arabic in reading order, the order a document stores it in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Lector read a page in Arabic and Persian?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Each line is checked for Persian letters, so Persian lines keep theirs. The Persian guide covers where that check falls short."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Copy and translate Arabic text on a Mac</h1>
+<div class="answer"><p>Arabic isn't on Apple's Live Text lists for Mac or iPhone, although on macOS 27.3 the Live Text framework does report Arabic, so what Preview gives you depends on your macOS version. Lector copies Arabic from any part of the screen with <kbd>⌘⇧2</kbd> on macOS 15 and later, in reading order, and <kbd>⌘⇧1</kbd> draws the translation over it. Arabic you can select already translates for free with Control-click › Translate.</p></div>
+</header>
+
+<section>
+<h2>What Apple's tools do with Arabic</h2>
+<p>Translation is the strong part: Arabic is on Apple's system-wide Translation list, so selectable Arabic on a web page or in an email translates in a popover. Reading Arabic out of pixels is newer and less documented.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Arabic</th></tr></thead><tbody>
+<tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
+<tr><th scope="row">Apple's Live Text list for iPhone</th><td>Not listed</td></tr>
+<tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Arabic</td></tr>
+<tr><th scope="row">Apple's system-wide Translation</th><td>Listed</td></tr>
+<tr><th scope="row">Lector reads it with</th><td>Apple's Vision recognizer where it reads Arabic, checked against Lector's own Arabic-script model</td></tr>
+<tr><th scope="row">Direction</th><td>Right to left. Copied in logical order, so it pastes correctly</td></tr>
+<tr><th scope="row">Lector translates with</th><td>Apple's on-device Translation</td></tr>
+<tr><th scope="row">Look Up shows</th><td>No romanization, since it would leave out the vowels</td></tr>
+</tbody></table></div><p class="note">Apple's lists as of December 18, 2026: <a href="https://www.apple.com/macos/feature-availability/#live-text">Live Text on Mac</a>, <a href="https://www.apple.com/ios/feature-availability/#live-text-live-text">Live Text on iPhone</a>, <a href="https://www.apple.com/macos/feature-availability/#translate-system-wide-translation">system-wide Translation</a>. The Live Text API row is what <a href="https://developer.apple.com/documentation/visionkit/imageanalyzer">VisionKit</a> reported on macOS 27.3.</p>
+</section>
+<section>
+<h2>Copy Arabic with Lector</h2>
+<p>Press <kbd>⌘⇧2</kbd> and drag a box over the Arabic. Words come out in the order they're read, which is also the order Arabic is stored in, so the text pastes correctly into a document. Blocks of text side by side are put in order from right to left.</p>
+<p>Lector carries its own Arabic-script model as well as using Apple's recognizer. On Macs where Apple's recognizer doesn't list Arabic, that model does the reading. Where it does, Lector still checks each line for letters Arabic doesn't use, such as <span lang="fa" dir="rtl">پ چ ژ گ</span> or Urdu's <span lang="ur" dir="rtl">ٹ ڈ ڑ</span>, so Persian and Urdu don't get flattened into Arabic. A page mixing Arabic with Hebrew or English is read line by line in each script.</p>
+</section>
+<section>
+<h2>Translate from and into Arabic</h2>
+<p>Press <kbd>⌘⇧1</kbd> over Arabic and each paragraph is rewritten in your language where it sits. Apple's on-device Translation handles Arabic. With instant drafts turned on, an Arabic to English pack (about 114 MB) shows a draft first.</p>
+<p>Translating into Arabic, Lector keeps one shared right edge for each column of text. On a Mac whose region uses Arabic, Arabic is offered near the top of the Translate Into list.</p>
+</section>
+<section>
+<h2>What we saw in a test</h2>
+<p>Apple's recognizer read Arabic perfectly on macOS 27.3, and Lector returned the same text. The difference showed on the mixed sample, where the Hebrew line was invisible to Apple's recognizer.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<tr><th scope="row"><span lang="ar" dir="rtl">تم حفظ الإعدادات. ستطبق عند إعادة التشغيل.</span> (Settings saved. They apply on restart.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Arabic</td></tr>
+<tr><th scope="row"><span lang="ar" dir="rtl">ملف</span> (File) and <span lang="ar" dir="rtl">تحرير</span> (Edit)</th><td>Read, confidence 1</td><td>Both read</td></tr>
+<tr><th scope="row"><span lang="ar" dir="rtl">مرحبا بكم في المدينة</span> above <span lang="he" dir="rtl">ברוכים הבאים לעיר</span> (Welcome to the city, in Arabic and Hebrew)</th><td>The Arabic line only</td><td>Both lines, detected as Arabic and Hebrew</td></tr>
+</tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>Handwritten Arabic doesn't read reliably, and ornate calligraphy or decorative display fonts can misread. As with any OCR, bigger and sharper text reads better, so zoom a scan to full size before you capture it.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text support Arabic on a Mac?</summary><div><p>Apple's Live Text lists don't include Arabic. On macOS 27.3 the Live Text framework reports Arabic, so newer Macs may select it in Preview. Lector reads Arabic on macOS 15 and later.</p></div></details>
+<details><summary>Will copied Arabic paste in the right order?</summary><div><p>Yes. Lector copies Arabic in reading order, the order a document stores it in.</p></div></details>
+<details><summary>Can Lector read a page in Arabic and Persian?</summary><div><p>Yes. Each line is checked for Persian letters, so Persian lines keep theirs. The <a href="/lector/guides/persian-ocr-mac/">Persian guide</a> covers where that check falls short.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/persian-ocr-mac/"><span>Persian</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/hebrew-ocr-mac/"><span>Hebrew OCR</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

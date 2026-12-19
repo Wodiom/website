@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chinese OCR on Mac: Copy Simplified or Traditional Text</title>
+<meta name="description" content="Copy Chinese text from images and apps on a Mac and translate it in place. Where Live Text is enough, how Simplified and Traditional are told apart, and the limits.">
+<link rel="canonical" href="https://wodiom.com/lector/guides/chinese-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Chinese OCR on Mac: Copy Simplified or Traditional Text">
+<meta property="og:description" content="Copy Chinese text from images and apps on a Mac and translate it in place. Where Live Text is enough, how Simplified and Traditional are told apart, and the limits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lector/guides/chinese-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A page of Japanese text with one line repainted in English by Lector: Read any screen. In your language.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chinese OCR on Mac: Copy Simplified or Traditional Text">
+<meta name="twitter:description" content="Copy Chinese text from images and apps on a Mac and translate it in place. Where Live Text is enough, how Simplified and Traditional are told apart, and the limits.">
+<meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Copy and translate Chinese text on a Mac",
+ "description": "Copy Chinese text from images and apps on a Mac and translate it in place. Where Live Text is enough, how Simplified and Traditional are told apart, and the limits.",
+ "url": "https://wodiom.com/lector/guides/chinese-ocr-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lector/guides/chinese-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lector/assets/lector-og.jpg?v=2",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://wodiom.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Chinese",
+   "item": "https://wodiom.com/lector/guides/chinese-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text read Traditional Chinese on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Apple's Mac Live Text list includes Traditional and Simplified Chinese and Cantonese."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Lector turn Traditional Chinese into Simplified?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Set Translate Into to Chinese, Simplified and press ⌘⇧1 over the Traditional text. Lector translates it into Simplified in place."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lector read vertical Chinese?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It reads horizontal lines only."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Copy and translate Chinese text on a Mac</h1>
+<div class="answer"><p>Chinese is on Apple's Mac Live Text list, in Simplified, Traditional and Cantonese, so for a photo or screenshot open in Preview, Photos or Safari, Live Text is all you need. For Chinese in other apps, such as a settings window, a game or a video, Lector's <kbd>⌘⇧2</kbd> copies it from any part of the screen and <kbd>⌘⇧1</kbd> translates it in place. Lector tells Simplified from Traditional by the character forms, and translates between the two.</p></div>
+</header>
+
+<section>
+<h2>When Live Text is enough</h2>
+<p>For an image file, Live Text covers Chinese at no cost. Drag across the characters, press <kbd>⌘C</kbd>, or Control-click and choose Translate. Mandarin Chinese is on Apple's system-wide Translation list. Live Text stops at images in the apps that support it, which is where a screen reader like Lector takes over.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Chinese</th></tr></thead><tbody>
+<tr><th scope="row">Apple's Live Text list for Mac</th><td>Listed: Simplified, Traditional, Cantonese</td></tr>
+<tr><th scope="row">Apple's Live Text list for iPhone</th><td>Listed</td></tr>
+<tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Simplified and Traditional Chinese and Cantonese</td></tr>
+<tr><th scope="row">Apple's system-wide Translation</th><td>Mandarin Chinese listed</td></tr>
+<tr><th scope="row">Lector reads it with</th><td>Apple's Vision recognizer</td></tr>
+<tr><th scope="row">Vertical columns</th><td>Not read</td></tr>
+<tr><th scope="row">Lector translates into</th><td>Chinese, Simplified or Chinese, Traditional</td></tr>
+<tr><th scope="row">Look Up shows</th><td>Pinyin with tone marks</td></tr>
+</tbody></table></div><p class="note">Apple's lists as of December 18, 2026: <a href="https://www.apple.com/macos/feature-availability/#live-text">Live Text on Mac</a>, <a href="https://www.apple.com/ios/feature-availability/#live-text-live-text">Live Text on iPhone</a>, <a href="https://www.apple.com/macos/feature-availability/#translate-system-wide-translation">system-wide Translation</a>. The Live Text API row is what <a href="https://developer.apple.com/documentation/visionkit/imageanalyzer">VisionKit</a> reported on macOS 27.3.</p>
+</section>
+<section>
+<h2>Copy Chinese from any app</h2>
+<p>Press <kbd>⌘⇧2</kbd> and drag over the text. Chinese is copied without spaces between characters, and each line is cut into words, so you can drag across a phrase instead of copying the whole line. Short labels such as <span lang="zh-Hans">设置</span> and <span lang="zh-Hans">删除</span>, which Apple's recognizer tends to miss in a large capture, get a second, closer look.</p>
+</section>
+<section>
+<h2>Simplified or Traditional</h2>
+<p>Lector works out which one it's looking at from characters the two write differently, such as <span lang="zh-Hant">設</span> and <span lang="zh-Hans">设</span>, <span lang="zh-Hant">刪</span> and <span lang="zh-Hans">删</span>, <span lang="zh-Hant">檢</span> and <span lang="zh-Hans">检</span>. When a label has none of those, it takes the script of the rest of the capture, and Simplified when nothing tells.</p>
+<p>Translate Into lists Chinese twice, as Simplified and as Traditional. Pick Simplified and press <kbd>⌘⇧1</kbd> over Traditional text, and Lector translates it into Simplified. The other way round works too. Text already in the script you picked stays as it is.</p>
+<p>Kanji with no kana is treated as Chinese unless the capture shows it's Japanese. If an app is really in Japanese, press <kbd>Tab</kbd> to switch, and Lector remembers that for the app.</p>
+</section>
+<section>
+<h2>Pinyin in Look Up</h2>
+<p>Right-click a word over a grab or a translation and choose Look Up. You get the pinyin with tone marks, the translation into your language and what your Mac's dictionaries say. Select several characters on one line first to look them up together.</p>
+</section>
+<section>
+<h2>What we saw in a test</h2>
+<p>Both engines read Simplified cleanly. The Traditional sentence lost one character, <span lang="zh-Hant">的</span>, in both, so read a copied sentence back before you send it. Lector named each Traditional line as Traditional.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<tr><th scope="row"><span lang="zh-Hans">您的文件已保存到桌面。</span> (Your file has been saved to the desktop.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Simplified</td></tr>
+<tr><th scope="row"><span lang="zh-Hans">设置</span> (Settings) and <span lang="zh-Hans">删除</span> (Delete)</th><td>Read, confidence 0.3 and 0.5</td><td>Both read</td></tr>
+<tr><th scope="row"><span lang="zh-Hant">您的檔案已儲存到桌面。</span> (the same, in Traditional)</th><td><span lang="zh-Hant">您檔案已儲存到桌面。</span></td><td><span lang="zh-Hant">您檔案已儲存到桌面。</span>, detected as Traditional</td></tr>
+<tr><th scope="row"><span lang="zh-Hans">您的文件已保存</span>, one character per line</th><td><span lang="zh-Hans">您</span> only</td><td><span lang="zh-Hans">您</span> only</td></tr>
+</tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>Vertical Chinese doesn't read: in the test, a column of seven characters came back as its first character. Handwriting doesn't read reliably, and calligraphic or heavily stylized fonts can misread. Zoom in and capture only the text you need.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text read Traditional Chinese on a Mac?</summary><div><p>Yes. Apple's Mac Live Text list includes Traditional and Simplified Chinese and Cantonese.</p></div></details>
+<details><summary>Can Lector turn Traditional Chinese into Simplified?</summary><div><p>Set Translate Into to Chinese, Simplified and press <kbd>⌘⇧1</kbd> over the Traditional text. Lector translates it into Simplified in place.</p></div></details>
+<details><summary>Does Lector read vertical Chinese?</summary><div><p>No. It reads horizontal lines only.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/japanese-ocr-mac/"><span>Japanese</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/korean-ocr-mac/"><span>Korean</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copy Japanese Text From a Screenshot on Mac</title>
+<meta name="description" content="Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.">
+<link rel="canonical" href="https://wodiom.com/lector/guides/japanese-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Copy Japanese Text From a Screenshot on Mac">
+<meta property="og:description" content="Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lector/guides/japanese-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A page of Japanese text with one line repainted in English by Lector: Read any screen. In your language.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copy Japanese Text From a Screenshot on Mac">
+<meta name="twitter:description" content="Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.">
+<meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Copy and translate Japanese text on a Mac",
+ "description": "Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.",
+ "url": "https://wodiom.com/lector/guides/japanese-ocr-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lector/guides/japanese-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lector/assets/lector-og.jpg?v=2",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://wodiom.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Japanese",
+   "item": "https://wodiom.com/lector/guides/japanese-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text read Japanese on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apple's Mac feature page doesn't list Japanese, but its iPhone page does, and on macOS 27.3 the Live Text framework reports Japanese among its languages. Try it on your Mac in Preview first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Lector read manga or other vertical Japanese?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. In our test a vertical column came back empty. Lector reads horizontal lines."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did Lector translate Japanese as Chinese?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A capture of kanji with no kana gives Lector nothing that marks it as Japanese. Press Tab to translate it as Japanese, and the choice sticks for that app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many Japanese translations are free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free plan has 100 grabs and 10 translations a month. Look Up doesn't count toward either."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Copy and translate Japanese text on a Mac</h1>
+<div class="answer"><p>For a Japanese screenshot or photo, try Live Text first: open it in Preview, drag across the text and press <kbd>⌘C</kbd>. Apple's iPhone list includes Japanese, and on macOS 27.3 the Live Text framework reports it too, even though Apple's Mac page leaves it out. For Japanese you can't select, such as a game menu or an app window, Lector's <kbd>⌘⇧2</kbd> copies it and <kbd>⌘⇧1</kbd> draws the translation over it. Lector reads horizontal Japanese only.</p></div>
+</header>
+
+<section>
+<h2>What macOS does with Japanese</h2>
+<p>Selectable Japanese, on a web page or in a document, can be translated with Control-click › Translate, since Japanese is on Apple's system-wide Translation list. Japanese inside an image depends on Live Text, and the table shows where Apple lists it.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Japanese</th></tr></thead><tbody>
+<tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
+<tr><th scope="row">Apple's Live Text list for iPhone</th><td>Listed</td></tr>
+<tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Japanese</td></tr>
+<tr><th scope="row">Apple's system-wide Translation</th><td>Listed</td></tr>
+<tr><th scope="row">Lector reads it with</th><td>Apple's Vision recognizer. Lector bundles no Japanese model of its own</td></tr>
+<tr><th scope="row">Vertical columns</th><td>Not read</td></tr>
+<tr><th scope="row">Lector translates with</th><td>Apple's on-device Translation</td></tr>
+<tr><th scope="row">Look Up shows</th><td>The reading in hiragana over the kanji</td></tr>
+</tbody></table></div><p class="note">Apple's lists as of December 18, 2026: <a href="https://www.apple.com/macos/feature-availability/#live-text">Live Text on Mac</a>, <a href="https://www.apple.com/ios/feature-availability/#live-text-live-text">Live Text on iPhone</a>, <a href="https://www.apple.com/macos/feature-availability/#translate-system-wide-translation">system-wide Translation</a>. The Live Text API row is what <a href="https://developer.apple.com/documentation/visionkit/imageanalyzer">VisionKit</a> reported on macOS 27.3.</p>
+</section>
+<section>
+<h2>Copy Japanese with Lector</h2>
+<p>Press <kbd>⌘⇧2</kbd> and drag a box around the text. Lector copies Japanese the way it's written, without spaces between characters, and still splits each line into words so you can drag across part of a sentence. In our test, <span lang="ja">設定を保存しました。</span> became six pickable pieces: <span lang="ja">設定 / を / 保存 / し / まし / た。</span></p>
+<p>Short kanji labels are where screen OCR usually slips. Apple's recognizer often misses a two-character menu item in a large capture or reads it with low confidence, so Lector takes a second, closer look at those spots and keeps CJK labels of two characters or more even when the confidence is low. Menu items set apart with full-width spaces, like <span lang="ja">設定　保存　削除</span>, come out as separate lines.</p>
+</section>
+<section>
+<h2>Translate Japanese in place</h2>
+<p>Press <kbd>⌘⇧1</kbd> and each paragraph is replaced by its translation, at the original's size. Apple's on-device Translation does the work. If you turn on instant drafts in Settings › Translation, a Japanese to English pack of about 111 MB drafts the screen first.</p>
+<p>Text with kana in it is plainly Japanese. Kanji on its own is harder, because Japanese and Chinese share most characters. Lector settles it in this order: a form only one language uses (<span lang="ja">検索</span> is Japanese), then kana or clearly Japanese text elsewhere in the capture, then the language you picked for that app before, and failing all of those, Chinese. On a screen of bare kanji labels, press <kbd>Tab</kbd> until the bar under the capture says Japanese, and Lector remembers it for the app. The <a href="/lector/guides/translate-games-mac/">game translation guide</a> covers names and glossaries.</p>
+</section>
+<section>
+<h2>Look up how a word is read</h2>
+<p>Right-click a word in a grab or a translation and choose Look Up. You get the word with its reading in hiragana, its translation and what your Mac's dictionaries say. Katakana words show no reading, because katakana already spells the sound. A kanji word the Mac has no reading for shows none rather than half of one. Looking up a word doesn't count as a translation.</p>
+</section>
+<section>
+<h2>What we saw in a test</h2>
+<p>The full sentence was easy for both. Lector's second look shows on the labels, which Apple's recognizer returned with low confidence and which Lector kept. The vertical column is the honest failure: neither engine read any of it.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<tr><th scope="row"><span lang="ja">設定を保存しました。次回の起動時に反映されます。</span> (Settings saved. They take effect next launch.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Japanese</td></tr>
+<tr><th scope="row"><span lang="ja">設定</span> (Settings)</th><td>Read, confidence 0.5</td><td>Read, Japanese</td></tr>
+<tr><th scope="row"><span lang="ja">保存</span> (Save) and <span lang="ja">終了</span> (Quit)</th><td>Read, confidence 0.3</td><td>Both read, Japanese</td></tr>
+<tr><th scope="row"><span lang="ja">吾輩は猫である</span>, one character per line</th><td>Nothing</td><td>Nothing</td></tr>
+</tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
+</section>
+<section>
+<h2>Where it fails</h2>
+<p>Vertical Japanese, which covers most manga and many book scans, isn't something Lector reads. <a href="/lector/vs/textsniper/">TextSniper</a> lists vertical Japanese if you need it. Handwriting doesn't read reliably either, and heavily stylized game fonts can come out wrong, which shows up as an odd translation. A larger window and a tight box around the text help more than anything else.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text read Japanese on a Mac?</summary><div><p>Apple's Mac feature page doesn't list Japanese, but its iPhone page does, and on macOS 27.3 the Live Text framework reports Japanese among its languages. Try it on your Mac in Preview first.</p></div></details>
+<details><summary>Can Lector read manga or other vertical Japanese?</summary><div><p>No. In our test a vertical column came back empty. Lector reads horizontal lines.</p></div></details>
+<details><summary>Why did Lector translate Japanese as Chinese?</summary><div><p>A capture of kanji with no kana gives Lector nothing that marks it as Japanese. Press <kbd>Tab</kbd> to translate it as Japanese, and the choice sticks for that app.</p></div></details>
+<details><summary>How many Japanese translations are free?</summary><div><p>The free plan has 100 grabs and 10 translations a month. Look Up doesn't count toward either.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/chinese-ocr-mac/"><span>Chinese</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-games-mac/"><span>Translate games</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/korean-ocr-mac/"><span>Korean</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

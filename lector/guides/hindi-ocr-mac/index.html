@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hindi OCR on Mac: Copy Devanagari Text From the Screen</title>
+<meta name="description" content="Copy Hindi from images and apps on a Mac, on macOS 15 and later, and translate it in place. What Apple's tools read, and why Bengali isn't mistaken for Hindi.">
+<link rel="canonical" href="https://wodiom.com/lector/guides/hindi-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Hindi OCR on Mac: Copy Devanagari Text From the Screen">
+<meta property="og:description" content="Copy Hindi from images and apps on a Mac, on macOS 15 and later, and translate it in place. What Apple's tools read, and why Bengali isn't mistaken for Hindi.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lector/guides/hindi-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A page of Japanese text with one line repainted in English by Lector: Read any screen. In your language.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hindi OCR on Mac: Copy Devanagari Text From the Screen">
+<meta name="twitter:description" content="Copy Hindi from images and apps on a Mac, on macOS 15 and later, and translate it in place. What Apple's tools read, and why Bengali isn't mistaken for Hindi.">
+<meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Copy and translate Hindi text on a Mac",
+ "description": "Copy Hindi from images and apps on a Mac, on macOS 15 and later, and translate it in place. What Apple's tools read, and why Bengali isn't mistaken for Hindi.",
+ "url": "https://wodiom.com/lector/guides/hindi-ocr-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lector/guides/hindi-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lector/assets/lector-og.jpg?v=2",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://wodiom.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Hindi",
+   "item": "https://wodiom.com/lector/guides/hindi-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text read Hindi on a Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi isn't on Apple's Live Text lists. On macOS 27.3 the Live Text framework reports Hindi and Marathi, so recent Macs may select Hindi in Preview. Lector reads Hindi on macOS 15 and later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lector read Bengali, Tamil and other Indic scripts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It bundles models for Bengali, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. Translation for those depends on the offline packs, since Apple's Translation doesn't list them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I translate Hindi without an internet connection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, once the language is on the Mac: Apple's Hindi download, or Lector's Hindi pack."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Copy and translate Hindi text on a Mac</h1>
+<div class="answer"><p>Hindi isn't on Apple's Live Text lists, but Apple's text recognizer added Hindi and Marathi in macOS 26, and on macOS 27.3 the Live Text framework reports both. Lector reads Devanagari on every Mac it runs on, using Apple's recognizer where it can and its own bundled model on macOS 15. <kbd>⌘⇧2</kbd> copies Hindi from any part of the screen, and <kbd>⌘⇧1</kbd> translates it in place with Apple's on-device Translation.</p></div>
+</header>
+
+<section>
+<h2>Apple's tools and Hindi</h2>
+<p>Hindi is on Apple's system-wide Translation list, so selectable Hindi translates with Control-click › Translate on any recent Mac. Reading Hindi out of an image depends on your macOS version.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Hindi</th></tr></thead><tbody>
+<tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
+<tr><th scope="row">Apple's Live Text list for iPhone</th><td>Not listed</td></tr>
+<tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Hindi and Marathi</td></tr>
+<tr><th scope="row">Apple's system-wide Translation</th><td>Listed</td></tr>
+<tr><th scope="row">Lector reads it with</th><td>Apple's Vision recognizer on macOS 26 and later, its own Devanagari model on macOS 15</td></tr>
+<tr><th scope="row">Lector translates with</th><td>Apple's on-device Translation</td></tr>
+<tr><th scope="row">Offline packs</th><td>Hindi to English and English to Hindi, about 112 MB each, for instant drafts</td></tr>
+<tr><th scope="row">Look Up shows</th><td>A romanized reading</td></tr>
+</tbody></table></div><p class="note">Apple's lists as of December 18, 2026: <a href="https://www.apple.com/macos/feature-availability/#live-text">Live Text on Mac</a>, <a href="https://www.apple.com/ios/feature-availability/#live-text-live-text">Live Text on iPhone</a>, <a href="https://www.apple.com/macos/feature-availability/#translate-system-wide-translation">system-wide Translation</a>. The Live Text API row is what <a href="https://developer.apple.com/documentation/visionkit/imageanalyzer">VisionKit</a> reported on macOS 27.3.</p>
+</section>
+<section>
+<h2>Copy Hindi with Lector</h2>
+<p>Press <kbd>⌘⇧2</kbd> and drag over the text. Lector asks the running macOS which languages Apple's recognizer reads. On macOS 26 and later it reads Hindi, and Lector uses that. On macOS 15 it doesn't, and Lector reads Devanagari with its own model instead.</p>
+<p>Apple's recognizer has one habit worth knowing: it reads Bengali, Gujarati and Tibetan as Devanagari, with full confidence. Lector doesn't trust a Devanagari reading on its own. It checks those lines against its Bengali, Gujarati, Gurmukhi, Odia and Tibetan models, and in our test that turned a Bengali sentence Apple's recognizer had garbled back into Bengali.</p>
+</section>
+<section>
+<h2>Translate Hindi in place</h2>
+<p>Press <kbd>⌘⇧1</kbd> and each paragraph is rewritten in your language, at the original's size, with numbers and prices left alone. Apple's on-device Translation handles Hindi in both directions. Dedicated offline packs exist both ways too, so with instant drafts turned on, a full screen is drafted in about half a second and Apple's version replaces the draft as it arrives.</p>
+<p>Right-click a word and choose Look Up to see it romanized, translated and as your Mac's dictionaries describe it. Look Up doesn't count as a translation.</p>
+</section>
+<section>
+<h2>What we saw in a test</h2>
+<p>On macOS 27.3, Apple's recognizer read the Hindi perfectly, and Lector kept it. The Bengali row shows why Lector double-checks Devanagari.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<tr><th scope="row"><span lang="hi">सेटिंग्स सहेजी गईं। अगली बार शुरू करने पर लागू होंगी।</span> (Settings saved. They apply the next time it starts.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Hindi</td></tr>
+<tr><th scope="row"><span lang="hi">फ़ाइल</span> (File) and <span lang="hi">सहायता</span> (Help)</th><td>Read, confidence 1</td><td>Both read</td></tr>
+<tr><th scope="row"><span lang="bn">আপনার ফাইল সংরক্ষিত হয়েছে।</span> (Bengali: Your file has been saved.)</th><td><span lang="hi">प्रात्रवात फारेल मश्तम्फिण श्याश।</span> Devanagari nonsense, confidence 1</td><td><span lang="bn">আপনার ফাইল সংরক্ষিত হয়েছে।</span> Detected as Bengali</td></tr>
+</tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>Our readings come from macOS 27.3. On macOS 15, Lector's own Devanagari model does the reading, and we didn't test that here. Handwriting doesn't read reliably, and decorative fonts can misread.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text read Hindi on a Mac?</summary><div><p>Hindi isn't on Apple's Live Text lists. On macOS 27.3 the Live Text framework reports Hindi and Marathi, so recent Macs may select Hindi in Preview. Lector reads Hindi on macOS 15 and later.</p></div></details>
+<details><summary>Does Lector read Bengali, Tamil and other Indic scripts?</summary><div><p>Yes. It bundles models for Bengali, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. Translation for those depends on the offline packs, since Apple's Translation doesn't list them.</p></div></details>
+<details><summary>Can I translate Hindi without an internet connection?</summary><div><p>Yes, once the language is on the Mac: Apple's Hindi download, or Lector's Hindi pack.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/thai-ocr-mac/"><span>Thai</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/copy-text-from-image-mac/"><span>Copy text from an image</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -4,6 +4,506 @@
 
 const UPDATED = '2026-12-01';
 
+// Pages by language. Sources, checked December 18, 2026:
+// - Lector repo (commit a1a9daf): README (Languages, Limitations, Look up a word),
+//   LectorKit Script.swift (which engine reads which script; Vision added Hindi and Marathi
+//   in macOS 26), RecognitionBackend.swift (Vision reads Bengali, Gujarati and Tibetan as
+//   Devanagari, Persian and Urdu as Arabic, Khmer and Lao as Thai; the two-letter Persian
+//   check), LanguageDetector.swift (kanji and Chinese script rules), WordLookup.swift
+//   (readings), Languages.swift (targets), TranslationJob.swift (Apple first, pack only when
+//   Apple can't), OpusMTCatalog+Models.swift (which packs exist, sizes).
+// - Apple: apple.com/macos/feature-availability (#live-text, #translate-system-wide-translation)
+//   and apple.com/ios/feature-availability (#live-text-live-text), read December 18, 2026.
+// - Checks run on macOS 27.3 (26C5047e): VisionKit ImageAnalyzer.supportedTextRecognitionLanguages
+//   (the Live Text API) and Vision's supported languages both listed en fr it de es pt zh yue ko
+//   ja ru uk th vi ar tr id cs da nl no ms pl ro sv fi hi mr; Translation's LanguageAvailability
+//   reported ja ko zh ar th hi supported and fa el unsupported. The sample readings in each
+//   "What we saw" table come from LectorKit's ScreenTextReader and Vision (TextRecognizer) run
+//   on text drawn the way LectorKit's own tests draw it (system font, 15 pt, 2x).
+const LANG_CHECKED = '2026-12-18';
+const MAC_LT = 'https://www.apple.com/macos/feature-availability/#live-text';
+const IOS_LT = 'https://www.apple.com/ios/feature-availability/#live-text-live-text';
+const MAC_TR = 'https://www.apple.com/macos/feature-availability/#translate-system-wide-translation';
+const VK = 'https://developer.apple.com/documentation/visionkit/imageanalyzer';
+const T = (lang, text, rtl = false) => `<span lang="${lang}"${rtl ? ' dir="rtl"' : ''}>${text}</span>`;
+const LANG_SOURCES = `Apple's lists as of December 18, 2026: <a href="${MAC_LT}">Live Text on Mac</a>, <a href="${IOS_LT}">Live Text on iPhone</a>, <a href="${MAC_TR}">system-wide Translation</a>. The Live Text API row is what <a href="${VK}">VisionKit</a> reported on macOS 27.3.`;
+const TEST_NOTE = "Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.";
+const glance = (name, rows) => ({ head: ['', name], rows, note: LANG_SOURCES });
+const sample = (rows) => ({ head: ['What we drew', "Apple's recognizer", 'Lector'], rows, note: TEST_NOTE });
+
+const LANG_PAGES = [
+  // ───────────────────────────── Japanese
+  {
+    slug: 'japanese-ocr-mac',
+    title: 'Copy Japanese Text From a Screenshot on Mac',
+    description: 'Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.',
+    h1: 'Copy and translate Japanese text on a Mac',
+    crumb: 'Japanese',
+    blurb: "Read by Apple's recognizer, with no spaces added. Vertical columns don't read.",
+    updated: LANG_CHECKED,
+    answer: `<p>For a Japanese screenshot or photo, try Live Text first: open it in Preview, drag across the text and press <kbd>⌘C</kbd>. Apple's iPhone list includes Japanese, and on macOS 27.3 the Live Text framework reports it too, even though Apple's Mac page leaves it out. For Japanese you can't select, such as a game menu or an app window, Lector's <kbd>⌘⇧2</kbd> copies it and <kbd>⌘⇧1</kbd> draws the translation over it. Lector reads horizontal Japanese only.</p>`,
+    sections: [
+      {
+        h: 'What macOS does with Japanese',
+        html: `<p>Selectable Japanese, on a web page or in a document, can be translated with Control-click › Translate, since Japanese is on Apple's system-wide Translation list. Japanese inside an image depends on Live Text, and the table shows where Apple lists it.</p>`,
+        table: glance('Japanese', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Listed'],
+          ['Live Text API on macOS 27.3', 'Reports Japanese'],
+          ["Apple's system-wide Translation", 'Listed'],
+          ['Lector reads it with', "Apple's Vision recognizer. Lector bundles no Japanese model of its own"],
+          ['Vertical columns', "Not read"],
+          ['Lector translates with', "Apple's on-device Translation"],
+          ['Look Up shows', 'The reading in hiragana over the kanji'],
+        ]),
+      },
+      {
+        h: 'Copy Japanese with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag a box around the text. Lector copies Japanese the way it's written, without spaces between characters, and still splits each line into words so you can drag across part of a sentence. In our test, ${T('ja', '設定を保存しました。')} became six pickable pieces: ${T('ja', '設定 / を / 保存 / し / まし / た。')}</p>
+<p>Short kanji labels are where screen OCR usually slips. Apple's recognizer often misses a two-character menu item in a large capture or reads it with low confidence, so Lector takes a second, closer look at those spots and keeps CJK labels of two characters or more even when the confidence is low. Menu items set apart with full-width spaces, like ${T('ja', '設定\u3000保存\u3000削除')}, come out as separate lines.</p>`,
+      },
+      {
+        h: 'Translate Japanese in place',
+        html: `<p>Press <kbd>⌘⇧1</kbd> and each paragraph is replaced by its translation, at the original's size. Apple's on-device Translation does the work. If you turn on instant drafts in Settings › Translation, a Japanese to English pack of about 111 MB drafts the screen first.</p>
+<p>Text with kana in it is plainly Japanese. Kanji on its own is harder, because Japanese and Chinese share most characters. Lector settles it in this order: a form only one language uses (${T('ja', '検索')} is Japanese), then kana or clearly Japanese text elsewhere in the capture, then the language you picked for that app before, and failing all of those, Chinese. On a screen of bare kanji labels, press <kbd>Tab</kbd> until the bar under the capture says Japanese, and Lector remembers it for the app. The <a href="/lector/guides/translate-games-mac/">game translation guide</a> covers names and glossaries.</p>`,
+      },
+      {
+        h: 'Look up how a word is read',
+        html: `<p>Right-click a word in a grab or a translation and choose Look Up. You get the word with its reading in hiragana, its translation and what your Mac's dictionaries say. Katakana words show no reading, because katakana already spells the sound. A kanji word the Mac has no reading for shows none rather than half of one. Looking up a word doesn't count as a translation.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>The full sentence was easy for both. Lector's second look shows on the labels, which Apple's recognizer returned with low confidence and which Lector kept. The vertical column is the honest failure: neither engine read any of it.</p>`,
+        table: sample([
+          [`${T('ja', '設定を保存しました。次回の起動時に反映されます。')} (Settings saved. They take effect next launch.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Japanese'],
+          [`${T('ja', '設定')} (Settings)`, 'Read, confidence 0.5', 'Read, Japanese'],
+          [`${T('ja', '保存')} (Save) and ${T('ja', '終了')} (Quit)`, 'Read, confidence 0.3', 'Both read, Japanese'],
+          [`${T('ja', '吾輩は猫である')}, one character per line`, 'Nothing', 'Nothing'],
+        ]),
+      },
+      {
+        h: 'Where it fails',
+        html: `<p>Vertical Japanese, which covers most manga and many book scans, isn't something Lector reads. <a href="/lector/vs/textsniper/">TextSniper</a> lists vertical Japanese if you need it. Handwriting doesn't read reliably either, and heavily stylized game fonts can come out wrong, which shows up as an odd translation. A larger window and a tight box around the text help more than anything else.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Japanese on a Mac?', "<p>Apple's Mac feature page doesn't list Japanese, but its iPhone page does, and on macOS 27.3 the Live Text framework reports Japanese among its languages. Try it on your Mac in Preview first.</p>"],
+      ['Can Lector read manga or other vertical Japanese?', '<p>No. In our test a vertical column came back empty. Lector reads horizontal lines.</p>'],
+      ['Why did Lector translate Japanese as Chinese?', '<p>A capture of kanji with no kana gives Lector nothing that marks it as Japanese. Press <kbd>Tab</kbd> to translate it as Japanese, and the choice sticks for that app.</p>'],
+      ['How many Japanese translations are free?', "<p>The free plan has 100 grabs and 10 translations a month. Look Up doesn't count toward either.</p>"],
+    ],
+    related: ['chinese-ocr-mac', 'translate-games-mac', 'korean-ocr-mac', 'live-text-languages'],
+  },
+
+  // ───────────────────────────── Chinese
+  {
+    slug: 'chinese-ocr-mac',
+    title: 'Chinese OCR on Mac: Copy Simplified or Traditional Text',
+    description: 'Copy Chinese text from images and apps on a Mac and translate it in place. Where Live Text is enough, how Simplified and Traditional are told apart, and the limits.',
+    h1: 'Copy and translate Chinese text on a Mac',
+    crumb: 'Chinese',
+    blurb: "On Apple's Mac Live Text list. Lector tells Simplified from Traditional.",
+    updated: LANG_CHECKED,
+    answer: `<p>Chinese is on Apple's Mac Live Text list, in Simplified, Traditional and Cantonese, so for a photo or screenshot open in Preview, Photos or Safari, Live Text is all you need. For Chinese in other apps, such as a settings window, a game or a video, Lector's <kbd>⌘⇧2</kbd> copies it from any part of the screen and <kbd>⌘⇧1</kbd> translates it in place. Lector tells Simplified from Traditional by the character forms, and translates between the two.</p>`,
+    sections: [
+      {
+        h: 'When Live Text is enough',
+        html: `<p>For an image file, Live Text covers Chinese at no cost. Drag across the characters, press <kbd>⌘C</kbd>, or Control-click and choose Translate. Mandarin Chinese is on Apple's system-wide Translation list. Live Text stops at images in the apps that support it, which is where a screen reader like Lector takes over.</p>`,
+        table: glance('Chinese', [
+          ["Apple's Live Text list for Mac", 'Listed: Simplified, Traditional, Cantonese'],
+          ["Apple's Live Text list for iPhone", 'Listed'],
+          ['Live Text API on macOS 27.3', 'Reports Simplified and Traditional Chinese and Cantonese'],
+          ["Apple's system-wide Translation", 'Mandarin Chinese listed'],
+          ['Lector reads it with', "Apple's Vision recognizer"],
+          ['Vertical columns', 'Not read'],
+          ['Lector translates into', 'Chinese, Simplified or Chinese, Traditional'],
+          ['Look Up shows', 'Pinyin with tone marks'],
+        ]),
+      },
+      {
+        h: 'Copy Chinese from any app',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag over the text. Chinese is copied without spaces between characters, and each line is cut into words, so you can drag across a phrase instead of copying the whole line. Short labels such as ${T('zh-Hans', '设置')} and ${T('zh-Hans', '删除')}, which Apple's recognizer tends to miss in a large capture, get a second, closer look.</p>`,
+      },
+      {
+        h: 'Simplified or Traditional',
+        html: `<p>Lector works out which one it's looking at from characters the two write differently, such as ${T('zh-Hant', '設')} and ${T('zh-Hans', '设')}, ${T('zh-Hant', '刪')} and ${T('zh-Hans', '删')}, ${T('zh-Hant', '檢')} and ${T('zh-Hans', '检')}. When a label has none of those, it takes the script of the rest of the capture, and Simplified when nothing tells.</p>
+<p>Translate Into lists Chinese twice, as Simplified and as Traditional. Pick Simplified and press <kbd>⌘⇧1</kbd> over Traditional text, and Lector translates it into Simplified. The other way round works too. Text already in the script you picked stays as it is.</p>
+<p>Kanji with no kana is treated as Chinese unless the capture shows it's Japanese. If an app is really in Japanese, press <kbd>Tab</kbd> to switch, and Lector remembers that for the app.</p>`,
+      },
+      {
+        h: 'Pinyin in Look Up',
+        html: `<p>Right-click a word over a grab or a translation and choose Look Up. You get the pinyin with tone marks, the translation into your language and what your Mac's dictionaries say. Select several characters on one line first to look them up together.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>Both engines read Simplified cleanly. The Traditional sentence lost one character, ${T('zh-Hant', '的')}, in both, so read a copied sentence back before you send it. Lector named each Traditional line as Traditional.</p>`,
+        table: sample([
+          [`${T('zh-Hans', '您的文件已保存到桌面。')} (Your file has been saved to the desktop.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Simplified'],
+          [`${T('zh-Hans', '设置')} (Settings) and ${T('zh-Hans', '删除')} (Delete)`, 'Read, confidence 0.3 and 0.5', 'Both read'],
+          [`${T('zh-Hant', '您的檔案已儲存到桌面。')} (the same, in Traditional)`, T('zh-Hant', '您檔案已儲存到桌面。'), `${T('zh-Hant', '您檔案已儲存到桌面。')}, detected as Traditional`],
+          [`${T('zh-Hans', '您的文件已保存')}, one character per line`, `${T('zh-Hans', '您')} only`, `${T('zh-Hans', '您')} only`],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Vertical Chinese doesn't read: in the test, a column of seven characters came back as its first character. Handwriting doesn't read reliably, and calligraphic or heavily stylized fonts can misread. Zoom in and capture only the text you need.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Traditional Chinese on a Mac?', "<p>Yes. Apple's Mac Live Text list includes Traditional and Simplified Chinese and Cantonese.</p>"],
+      ['Can Lector turn Traditional Chinese into Simplified?', '<p>Set Translate Into to Chinese, Simplified and press <kbd>⌘⇧1</kbd> over the Traditional text. Lector translates it into Simplified in place.</p>'],
+      ['Does Lector read vertical Chinese?', '<p>No. It reads horizontal lines only.</p>'],
+    ],
+    related: ['japanese-ocr-mac', 'translate-text-on-screen-mac', 'korean-ocr-mac', 'live-text-languages'],
+  },
+
+  // ───────────────────────────── Korean
+  {
+    slug: 'korean-ocr-mac',
+    title: 'Translate Korean on Your Mac Screen, or Copy It',
+    description: "Translate Korean in any Mac app or copy it as text. Which Apple tools cover Korean, why translating into Korean needs Apple's language download, and what to expect.",
+    h1: 'Translate and copy Korean text on a Mac',
+    crumb: 'Korean',
+    blurb: "Read by Apple's recognizer. Into Korean, only Apple's Translation.",
+    updated: LANG_CHECKED,
+    answer: `<p>If you can select the Korean, Control-click it and choose Translate: Korean is on Apple's system-wide Translation list. Korean in an image may work with Live Text, which Apple lists for Korean on iPhone and which reports Korean on macOS 27.3. For Korean you can't select, such as a game, an app window or a paused video, Lector's <kbd>⌘⇧1</kbd> paints the translation over it and <kbd>⌘⇧2</kbd> copies the Hangul as text.</p>`,
+    sections: [
+      {
+        h: "Apple's tools and Korean",
+        html: `<p>Apple's Mac Live Text page doesn't name Korean, though the framework behind Live Text reports it on macOS 27.3. Try Preview before anything else. Translation is on firmer ground: Korean is on Apple's list in both directions.</p>`,
+        table: glance('Korean', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Listed'],
+          ['Live Text API on macOS 27.3', 'Reports Korean'],
+          ["Apple's system-wide Translation", 'Listed'],
+          ['Lector reads it with', "Apple's Vision recognizer"],
+          ['Spacing', 'Kept as written: Korean puts spaces between words'],
+          ['Lector translates with', "Apple's on-device Translation, both ways"],
+          ['Offline pack', 'Korean to English only. Nothing translates into Korean offline'],
+          ['Look Up shows', 'A romanized reading'],
+        ]),
+      },
+      {
+        h: 'Translate Korean in place',
+        html: `<p>Press <kbd>⌘⇧1</kbd>, then drag a box or press Space and click a window. Each paragraph is covered and rewritten in your language. <kbd>Space</kbd> shows the Korean again.</p>
+<p>Translating into Korean, say an English app for a Korean reader, always uses Apple's Translation. Lector's offline packs include Korean to English (about 116 MB, used for instant drafts if you turn them on) but none that write Korean. If Korean isn't downloaded on the Mac yet, macOS asks to download it the first time. On a Mac set to Korean, Korean sits near the top of the Translate Into list.</p>`,
+      },
+      {
+        h: 'Copy Korean with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag over the text. Korean keeps its spaces between words, so a copied sentence pastes the way it looks. Two-syllable menu labels such as ${T('ko', '파일')} and ${T('ko', '편집')} are read even when Apple's recognizer is unsure of them. Lines that wrap are joined into one paragraph.</p>
+<p>Right-click a word and choose Look Up to see a romanized reading, the translation and what your Mac's dictionaries say. Look Up doesn't count as a translation.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>The sentence came back exactly from both engines. Apple's recognizer gave the two labels a middling confidence score, and Lector kept them and named every line Korean.</p>`,
+        table: sample([
+          [`${T('ko', '설정이 저장되었습니다. 다음에 다시 시작할 때 적용됩니다.')} (Settings saved. They apply the next time you restart.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Korean'],
+          [`${T('ko', '파일')} (File) and ${T('ko', '편집')} (Edit)`, 'Read, confidence 0.5', 'Both read, Korean'],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Handwriting doesn't read reliably, and stylized game or comic fonts sometimes misread. Lector reads one frame per shortcut, so pause a video on the line you want.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Korean on a Mac?', "<p>Apple lists Korean for Live Text on iPhone, not on its Mac page. On macOS 27.3 the Live Text framework reports Korean, so try Preview on your Mac.</p>"],
+      ['Can I translate English into Korean offline?', "<p>Only through Apple's Translation once Korean is downloaded on the Mac. Lector has no offline pack that writes Korean.</p>"],
+      ['Do Korean translations count against the free plan?', "<p>Yes, each <kbd>⌘⇧1</kbd> counts as one of the free plan's 10 translations a month. Look Up doesn't count.</p>"],
+    ],
+    related: ['japanese-ocr-mac', 'translate-text-on-screen-mac', 'chinese-ocr-mac', 'copy-text-from-video-mac'],
+  },
+
+  // ───────────────────────────── Arabic
+  {
+    slug: 'arabic-ocr-mac',
+    title: 'Arabic OCR on Mac: Copy Arabic Text From the Screen',
+    description: "Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.",
+    h1: 'Copy and translate Arabic text on a Mac',
+    crumb: 'Arabic',
+    blurb: "Missing from Apple's Live Text lists. Copied in reading order.",
+    updated: LANG_CHECKED,
+    answer: `<p>Arabic isn't on Apple's Live Text lists for Mac or iPhone, although on macOS 27.3 the Live Text framework does report Arabic, so what Preview gives you depends on your macOS version. Lector copies Arabic from any part of the screen with <kbd>⌘⇧2</kbd> on macOS 15 and later, in reading order, and <kbd>⌘⇧1</kbd> draws the translation over it. Arabic you can select already translates for free with Control-click › Translate.</p>`,
+    sections: [
+      {
+        h: "What Apple's tools do with Arabic",
+        html: `<p>Translation is the strong part: Arabic is on Apple's system-wide Translation list, so selectable Arabic on a web page or in an email translates in a popover. Reading Arabic out of pixels is newer and less documented.</p>`,
+        table: glance('Arabic', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Not listed'],
+          ['Live Text API on macOS 27.3', 'Reports Arabic'],
+          ["Apple's system-wide Translation", 'Listed'],
+          ['Lector reads it with', "Apple's Vision recognizer where it reads Arabic, checked against Lector's own Arabic-script model"],
+          ['Direction', 'Right to left. Copied in logical order, so it pastes correctly'],
+          ['Lector translates with', "Apple's on-device Translation"],
+          ['Look Up shows', 'No romanization, since it would leave out the vowels'],
+        ]),
+      },
+      {
+        h: 'Copy Arabic with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag a box over the Arabic. Words come out in the order they're read, which is also the order Arabic is stored in, so the text pastes correctly into a document. Blocks of text side by side are put in order from right to left.</p>
+<p>Lector carries its own Arabic-script model as well as using Apple's recognizer. On Macs where Apple's recognizer doesn't list Arabic, that model does the reading. Where it does, Lector still checks each line for letters Arabic doesn't use, such as ${T('fa', 'پ چ ژ گ', true)} or Urdu's ${T('ur', 'ٹ ڈ ڑ', true)}, so Persian and Urdu don't get flattened into Arabic. A page mixing Arabic with Hebrew or English is read line by line in each script.</p>`,
+      },
+      {
+        h: 'Translate from and into Arabic',
+        html: `<p>Press <kbd>⌘⇧1</kbd> over Arabic and each paragraph is rewritten in your language where it sits. Apple's on-device Translation handles Arabic. With instant drafts turned on, an Arabic to English pack (about 114 MB) shows a draft first.</p>
+<p>Translating into Arabic, Lector keeps one shared right edge for each column of text. On a Mac whose region uses Arabic, Arabic is offered near the top of the Translate Into list.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>Apple's recognizer read Arabic perfectly on macOS 27.3, and Lector returned the same text. The difference showed on the mixed sample, where the Hebrew line was invisible to Apple's recognizer.</p>`,
+        table: sample([
+          [`${T('ar', 'تم حفظ الإعدادات. ستطبق عند إعادة التشغيل.', true)} (Settings saved. They apply on restart.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Arabic'],
+          [`${T('ar', 'ملف', true)} (File) and ${T('ar', 'تحرير', true)} (Edit)`, 'Read, confidence 1', 'Both read'],
+          [`${T('ar', 'مرحبا بكم في المدينة', true)} above ${T('he', 'ברוכים הבאים לעיר', true)} (Welcome to the city, in Arabic and Hebrew)`, 'The Arabic line only', 'Both lines, detected as Arabic and Hebrew'],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Handwritten Arabic doesn't read reliably, and ornate calligraphy or decorative display fonts can misread. As with any OCR, bigger and sharper text reads better, so zoom a scan to full size before you capture it.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text support Arabic on a Mac?', "<p>Apple's Live Text lists don't include Arabic. On macOS 27.3 the Live Text framework reports Arabic, so newer Macs may select it in Preview. Lector reads Arabic on macOS 15 and later.</p>"],
+      ['Will copied Arabic paste in the right order?', '<p>Yes. Lector copies Arabic in reading order, the order a document stores it in.</p>'],
+      ['Can Lector read a page in Arabic and Persian?', '<p>Yes. Each line is checked for Persian letters, so Persian lines keep theirs. The <a href="/lector/guides/persian-ocr-mac/">Persian guide</a> covers where that check falls short.</p>'],
+    ],
+    related: ['persian-ocr-mac', 'hebrew-ocr-mac', 'live-text-languages', 'translate-text-on-screen-mac'],
+  },
+
+  // ───────────────────────────── Persian
+  {
+    slug: 'persian-ocr-mac',
+    title: 'Persian (Farsi) OCR on Mac That Keeps Persian Letters',
+    description: "Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.",
+    h1: 'Copy and translate Persian text on a Mac',
+    crumb: 'Persian',
+    blurb: 'Keeps Persian letters in sentences. Translation is rough.',
+    updated: LANG_CHECKED,
+    answer: `<p>Apple doesn't list Persian for Live Text or for its Translate feature, and its text recognizer reads Persian as Arabic: ${T('fa', 'چ', true)} comes back as ${T('ar', 'ج', true)} and the half-space disappears. Lector's <kbd>⌘⇧2</kbd> keeps the Persian letters in sentences and copies them in reading order. <kbd>⌘⇧1</kbd> translates Persian with an offline pack, and Lector tells you that translation is rough.</p>`,
+    sections: [
+      {
+        h: "What Apple's tools do with Persian",
+        html: `<p>Persian is missing from every Apple list we checked, including the languages the Live Text framework reports on macOS 27.3. Pointed at Persian, Apple's recognizer still returns text, with Arabic letters swapped in: ${T('fa', 'چطور', true)} became ${T('ar', 'جطور', true)}, ${T('fa', 'یک', true)} became ${T('ar', 'يك', true)}, and ${T('fa', 'می‌خواهم', true)} lost its half-space. Apps that use Apple's recognizer get that same reading.</p>`,
+        table: glance('Persian', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Not listed'],
+          ['Live Text API on macOS 27.3', 'Not reported'],
+          ["Apple's system-wide Translation", 'Not listed'],
+          ['Lector reads it with', "Its own Arabic-script model, with Apple's recognizer alongside"],
+          ['Direction', 'Right to left. Copied in logical order'],
+          ['Lector translates with', 'An offline many-language pack, about 114 MB, labeled rough'],
+          ['Look Up shows', 'No romanization'],
+        ]),
+      },
+      {
+        h: 'How Lector keeps the Persian letters',
+        html: `<p>Lector reads Arabic-script text twice, with Apple's recognizer and with its own Arabic-script model. When the model's reading of a line has at least two letters Arabic doesn't use, such as ${T('fa', 'پ چ ژ گ', true)} or the half-space, Lector keeps that reading. Urdu works the same way, with its own letters such as ${T('ur', 'ٹ ڈ ڑ ں ے', true)}.</p>
+<p>Language detection has the same problem and the same fix. macOS's language recognizer takes Persian for Arabic, so Lector decides by those letters too, and a sentence with them is translated as Persian.</p>`,
+      },
+      {
+        h: 'Short labels can still come out in Arabic letters',
+        html: `<p>The two-letter rule protects sentences. A one-word menu item often has none of those letters, or only one, and then Lector goes with Apple's reading. In our test ${T('fa', 'پرونده', true)} came back as ${T('ar', 'يرونده', true)}, losing its ${T('fa', 'پ', true)}, and all three labels were taken for Arabic.</p>
+<p>If you translate a Persian app's menus, add the app in Settings › Translation and set its language to Persian. That decides the language for labels whose letters leave it open. It doesn't change the letters Lector copied, so check copied labels before you paste them anywhere that matters.</p>`,
+      },
+      {
+        h: 'Translating Persian',
+        html: `<p>Apple's Translation doesn't cover Persian, so Lector uses an offline Opus-MT pack. The first time, it downloads the many-language pack (about 114 MB) and shows the progress in the bar under the capture. Many-language packs are the weakest kind, and the bar says so: "Persian: rough translation". It's enough to follow a page, and not something to send anyone as finished text.</p>
+<p>Translating into Persian also goes through a many-language pack. Between Persian and a language other than English, the translation passes through English, which loses more.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>On the sentence, Lector kept every Persian letter and the half-space, and swapped the Persian comma for a Latin one. On short labels it did no better than Apple's recognizer.</p>`,
+        table: sample([
+          [`${T('fa', 'سلام، حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.', true)} (Hello, how are you? I want to buy a train ticket to Tehran for tomorrow morning.)`, `${T('fa', 'سلام، حال شما جطور است؟ من مى خواهم يك بليت قطار براى فردا صبح به تهران بخرم.', true)} Arabic letters, no half-space`, `${T('fa', 'سلام, حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.', true)} Detected as Persian`],
+          [`${T('fa', 'تنظیمات', true)} (Settings), ${T('fa', 'ذخیره', true)} (Save), ${T('fa', 'پرونده', true)} (File)`, `${T('ar', 'تنظيمات', true)}, ${T('ar', 'ذخيره', true)}, ${T('ar', 'يرونده', true)}`, 'The same, detected as Arabic'],
+        ]),
+      },
+    ],
+    faq: [
+      ['Does Live Text read Persian?', "<p>No. Persian isn't on Apple's Live Text lists, and Apple's recognizer writes the nearest Arabic letters instead.</p>"],
+      ['Is the Persian translation good?', '<p>It\'s rough, and Lector labels it that way. Apple\'s Translation doesn\'t cover Persian, so Lector uses an offline many-language pack.</p>'],
+      ['Does Lector read Urdu too?', '<p>Yes, by the same letter check: Urdu letters such as ٹ, ڈ and ے tell it apart from Arabic.</p>'],
+    ],
+    related: ['arabic-ocr-mac', 'live-text-languages', 'hebrew-ocr-mac', 'translate-text-on-screen-mac'],
+  },
+
+  // ───────────────────────────── Greek
+  {
+    slug: 'greek-ocr-mac',
+    title: "Greek OCR on Mac: Copy Greek Text Live Text Can't Read",
+    description: "Apple's recognizer turns Greek into look-alike Latin letters. How to copy Greek text from images and apps on a Mac, and how translation from and into Greek works.",
+    h1: 'Copy and translate Greek text on a Mac',
+    crumb: 'Greek',
+    blurb: "Not on Apple's lists. Read by Lector's own Greek model.",
+    updated: LANG_CHECKED,
+    answer: `<p>Apple doesn't list Greek for Live Text, and in our test its text recognizer turned ${T('el', 'Καλημέρα')} into "KalnuÉpa". Lector reads Greek with its own bundled Greek model: <kbd>⌘⇧2</kbd> copies it from any part of the screen and <kbd>⌘⇧1</kbd> draws a translation over it. Apple's Translate feature doesn't cover Greek either, so Lector translates it with offline packs, and from Greek into English the result is rough.</p>`,
+    sections: [
+      {
+        h: "What Apple's tools do with Greek",
+        html: `<p>Greek is on none of Apple's lists. Pointed at Greek, Apple's recognizer returns Latin letters that look similar, at middling confidence, and apps built on that recognizer inherit the problem.</p>`,
+        table: glance('Greek', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Not listed'],
+          ['Live Text API on macOS 27.3', 'Not reported'],
+          ["Apple's system-wide Translation", 'Not listed'],
+          ['Lector reads it with', 'Its own bundled Greek model'],
+          ['Greek into English', 'Many-language pack, about 114 MB, labeled rough'],
+          ['English into Greek', 'A dedicated pack, about 150 MB'],
+          ['Look Up shows', 'A romanized reading'],
+        ]),
+      },
+      {
+        h: 'Copy Greek with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag a box around the Greek. Lector notices text Apple's recognizer read poorly or left out, tries its script models on it, and keeps the one that reads it with near-certain confidence. For Greek, that's the Greek model.</p>
+<p>Mixed pages need care, because the Greek model reads English or French as Greek look-alikes. Lector keeps Apple's reading for every Latin-script line it read well, and uses the Greek model only where the Greek is. In our test a French sentence, a Greek sentence and the word "Save" came out in their own scripts.</p>`,
+      },
+      {
+        h: 'Translating from and into Greek',
+        html: `<p>Apple's Translation doesn't cover Greek, so Lector uses offline Opus-MT packs and downloads the one it needs the first time, with the progress in the bar under the capture.</p>
+<ul>
+<li><strong>Greek into English</strong> uses a many-language pack, the weakest kind. The bar says "Greek: rough translation".</li>
+<li><strong>English into Greek</strong> has a pack of its own, so translating an English app or page into Greek reads better.</li>
+<li><strong>Greek into French, Swedish, Finnish or Arabic</strong> also has direct packs. Other pairs pass through English.</li>
+</ul>
+<p>Right-click a word and choose Look Up to see a romanized reading, the translation and what your Mac's dictionaries say.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>Apple's recognizer produced Latin look-alikes and missed one label entirely. Lector read all three lines, with one accent wrong: ${T('el', 'είναι')} came back as ${T('el', 'εἰναι')}, with a breathing mark in place of the accent.</p>`,
+        table: sample([
+          [`${T('el', 'Καλημέρα! Πού είναι ο σταθμός του μετρό;')} (Good morning! Where is the metro station?)`, 'KalnuÉpa! Noú Eíval o otaluóç Tou petpó; (confidence 0.5)', `${T('el', 'Καλημέρα! Πού εἰναι ο σταθμός του μετρό;')}`],
+          [`${T('el', 'Αποθήκευση')} (Save)`, 'Nothing', T('el', 'Αποθήκευση')],
+          [`${T('el', 'Ρυθμίσεις')} (Settings)`, 'PuluíosIc (confidence 0.5)', T('el', 'Ρυθμίσεις')],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Check accents in anything you copy, since the test shows they can slip. Handwriting doesn't read reliably, and decorative fonts can misread. Larger, sharper text reads better.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Greek on a Mac?', "<p>No. Greek isn't on Apple's Live Text lists, and Apple's recognizer reads it as look-alike Latin letters.</p>"],
+      ['Why is Greek to English translation marked rough?', "<p>Apple's Translation doesn't cover Greek, and the only offline pack from Greek into English is a many-language one. English into Greek has its own pack.</p>"],
+      ['Can Lector read a page in Greek and English?', '<p>Yes. Each line is read in its own script, and the English stays English.</p>'],
+    ],
+    related: ['live-text-languages', 'hebrew-ocr-mac', 'copy-text-from-image-mac', 'translate-text-on-screen-mac'],
+  },
+
+  // ───────────────────────────── Thai
+  {
+    slug: 'thai-ocr-mac',
+    title: 'Thai OCR on Mac: Copy and Translate Thai Text',
+    description: 'Copy Thai text from any Mac app and pick single words even though Thai has no spaces. What Live Text covers, and how Lector reads and translates Thai.',
+    h1: 'Copy and translate Thai text on a Mac',
+    crumb: 'Thai',
+    blurb: 'Pick single words, though Thai has no spaces.',
+    updated: LANG_CHECKED,
+    answer: `<p>Thai is on Apple's iPhone Live Text list, and on macOS 27.3 the Live Text framework reports it too, so Live Text in Preview, Photos and Safari is the free route for images. Lector copies Thai from any part of the screen with <kbd>⌘⇧2</kbd>, adds no spaces, and still lets you pick single words out of a line. <kbd>⌘⇧1</kbd> translates Thai in place with Apple's on-device Translation.</p>`,
+    sections: [
+      {
+        h: "Apple's tools and Thai",
+        html: `<p>Thai is on Apple's system-wide Translation list, so selectable Thai translates with Control-click › Translate. For images, Apple's Mac page doesn't name Thai, but the framework reports it on macOS 27.3.</p>`,
+        table: glance('Thai', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Listed'],
+          ['Live Text API on macOS 27.3', 'Reports Thai'],
+          ["Apple's system-wide Translation", 'Listed'],
+          ['Lector reads it with', "Apple's Vision recognizer, with Lector's own Thai, Lao and Khmer models for what it misreads"],
+          ['Spacing', 'No spaces between words. Lector adds none'],
+          ['Lector translates with', "Apple's on-device Translation"],
+          ['Look Up shows', 'A romanized reading, without tone marks'],
+        ]),
+      },
+      {
+        h: 'Copy Thai with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag over the Thai. Thai runs words together, and Lector copies it the same way. It still cuts each line into words at Thai word boundaries, so a multi-line capture lights up words you can drag across one by one. In our test ${T('th', 'บันทึกการตั้งค่าแล้ว')} split into ${T('th', 'บันทึก / การตั้งค่า / แล้ว')}.</p>
+<p>Apple's recognizer reads Lao and Khmer as Thai. Lector checks those lines with its own Lao and Khmer models, so a page in either doesn't come back as Thai nonsense.</p>`,
+      },
+      {
+        h: 'Translate Thai in place',
+        html: `<p>Press <kbd>⌘⇧1</kbd> and each paragraph is covered with its translation in a matching color, with numbers, prices and times left as they are. Apple's on-device Translation handles Thai in both directions. A Thai to English pack (about 114 MB) gives instant drafts if you turn them on. There's no dedicated pack into Thai, so translations into Thai come from Apple.</p>
+<p>Right-click a word and choose Look Up for a romanized reading, the translation and what your Mac's dictionaries say. Lector leaves out the tone and vowel marks of the transliteration scheme, which mostly get in the way of someone sounding a word out.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>Thai was one of the easy ones. Apple's recognizer read everything with full confidence, and Lector kept its reading.</p>`,
+        table: sample([
+          [`${T('th', 'บันทึกการตั้งค่าแล้ว ยินดีต้อนรับสู่กรุงเทพ')} (Settings saved. Welcome to Bangkok.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Thai'],
+          [`${T('th', 'ไฟล์')} (File) and ${T('th', 'แก้ไข')} (Edit)`, 'Read, confidence 1', 'Both read'],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Handwriting doesn't read reliably, and decorative fonts can misread. As with any OCR, bigger and sharper text reads better, so zoom in before you capture.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Thai on a Mac?', "<p>Apple lists Thai for Live Text on iPhone, and on macOS 27.3 the framework behind Live Text reports Thai. Apple's Mac page doesn't list it.</p>"],
+      ['Will copied Thai have spaces added between words?', '<p>No. Lector copies Thai as it\'s written. The word boundaries are only used for picking words.</p>'],
+      ['Does Lector read Lao and Khmer?', "<p>Yes, with bundled models. Apple's recognizer reads both as Thai, so Lector checks those lines itself.</p>"],
+    ],
+    related: ['live-text-languages', 'copy-text-from-image-mac', 'translate-text-on-screen-mac', 'hindi-ocr-mac'],
+  },
+
+  // ───────────────────────────── Hindi
+  {
+    slug: 'hindi-ocr-mac',
+    title: 'Hindi OCR on Mac: Copy Devanagari Text From the Screen',
+    description: "Copy Hindi from images and apps on a Mac, on macOS 15 and later, and translate it in place. What Apple's tools read, and why Bengali isn't mistaken for Hindi.",
+    h1: 'Copy and translate Hindi text on a Mac',
+    crumb: 'Hindi',
+    blurb: "Read on macOS 15 and later. Bengali isn't taken for Hindi.",
+    updated: LANG_CHECKED,
+    answer: `<p>Hindi isn't on Apple's Live Text lists, but Apple's text recognizer added Hindi and Marathi in macOS 26, and on macOS 27.3 the Live Text framework reports both. Lector reads Devanagari on every Mac it runs on, using Apple's recognizer where it can and its own bundled model on macOS 15. <kbd>⌘⇧2</kbd> copies Hindi from any part of the screen, and <kbd>⌘⇧1</kbd> translates it in place with Apple's on-device Translation.</p>`,
+    sections: [
+      {
+        h: "Apple's tools and Hindi",
+        html: `<p>Hindi is on Apple's system-wide Translation list, so selectable Hindi translates with Control-click › Translate on any recent Mac. Reading Hindi out of an image depends on your macOS version.</p>`,
+        table: glance('Hindi', [
+          ["Apple's Live Text list for Mac", 'Not listed'],
+          ["Apple's Live Text list for iPhone", 'Not listed'],
+          ['Live Text API on macOS 27.3', 'Reports Hindi and Marathi'],
+          ["Apple's system-wide Translation", 'Listed'],
+          ['Lector reads it with', "Apple's Vision recognizer on macOS 26 and later, its own Devanagari model on macOS 15"],
+          ['Lector translates with', "Apple's on-device Translation"],
+          ['Offline packs', 'Hindi to English and English to Hindi, about 112 MB each, for instant drafts'],
+          ['Look Up shows', 'A romanized reading'],
+        ]),
+      },
+      {
+        h: 'Copy Hindi with Lector',
+        html: `<p>Press <kbd>⌘⇧2</kbd> and drag over the text. Lector asks the running macOS which languages Apple's recognizer reads. On macOS 26 and later it reads Hindi, and Lector uses that. On macOS 15 it doesn't, and Lector reads Devanagari with its own model instead.</p>
+<p>Apple's recognizer has one habit worth knowing: it reads Bengali, Gujarati and Tibetan as Devanagari, with full confidence. Lector doesn't trust a Devanagari reading on its own. It checks those lines against its Bengali, Gujarati, Gurmukhi, Odia and Tibetan models, and in our test that turned a Bengali sentence Apple's recognizer had garbled back into Bengali.</p>`,
+      },
+      {
+        h: 'Translate Hindi in place',
+        html: `<p>Press <kbd>⌘⇧1</kbd> and each paragraph is rewritten in your language, at the original's size, with numbers and prices left alone. Apple's on-device Translation handles Hindi in both directions. Dedicated offline packs exist both ways too, so with instant drafts turned on, a full screen is drafted in about half a second and Apple's version replaces the draft as it arrives.</p>
+<p>Right-click a word and choose Look Up to see it romanized, translated and as your Mac's dictionaries describe it. Look Up doesn't count as a translation.</p>`,
+      },
+      {
+        h: 'What we saw in a test',
+        html: `<p>On macOS 27.3, Apple's recognizer read the Hindi perfectly, and Lector kept it. The Bengali row shows why Lector double-checks Devanagari.</p>`,
+        table: sample([
+          [`${T('hi', 'सेटिंग्स सहेजी गईं। अगली बार शुरू करने पर लागू होंगी।')} (Settings saved. They apply the next time it starts.)`, 'Read exactly, confidence 1', 'Read exactly, detected as Hindi'],
+          [`${T('hi', 'फ़ाइल')} (File) and ${T('hi', 'सहायता')} (Help)`, 'Read, confidence 1', 'Both read'],
+          [`${T('bn', 'আপনার ফাইল সংরক্ষিত হয়েছে।')} (Bengali: Your file has been saved.)`, `${T('hi', 'प्रात्रवात फारेल मश्तम्फिण श्याश।')} Devanagari nonsense, confidence 1`, `${T('bn', 'আপনার ফাইল সংরক্ষিত হয়েছে।')} Detected as Bengali`],
+        ]),
+      },
+      {
+        h: 'Limits',
+        html: `<p>Our readings come from macOS 27.3. On macOS 15, Lector's own Devanagari model does the reading, and we didn't test that here. Handwriting doesn't read reliably, and decorative fonts can misread.</p>`,
+      },
+    ],
+    faq: [
+      ['Does Live Text read Hindi on a Mac?', "<p>Hindi isn't on Apple's Live Text lists. On macOS 27.3 the Live Text framework reports Hindi and Marathi, so recent Macs may select Hindi in Preview. Lector reads Hindi on macOS 15 and later.</p>"],
+      ['Does Lector read Bengali, Tamil and other Indic scripts?', "<p>Yes. It bundles models for Bengali, Gujarati, Gurmukhi, Odia, Tamil, Telugu, Kannada, Malayalam and Sinhala. Translation for those depends on the offline packs, since Apple's Translation doesn't list them.</p>"],
+      ['Can I translate Hindi without an internet connection?', "<p>Yes, once the language is on the Mac: Apple's Hindi download, or Lector's Hindi pack.</p>"],
+    ],
+    related: ['live-text-languages', 'thai-ocr-mac', 'translate-text-on-screen-mac', 'copy-text-from-image-mac'],
+  },
+];
+
 export default {
   dir: '/lector/',
   name: 'Lector',
@@ -28,9 +528,10 @@ export default {
 
   hub: {
     title: 'Lector guides: reading and translating your screen',
-    description: 'Guides for copying and translating text on a Mac: images, paused videos, games, Live Text languages, Hebrew OCR, and how Lector compares with TextSniper.',
+    description: 'Guides for copying and translating text on a Mac: images, paused videos, games, Live Text languages, guides by language from Japanese to Persian, and how Lector compares with TextSniper.',
     h1: 'Guides for reading text off your Mac screen',
     intro: "How to copy text you can't select, translate an app or a game in another language, and read scripts that macOS skips. Each guide starts with what your Mac already does for free.",
+    appsHeading: 'By language',
   },
 
   guides: [
@@ -347,7 +848,8 @@ export default {
           h: 'How Lector reads them on screen',
           html: `<p>Lector uses two recognizers. Apple's Vision handles Latin, Cyrillic, Chinese, Japanese, Korean and the rest of its set, including short labels like menu items. A bundled Tesseract reads the scripts Vision can't, including Hebrew, Arabic, Persian, Urdu, the Indic scripts, Greek, Georgian, Armenian, Thai, Khmer and Ethiopic. A page that mixes scripts is read line by line in each one, so a Greek quotation inside an English paragraph, or Hebrew next to Arabic, comes out whole.</p>
 <p>Persian and Urdu need a specific fix. Apple's recognizer reads them as Arabic and writes the nearest Arabic letter, so چ comes out as ج. Lector looks for the letters Arabic doesn't have and, when it finds them, uses the reading that kept them. The same check tells Serbian apart from Russian.</p>
-<p>All of this happens on the Mac, and nothing you capture is uploaded. Press <kbd>⌘⇧2</kbd> to copy, or <kbd>⌘⇧1</kbd> to translate. Reading a script and translating it are separate: a language Apple's Translation doesn't cover gets an offline pack, and the bar under the capture says when that result is rough.</p>`,
+<p>All of this happens on the Mac, and nothing you capture is uploaded. Press <kbd>⌘⇧2</kbd> to copy, or <kbd>⌘⇧1</kbd> to translate. Reading a script and translating it are separate: a language Apple's Translation doesn't cover gets an offline pack, and the bar under the capture says when that result is rough.</p>
+<p>The language guides go into each one, with test readings: <a href="/lector/guides/arabic-ocr-mac/">Arabic</a>, <a href="/lector/guides/persian-ocr-mac/">Persian</a>, <a href="/lector/guides/greek-ocr-mac/">Greek</a>, <a href="/lector/guides/hindi-ocr-mac/">Hindi</a>, <a href="/lector/guides/thai-ocr-mac/">Thai</a>, <a href="/lector/guides/japanese-ocr-mac/">Japanese</a>, <a href="/lector/guides/chinese-ocr-mac/">Chinese</a> and <a href="/lector/guides/korean-ocr-mac/">Korean</a>.</p>`,
         },
       ],
       faq: [
@@ -414,6 +916,8 @@ export default {
       related: ['live-text-languages', 'translate-text-on-screen-mac', 'copy-text-from-image-mac'],
     },
   ],
+
+  apps: LANG_PAGES,
 
   vs: [
     // ───────────────────────────── V1

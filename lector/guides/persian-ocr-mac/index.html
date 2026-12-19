@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persian (Farsi) OCR on Mac That Keeps Persian Letters</title>
+<meta name="description" content="Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.">
+<link rel="canonical" href="https://wodiom.com/lector/guides/persian-ocr-mac/">
+<meta name="theme-color" content="#0C0808">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lector/assets/lector-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lector/assets/lector-appicon-dark-320.png">
+<meta property="og:title" content="Persian (Farsi) OCR on Mac That Keeps Persian Letters">
+<meta property="og:description" content="Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lector/guides/persian-ocr-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A page of Japanese text with one line repainted in English by Lector: Read any screen. In your language.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Persian (Farsi) OCR on Mac That Keeps Persian Letters">
+<meta name="twitter:description" content="Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.">
+<meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Copy and translate Persian text on a Mac",
+ "description": "Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.",
+ "url": "https://wodiom.com/lector/guides/persian-ocr-mac/",
+ "mainEntityOfPage": "https://wodiom.com/lector/guides/persian-ocr-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lector/assets/lector-og.jpg?v=2",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lector/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lector",
+   "item": "https://wodiom.com/lector/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lector/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Persian",
+   "item": "https://wodiom.com/lector/guides/persian-ocr-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Live Text read Persian?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Persian isn't on Apple's Live Text lists, and Apple's recognizer writes the nearest Arabic letters instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the Persian translation good?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's rough, and Lector labels it that way. Apple's Translation doesn't cover Persian, so Lector uses an offline many-language pack."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Lector read Urdu too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, by the same letter check: Urdu letters such as ٹ, ڈ and ے tell it apart from Arabic."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lector/" class="brand" aria-label="Lector home"><img src="/lector/assets/lector-mark.png" width="23" height="28" alt=""><span>Lector</span></a>
+    <div class="nav-links"><a href="/lector/">The app</a><a href="/lector/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lector/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lector/">Lector</a><span>/</span><a href="/lector/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Copy and translate Persian text on a Mac</h1>
+<div class="answer"><p>Apple doesn't list Persian for Live Text or for its Translate feature, and its text recognizer reads Persian as Arabic: <span lang="fa" dir="rtl">چ</span> comes back as <span lang="ar" dir="rtl">ج</span> and the half-space disappears. Lector's <kbd>⌘⇧2</kbd> keeps the Persian letters in sentences and copies them in reading order. <kbd>⌘⇧1</kbd> translates Persian with an offline pack, and Lector tells you that translation is rough.</p></div>
+</header>
+
+<section>
+<h2>What Apple's tools do with Persian</h2>
+<p>Persian is missing from every Apple list we checked, including the languages the Live Text framework reports on macOS 27.3. Pointed at Persian, Apple's recognizer still returns text, with Arabic letters swapped in: <span lang="fa" dir="rtl">چطور</span> became <span lang="ar" dir="rtl">جطور</span>, <span lang="fa" dir="rtl">یک</span> became <span lang="ar" dir="rtl">يك</span>, and <span lang="fa" dir="rtl">می‌خواهم</span> lost its half-space. Apps that use Apple's recognizer get that same reading.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Persian</th></tr></thead><tbody>
+<tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
+<tr><th scope="row">Apple's Live Text list for iPhone</th><td>Not listed</td></tr>
+<tr><th scope="row">Live Text API on macOS 27.3</th><td>Not reported</td></tr>
+<tr><th scope="row">Apple's system-wide Translation</th><td>Not listed</td></tr>
+<tr><th scope="row">Lector reads it with</th><td>Its own Arabic-script model, with Apple's recognizer alongside</td></tr>
+<tr><th scope="row">Direction</th><td>Right to left. Copied in logical order</td></tr>
+<tr><th scope="row">Lector translates with</th><td>An offline many-language pack, about 114 MB, labeled rough</td></tr>
+<tr><th scope="row">Look Up shows</th><td>No romanization</td></tr>
+</tbody></table></div><p class="note">Apple's lists as of December 18, 2026: <a href="https://www.apple.com/macos/feature-availability/#live-text">Live Text on Mac</a>, <a href="https://www.apple.com/ios/feature-availability/#live-text-live-text">Live Text on iPhone</a>, <a href="https://www.apple.com/macos/feature-availability/#translate-system-wide-translation">system-wide Translation</a>. The Live Text API row is what <a href="https://developer.apple.com/documentation/visionkit/imageanalyzer">VisionKit</a> reported on macOS 27.3.</p>
+</section>
+<section>
+<h2>How Lector keeps the Persian letters</h2>
+<p>Lector reads Arabic-script text twice, with Apple's recognizer and with its own Arabic-script model. When the model's reading of a line has at least two letters Arabic doesn't use, such as <span lang="fa" dir="rtl">پ چ ژ گ</span> or the half-space, Lector keeps that reading. Urdu works the same way, with its own letters such as <span lang="ur" dir="rtl">ٹ ڈ ڑ ں ے</span>.</p>
+<p>Language detection has the same problem and the same fix. macOS's language recognizer takes Persian for Arabic, so Lector decides by those letters too, and a sentence with them is translated as Persian.</p>
+</section>
+<section>
+<h2>Short labels can still come out in Arabic letters</h2>
+<p>The two-letter rule protects sentences. A one-word menu item often has none of those letters, or only one, and then Lector goes with Apple's reading. In our test <span lang="fa" dir="rtl">پرونده</span> came back as <span lang="ar" dir="rtl">يرونده</span>, losing its <span lang="fa" dir="rtl">پ</span>, and all three labels were taken for Arabic.</p>
+<p>If you translate a Persian app's menus, add the app in Settings › Translation and set its language to Persian. That decides the language for labels whose letters leave it open. It doesn't change the letters Lector copied, so check copied labels before you paste them anywhere that matters.</p>
+</section>
+<section>
+<h2>Translating Persian</h2>
+<p>Apple's Translation doesn't cover Persian, so Lector uses an offline Opus-MT pack. The first time, it downloads the many-language pack (about 114 MB) and shows the progress in the bar under the capture. Many-language packs are the weakest kind, and the bar says so: "Persian: rough translation". It's enough to follow a page, and not something to send anyone as finished text.</p>
+<p>Translating into Persian also goes through a many-language pack. Between Persian and a language other than English, the translation passes through English, which loses more.</p>
+</section>
+<section>
+<h2>What we saw in a test</h2>
+<p>On the sentence, Lector kept every Persian letter and the half-space, and swapped the Persian comma for a Latin one. On short labels it did no better than Apple's recognizer.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<tr><th scope="row"><span lang="fa" dir="rtl">سلام، حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.</span> (Hello, how are you? I want to buy a train ticket to Tehran for tomorrow morning.)</th><td><span lang="fa" dir="rtl">سلام، حال شما جطور است؟ من مى خواهم يك بليت قطار براى فردا صبح به تهران بخرم.</span> Arabic letters, no half-space</td><td><span lang="fa" dir="rtl">سلام, حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.</span> Detected as Persian</td></tr>
+<tr><th scope="row"><span lang="fa" dir="rtl">تنظیمات</span> (Settings), <span lang="fa" dir="rtl">ذخیره</span> (Save), <span lang="fa" dir="rtl">پرونده</span> (File)</th><td><span lang="ar" dir="rtl">تنظيمات</span>, <span lang="ar" dir="rtl">ذخيره</span>, <span lang="ar" dir="rtl">يرونده</span></td><td>The same, detected as Arabic</td></tr>
+</tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Live Text read Persian?</summary><div><p>No. Persian isn't on Apple's Live Text lists, and Apple's recognizer writes the nearest Arabic letters instead.</p></div></details>
+<details><summary>Is the Persian translation good?</summary><div><p>It's rough, and Lector labels it that way. Apple's Translation doesn't cover Persian, so Lector uses an offline many-language pack.</p></div></details>
+<details><summary>Does Lector read Urdu too?</summary><div><p>Yes, by the same letter check: Urdu letters such as ٹ, ڈ and ے tell it apart from Arabic.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
+<div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lector guides</h2><ul>
+<li><a href="/lector/guides/arabic-ocr-mac/"><span>Arabic</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/live-text-languages/"><span>Live Text languages</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/hebrew-ocr-mac/"><span>Hebrew OCR</span><small>Guide</small></a></li>
+<li><a href="/lector/guides/translate-text-on-screen-mac/"><span>Translate text on screen</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lector/guides/">Guides</a> · <a href="/lector/privacy.html">Privacy</a> · <a href="/lector/terms.html">Terms</a> · <a href="/lector/security.html">Security</a> · <a href="/lector/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lector">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lector/">Lector</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
