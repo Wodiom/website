@@ -351,7 +351,7 @@
       </div>
       <div class="plan plan--pro">
         <h3>Pro</h3>
-        <p class="price"><span class="price-num">$19</span><span class="price-note">one time</span></p>
+        <p class="price" data-launch-ends="2027-01-15T22:00:00Z" data-launch-price="$14" data-launch-note="once, until Jan 15, then $19"><span class="price-num">$19</span><span class="price-note">one time</span></p>
         <ul class="plan__rows">
           <li class="p-row"><span><b>Unlimited</b> conversions</span></li>
           <li class="p-row">Extensions stay installed</li>
@@ -364,6 +364,17 @@
     </div>
   </div>
 </section>
+
+<script>
+  // Viaduct 2.1 launch price. Polar applies the matching discount on the
+  // checkout link until the same moment, so the page falls back to $19 by itself.
+  (function () {
+    var p = document.querySelector('[data-launch-ends]');
+    if (!p || Date.now() >= Date.parse(p.dataset.launchEnds)) return;
+    p.querySelector('.price-num').textContent = p.dataset.launchPrice;
+    p.querySelector('.price-note').textContent = p.dataset.launchNote;
+  })();
+</script>
 
 <!-- FAQ -->
 <section id="faq" class="section section--faq qa-section" aria-labelledby="faq-h">
