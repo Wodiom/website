@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preview Procreate, Sketch and Figma files on a Mac without the app</title>
+<meta name="description" content="Quick Look shows a blank placeholder for Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files. See the artwork saved inside them on a Mac.">
+<link rel="canonical" href="https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Preview Procreate, Sketch and Figma files on a Mac without the app">
+<meta property="og:description" content="Quick Look shows a blank placeholder for Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files. See the artwork saved inside them on a Mac.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preview Procreate, Sketch and Figma files on a Mac without the app">
+<meta name="twitter:description" content="Quick Look shows a blank placeholder for Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files. See the artwork saved inside them on a Mac.">
+<meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Preview Procreate, Sketch, Figma and Affinity files in Finder",
+ "description": "Quick Look shows a blank placeholder for Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files. See the artwork saved inside them on a Mac.",
+ "url": "https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/",
+ "mainEntityOfPage": "https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://wodiom.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Procreate, Sketch and Figma files",
+   "item": "https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I need Procreate or Sketch installed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Spyglass reads the file itself, so the app that made it doesn't need to be on your Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the preview smaller than my canvas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's the image the app saved inside the file, and some apps save it smaller than the canvas. The canvas size beside it is the real one."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Preview Procreate, Sketch, Figma and Affinity files in Finder</h1>
+<div class="answer"><p>macOS can't preview Procreate, Sketch, Figma, Affinity, Krita, Clip Studio Paint or OpenRaster files, so Space shows a blank placeholder. Each of these apps saves a flattened preview image inside its files. Spyglass shows that image in Quick Look with the canvas size, layers or pages beside it, and the app doesn't need to be installed.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/procreate-2000.webp" width="2000" height="1250" alt="A Procreate file in Quick Look: the flattened artwork, with the document name, 2,048 × 1,536 px, 264 ppi and 4 layers listed beside it" loading="lazy" decoding="async"></figure>
+<section>
+<h2>What Quick Look shows for Procreate, Sketch and Figma files</h2>
+<p>With Spyglass's preview switched off on macOS 27.3, Sketch, Figma and Affinity files each showed an empty placeholder with the name, kind and size. The Figma file did that with the Figma desktop app installed: it adds no Quick Look extension.</p>
+</section>
+<section>
+<h2>Procreate, Sketch and Figma files in Spyglass</h2>
+<p>Spyglass opens the file, takes out the preview image the app saved, and reads a few facts from the document without decoding any layers. So what you see is the image from the last save, at the size the app stored it. Finder's icon view uses the same image as the file's thumbnail.</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">Format</th><th scope="col">Extensions</th><th scope="col">Preview image inside</th><th scope="col">Details beside it</th></tr></thead><tbody>
+<tr><th scope="row">Procreate</th><td>.procreate</td><td><code>QuickLook/Thumbnail.png</code></td><td>Name, canvas size, resolution, layer count</td></tr>
+<tr><th scope="row">Sketch</th><td>.sketch</td><td><code>previews/preview.png</code></td><td>Sketch version, page names, artboard count</td></tr>
+<tr><th scope="row">Figma</th><td>.fig</td><td><code>thumbnail.png</code></td><td>Document name</td></tr>
+<tr><th scope="row">Krita</th><td>.kra</td><td><code>mergedimage.png</code></td><td>Krita version, canvas size, resolution, color model, layers</td></tr>
+<tr><th scope="row">OpenRaster</th><td>.ora</td><td><code>mergedimage.png</code></td><td>Canvas size, resolution, layers</td></tr>
+<tr><th scope="row">Clip Studio Paint</th><td>.clip</td><td>A PNG in the file's internal database</td><td>Canvas size, resolution, layers</td></tr>
+<tr><th scope="row">Affinity</th><td>.afdesign, .afphoto, .afpub, .af</td><td>An embedded PNG thumbnail</td><td>Which Affinity app made it</td></tr>
+</tbody></table></div><p class="note">Image paths listed with unzip from sample files, and details from Spyglass 2.2.0 previews of the same files, on December 18, 2026.</p>
+</section>
+<section>
+<h2>Limits</h2>
+<p>The preview is only as large as the image the app saved. In our Procreate sample, a 2,048 × 1,536 canvas carried an 800 × 600 preview. Layers aren't shown one by one, only counted. Older Figma .fig files hold no image at all, so there's no artwork to show for them.</p>
+</section>
+<section>
+<h2>Free ways to look inside</h2>
+<p>Procreate, Sketch, Figma, Krita and OpenRaster files are zip archives, so you can pull the preview out yourself with the <code>unzip</code> that comes with macOS:</p>
+<pre><code>unzip -p painting.procreate QuickLook/Thumbnail.png &gt; painting.png
+unzip -p layout.sketch previews/preview.png &gt; layout.png
+unzip -p study.kra mergedimage.png &gt; study.png</code></pre>
+<p>Open the PNG in Preview. Affinity and Clip Studio files aren't zips, so this doesn't work for them.</p>
+</section>
+<section>
+<h2>Price and requirements</h2>
+<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Do I need Procreate or Sketch installed?</summary><div><p>No. Spyglass reads the file itself, so the app that made it doesn't need to be on your Mac.</p></div></details>
+<details><summary>Why is the preview smaller than my canvas?</summary><div><p>It's the image the app saved inside the file, and some apps save it smaller than the canvas. The canvas size beside it is the real one.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/preview-gltf-glb-3d-models-mac/"><span>glTF and GLB models</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-cbz-cbr-comics-mac/"><span>CBZ and CBR comics</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/view-zip-contents-without-extracting-mac/"><span>Look inside a zip</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

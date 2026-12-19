@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quick Look guides for Mac, file type by file type</title>
-<meta name="description" content="How to preview Markdown, code, JSON, plists, zips, notebooks, folders, SQLite and Google Docs with Quick Look on a Mac, plus fixes for broken plugins.">
+<meta name="description" content="How to preview Markdown, code, JSON, zips, SQLite, MKV video, comics, subtitles, logs, EPUBs and 3D models with Quick Look on a Mac, plus plugin fixes.">
 <link rel="canonical" href="https://wodiom.com/spyglass/guides/">
 <meta name="theme-color" content="#0F1413">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
 <link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
 <meta property="og:title" content="Quick Look guides for Mac, file type by file type">
-<meta property="og:description" content="How to preview Markdown, code, JSON, plists, zips, notebooks, folders, SQLite and Google Docs with Quick Look on a Mac, plus fixes for broken plugins.">
+<meta property="og:description" content="How to preview Markdown, code, JSON, zips, SQLite, MKV video, comics, subtitles, logs, EPUBs and 3D models with Quick Look on a Mac, plus plugin fixes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wodiom.com/spyglass/guides/">
 <meta property="og:site_name" content="Wodiom">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quick Look guides for Mac, file type by file type">
-<meta name="twitter:description" content="How to preview Markdown, code, JSON, plists, zips, notebooks, folders, SQLite and Google Docs with Quick Look on a Mac, plus fixes for broken plugins.">
+<meta name="twitter:description" content="How to preview Markdown, code, JSON, zips, SQLite, MKV video, comics, subtitles, logs, EPUBs and 3D models with Quick Look on a Mac, plus plugin fixes.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/guides/guides.css?v=2">
@@ -33,7 +33,7 @@
  "@context": "https://schema.org",
  "@type": "CollectionPage",
  "name": "Quick Look guides for Mac, file type by file type",
- "description": "How to preview Markdown, code, JSON, plists, zips, notebooks, folders, SQLite and Google Docs with Quick Look on a Mac, plus fixes for broken plugins.",
+ "description": "How to preview Markdown, code, JSON, zips, SQLite, MKV video, comics, subtitles, logs, EPUBs and 3D models with Quick Look on a Mac, plus plugin fixes.",
  "url": "https://wodiom.com/spyglass/guides/",
  "inLanguage": "en",
  "publisher": {
@@ -113,6 +113,46 @@
   },
   {
    "@type": "Article",
+   "headline": "Play MKV files in Quick Look, plus WebM, AVI and FLV",
+   "url": "https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview CBZ and CBR comics on a Mac with the space bar",
+   "url": "https://wodiom.com/spyglass/guides/preview-cbz-cbr-comics-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview SRT, VTT and ASS subtitle files with the space bar",
+   "url": "https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Read log files on a Mac with the space bar",
+   "url": "https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview CSR and P7B certificate files on a Mac",
+   "url": "https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview Procreate, Sketch, Figma and Affinity files in Finder",
+   "url": "https://wodiom.com/spyglass/guides/preview-procreate-sketch-figma-files-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview EPUB books on a Mac with the space bar",
+   "url": "https://wodiom.com/spyglass/guides/preview-epub-quick-look-mac/"
+  },
+  {
+   "@type": "Article",
+   "headline": "Preview glTF and GLB 3D models with the space bar",
+   "url": "https://wodiom.com/spyglass/guides/preview-gltf-glb-3d-models-mac/"
+  },
+  {
+   "@type": "Article",
    "headline": "Spyglass vs Peek",
    "url": "https://wodiom.com/spyglass/vs/peek/"
   },
@@ -187,7 +227,16 @@
 <li><a href="/spyglass/guides/quick-look-folder-contents-mac/"><span>Folder contents in Quick Look</span><small>Pressing Space on a folder shows only its icon, item count and size. How to list what is inside on a Mac with Finder views, Terminal or a Quick Look preview.</small></a></li>
 <li><a href="/spyglass/guides/preview-sqlite-database-mac/"><span>Preview a SQLite file</span><small>See the tables, columns and rows in a .sqlite or .db file on a Mac with the built-in sqlite3 tool, or a read-only Quick Look preview that never writes to it.</small></a></li>
 </ul></section>
-
+<section class="index"><h2>Previews by file type</h2><ul>
+<li><a href="/spyglass/guides/play-mkv-video-quick-look-mac/"><span>MKV, WebM, AVI and FLV</span><small>Plays H.264, HEVC, VP9 and AV1 video in Quick Look and names tracks macOS can't decode.</small></a></li>
+<li><a href="/spyglass/guides/preview-cbz-cbr-comics-mac/"><span>CBZ and CBR comics</span><small>.cbz, .cbr, .cb7 and .cbt open on the cover, with ComicInfo details and page turning.</small></a></li>
+<li><a href="/spyglass/guides/preview-srt-subtitle-files-mac/"><span>SRT, VTT and ASS subtitles</span><small>SRT, WebVTT and ASS as a searchable cue list with times, speakers and overlaps.</small></a></li>
+<li><a href="/spyglass/guides/view-log-files-quick-look-mac/"><span>Log files</span><small>Opens at the newest entry, colors levels and filters to warnings and errors.</small></a></li>
+<li><a href="/spyglass/guides/view-csr-p7b-certificate-mac/"><span>CSR and P7B files</span><small>A request's names and key, or every certificate in a bundle with its expiry.</small></a></li>
+<li><a href="/spyglass/guides/preview-procreate-sketch-figma-files-mac/"><span>Procreate, Sketch and Figma files</span><small>The artwork saved inside Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files.</small></a></li>
+<li><a href="/spyglass/guides/preview-epub-quick-look-mac/"><span>EPUB books</span><small>Cover, title, authors, ISBN and the table of contents, without opening Books.</small></a></li>
+<li><a href="/spyglass/guides/preview-gltf-glb-3d-models-mac/"><span>glTF and GLB models</span><small>A 3D view you can rotate, plus mesh, triangle and texture counts.</small></a></li>
+</ul></section>
 <section class="index"><h2>Comparisons</h2><ul>
 <li><a href="/spyglass/vs/peek/"><span>Spyglass vs Peek</span><small>Peek is a $7.99 Quick Look extension for Markdown and code with search and themes. Spyglass adds archives, SQLite, notebooks, apps and Google Drive files.</small></a></li>
 <li><a href="/spyglass/vs/glance/"><span>Spyglass vs Glance</span><small>Glance is a free, open-source Quick Look app whose Homebrew cask was disabled in 2026 for failing Gatekeeper. How it compares with Spyglass and when to keep it.</small></a></li>

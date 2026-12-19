@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play MKV, WebM, AVI and FLV videos in Quick Look on a Mac</title>
+<meta name="description" content="Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can't, and the free options.">
+<link rel="canonical" href="https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Play MKV, WebM, AVI and FLV videos in Quick Look on a Mac">
+<meta property="og:description" content="Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can't, and the free options.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play MKV, WebM, AVI and FLV videos in Quick Look on a Mac">
+<meta name="twitter:description" content="Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can't, and the free options.">
+<meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Play MKV files in Quick Look, plus WebM, AVI and FLV",
+ "description": "Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can't, and the free options.",
+ "url": "https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/",
+ "mainEntityOfPage": "https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://wodiom.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "MKV, WebM, AVI and FLV",
+   "item": "https://wodiom.com/spyglass/guides/play-mkv-video-quick-look-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Spyglass convert the video?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It reads the file where it is and sends the frames to macOS's own decoders. Nothing is converted or written to disk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my MKV play without sound?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Its audio is probably DTS or TrueHD, which macOS can't decode. Spyglass shows a note naming the codec at the top of the preview."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it play .wmv files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Spyglass handles the MKV, WebM, AVI and FLV containers. WMV video inside one of those is listed as a track that can't be played."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Play MKV files in Quick Look, plus WebM, AVI and FLV</h1>
+<div class="answer"><p>Press Space on an .mkv, .webm, .avi or .flv file and Quick Look shows a blank placeholder with the file's name and size. macOS's video framework doesn't open these containers, even when it has a decoder for the video inside. Spyglass reads the container itself and plays the video in Quick Look with the decoders macOS already has. Tracks no Mac decoder handles, such as DTS audio, are named instead of played.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/mkv-2000.webp" width="2000" height="1250" alt="An MKV video playing in Quick Look, with a note along the top saying its DTS audio can't be played on this Mac" loading="lazy" decoding="async"><figcaption>An MKV with H.264 video and DTS audio: the picture plays, and the note names the track that can't.</figcaption></figure>
+<section>
+<h2>What Quick Look shows for MKV, WebM, AVI and FLV</h2>
+<p>On macOS 27.3, all four formats get the same treatment: a dashed, empty placeholder where a picture would be, then the name, kind, size and date. No frame, no length, no list of tracks. The kind line depends on which apps you have installed, but the preview stays empty either way.</p>
+</section>
+<section>
+<h2>MKV, WebM, AVI and FLV in Spyglass</h2>
+<p>Spyglass hands the frames to the decoders built into macOS: H.264, HEVC, VP9, AV1 (on Macs with an AV1 decoder) and MPEG-4 Simple Profile video, and AAC, MP3, AC-3, E-AC-3, FLAC, Opus, Vorbis and PCM audio. The player has play and pause, a scrubber, mute and an info button. The info panel lists every video, audio and subtitle track with its codec, picture size, frame rate, channels and language. Matroska audio files (.mka) get a small audio player with the same details.</p>
+<p>Finder's icon view uses a frame from the video as the file's thumbnail, so a folder of MKV files stops looking like a row of identical icons.</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">File</th><th scope="col">Video</th><th scope="col">Audio</th><th scope="col">In Spyglass</th></tr></thead><tbody>
+<tr><th scope="row">MKV</th><td>H.264</td><td>AAC</td><td>Plays</td></tr>
+<tr><th scope="row">MKV</th><td>HEVC</td><td>AC-3</td><td>Plays</td></tr>
+<tr><th scope="row">MKV</th><td>H.264</td><td>DTS</td><td>Video plays; a note says DTS audio can't be played</td></tr>
+<tr><th scope="row">WebM</th><td>VP9</td><td>Opus</td><td>Plays</td></tr>
+<tr><th scope="row">AVI</th><td>H.264</td><td>None</td><td>Plays</td></tr>
+<tr><th scope="row">AVI</th><td>MPEG-4 Simple Profile</td><td>MP3</td><td>Plays</td></tr>
+<tr><th scope="row">AVI</th><td>MPEG-4 Advanced Simple</td><td>None</td><td>A details card saying the video can't be played</td></tr>
+<tr><th scope="row">FLV</th><td>H.264</td><td>AAC</td><td>Plays</td></tr>
+<tr><th scope="row">FLV</th><td>Sorenson Spark</td><td>Nellymoser</td><td>A details card naming both tracks as unplayable</td></tr>
+</tbody></table></div><p class="note">Sample files checked by Wodiom with Spyglass 2.2.0 on macOS 27.3 on December 18, 2026.</p>
+</section>
+<section>
+<h2>What Spyglass can't play</h2>
+<p>It only plays what macOS can decode, so these tracks are listed but not played: Xvid and DivX video with B-frames (MPEG-4 Advanced Simple Profile, which macOS doesn't decode), VP8, Theora, MPEG-2 and WMV video, and DTS and TrueHD audio. If a file has a second audio track Spyglass can't play but a first one it can, it plays the first without a warning. If nothing in the file can play, you get a card with the format, length, size and tracks instead of a player.</p>
+</section>
+<section>
+<h2>Free ways to look inside</h2>
+<p>Free players such as <a href="https://iina.io/">IINA</a> open MKV files in their own window. IINA doesn't add a Quick Look preview; that's an <a href="https://github.com/iina/iina/issues/3816">open feature request</a>.</p>
+<p>For Quick Look itself, <a href="https://github.com/Oil3/Mkv-Quicklook">Mkv-Quicklook</a> is a free extension for .mkv files only. Its README says it's notarized and runs on macOS 11 Big Sur through 26 Tahoe. VidPreview, linked from that IINA request, is a free, open-source extension built on FFmpeg, and its author says to install FFmpeg with Homebrew first. These claim the same file types as Spyglass, and macOS uses one extension per type, so leave only one of them switched on for MKV.</p>
+</section>
+<section>
+<h2>Price and requirements</h2>
+<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Does Spyglass convert the video?</summary><div><p>No. It reads the file where it is and sends the frames to macOS's own decoders. Nothing is converted or written to disk.</p></div></details>
+<details><summary>Why does my MKV play without sound?</summary><div><p>Its audio is probably DTS or TrueHD, which macOS can't decode. Spyglass shows a note naming the codec at the top of the preview.</p></div></details>
+<details><summary>Does it play .wmv files?</summary><div><p>No. Spyglass handles the MKV, WebM, AVI and FLV containers. WMV video inside one of those is listed as a track that can't be played.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/preview-srt-subtitle-files-mac/"><span>SRT, VTT and ASS subtitles</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-cbz-cbr-comics-mac/"><span>CBZ and CBR comics</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-wrong-preview-fix/"><span>Fix the wrong preview</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

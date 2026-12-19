@@ -6,6 +6,371 @@ const DMG = 'https://github.com/Wodiom/spyglass/releases/latest/download/Spyglas
 
 const shot = (name, alt, caption) => ({ src: `/spyglass/assets/formats/${name}-2000.webp`, w: 2000, h: 1250, alt, ...(caption ? { caption } : {}) });
 
+// Per-format pages ("Previews by file type"). Facts are from Spyglass 2.2.0 (released December 13, 2026,
+// installed in /Applications on the test Mac): its README, the preview and thumbnail extensions'
+// QLSupportedContentTypes, and the renderers in Preview/Renderers and SpyglassKit/Sources/Formats.
+// Checked by Wodiom on macOS 27.3 on December 18, 2026:
+// - Without Spyglass: `pluginkit -e ignore` on com.spyglass.app.preview and .thumbnail, then `qlmanage -p`
+//   on the sample files in spyglass/samples/formats (and test files made in /tmp), then switched back on.
+//   CoreTypes.bundle and `lsregister -dump Type` show which extensions macOS itself knows.
+// - With Spyglass: `qlmanage -p` on the same files (every one routed to Spyglass), images rendered with
+//   Tools/PreviewHarness (`--dark --size 1000x625`) into spyglass/assets/formats/<name>-2000.webp.
+// - Free tools run on this Mac: /usr/bin/tar (bsdtar 3.5.3), /usr/bin/openssl (LibreSSL 3.3.6), unzip,
+//   Console's and Books' CFBundleDocumentTypes, Blender 5.3.1's bundled io_scene_gltf2 add-on.
+// - Third parties read on December 18, 2026: github.com/Oil3/Mkv-Quicklook (README) and
+//   github.com/iina/iina/issues/3816 (open; links VidPreview).
+// Left out: .env, because files named exactly .env or .env.local are public.data or a dynamic type,
+// which macOS never hands to Spyglass (checked: both showed a generic icon; only name.env files work).
+const CHECKED = '2026-12-18';
+const PRICE = `<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>`;
+
+const FORMATS = [
+  {
+    slug: 'play-mkv-video-quick-look-mac',
+    name: 'MKV, WebM, AVI and FLV',
+    title: 'Play MKV, WebM, AVI and FLV videos in Quick Look on a Mac',
+    description: 'Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can\'t, and the free options.',
+    h1: 'Play MKV files in Quick Look, plus WebM, AVI and FLV',
+    crumb: 'MKV, WebM, AVI and FLV',
+    blurb: 'Plays H.264, HEVC, VP9 and AV1 video in Quick Look and names tracks macOS can\'t decode.',
+    answer: `<p>Press Space on an .mkv, .webm, .avi or .flv file and Quick Look shows a blank placeholder with the file's name and size. macOS's video framework doesn't open these containers, even when it has a decoder for the video inside. Spyglass reads the container itself and plays the video in Quick Look with the decoders macOS already has. Tracks no Mac decoder handles, such as DTS audio, are named instead of played.</p>`,
+    media: shot('mkv', 'An MKV video playing in Quick Look, with a note along the top saying its DTS audio can\'t be played on this Mac', 'An MKV with H.264 video and DTS audio: the picture plays, and the note names the track that can\'t.'),
+    before: `<p>On macOS 27.3, all four formats get the same treatment: a dashed, empty placeholder where a picture would be, then the name, kind, size and date. No frame, no length, no list of tracks. The kind line depends on which apps you have installed, but the preview stays empty either way.</p>`,
+    spyglass: {
+      html: `<p>Spyglass hands the frames to the decoders built into macOS: H.264, HEVC, VP9, AV1 (on Macs with an AV1 decoder) and MPEG-4 Simple Profile video, and AAC, MP3, AC-3, E-AC-3, FLAC, Opus, Vorbis and PCM audio. The player has play and pause, a scrubber, mute and an info button. The info panel lists every video, audio and subtitle track with its codec, picture size, frame rate, channels and language. Matroska audio files (.mka) get a small audio player with the same details.</p>
+<p>Finder's icon view uses a frame from the video as the file's thumbnail, so a folder of MKV files stops looking like a row of identical icons.</p>`,
+      table: {
+        head: ['File', 'Video', 'Audio', 'In Spyglass'],
+        rows: [
+          ['MKV', 'H.264', 'AAC', 'Plays'],
+          ['MKV', 'HEVC', 'AC-3', 'Plays'],
+          ['MKV', 'H.264', 'DTS', 'Video plays; a note says DTS audio can\'t be played'],
+          ['WebM', 'VP9', 'Opus', 'Plays'],
+          ['AVI', 'H.264', 'None', 'Plays'],
+          ['AVI', 'MPEG-4 Simple Profile', 'MP3', 'Plays'],
+          ['AVI', 'MPEG-4 Advanced Simple', 'None', 'A details card saying the video can\'t be played'],
+          ['FLV', 'H.264', 'AAC', 'Plays'],
+          ['FLV', 'Sorenson Spark', 'Nellymoser', 'A details card naming both tracks as unplayable'],
+        ],
+        note: 'Sample files checked by Wodiom with Spyglass 2.2.0 on macOS 27.3 on December 18, 2026.',
+      },
+    },
+    more: [
+      {
+        h: 'What Spyglass can\'t play',
+        html: `<p>It only plays what macOS can decode, so these tracks are listed but not played: Xvid and DivX video with B-frames (MPEG-4 Advanced Simple Profile, which macOS doesn't decode), VP8, Theora, MPEG-2 and WMV video, and DTS and TrueHD audio. If a file has a second audio track Spyglass can't play but a first one it can, it plays the first without a warning. If nothing in the file can play, you get a card with the format, length, size and tracks instead of a player.</p>`,
+      },
+    ],
+    free: `<p>Free players such as <a href="https://iina.io/">IINA</a> open MKV files in their own window. IINA doesn't add a Quick Look preview; that's an <a href="https://github.com/iina/iina/issues/3816">open feature request</a>.</p>
+<p>For Quick Look itself, <a href="https://github.com/Oil3/Mkv-Quicklook">Mkv-Quicklook</a> is a free extension for .mkv files only. Its README says it's notarized and runs on macOS 11 Big Sur through 26 Tahoe. VidPreview, linked from that IINA request, is a free, open-source extension built on FFmpeg, and its author says to install FFmpeg with Homebrew first. These claim the same file types as Spyglass, and macOS uses one extension per type, so leave only one of them switched on for MKV.</p>`,
+    faq: [
+      ['Does Spyglass convert the video?', '<p>No. It reads the file where it is and sends the frames to macOS\'s own decoders. Nothing is converted or written to disk.</p>'],
+      ['Why does my MKV play without sound?', '<p>Its audio is probably DTS or TrueHD, which macOS can\'t decode. Spyglass shows a note naming the codec at the top of the preview.</p>'],
+      ['Does it play .wmv files?', '<p>No. Spyglass handles the MKV, WebM, AVI and FLV containers. WMV video inside one of those is listed as a track that can\'t be played.</p>'],
+    ],
+    related: ['preview-srt-subtitle-files-mac', 'preview-cbz-cbr-comics-mac', 'best-quick-look-extensions-mac', 'quick-look-wrong-preview-fix'],
+  },
+
+  {
+    slug: 'preview-cbz-cbr-comics-mac',
+    name: 'CBZ and CBR comics',
+    title: 'Preview CBZ and CBR comics in Finder with Quick Look',
+    description: 'macOS shows only an icon for .cbz and .cbr comics. Page through a comic in Quick Look on a Mac, or list and extract its pages with the tar that ships with macOS.',
+    h1: 'Preview CBZ and CBR comics on a Mac with the space bar',
+    crumb: 'CBZ and CBR comics',
+    blurb: '.cbz, .cbr, .cb7 and .cbt open on the cover, with ComicInfo details and page turning.',
+    answer: `<p>macOS has no previewer for comic book archives, so pressing Space on a .cbz or .cbr shows an icon with the file's name and size. The tar command built into macOS can list and extract the pages for free. Spyglass opens the comic on its cover in Quick Look, and the arrow keys turn the pages. It reads .cbz (zip), .cbr (RAR), .cb7 (7-Zip) and .cbt (tar).</p>`,
+    media: shot('comic', 'A .cbz comic in Quick Look: the cover, with the series, issue title, writer, artist and summary above it and Page 1 of 8 below'),
+    before: `<p>A comic archive is a zip, RAR, 7-Zip or tar file full of page images. macOS doesn't define a type for .cbz, .cbr, .cb7 or .cbt, and Quick Look doesn't open archives, so Space shows an empty placeholder with the name, size and date. Nothing tells you which issue it is or what the cover looks like.</p>`,
+    spyglass: {
+      html: `<p>The preview opens on the cover with a page counter at the bottom. The left and right arrow keys or Page Up and Page Down turn the pages, and so does clicking the left or right side of the page. If the archive includes a ComicInfo.xml file, the format comic managers such as ComicRack write, the series and issue number, the title, the writer, the artist, the year and the summary appear above the page.</p>
+<p>Pages come in the order Finder would sort their names, so page2 comes before page10. The <code>__MACOSX</code> folders that Archive Utility leaves in zips and hidden files are skipped. In Finder's icon view the cover becomes the file's thumbnail.</p>`,
+    },
+    more: [
+      {
+        h: 'Zip comics open fastest',
+        html: `<p>A zip names every file in one directory at the end of the archive, so a .cbz opens with all its pages known and you can go straight to any of them. RAR, 7-Zip and tar files have to be read from the start. For those, Spyglass opens on the pages it found in the first second and the rest arrive while you read. Pages over 64 MB are skipped.</p>`,
+        table: {
+          head: ['Extension', 'Archive inside', 'How Spyglass reads it', 'Listed by macOS tar'],
+          rows: [
+            ['.cbz', 'Zip', 'Every page known at once', 'Yes'],
+            ['.cbr', 'RAR', 'Front to back, pages arrive as they\'re found', 'Yes'],
+            ['.cb7', '7-Zip', 'Front to back, pages arrive as they\'re found', 'Yes'],
+            ['.cbt', 'Tar', 'Front to back, pages arrive as they\'re found', 'Yes'],
+          ],
+          note: 'Checked by Wodiom with sample comics on macOS 27.3 (bsdtar 3.5.3) on December 18, 2026.',
+        },
+      },
+    ],
+    free: `<p>The <code>tar</code> in macOS is bsdtar, which reads all four formats, RAR and 7-Zip included. To list the pages and copy one out:</p>
+<pre><code>tar -tf issue-001.cbr
+tar -xf issue-001.cbr -C ~/Desktop "issue-001/page01.jpg"</code></pre>
+<p>Open the extracted image in Preview. A .cbz is an ordinary zip, so you can also rename it to .zip and double-click it to unpack every page. For reading a whole comic, a comic reader app is the better tool; Quick Look is for finding the right file.</p>`,
+    faq: [
+      ['Does previewing a .cbr extract it?', '<p>Spyglass copies the pages it reads into a temporary folder and deletes that folder when the preview closes. The comic file itself isn\'t changed.</p>'],
+      ['What does ComicInfo.xml add?', '<p>The series, issue number, title, writer, artist, year and summary, shown above the page. Without it, you still get the pages.</p>'],
+    ],
+    related: ['play-mkv-video-quick-look-mac', 'preview-epub-quick-look-mac', 'view-zip-contents-without-extracting-mac', 'best-quick-look-extensions-mac'],
+  },
+
+  {
+    slug: 'preview-srt-subtitle-files-mac',
+    name: 'SRT, VTT and ASS subtitles',
+    title: 'Preview SRT, VTT and ASS subtitle files on a Mac',
+    description: 'Quick Look shows .srt and .ass subtitles as a blank icon or raw text. See every cue with its times, speakers and overlaps on a Mac, and search the lines.',
+    h1: 'Preview SRT, VTT and ASS subtitle files with the space bar',
+    crumb: 'SRT, VTT and ASS subtitles',
+    blurb: 'SRT, WebVTT and ASS as a searchable cue list with times, speakers and overlaps.',
+    answer: `<p>macOS has no type for .srt or .ass files, so Quick Look shows a generic document icon for them, and a .vtt file gets a plain text icon. Subtitle files are plain text, so any text editor opens them. Spyglass shows them in Quick Look as a searchable list of cues, each with its start and end time and how long it stays on screen, plus speakers and styles when the file has them.</p>`,
+    media: shot('subtitles', 'An ASS subtitle file in Quick Look: the episode title, five cues, the styles and speakers, a search field and the cues with times, speakers and styles'),
+    before: `<p>macOS knows WebVTT (.vtt) as text, but it has no built-in type for SubRip (.srt) or Advanced SubStation (.ass and .ssa). On our test Mac, a .vtt showed a text document icon, and a file with an extension nothing had registered showed a generic document icon with a question mark. If an app has registered .srt or .ass as text, you get the raw file instead: cue numbers, timing lines like <code>00:00:02,000 --&gt; 00:00:04,600</code>, and the <code>&lt;i&gt;</code> tags or <code>{\\i1}</code> codes around the words.</p>`,
+    spyglass: {
+      html: `<p>Spyglass reads SRT, WebVTT, ASS and SSA. The top of the preview gives the format, the number of cues, the running time, when the first cue starts and the last ends, and how many cues overlap. Below that are a search field and the cues. Markup is stripped, but italics stay italic, since they often mark a song, a sign or a voice off screen. Cues that overlap another are marked in orange, so a timing clash stands out.</p>
+<p>Files in UTF-8 or UTF-16 open as they are. Older files that aren't Unicode are read as Windows-1252.</p>`,
+      table: {
+        head: ['', 'SRT', 'WebVTT', 'ASS and SSA'],
+        rows: [
+          ['Start, end and duration', 'Yes', 'Yes', 'Yes'],
+          ['Italics kept', 'Yes', 'Yes', 'Yes'],
+          ['Speaker', 'No', 'From <code>&lt;v Name&gt;</code> voice tags', 'From the Name field'],
+          ['Styles listed', 'No', 'No', 'Yes'],
+          ['Title', 'No', 'No', 'From <code>[Script Info]</code>'],
+          ['Positioning codes', 'Removed', 'Removed', 'Removed'],
+        ],
+        note: 'From the Spyglass 2.2.0 subtitle parser and sample files previewed on December 18, 2026.',
+      },
+    },
+    more: [],
+    free: `<p>Any code or text editor opens subtitle files. In Terminal, two quick checks:</p>
+<pre><code>grep -c -- '--&gt;' episode.srt
+grep -n -i 'bridge' episode.srt</code></pre>
+<p>The first counts the cues, since every cue has one timing line. The second finds a line of dialogue and prints the line number, so you can see the timing just above it.</p>`,
+    faq: [
+      ['Can Spyglass fix subtitle timing?', '<p>No. Quick Look previews are read-only. Spyglass marks overlapping cues; fix them in a subtitle editor.</p>'],
+      ['Does it show the subtitles inside an MKV file?', '<p>Subtitle tracks inside a video appear in the video preview\'s track list with their language, not as a cue list.</p>'],
+    ],
+    related: ['play-mkv-video-quick-look-mac', 'view-log-files-quick-look-mac', 'quick-look-syntax-highlighting-mac', 'best-quick-look-extensions-mac'],
+  },
+
+  {
+    slug: 'view-log-files-quick-look-mac',
+    name: '.log files',
+    title: 'Read .log files in Quick Look, starting from the newest entry',
+    description: 'Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.',
+    h1: 'Read log files on a Mac with the space bar',
+    crumb: 'Log files',
+    blurb: 'Opens at the newest entry, colors levels and filters to warnings and errors.',
+    answer: `<p>Quick Look shows a .log file as plain text from the first line, the wrong end for a log. Console, which comes with macOS, opens .log files, and <code>tail</code> prints the last lines in Terminal. Spyglass opens the log in Quick Look scrolled to the bottom, colors each entry's level and has a filter for warnings and errors.</p>`,
+    media: shot('log', 'A server log in Quick Look with errors, warnings and info in color, error entries and their stack traces shaded, and a filter bar with All, Warnings and errors, and Errors'),
+    before: `<p>macOS treats .log as plain text, so Space shows the file from the top in a monospaced font with no color. On a log that's been running for a week, the entry you want is at the bottom, and Quick Look gives you no way to jump there except scrolling.</p>`,
+    spyglass: {
+      html: `<p>The preview opens scrolled to the end. Levels are colored (errors red, warnings orange, info blue), timestamps are dimmed, and a bar on top switches between all entries, warnings and errors, or errors only, with a count for each level. Hide timestamps takes them out of the way, and <kbd>⌘F</kbd> searches. Lines that belong to an entry, like a Java stack trace or a Python traceback under an error, stay with that entry, so the errors filter keeps the whole trace. Terminal color codes are removed.</p>
+<p>It recognizes the level word after the timestamp (DEBUG, INFO, WARN, ERROR, CRITICAL and the like), syslog's <code>&lt;27&gt;</code> priority numbers, and a level key in structured logs, <code>"level":"warn"</code> or <code>level=warn</code>. A level word further into the message is treated as part of the message.</p>`,
+      table: {
+        head: ['Timestamp style', 'Example'],
+        rows: [
+          ['ISO 8601', '<code>2026-11-30T18:07:01.123Z</code>'],
+          ['Common app logs', '<code>2026-11-30 18:07:01,123</code>'],
+          ['syslog', '<code>Nov 30 18:07:01</code>'],
+          ['Apache and nginx access logs', '<code>[30/Nov/2026:18:07:01 +0000]</code>'],
+          ['Android logcat', '<code>11-30 18:07:01.123</code>'],
+          ['Unix time', '<code>1764525421.123</code>'],
+          ['dmesg', '<code>[   12.345678]</code>'],
+        ],
+        note: 'From the timestamp formats in Spyglass 2.2.0\'s log reader.',
+      },
+    },
+    more: [
+      {
+        h: 'Large logs and rotated files',
+        html: `<p>For a file over about 2 MB, Spyglass reads the last 2 MB, starting at the first whole line, and a note at the top says how much of the file it shows. It handles files ending in .log. Rotated copies such as <code>app.log.1</code> have a different extension and don't get the log view.</p>`,
+      },
+    ],
+    free: `<p>Console, in Applications, Utilities, is the app .log files open in when you double-click them. In Terminal:</p>
+<pre><code>tail -n 50 server.log
+tail -f server.log
+grep -n -E 'ERROR|WARN' server.log</code></pre>
+<p>The first prints the last 50 lines, the second keeps printing new lines as they're written (press Control-C to stop), and the third lists warnings and errors with their line numbers.</p>`,
+    faq: [
+      ['Can Spyglass open a log file over 2 MB?', '<p>Yes. It shows the last 2 MB or so and says how much of the file it left out.</p>'],
+      ['Why aren\'t my log levels colored?', '<p>Spyglass looks for the level near the start of each entry, right after the timestamp, or under a level key in JSON. A log that puts the level somewhere else shows as plain text, still opened at the end.</p>'],
+    ],
+    related: ['view-csr-p7b-certificate-mac', 'quick-look-json-yaml-mac', 'quick-look-syntax-highlighting-mac', 'preview-srt-subtitle-files-mac'],
+  },
+
+  {
+    slug: 'view-csr-p7b-certificate-mac',
+    name: 'CSR and P7B files',
+    title: 'See what is in a CSR or .p7b certificate bundle on a Mac',
+    description: 'macOS previews .cer and .pem files but shows only an icon for .csr requests and .p7b bundles. Read them with openssl, or in Quick Look with Spyglass.',
+    h1: 'Preview CSR and P7B certificate files on a Mac',
+    crumb: 'CSR and P7B files',
+    blurb: 'A request\'s names and key, or every certificate in a bundle with its expiry.',
+    answer: `<p>macOS previews .pem, .crt, .cer, .der and .p12 files itself, but a certificate signing request (.csr) or a PKCS #7 bundle (.p7b or .p7c) gets only an icon when you press Space. The openssl command in Terminal decodes both for free. Spyglass shows them in Quick Look: a request's subject, key and requested names, and for a bundle, every certificate with its expiry, fingerprints and whether they form a chain.</p>`,
+    media: shot('certificate', 'A .p7b bundle in Quick Look: 3 certificates that form a chain, the first valid for 379 more days, with its subject, issuer, dates, alternative names, key, usages and fingerprints'),
+    before: `<p>On macOS 27.3, a .cer or .pem certificate opens in Apple's own certificate view, and macOS doesn't pass those types to extensions. A .csr or .p7b shows only a document icon with the name and size. You can't tell which domain a request is for, or when the certificates in a bundle expire.</p>`,
+    spyglass: {
+      html: `<p>For a .csr, Spyglass shows the subject, the public key (EC P-256 or RSA 2048-bit, say), the signature algorithm and the requested names: DNS names, IP addresses and email addresses. That's the check worth doing before you send a request to a certificate authority. Is the domain spelled right, and are both the www and the bare name there?</p>`,
+      media: shot('csr', 'A certificate signing request in Quick Look: subject, EC P-256 public key, SHA-256 with ECDSA signature, and the requested DNS names, IP addresses and email'),
+    },
+    more: [
+      {
+        h: 'P7B and P7C bundles',
+        html: `<p>For a bundle, the header counts the certificates and says whether they form a chain, matching each certificate's issuer to the next one's subject. Each certificate gets a card: whether it's valid and how many days it has left (or how long ago it expired), subject, issuer, validity dates, alternative names, key, signature algorithm, key usage, extended key usage, whether it's a certificate authority, the serial number, and SHA-256 and SHA-1 fingerprints. Spyglass reads bundles saved as text (PEM) or binary (DER). It uses its own parser, so nothing is added to your keychain.</p>`,
+        table: {
+          head: ['Extension', 'What it is', 'Space on macOS 27.3'],
+          rows: [
+            ['.csr', 'Certificate signing request (PKCS #10)', 'Spyglass preview'],
+            ['.p7b, .p7c', 'PKCS #7 certificate bundle', 'Spyglass preview'],
+            ['.pem, .crt, .cer, .der', 'Certificate', 'Apple\'s certificate view'],
+            ['.p12', 'PKCS #12 identity', 'Apple\'s preview'],
+          ],
+          note: 'Checked by Wodiom with Spyglass 2.2.0 installed on December 18, 2026.',
+        },
+      },
+    ],
+    free: `<p>macOS includes <code>openssl</code> (LibreSSL). These worked on macOS 27.3:</p>
+<pre><code>openssl req -in request.csr -noout -text
+openssl pkcs7 -in bundle.p7b -print_certs -noout
+openssl pkcs7 -inform DER -in bundle.p7b -print_certs -noout</code></pre>
+<p>The first decodes a request, requested names included. The second prints the subject and issuer of each certificate in a text bundle; use the third when the bundle is binary.</p>`,
+    faq: [
+      ['Can Spyglass preview a .pem or .crt file?', '<p>No. macOS keeps those types for its own certificate preview and doesn\'t pass them to extensions.</p>'],
+      ['Does previewing a bundle add the certificates to my keychain?', '<p>No. Spyglass reads the file with its own parser and doesn\'t touch the keychain.</p>'],
+    ],
+    related: ['view-log-files-quick-look-mac', 'view-plist-file-mac', 'quick-look-wrong-preview-fix', 'best-quick-look-extensions-mac'],
+  },
+
+  {
+    slug: 'preview-procreate-sketch-figma-files-mac',
+    name: 'Procreate, Sketch and Figma files',
+    title: 'Preview Procreate, Sketch and Figma files on a Mac without the app',
+    description: 'Quick Look shows a blank placeholder for Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files. See the artwork saved inside them on a Mac.',
+    h1: 'Preview Procreate, Sketch, Figma and Affinity files in Finder',
+    crumb: 'Procreate, Sketch and Figma files',
+    blurb: 'The artwork saved inside Procreate, Sketch, Figma, Affinity, Krita and Clip Studio files.',
+    answer: `<p>macOS can't preview Procreate, Sketch, Figma, Affinity, Krita, Clip Studio Paint or OpenRaster files, so Space shows a blank placeholder. Each of these apps saves a flattened preview image inside its files. Spyglass shows that image in Quick Look with the canvas size, layers or pages beside it, and the app doesn't need to be installed.</p>`,
+    media: shot('procreate', 'A Procreate file in Quick Look: the flattened artwork, with the document name, 2,048 × 1,536 px, 264 ppi and 4 layers listed beside it'),
+    before: `<p>With Spyglass's preview switched off on macOS 27.3, Sketch, Figma and Affinity files each showed an empty placeholder with the name, kind and size. The Figma file did that with the Figma desktop app installed: it adds no Quick Look extension.</p>`,
+    spyglass: {
+      html: `<p>Spyglass opens the file, takes out the preview image the app saved, and reads a few facts from the document without decoding any layers. So what you see is the image from the last save, at the size the app stored it. Finder's icon view uses the same image as the file's thumbnail.</p>`,
+      table: {
+        head: ['Format', 'Extensions', 'Preview image inside', 'Details beside it'],
+        rows: [
+          ['Procreate', '.procreate', '<code>QuickLook/Thumbnail.png</code>', 'Name, canvas size, resolution, layer count'],
+          ['Sketch', '.sketch', '<code>previews/preview.png</code>', 'Sketch version, page names, artboard count'],
+          ['Figma', '.fig', '<code>thumbnail.png</code>', 'Document name'],
+          ['Krita', '.kra', '<code>mergedimage.png</code>', 'Krita version, canvas size, resolution, color model, layers'],
+          ['OpenRaster', '.ora', '<code>mergedimage.png</code>', 'Canvas size, resolution, layers'],
+          ['Clip Studio Paint', '.clip', 'A PNG in the file\'s internal database', 'Canvas size, resolution, layers'],
+          ['Affinity', '.afdesign, .afphoto, .afpub, .af', 'An embedded PNG thumbnail', 'Which Affinity app made it'],
+        ],
+        note: 'Image paths listed with unzip from sample files, and details from Spyglass 2.2.0 previews of the same files, on December 18, 2026.',
+      },
+    },
+    more: [
+      {
+        h: 'Limits',
+        html: `<p>The preview is only as large as the image the app saved. In our Procreate sample, a 2,048 × 1,536 canvas carried an 800 × 600 preview. Layers aren't shown one by one, only counted. Older Figma .fig files hold no image at all, so there's no artwork to show for them.</p>`,
+      },
+    ],
+    free: `<p>Procreate, Sketch, Figma, Krita and OpenRaster files are zip archives, so you can pull the preview out yourself with the <code>unzip</code> that comes with macOS:</p>
+<pre><code>unzip -p painting.procreate QuickLook/Thumbnail.png &gt; painting.png
+unzip -p layout.sketch previews/preview.png &gt; layout.png
+unzip -p study.kra mergedimage.png &gt; study.png</code></pre>
+<p>Open the PNG in Preview. Affinity and Clip Studio files aren't zips, so this doesn't work for them.</p>`,
+    faq: [
+      ['Do I need Procreate or Sketch installed?', '<p>No. Spyglass reads the file itself, so the app that made it doesn\'t need to be on your Mac.</p>'],
+      ['Why is the preview smaller than my canvas?', '<p>It\'s the image the app saved inside the file, and some apps save it smaller than the canvas. The canvas size beside it is the real one.</p>'],
+    ],
+    related: ['preview-gltf-glb-3d-models-mac', 'preview-cbz-cbr-comics-mac', 'view-zip-contents-without-extracting-mac', 'best-quick-look-extensions-mac'],
+  },
+
+  {
+    slug: 'preview-epub-quick-look-mac',
+    name: 'EPUB books',
+    title: 'See an EPUB book\'s title, author and contents in Quick Look',
+    description: 'Quick Look shows an EPUB\'s cover but not its title, author or contents. See a book\'s details and table of contents on a Mac without opening Books.',
+    h1: 'Preview EPUB books on a Mac with the space bar',
+    crumb: 'EPUB books',
+    blurb: 'Cover, title, authors, ISBN and the table of contents, without opening Books.',
+    answer: `<p>Quick Look shows an EPUB's cover, when the book has one, with the file name and size. It doesn't show the title, author or contents. Books opens EPUB files for reading. Spyglass shows the cover in Quick Look with the title, authors, publisher, date, language, ISBN, description and table of contents, without adding anything to Books.</p>`,
+    media: shot('epub', 'An EPUB in Quick Look: the cover, title, author and illustrator, publisher, date and language, ISBN and subjects, a description and the table of contents with parts and chapters'),
+    before: `<p>On macOS 27.3, Space on a zipped .epub showed its cover image next to the name, kind and size. A book without a cover image, and an unzipped EPUB folder, got the Books document icon instead. In both cases, the file name is all you learn about the book.</p>`,
+    spyglass: {
+      html: `<p>Spyglass reads the book's package file and shows the cover, title and authors with their roles (illustrator or translator, when the book says so), then the publisher, publication date and language, the ISBN, subjects, description, and the table of contents with chapters nested under their parts. The bottom line gives the EPUB version. It reads EPUB 2 and EPUB 3, zipped books and unzipped book folders.</p>`,
+    },
+    more: [
+      {
+        h: 'Limits',
+        html: `<p>Descriptions are cut at 2,000 characters and the contents at 500 entries. A book with DRM is marked Protected, with the scheme's name when Spyglass can tell which one. Font obfuscation, which some publishers use on embedded fonts, doesn't count as DRM. The preview shows the book's details and contents, not its pages.</p>`,
+      },
+    ],
+    free: `<p>Books opens EPUB files: double-click one to read it. An EPUB is a zip, so Terminal can show its metadata without opening anything:</p>
+<pre><code>unzip -l book.epub
+unzip -p book.epub META-INF/container.xml
+unzip -p book.epub OEBPS/content.opf | head -40</code></pre>
+<p>The first lists the files, the second names the package file, and the third prints the start of it, where the title, author and ISBN are. Use the path from the second command; <code>OEBPS/content.opf</code> is common but not universal.</p>`,
+    faq: [
+      ['Does previewing an EPUB add it to Books?', '<p>No. Spyglass only reads the file.</p>'],
+      ['Can I read the book in Quick Look?', '<p>No. The preview shows the details and the table of contents, not the chapters. Open the book in Books to read it.</p>'],
+    ],
+    related: ['preview-cbz-cbr-comics-mac', 'view-zip-contents-without-extracting-mac', 'quick-look-markdown-mac', 'best-quick-look-extensions-mac'],
+  },
+
+  {
+    slug: 'preview-gltf-glb-3d-models-mac',
+    name: 'glTF and GLB models',
+    title: 'Preview glTF and GLB 3D models in Quick Look on a Mac',
+    description: 'Quick Look says a .gltf or .glb file could not be opened. Rotate and zoom a 3D model on a Mac with the space bar, and see its mesh and texture counts.',
+    h1: 'Preview glTF and GLB 3D models with the space bar',
+    crumb: 'glTF and GLB models',
+    blurb: 'A 3D view you can rotate, plus mesh, triangle and texture counts.',
+    answer: `<p>macOS 27.3 knows the glTF types but can't preview them: Space says the document could not be opened. Blender, which is free, imports both. Spyglass shows the model in Quick Look in a 3D view you can rotate, zoom and pan, with a line counting its meshes, triangles, vertices, materials and textures.</p>`,
+    media: shot('model', 'A textured cube model in Quick Look, drawn in 3D, under a line reading 1 mesh, 12 triangles, 24 vertices, 1 material, 1 texture, Made with Spyglass sample'),
+    before: `<p>macOS names the two types GL Transmission Format, JSON and Binary, so Finder knows what they are. Quick Look still has nothing to draw them with. With Spyglass's preview switched off, both a .gltf and a .glb showed "The document could not be opened" over an empty placeholder.</p>`,
+    spyglass: {
+      html: `<p>The preview draws the model with its materials and textures, and you can rotate it, zoom in and pan around it. The line above counts meshes, triangles, vertices, materials, textures and animations, and names the tool that exported the file. A .gltf that keeps its geometry in a separate .bin file and its textures as image files loads them from the same folder. Finder's icon view shows the model as the file's thumbnail.</p>`,
+    },
+    more: [
+      {
+        h: 'What it can\'t show',
+        html: `<p>Some models use compression that needs extra decoders. Spyglass names the reason instead of drawing a broken model.</p>`,
+        table: {
+          head: ['The model uses', 'In Spyglass'],
+          rows: [
+            ['glTF 2.0', 'Shown'],
+            ['glTF 1.0', 'Can\'t show this model, with the version named'],
+            ['Draco mesh compression', 'Can\'t show this model'],
+            ['meshopt compression, required', 'Can\'t show this model'],
+            ['KTX2 textures, required', 'Can\'t show this model'],
+            ['Over 100 MB with its files', 'Too large to preview'],
+          ],
+          note: 'From the Spyglass 2.2.0 model renderer.',
+        },
+      },
+    ],
+    free: `<p><a href="https://www.blender.org/">Blender</a> is free and imports both formats with File, Import, glTF 2.0. The importer ships inside Blender; we checked version 5.3.1. It's a full 3D editor, so it takes longer to open a model than Quick Look does.</p>`,
+    faq: [
+      ['Does Spyglass preview USDZ, OBJ or FBX?', '<p>No. Its 3D preview covers glTF and GLB only.</p>'],
+      ['Does it download textures from the web?', '<p>No. It loads files from the model\'s own folder. Links to web addresses inside the model aren\'t fetched.</p>'],
+    ],
+    related: ['preview-procreate-sketch-figma-files-mac', 'preview-epub-quick-look-mac', 'best-quick-look-extensions-mac', 'quick-look-wrong-preview-fix'],
+  },
+];
+
+function formatPage(f) {
+  const sections = [
+    { h: `What Quick Look shows for ${f.name}`, html: f.before },
+    { h: `${f.name} in Spyglass`, ...f.spyglass },
+    ...f.more,
+    { h: 'Free ways to look inside', html: f.free },
+    { h: 'Price and requirements', html: PRICE },
+  ];
+  const { name, before, spyglass, more, free, ...page } = f;
+  return { ...page, updated: CHECKED, sections };
+}
+
 export default {
   dir: '/spyglass/',
   name: 'Spyglass',
@@ -30,8 +395,9 @@ export default {
 
   hub: {
     title: 'Quick Look guides for Mac, file type by file type',
-    description: 'How to preview Markdown, code, JSON, plists, zips, notebooks, folders, SQLite and Google Docs with Quick Look on a Mac, plus fixes for broken plugins.',
+    description: 'How to preview Markdown, code, JSON, zips, SQLite, MKV video, comics, subtitles, logs, EPUBs and 3D models with Quick Look on a Mac, plus plugin fixes.',
     h1: 'Quick Look guides',
+    appsHeading: 'Previews by file type',
     intro: 'Short answers for getting a real preview when you press Space in Finder. Each guide starts with what macOS and Terminal already do for free, then shows where Spyglass helps.',
   },
 
@@ -747,6 +1113,8 @@ sqlite3 -readonly -box app.db 'SELECT * FROM users LIMIT 10'</code></pre>
       related: ['quick-look-json-yaml-mac', 'quick-look-folder-contents-mac', 'view-zip-contents-without-extracting-mac', 'best-quick-look-extensions-mac'],
     },
   ],
+
+  apps: FORMATS.map(formatPage),
 
   vs: [
     // 14

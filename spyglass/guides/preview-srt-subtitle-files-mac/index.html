@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preview SRT, VTT and ASS subtitle files on a Mac</title>
+<meta name="description" content="Quick Look shows .srt and .ass subtitles as a blank icon or raw text. See every cue with its times, speakers and overlaps on a Mac, and search the lines.">
+<link rel="canonical" href="https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Preview SRT, VTT and ASS subtitle files on a Mac">
+<meta property="og:description" content="Quick Look shows .srt and .ass subtitles as a blank icon or raw text. See every cue with its times, speakers and overlaps on a Mac, and search the lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preview SRT, VTT and ASS subtitle files on a Mac">
+<meta name="twitter:description" content="Quick Look shows .srt and .ass subtitles as a blank icon or raw text. See every cue with its times, speakers and overlaps on a Mac, and search the lines.">
+<meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Preview SRT, VTT and ASS subtitle files with the space bar",
+ "description": "Quick Look shows .srt and .ass subtitles as a blank icon or raw text. See every cue with its times, speakers and overlaps on a Mac, and search the lines.",
+ "url": "https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/",
+ "mainEntityOfPage": "https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://wodiom.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "SRT, VTT and ASS subtitles",
+   "item": "https://wodiom.com/spyglass/guides/preview-srt-subtitle-files-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Spyglass fix subtitle timing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Quick Look previews are read-only. Spyglass marks overlapping cues; fix them in a subtitle editor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it show the subtitles inside an MKV file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subtitle tracks inside a video appear in the video preview's track list with their language, not as a cue list."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Preview SRT, VTT and ASS subtitle files with the space bar</h1>
+<div class="answer"><p>macOS has no type for .srt or .ass files, so Quick Look shows a generic document icon for them, and a .vtt file gets a plain text icon. Subtitle files are plain text, so any text editor opens them. Spyglass shows them in Quick Look as a searchable list of cues, each with its start and end time and how long it stays on screen, plus speakers and styles when the file has them.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/subtitles-2000.webp" width="2000" height="1250" alt="An ASS subtitle file in Quick Look: the episode title, five cues, the styles and speakers, a search field and the cues with times, speakers and styles" loading="lazy" decoding="async"></figure>
+<section>
+<h2>What Quick Look shows for SRT, VTT and ASS subtitles</h2>
+<p>macOS knows WebVTT (.vtt) as text, but it has no built-in type for SubRip (.srt) or Advanced SubStation (.ass and .ssa). On our test Mac, a .vtt showed a text document icon, and a file with an extension nothing had registered showed a generic document icon with a question mark. If an app has registered .srt or .ass as text, you get the raw file instead: cue numbers, timing lines like <code>00:00:02,000 --&gt; 00:00:04,600</code>, and the <code>&lt;i&gt;</code> tags or <code>{\i1}</code> codes around the words.</p>
+</section>
+<section>
+<h2>SRT, VTT and ASS subtitles in Spyglass</h2>
+<p>Spyglass reads SRT, WebVTT, ASS and SSA. The top of the preview gives the format, the number of cues, the running time, when the first cue starts and the last ends, and how many cues overlap. Below that are a search field and the cues. Markup is stripped, but italics stay italic, since they often mark a song, a sign or a voice off screen. Cues that overlap another are marked in orange, so a timing clash stands out.</p>
+<p>Files in UTF-8 or UTF-16 open as they are. Older files that aren't Unicode are read as Windows-1252.</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col"></th><th scope="col">SRT</th><th scope="col">WebVTT</th><th scope="col">ASS and SSA</th></tr></thead><tbody>
+<tr><th scope="row">Start, end and duration</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Italics kept</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Speaker</th><td>No</td><td>From <code>&lt;v Name&gt;</code> voice tags</td><td>From the Name field</td></tr>
+<tr><th scope="row">Styles listed</th><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Title</th><td>No</td><td>No</td><td>From <code>[Script Info]</code></td></tr>
+<tr><th scope="row">Positioning codes</th><td>Removed</td><td>Removed</td><td>Removed</td></tr>
+</tbody></table></div><p class="note">From the Spyglass 2.2.0 subtitle parser and sample files previewed on December 18, 2026.</p>
+</section>
+<section>
+<h2>Free ways to look inside</h2>
+<p>Any code or text editor opens subtitle files. In Terminal, two quick checks:</p>
+<pre><code>grep -c -- '--&gt;' episode.srt
+grep -n -i 'bridge' episode.srt</code></pre>
+<p>The first counts the cues, since every cue has one timing line. The second finds a line of dialogue and prints the line number, so you can see the timing just above it.</p>
+</section>
+<section>
+<h2>Price and requirements</h2>
+<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can Spyglass fix subtitle timing?</summary><div><p>No. Quick Look previews are read-only. Spyglass marks overlapping cues; fix them in a subtitle editor.</p></div></details>
+<details><summary>Does it show the subtitles inside an MKV file?</summary><div><p>Subtitle tracks inside a video appear in the video preview's track list with their language, not as a cue list.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/play-mkv-video-quick-look-mac/"><span>MKV, WebM, AVI and FLV</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/view-log-files-quick-look-mac/"><span>Log files</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-syntax-highlighting-mac/"><span>Code highlighting in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

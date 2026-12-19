@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read .log files in Quick Look, starting from the newest entry</title>
+<meta name="description" content="Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.">
+<link rel="canonical" href="https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="Read .log files in Quick Look, starting from the newest entry">
+<meta property="og:description" content="Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read .log files in Quick Look, starting from the newest entry">
+<meta name="twitter:description" content="Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.">
+<meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Read log files on a Mac with the space bar",
+ "description": "Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.",
+ "url": "https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/",
+ "mainEntityOfPage": "https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://wodiom.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Log files",
+   "item": "https://wodiom.com/spyglass/guides/view-log-files-quick-look-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Spyglass open a log file over 2 MB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It shows the last 2 MB or so and says how much of the file it left out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why aren't my log levels colored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spyglass looks for the level near the start of each entry, right after the timestamp, or under a level key in JSON. A log that puts the level somewhere else shows as plain text, still opened at the end."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Read log files on a Mac with the space bar</h1>
+<div class="answer"><p>Quick Look shows a .log file as plain text from the first line, the wrong end for a log. Console, which comes with macOS, opens .log files, and <code>tail</code> prints the last lines in Terminal. Spyglass opens the log in Quick Look scrolled to the bottom, colors each entry's level and has a filter for warnings and errors.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/log-2000.webp" width="2000" height="1250" alt="A server log in Quick Look with errors, warnings and info in color, error entries and their stack traces shaded, and a filter bar with All, Warnings and errors, and Errors" loading="lazy" decoding="async"></figure>
+<section>
+<h2>What Quick Look shows for .log files</h2>
+<p>macOS treats .log as plain text, so Space shows the file from the top in a monospaced font with no color. On a log that's been running for a week, the entry you want is at the bottom, and Quick Look gives you no way to jump there except scrolling.</p>
+</section>
+<section>
+<h2>.log files in Spyglass</h2>
+<p>The preview opens scrolled to the end. Levels are colored (errors red, warnings orange, info blue), timestamps are dimmed, and a bar on top switches between all entries, warnings and errors, or errors only, with a count for each level. Hide timestamps takes them out of the way, and <kbd>⌘F</kbd> searches. Lines that belong to an entry, like a Java stack trace or a Python traceback under an error, stay with that entry, so the errors filter keeps the whole trace. Terminal color codes are removed.</p>
+<p>It recognizes the level word after the timestamp (DEBUG, INFO, WARN, ERROR, CRITICAL and the like), syslog's <code>&lt;27&gt;</code> priority numbers, and a level key in structured logs, <code>"level":"warn"</code> or <code>level=warn</code>. A level word further into the message is treated as part of the message.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Timestamp style</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">ISO 8601</th><td><code>2026-11-30T18:07:01.123Z</code></td></tr>
+<tr><th scope="row">Common app logs</th><td><code>2026-11-30 18:07:01,123</code></td></tr>
+<tr><th scope="row">syslog</th><td><code>Nov 30 18:07:01</code></td></tr>
+<tr><th scope="row">Apache and nginx access logs</th><td><code>[30/Nov/2026:18:07:01 +0000]</code></td></tr>
+<tr><th scope="row">Android logcat</th><td><code>11-30 18:07:01.123</code></td></tr>
+<tr><th scope="row">Unix time</th><td><code>1764525421.123</code></td></tr>
+<tr><th scope="row">dmesg</th><td><code>[   12.345678]</code></td></tr>
+</tbody></table></div><p class="note">From the timestamp formats in Spyglass 2.2.0's log reader.</p>
+</section>
+<section>
+<h2>Large logs and rotated files</h2>
+<p>For a file over about 2 MB, Spyglass reads the last 2 MB, starting at the first whole line, and a note at the top says how much of the file it shows. It handles files ending in .log. Rotated copies such as <code>app.log.1</code> have a different extension and don't get the log view.</p>
+</section>
+<section>
+<h2>Free ways to look inside</h2>
+<p>Console, in Applications, Utilities, is the app .log files open in when you double-click them. In Terminal:</p>
+<pre><code>tail -n 50 server.log
+tail -f server.log
+grep -n -E 'ERROR|WARN' server.log</code></pre>
+<p>The first prints the last 50 lines, the second keeps printing new lines as they're written (press Control-C to stop), and the third lists warnings and errors with their line numbers.</p>
+</section>
+<section>
+<h2>Price and requirements</h2>
+<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can Spyglass open a log file over 2 MB?</summary><div><p>Yes. It shows the last 2 MB or so and says how much of the file it left out.</p></div></details>
+<details><summary>Why aren't my log levels colored?</summary><div><p>Spyglass looks for the level near the start of each entry, right after the timestamp, or under a level key in JSON. A log that puts the level somewhere else shows as plain text, still opened at the end.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/view-csr-p7b-certificate-mac/"><span>CSR and P7B files</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-json-yaml-mac/"><span>JSON and YAML in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-syntax-highlighting-mac/"><span>Code highlighting in Quick Look</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/preview-srt-subtitle-files-mac/"><span>SRT, VTT and ASS subtitles</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

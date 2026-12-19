@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>See what is in a CSR or .p7b certificate bundle on a Mac</title>
+<meta name="description" content="macOS previews .cer and .pem files but shows only an icon for .csr requests and .p7b bundles. Read them with openssl, or in Quick Look with Spyglass.">
+<link rel="canonical" href="https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/">
+<meta name="theme-color" content="#0F1413">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
+<meta property="og:title" content="See what is in a CSR or .p7b certificate bundle on a Mac">
+<meta property="og:description" content="macOS previews .cer and .pem files but shows only an icon for .csr requests and .p7b bundles. Read them with openssl, or in Quick Look with Spyglass.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See inside any file: a brass spyglass with a rendered Markdown file in its lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See what is in a CSR or .p7b certificate bundle on a Mac">
+<meta name="twitter:description" content="macOS previews .cer and .pem files but shows only an icon for .csr requests and .p7b bundles. Read them with openssl, or in Quick Look with Spyglass.">
+<meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Preview CSR and P7B certificate files on a Mac",
+ "description": "macOS previews .cer and .pem files but shows only an icon for .csr requests and .p7b bundles. Read them with openssl, or in Quick Look with Spyglass.",
+ "url": "https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/",
+ "mainEntityOfPage": "https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/spyglass/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Spyglass",
+   "item": "https://wodiom.com/spyglass/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/spyglass/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "CSR and P7B files",
+   "item": "https://wodiom.com/spyglass/guides/view-csr-p7b-certificate-mac/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Spyglass preview a .pem or .crt file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. macOS keeps those types for its own certificate preview and doesn't pass them to extensions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does previewing a bundle add the certificates to my keychain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Spyglass reads the file with its own parser and doesn't touch the keychain."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/spyglass/" class="brand" aria-label="Spyglass home"><img src="/spyglass/assets/spyglass-mark.png" width="21" height="21" alt=""><span>Spyglass</span></a>
+    <div class="nav-links"><a href="/spyglass/">The app</a><a href="/spyglass/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/spyglass/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Preview CSR and P7B certificate files on a Mac</h1>
+<div class="answer"><p>macOS previews .pem, .crt, .cer, .der and .p12 files itself, but a certificate signing request (.csr) or a PKCS #7 bundle (.p7b or .p7c) gets only an icon when you press Space. The openssl command in Terminal decodes both for free. Spyglass shows them in Quick Look: a request's subject, key and requested names, and for a bundle, every certificate with its expiry, fingerprints and whether they form a chain.</p></div>
+</header>
+<figure class="shot"><img src="/spyglass/assets/formats/certificate-2000.webp" width="2000" height="1250" alt="A .p7b bundle in Quick Look: 3 certificates that form a chain, the first valid for 379 more days, with its subject, issuer, dates, alternative names, key, usages and fingerprints" loading="lazy" decoding="async"></figure>
+<section>
+<h2>What Quick Look shows for CSR and P7B files</h2>
+<p>On macOS 27.3, a .cer or .pem certificate opens in Apple's own certificate view, and macOS doesn't pass those types to extensions. A .csr or .p7b shows only a document icon with the name and size. You can't tell which domain a request is for, or when the certificates in a bundle expire.</p>
+</section>
+<section>
+<h2>CSR and P7B files in Spyglass</h2>
+<p>For a .csr, Spyglass shows the subject, the public key (EC P-256 or RSA 2048-bit, say), the signature algorithm and the requested names: DNS names, IP addresses and email addresses. That's the check worth doing before you send a request to a certificate authority. Is the domain spelled right, and are both the www and the bare name there?</p>
+<figure class="shot"><img src="/spyglass/assets/formats/csr-2000.webp" width="2000" height="1250" alt="A certificate signing request in Quick Look: subject, EC P-256 public key, SHA-256 with ECDSA signature, and the requested DNS names, IP addresses and email" loading="lazy" decoding="async"></figure>
+</section>
+<section>
+<h2>P7B and P7C bundles</h2>
+<p>For a bundle, the header counts the certificates and says whether they form a chain, matching each certificate's issuer to the next one's subject. Each certificate gets a card: whether it's valid and how many days it has left (or how long ago it expired), subject, issuer, validity dates, alternative names, key, signature algorithm, key usage, extended key usage, whether it's a certificate authority, the serial number, and SHA-256 and SHA-1 fingerprints. Spyglass reads bundles saved as text (PEM) or binary (DER). It uses its own parser, so nothing is added to your keychain.</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">Extension</th><th scope="col">What it is</th><th scope="col">Space on macOS 27.3</th></tr></thead><tbody>
+<tr><th scope="row">.csr</th><td>Certificate signing request (PKCS #10)</td><td>Spyglass preview</td></tr>
+<tr><th scope="row">.p7b, .p7c</th><td>PKCS #7 certificate bundle</td><td>Spyglass preview</td></tr>
+<tr><th scope="row">.pem, .crt, .cer, .der</th><td>Certificate</td><td>Apple's certificate view</td></tr>
+<tr><th scope="row">.p12</th><td>PKCS #12 identity</td><td>Apple's preview</td></tr>
+</tbody></table></div><p class="note">Checked by Wodiom with Spyglass 2.2.0 installed on December 18, 2026.</p>
+</section>
+<section>
+<h2>Free ways to look inside</h2>
+<p>macOS includes <code>openssl</code> (LibreSSL). These worked on macOS 27.3:</p>
+<pre><code>openssl req -in request.csr -noout -text
+openssl pkcs7 -in bundle.p7b -print_certs -noout
+openssl pkcs7 -inform DER -in bundle.p7b -print_certs -noout</code></pre>
+<p>The first decodes a request, requested names included. The second prints the subject and issuer of each certificate in a text bundle; use the third when the bundle is binary.</p>
+</section>
+<section>
+<h2>Price and requirements</h2>
+<p>Spyglass is $9 once for all your Macs and runs on macOS 14 Sonoma or later. It asks for a license key the first time you open it, and Quick Look shows its previews once the key is in. The same purchase covers Markdown, code, archives and the other formats in these guides.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Can Spyglass preview a .pem or .crt file?</summary><div><p>No. macOS keeps those types for its own certificate preview and doesn't pass them to extensions.</p></div></details>
+<details><summary>Does previewing a bundle add the certificates to my keychain?</summary><div><p>No. Spyglass reads the file with its own parser and doesn't touch the keychain.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
+<div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Spyglass guides</h2><ul>
+<li><a href="/spyglass/guides/view-log-files-quick-look-mac/"><span>Log files</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/view-plist-file-mac/"><span>Read a plist file</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/quick-look-wrong-preview-fix/"><span>Fix the wrong preview</span><small>Guide</small></a></li>
+<li><a href="/spyglass/guides/best-quick-look-extensions-mac/"><span>Best Quick Look extensions</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/spyglass/guides/">Guides</a> · <a href="/spyglass/privacy.html">Privacy</a> · <a href="/spyglass/terms.html">Terms</a> · <a href="/spyglass/security.html">Security</a> · <a href="/spyglass/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/spyglass">Source</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/spyglass/">Spyglass</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
