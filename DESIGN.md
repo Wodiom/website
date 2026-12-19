@@ -870,9 +870,11 @@ scripts that make its images.
   mark in walnut `#352116` on an ivory `#F1E8DA` tile with 28/128 corners.
   Footer only.
 - `assets/og-home.jpg` (1200×630) is the studio pages' social card, in the
-  home page's look: the wood panel with its dots, the maple mark open, and
-  the headline in cream (2026-12-18, `?v=5`). It names no apps, so a new app
-  does not mean a new card.
+  home page's look: the wood panel with its dots, the mark open in the app
+  icon's ivory `#F1E8DA` with walnut edges, and the headline in cream
+  (2026-12-19, `?v=6`). It is rendered from `assets/studio.css` itself, so
+  the wood matches the home page panel exactly. It names no apps, so a new
+  app does not mean a new card.
 - Media-kit screenshots (source: Google Drive → "My Drive/media kits", mounted
   locally) converted with `cwebp -q 82 -resize 1800 0`. Every shot is captured
   with the app in dark mode; the `-dark` suffix is history, there is no second
