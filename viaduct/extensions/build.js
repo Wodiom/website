@@ -128,6 +128,36 @@ const EXTENSIONS = [
   { slug: 'onetab', name: 'OneTab', id: 'chphlpgkkbolifaimnlloiipkdnihall',
     desc: 'the extension that turns your open tabs into a list', category: 'Productivity',
     official: { label: 'OneTab (Mac App Store)', url: 'https://apps.apple.com/us/app/onetab/id1540160809', port: true, prompt: true } },
+  // Session Buddy, Tab Session Manager, Web Scraper and Keepa, checked 2026-12-18.
+  // No Safari version: none on the Mac App Store (itunes.apple.com/search), none
+  // in SafariAlternatives.swift, and the developers' own pages list only other
+  // browsers (sessionbuddy.com links the Chrome Web Store alone; the Tab Session
+  // Manager README: Firefox, Chrome, Edge; webscraper.io: Chrome, Edge, Firefox;
+  // keepa.com/support: Chrome, Firefox, Edge, and its 2020 Mac App Store app
+  // id1533805339 is gone). Working in Safari: Viaduct-CLI wiki Tested-Extensions
+  // (Session Buddy 4.1.2; Tab Session Manager 7.4.0, Web Scraper 1.111.13 and
+  // Keepa 5.72 from the October 2026 round, fixes shipped in engine 1.17.0; the
+  // app runs engine 3.x). The pinned-tab fix is Safari-Quirks C12 (d7f2f01).
+  // Tab Session Manager's Drive sync signs in with identity.launchWebAuthFlow
+  // (background.js in 7.4.0), which Limitations-and-FAQ 2 says can't complete.
+  { slug: 'session-buddy', name: 'Session Buddy', id: 'edacconmaakjimmfgnblocblbcdcpbko',
+    desc: 'the session manager that saves your open tabs as collections', category: 'Productivity',
+    faq: { q: 'Where does it open?',
+      a: 'Its toolbar button opens the manager in a tab, as in Chrome. The manager lists the tabs open in every Safari window, and saving a window adds it to your collections.' } },
+  { slug: 'tab-session-manager', name: 'Tab Session Manager', id: 'iaiomicjabeggjcfkbimgmglanimpnae',
+    desc: 'the extension that saves and restores your windows and tabs', category: 'Productivity',
+    limit: ["Its Google Drive sync signs in with Chrome's sign-in API, and Google only completes that sign-in for the Chrome extension.",
+      "Converted by Viaduct, it saves and restores your windows, but its Google Drive sync can't sign in."],
+    fix: 'Safari lists a pinned tab in every open window, so Tab Session Manager saved one copy per window, and each restore would have pinned it again in all of them. Viaduct reports each tab once, in its own window.' },
+  { slug: 'web-scraper', name: 'Web Scraper', id: 'jnhgnonknehpejjnehehllkliplmbmhn',
+    desc: 'the point-and-click tool for pulling data out of web pages', category: 'Research',
+    faq: { q: 'Does scraping work?',
+      a: 'Yes. A sitemap run on the test site at webscraper.io stored 12 rows in about 8 seconds.' } },
+  { slug: 'keepa', name: 'Keepa', id: 'neebplgakaahbhdphmkckjjcegoiijjo',
+    desc: 'price history charts for Amazon', category: 'Shopping',
+    faq: { q: 'Does the price chart show on Amazon?',
+      a: 'Yes. The Keepa Box with its price history shows on Amazon product pages, and its options page works. Price tracking needs a Keepa account.' },
+    summary: 'Keepa has no Safari extension. Converted by Viaduct, its price history chart shows on Amazon product pages in Safari.' },
   { slug: 'react-developer-tools', name: 'React Developer Tools', id: 'fmkadmapgofadopljbjfkapdkoienihi',
     desc: "the React team's inspector for components and renders", category: 'Developer tools',
     official: { label: 'React Developer Tools standalone app (npm)', url: 'https://github.com/facebook/react/tree/main/packages/react-devtools',
