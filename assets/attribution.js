@@ -19,6 +19,11 @@
  * Every buy.polar.sh/<checkout link> carries the same utm_* tags, which Polar
  * stores in the order's metadata. Polar has no referrer field, so a visit
  * that only came from another site is tagged with that site's host.
+ * A visit with neither (typed URL, bookmark, a browser that sends no
+ * referrer) is tagged utm_source=wodiom.com&utm_medium=website, so it isn't
+ * counted as a bare direct link. utm_content names the page the link was on
+ * ("lector", "viaduct/guides/dark-reader", "home") unless the inbound link
+ * set its own.
  */
 (function () {
   var KEY = "mel-source";
@@ -47,8 +52,9 @@
   } else if (external) {
     save({ referrer: external });
   }
-  var visit = load();
-  if (!visit) return;
+  var visit = load() || {};
+  var internal = !visit.source && !visit.referrer;
+  var page = location.pathname.replace(/(index)?\.html$/, "").replace(/^\/+|\/+$/g, "") || "home";
 
   // "macapp.supply", "https://macapp.supply/apps", "My Newsletter" -> a host.
   function sourceHost(tag) {
@@ -72,20 +78,20 @@
   // no real referrer, which would be the more precise source.
   var host = visit.source ? sourceHost(visit.source) : "";
   var referrer = host && (host.indexOf(".") !== -1 || !visit.referrer) ? "https://" + host + "/" : visit.referrer;
-  var source = visit.source || (visit.referrer ? sourceHost(visit.referrer) : "");
+  var source = internal ? "wodiom.com" : visit.source || sourceHost(visit.referrer);
 
   document.querySelectorAll("a[href]").forEach(function (a) {
     var link = storeLink(a.href);
     if (!link) return;
     var url = link.url;
     if (link.store === "gumroad" && referrer) url.searchParams.set("referrer", referrer);
-    var tag = link.store === "polar" ? source : visit.source;
+    var tag = link.store === "polar" || internal ? source : visit.source;
     if (tag) {
       url.searchParams.set("utm_source", tag);
-      url.searchParams.set("utm_medium", visit.utm_medium || "referral");
+      url.searchParams.set("utm_medium", visit.utm_medium || (internal ? "website" : "referral"));
       url.searchParams.set("utm_campaign", visit.utm_campaign || "wodiom");
       if (visit.utm_term) url.searchParams.set("utm_term", visit.utm_term);
-      if (visit.utm_content) url.searchParams.set("utm_content", visit.utm_content);
+      url.searchParams.set("utm_content", visit.utm_content || page);
     }
     a.href = url.toString();
   });
