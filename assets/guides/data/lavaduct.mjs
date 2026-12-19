@@ -7,6 +7,314 @@ const A = '/lavaduct/assets/';
 const G = '/lavaduct/guides/';
 const V = '/lavaduct/vs/';
 const DOCS = '/lavaduct-cli/docs/';
+const TESTED = `${DOCS}tested-extensions/`;
+
+// Per-extension pages: "Use <Chrome extension> in Firefox". An extension gets a page only if
+// (1) its developer publishes no Firefox version, checked on December 18, 2026 with the
+// addons.mozilla.org API (/api/v5/addons/search/?q=<name>&app=firefox, and
+// /api/v5/addons/addon/<slug>/ for listings named in the notes) plus the developer's own site, and
+// (2) the converter's Tested Extensions page (lavaduct/lavaduct-cli/wiki/Tested-Extensions.md,
+// rendered at /lavaduct-cli/docs/tested-extensions/) rates it Works from a run in release Firefox.
+// Those runs used the converter the app ships (lavaduct-persist pins @wodiom/lavaduct 0.1.6, which
+// has every fix named below). Store facts (developer, version, date) are from each Chrome Web Store
+// listing, read December 18, 2026.
+//
+// Left out after the same checks:
+// - Official Firefox version on addons.mozilla.org: GoFullPage, VisBug, WAVE, Image Downloader
+//   (Pact Interactive, image-downloader@vdsabev), Workona, Web Scraper, ColorZilla, Cookie-Editor,
+//   Immersive Translate, Augmented Steam, floccus, Raindrop.io, Refined GitHub, Surfingkeys,
+//   Tab Session Manager, Turn Off the Lights, User-Agent Switcher and Manager, Authenticator,
+//   Coupert, The Camelizer, Disconnect, Malwarebytes, Norton Safe Web, Avast, Wappalyzer, Vimium,
+//   Privacy Badger, Stylus, SponsorBlock, Ghostery, AdGuard, AdBlock, Adblock Plus, DuckDuckGo,
+//   Dark Reader, uBlock Origin (Lite). Zotero Connector and Requestly ship Firefox builds from
+//   their own sites (zotero.org, requestly.com/downloads/firefox). McAfee WebAdvisor: its AMO slug
+//   exists but isn't public and McAfee's Firefox route couldn't be confirmed, so no page.
+// - WebRTC Leak Prevent (Works, no Firefox version): Firefox has the same setting as an add-on API
+//   and plenty of native add-ons for it, so a page would only point elsewhere.
+// - Known failures (MetaMask side panel, Enhancer for YouTube, Keepa, Magical, RetailMeNot,
+//   StayFocusd) and anything rated only Loads or Open.
+// - Google Translate and Claude in Chrome have their own guides above.
+const CHECKED = '2026-12-18';
+const STORE = (id) => `https://chromewebstore.google.com/detail/${id}`;
+const AMO_SEARCH = (q) => `https://addons.mozilla.org/firefox/search/?q=${encodeURIComponent(q)}`;
+
+const EXTENSIONS = [
+  // Google Dictionary. Store: mgijmajocgfcbeboacabfgobmjgjcoja, "Google Dictionary (by Google)",
+  // offered by dictionary-extension-dev, developer Google Ireland, 4.2.6, updated February 9, 2026.
+  // AMO search "Google Dictionary" and "Google Dictionary by Google": 175 results, none by Google;
+  // the closest name is Google Dictionary Utility V2 by Cinac Layan (86 users).
+  // Evidence: Tested Extensions, 46-extension round, re-run November 2026 on Firefox 160: Works.
+  // Fixes: Firefox Quirks D8 (Chrome-origin referer, f7b0a2b) and A2 (hoisted importScripts,
+  // 10f7338, v0.1.4). Double-click lookup not driven.
+  {
+    key: 'google-dictionary', name: 'Google Dictionary', id: 'mgijmajocgfcbeboacabfgobmjgjcoja',
+    title: 'Google Dictionary extension in Firefox: what works',
+    description: 'Google makes its Dictionary extension for Chrome only. Lavaduct converts it for Firefox, where a lookup from its toolbar popup returned Google\'s definition.',
+    h1: 'Using Google Dictionary (by Google) in Firefox',
+    blurb: 'Google\'s word lookup. Its popup found definitions in Firefox 160.',
+    answer: `<p>Google publishes Google Dictionary (by Google) in the Chrome Web Store only. On December 18, 2026, addons.mozilla.org had nothing from Google under that name, only small add-ons by other developers. Lavaduct converts Google's own extension for Firefox. In the converter's tests, version 4.2.6 looked up a word from its toolbar popup and showed Google's definition. The double-click bubble on pages uses the same lookup but wasn't tested.</p>`,
+    facts: [
+      ['Developer', 'Google (store name dictionary-extension-dev)'],
+      ['Version checked', '4.2.6, updated February 9, 2026'],
+      ['Firefox version from Google', 'None'],
+      ['Tested in', 'Firefox 160, Works'],
+    ],
+    what: `<p>Its store listing promises three things: double-click a word on a page to see its definition in a small bubble, look up any word or phrase from the toolbar button, and, if you opt in, keep a history of the words you looked up that you can download as a CSV file. It has 18 dictionaries, from Arabic to Turkish, and translates foreign words into the language you choose.</p>`,
+    firefox: `<p>A <a href="${AMO_SEARCH('Google Dictionary')}">search of addons.mozilla.org</a> for Google Dictionary returned 175 add-ons on December 18, 2026, none of them from Google. The closest name, Google Dictionary Utility V2 by Cinac Layan, had 86 users. Those are separate projects, so read a listing before installing one.</p>`,
+    extra: {
+      h: 'Why it needed two fixes',
+      html: `<p>Google Dictionary broke in Firefox in two ways before the converter learned to handle them:</p>
+<ul>
+<li>Google's dictionary service only answers requests that name the extension's Chrome address. In Firefox the address starts with <code>moz-extension://</code>, so every lookup came back refused. The converter now sends the Chrome address in that header.</li>
+<li>Its background loads a template library in a way Firefox doesn't run in add-on backgrounds, so every lookup said "No definition found". The converter now loads that file up front.</li>
+</ul>
+<p>The first fix needs the extension's Chrome ID, which comes with a store link or a .crx file. Convert it from either of those rather than from an unpacked folder.</p>`,
+    },
+    after: 'Click its toolbar button and look up a word.',
+    tested: [
+      ['Popup lookup', 'Looked up "serendipity": Google\'s service answered and the definition showed'],
+      ['Double-click bubble on a page', 'Not tested. It goes through the same lookup code'],
+      ['Options page', 'Renders. On first install it logs one error from its own settings migration'],
+      ['Lookup history and CSV export', 'Not tested'],
+    ],
+    faq: [
+      ['Is there an official Google Dictionary add-on for Firefox?', '<p>No. As of December 18, 2026, no add-on on addons.mozilla.org comes from Google under that name.</p>'],
+      ['Why did lookups say "No definition found"?', '<p>That was the template library failing to load in Firefox, before the converter loaded it up front. A current Lavaduct includes that fix.</p>'],
+    ],
+    related: ['hypothesis-extension-firefox', 'language-reactor-firefox', 'google-translate-extension-firefox'],
+  },
+
+  // Language Reactor. Store: hoombieeljmmljlkjmnheibnpciblicm, offered by Dioco, 6.0.1, updated
+  // October 20, 2026; listing: "runs on Google Chrome on desktop and laptop computers running
+  // Windows and MacOS". languagereactor.com links only the Chrome Web Store. Staff post (Yana,
+  // July 2 and 16, 2026) at forum.languagelearningwithnetflix.com/t/bug-loading-in-firefox/42008:
+  // not supported in Firefox; the AMO "Language Reactor sacrosanctx" isn't theirs.
+  // AMO: language-reactor-sacrosanctx by colonelmd, 5,869 users, 5.1.4, updated September 17, 2025,
+  // guid hoombieeljmmljlkjmnheibnpciblicm@CWS_CRXInstaller (CRX Installer names installs
+  // `${id}@CWS_CRXInstaller`, FoxRefire/ChromeXPIPorter background.js).
+  // Evidence: Tested Extensions, overnight round, Firefox 160: Works on a TED talk on YouTube.
+  {
+    key: 'language-reactor', name: 'Language Reactor', id: 'hoombieeljmmljlkjmnheibnpciblicm',
+    title: 'Language Reactor in Firefox: the official extension',
+    description: 'Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn\'t official. Lavaduct converts the real one; dual subtitles worked on YouTube.',
+    h1: 'Running Language Reactor in Firefox',
+    blurb: 'Dual subtitles and a click dictionary. Tested on YouTube in Firefox 160.',
+    answer: `<p>Language Reactor's team publishes its extension for Chrome only. In July 2026 its support staff said Firefox isn't supported, and that the add-on called Language Reactor sacrosanctx on addons.mozilla.org isn't theirs. Lavaduct converts the official Chrome extension. In the converter's tests, version 6.0.1 put dual subtitles on a YouTube talk, opened its dictionary on a clicked word and paused at the end of each sentence. Netflix wasn't tested.</p>`,
+    facts: [
+      ['Developer', 'Dioco (formerly Language Learning with Netflix)'],
+      ['Version checked', '6.0.1, updated October 20, 2026'],
+      ['Firefox version from Dioco', 'None'],
+      ['Tested in', 'Firefox 160, Works on YouTube'],
+    ],
+    what: `<p>Language Reactor turns Netflix and YouTube into language lessons. It shows subtitles in two languages at once, opens a dictionary when you click a word, and adds playback controls such as auto-pause after each line. It can also import text, translate it and read it aloud. Its store listing says it runs on Chrome on Windows and Mac computers. The extension is free, and its optional Pro mode is a separate purchase.</p>`,
+    firefox: `<p>Language Reactor's <a href="https://www.languagereactor.com/">own site</a> links only to the Chrome Web Store. When a Firefox user reported subtitles stuck loading, a staff member replied on the <a href="https://forum.languagelearningwithnetflix.com/t/bug-loading-in-firefox/42008">Language Reactor forum</a> that it "is not currently supported in Firefox".</p>
+<p>A <a href="${AMO_SEARCH('Language Reactor')}">search of addons.mozilla.org</a> on December 18, 2026 found one listing with the name: Language Reactor sacrosanctx by colonelmd, version 5.1.4, last updated September 17, 2025, with 5,869 users. The same staff member said that one is "not our extension" and that they can't fix bugs in it. Its add-on ID is Language Reactor's Chrome ID followed by <code>@CWS_CRXInstaller</code>, the ID <a href="${V}crx-installer/">CRX Installer</a> gives the Chrome packages it installs, so it looks like an old copy of the Chrome extension uploaded under another account. The Chrome version is 6.0.1.</p>`,
+    after: 'Open a YouTube video that has subtitles. Language Reactor adds its subtitles to the player and a list of them beside it.',
+    tested: [
+      ['Dual subtitles', 'Showed in the player and in the side list, on a TED talk on YouTube'],
+      ['Click a word', 'Opened the dictionary'],
+      ['Keyboard', '<kbd>D</kbd> and <kbd>A</kbd> stepped forward and back between subtitles'],
+      ['Auto-pause', 'Stopped at the end of each sentence'],
+      ['Sidebar', 'Empty, as in Chrome: version 6.0.1 never loads the file that fills it'],
+      ['Netflix, sign-in and Pro mode', 'Not tested'],
+    ],
+    faq: [
+      ['Is Language Reactor sacrosanctx the official add-on?', '<p>No. Language Reactor\'s staff said on their forum in July 2026 that it isn\'t theirs.</p>'],
+      ['Does it work on Netflix in Firefox?', '<p>Unknown. The converter\'s tests ran it on YouTube only.</p>'],
+      ['Will Language Reactor help if something breaks in Firefox?', '<p>Probably not. Its staff told Firefox users to use Chrome. Problems with the conversion itself go to Lavaduct.</p>'],
+    ],
+    related: ['google-dictionary-firefox', 'crx-installer', 'google-translate-extension-firefox'],
+  },
+
+  // Hypothesis. Store: bjfhmglciegochdpefhhlphglcehbmek, developer Annotation Unlimited PBC,
+  // 1.1772.0.0, updated November 25, 2026 (tested 1.1769.0.0). web.hypothes.is/start/ (read
+  // December 18, 2026): Chrome extension for Chromium browsers, "For Firefox or Safari" a bookmarklet.
+  // AMO search "Hypothesis": 15 results, none by Hypothesis; Unofficial Hypothesis extension by
+  // Diego de la Hera, 513 users, 1.470.0.2, updated October 31, 2020.
+  // Evidence: Tested Extensions, overnight round, Firefox 160: Works on web pages, PDFs blocked;
+  // Firefox Quirks D9 (own-ID selectors, aaea09f, v0.1.3); Limitations and FAQ #15 (pdf.js).
+  {
+    key: 'hypothesis', slug: 'hypothesis-extension-firefox', name: 'Hypothesis', id: 'bjfhmglciegochdpefhhlphglcehbmek',
+    title: 'Hypothesis extension in Firefox: web pages yes, PDFs no',
+    description: 'Hypothesis offers Firefox a bookmarklet, not its extension. Lavaduct converts the extension: annotations show on web pages, but not in Firefox\'s PDF viewer.',
+    h1: 'Using the Hypothesis extension in Firefox',
+    crumb: 'Hypothesis in Firefox',
+    blurb: 'Web annotation. Works on web pages in Firefox, not on PDFs.',
+    answer: `<p>Hypothesis makes its extension for Chrome and other Chromium browsers. For Firefox, its own start page offers a bookmarklet instead, and addons.mozilla.org has only an unofficial add-on last updated in 2020. Lavaduct converts the Chrome extension. In the converter's tests its badge counted a page's annotations, its sidebar opened and 30 highlights anchored in the page. It can't annotate a PDF open in Firefox's own viewer, because Firefox keeps every add-on out of that viewer.</p>`,
+    facts: [
+      ['Developer', 'Annotation Unlimited PBC (Hypothesis)'],
+      ['Version checked', '1.1769.0.0 tested; 1.1772.0.0 in the store, updated November 25, 2026'],
+      ['Firefox version from Hypothesis', 'None; a bookmarklet instead'],
+      ['Tested in', 'Firefox 160, Works on web pages'],
+    ],
+    what: `<p>Hypothesis lets you highlight and annotate web pages, PDFs and EPUBs, as private notes or in public and group discussions. The extension adds a toolbar button whose badge shows how many annotations a page has, and a sidebar where you read and write them. A personal account is free; schools and companies pay for Hypothesis's Education and Enterprise plans.</p>`,
+    firefox: `<p>Hypothesis's <a href="https://web.hypothes.is/start/">start page</a> sends Chrome, Brave, Vivaldi and Edge users to the Chrome Web Store. Under "For Firefox or Safari" it offers a bookmarklet: drag it to the bookmarks bar and click it on a page to load Hypothesis there. That's the free route, and Hypothesis supports it.</p>
+<p>A <a href="${AMO_SEARCH('Hypothesis')}">search of addons.mozilla.org</a> on December 18, 2026 found no add-on from Hypothesis. The closest is the Unofficial Hypothesis extension by Diego de la Hera, version 1.470.0.2, last updated October 31, 2020, with 513 users.</p>`,
+    extra: {
+      h: 'PDFs in Firefox stay closed to it',
+      html: `<p>Firefox opens PDFs in its built-in viewer, and no add-on may run scripts there, even one allowed on every site. In Chrome the Hypothesis extension swaps Chrome's viewer for its own. In Firefox that can't happen, so a converted Hypothesis leaves PDFs alone. The converter's <a href="${DOCS}limitations-and-faq/">limitations page</a> lists it.</p>
+<p>One fix was needed for web pages. Hypothesis looks itself up in the page by its extension ID, and the characters in a Firefox add-on ID broke that lookup, so the sidebar never appeared. The converter now retries those lookups.</p>`,
+    },
+    after: 'Open a page and click the Hypothesis button. The sidebar opens with the page\'s public annotations; sign in to write your own.',
+    tested: [
+      ['Annotation count badge', '132 on web.hypothes.is'],
+      ['Sidebar', 'The toolbar button opened it in the page'],
+      ['Highlights', '30 anchored in the page text'],
+      ['PDF in Firefox\'s viewer', 'Blocked: Firefox lets no add-on in'],
+      ['Signing in and writing annotations', 'Not tested'],
+    ],
+    faq: [
+      ['Does Hypothesis have a Firefox add-on?', '<p>Not from Hypothesis. Its start page offers Firefox users a bookmarklet, and the add-on on addons.mozilla.org is unofficial and hasn\'t been updated since 2020.</p>'],
+      ['Can the converted extension annotate PDFs?', '<p>Not PDFs open in Firefox\'s built-in viewer. Web pages work.</p>'],
+      ['Do my annotations carry over from Chrome?', '<p>They live in your Hypothesis account, not in the browser, so signing in brings them back.</p>'],
+    ],
+    related: ['google-dictionary-firefox', 'opendyslexic-extension-firefox', 'install-chrome-extensions-in-firefox'],
+  },
+
+  // OpenDyslexic. Store: cdnapgfjopgaggbmfgbiinmmbdcglnam, "OpenDyslexic for Chrome", maintained by
+  // Robert James Gabriel, 2026.7.29, updated July 30, 2026 (the version tested). README of
+  // github.com/OpenDyslexic/extension links addons.mozilla.org/firefox/addon/opendyslexic-for-firefox/;
+  // the AMO API answers that slug with 401 (not public), is_disabled_by_developer/mozilla false.
+  // Issue #75 (opened August 10, 2024): maintainer August 11, 2024 "They are just reviewing it again
+  // and should be up again soon", April 13, 2026 "Just waiting on it to be approved."
+  // AMO search "OpenDyslexic": top match OpenDyslexic Font Override by LV, 238 users.
+  // Firefox fonts route: AbilityNet "How to change the fonts in Firefox for macOS 26 Tahoe"
+  // (November 2025) and Firefox Help's accessibility article; font download via opendyslexic.org.
+  // Evidence: Tested Extensions, 2026-11-14 round, Firefox 160: Works.
+  {
+    key: 'opendyslexic', slug: 'opendyslexic-extension-firefox', name: 'OpenDyslexic', id: 'cdnapgfjopgaggbmfgbiinmmbdcglnam',
+    title: 'OpenDyslexic extension for Firefox: where it went',
+    description: 'The OpenDyslexic extension\'s Firefox listing has been offline since 2024. Set the font in Firefox yourself, or convert the Chrome version with Lavaduct.',
+    h1: 'Getting the OpenDyslexic extension in Firefox',
+    crumb: 'OpenDyslexic in Firefox',
+    blurb: 'Dyslexia font for every page. Firefox listing offline; tested in Firefox 160.',
+    answer: `<p>The official OpenDyslexic extension has been missing from addons.mozilla.org since August 2024. Its maintainer said in April 2026 that it was waiting for Mozilla's approval, and on December 18, 2026 the listing still wasn't public. Firefox can show every page in OpenDyslexic without an add-on once the font is installed on your computer. If you want the extension itself, Lavaduct converts the Chrome version; in the converter's tests its popup switch set a page in OpenDyslexic.</p>`,
+    facts: [
+      ['Maintainer', 'Robert James Gabriel, for the OpenDyslexic project'],
+      ['Version checked', '2026.7.29, updated July 30, 2026'],
+      ['Firefox version', 'Listing not public since August 2024'],
+      ['Tested in', 'Firefox 160, Works'],
+    ],
+    what: `<p>OpenDyslexic is a free, open-source typeface with heavier letter bottoms, meant to keep letters from seeming to flip or swap for readers with dyslexia. The extension replaces the fonts on every web page with it, and you switch it on and off from its toolbar popup.</p>`,
+    firefox: `<p>The extension's <a href="https://github.com/OpenDyslexic/extension">GitHub page</a> still links to a Firefox listing, but on December 18, 2026 addons.mozilla.org's API answered that address only to a signed-in owner, which is what it does for a listing that isn't public. It isn't marked as disabled by the developer or by Mozilla. In the <a href="https://github.com/OpenDyslexic/extension/issues/75">GitHub issue</a> about it, opened in August 2024, the maintainer wrote that Mozilla was "reviewing it again" and, in April 2026, "Just waiting on it to be approved."</p>
+<p>A <a href="${AMO_SEARCH('OpenDyslexic')}">search for OpenDyslexic</a> finds OpenDyslexic Font Override, a small add-on by another developer with 238 users.</p>`,
+    extra: {
+      h: 'Set the font in Firefox without an add-on',
+      html: `<p>Firefox can force your own fonts on every page:</p>
+<ol>
+<li>Download OpenDyslexic from <a href="https://opendyslexic.org/">opendyslexic.org</a> and install the font files on your computer.</li>
+<li>Open Firefox Settings. Under Language and Appearance, click Advanced next to Fonts.</li>
+<li>Choose OpenDyslexic for Serif and for Sans-serif.</li>
+<li>Untick "Allow pages to choose their own fonts, instead of your selections above" and click OK.</li>
+</ol>
+<p>It's free and needs no extension, but it's all or nothing. Turning it off means going back into Settings, and pages that draw their icons with their own font can show broken symbols. The extension puts an on and off switch in its popup.</p>`,
+    },
+    after: 'Open any page, click the OpenDyslexic button and switch it on. The page redraws in OpenDyslexic.',
+    tested: [
+      ['Popup switch', 'Turning it on set the page in OpenDyslexic'],
+      ['Other formatting options', 'Not tested'],
+    ],
+    faq: [
+      ['Is the OpenDyslexic Firefox add-on coming back?', '<p>Its maintainer said in April 2026 that it was waiting on Mozilla\'s approval. On December 18, 2026 it still wasn\'t public.</p>'],
+      ['Can Firefox use OpenDyslexic without any add-on?', '<p>Yes. Install the font, pick it in Firefox\'s advanced font settings and stop pages from choosing their own fonts.</p>'],
+    ],
+    related: ['high-contrast-extension-firefox', 'hypothesis-extension-firefox', 'install-chrome-extensions-in-firefox'],
+  },
+
+  // High Contrast. Store: djcfdncoelnlbldjfhinnjlhdjlikmph, offered by chrome-a11y-extensions,
+  // developer Google Ireland, 1.0.0, updated December 8, 2025. AMO search "High Contrast": 977
+  // results, none by Google (themes, and High Contrast Toggle by Eitan Isaacson, 116 users, "A quick
+  // toggle button for browser high contrast mode"). Firefox's own setting: Firefox Source Docs,
+  // "Colors and High Contrast Mode" (Website contrast, Override colors, Manage colors, read
+  // December 18, 2026). Evidence: Tested Extensions, 2026-11-14 round, Firefox 160: Works.
+  {
+    key: 'high-contrast', slug: 'high-contrast-extension-firefox', name: 'High Contrast', id: 'djcfdncoelnlbldjfhinnjlhdjlikmph',
+    title: 'Google\'s High Contrast extension in Firefox',
+    description: 'Google\'s High Contrast is Chrome-only. Firefox has its own color override, which works differently. How the two compare, and converting the extension.',
+    h1: 'Using Google\'s High Contrast extension in Firefox',
+    crumb: 'High Contrast in Firefox',
+    blurb: 'Google\'s inverting color filter. Tested in Firefox 160.',
+    answer: `<p>Google's High Contrast extension is for Chrome only, and addons.mozilla.org has no version from Google. Firefox has its own Override colors setting, which swaps a page's colors for ones you choose. High Contrast works differently: it runs the page through a filter, inverted by default. Lavaduct converts it for Firefox; in the converter's tests it inverted a page.</p>`,
+    facts: [
+      ['Developer', 'Google (store name chrome-a11y-extensions)'],
+      ['Version checked', '1.0.0, updated December 8, 2025'],
+      ['Firefox version from Google', 'None'],
+      ['Tested in', 'Firefox 160, Works'],
+    ],
+    what: `<p>High Contrast puts a filter over pages to make text easier to read. Right after you install it, every page is inverted, so white backgrounds turn black. You can pick other high-contrast filters, toggle it from the toolbar button or a keyboard shortcut, and set it per site. Its listing says the filters invert almost everything except photos.</p>`,
+    firefox: `<p>A <a href="${AMO_SEARCH('High Contrast')}">search of addons.mozilla.org</a> for High Contrast returned 977 results on December 18, 2026, none from Google. Most of the top results are themes, which change Firefox's own toolbars rather than web pages. High Contrast Toggle by Eitan Isaacson, with 116 users, is a button for Firefox's built-in contrast mode.</p>`,
+    extra: {
+      h: 'Firefox\'s own color override',
+      html: `<p>Type "contrast" into the search box in Firefox Settings to find Override colors. Choose Custom, then Manage colors to set the background, text and link colors every page must use. Automatic follows your system's high contrast setting instead.</p>`,
+      table: {
+        head: ['', 'Firefox Override colors', 'High Contrast extension'],
+        rows: [
+          ['How pages change', 'Their colors are replaced by the ones you set', 'A filter over the page, inverted by default'],
+          ['Choices', 'Your own background, text and link colors', 'A set of high-contrast filters, per site'],
+          ['Switching', 'In Settings', 'Toolbar button or keyboard shortcut'],
+        ],
+        note: 'Firefox\'s setting as described in the Firefox Source Docs page <a href="https://firefox-source-docs.mozilla.org/accessible/ColorsAndHighContrastMode.html">Colors and High Contrast Mode</a>; the extension\'s from its Chrome Web Store listing.',
+      },
+    },
+    after: 'Pages turn inverted right away. Click the High Contrast button to switch it off, or to set it per site.',
+    tested: [
+      ['Default filter', 'Inverted a page'],
+      ['Other filters, per-site settings, shortcut', 'Not tested'],
+    ],
+    faq: [
+      ['Does Firefox have a high contrast mode?', '<p>Yes. Override colors in Settings forces colors you choose on every page, or follows your system\'s high contrast setting.</p>'],
+      ['Is there a Google High Contrast add-on for Firefox?', '<p>No. As of December 18, 2026, addons.mozilla.org has no High Contrast add-on from Google.</p>'],
+    ],
+    related: ['opendyslexic-extension-firefox', 'google-dictionary-firefox', 'install-chrome-extensions-in-firefox'],
+  },
+];
+
+function extensionPage(e) {
+  const n = e.name;
+  return {
+    slug: e.slug || `${e.key}-firefox`,
+    title: e.title,
+    description: e.description,
+    h1: e.h1,
+    crumb: e.crumb || `${n} in Firefox`,
+    blurb: e.blurb,
+    updated: CHECKED,
+    answer: e.answer,
+    sections: [
+      {
+        h: `What ${n} does`,
+        html: e.what,
+        table: {
+          head: ['', n],
+          rows: [['Chrome Web Store ID', `<a href="${STORE(e.id)}"><code>${e.id}</code></a>`], ...e.facts],
+        },
+      },
+      { h: 'Is there a Firefox version?', html: e.firefox },
+      ...(e.extra ? [e.extra] : []),
+      {
+        h: `Installing ${n} with Lavaduct`,
+        html: `<ol>
+<li>Open <a href="${STORE(e.id)}">${n}'s Chrome Web Store page</a> in Firefox and click Add to Firefox, if you've switched that button on in Lavaduct's Settings. Otherwise paste the page's address into Lavaduct's window and press Convert &amp; Install.</li>
+<li>${e.after}</li>
+</ol>`,
+      },
+      {
+        h: 'What the tests covered',
+        html: `<p>These runs used Lavaduct's converter, the one the app runs underneath, with ${n} converted from the Chrome Web Store and loaded into release Firefox 160 on macOS.</p>`,
+        table: {
+          head: ['What', 'Result'],
+          rows: e.tested,
+          note: `Full row on the converter's <a href="${TESTED}">Tested extensions</a> page.`,
+        },
+      },
+    ],
+    faq: [
+      ...e.faq,
+      ['What does Lavaduct cost?', '<p>The free plan converts 2 extensions and removes them after 7 days. A license is $19 once and keeps them, with weekly updates from the Chrome Web Store. Lavaduct runs on Windows 10 or later, Linux on x86-64 or macOS 13 or later, with Firefox 153 or later.</p>'],
+    ],
+    related: e.related,
+  };
+}
 
 export default {
   dir: '/lavaduct/',
@@ -33,9 +341,10 @@ export default {
 
   hub: {
     title: 'Lavaduct guides: Chrome extensions in Firefox',
-    description: 'How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools, plus how Lavaduct compares with other converters.',
+    description: 'How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools like Google Dictionary and Hypothesis, plus how Lavaduct compares with other converters.',
     h1: 'Chrome extensions in Firefox',
     intro: 'Guides to getting Chrome extensions into Firefox, from the routes Firefox already has to the cases where you need a converter. Each one starts with what you can do for free.',
+    appsHeading: 'Chrome-only extensions in Firefox',
   },
 
   guides: [
@@ -445,6 +754,8 @@ export default {
       related: ['google-translate-extension-firefox', 'install-chrome-extensions-in-firefox', 'keep-temporary-add-on-after-firefox-restart'],
     },
   ],
+
+  apps: EXTENSIONS.map(extensionPage),
 
   vs: [
     // ───────────────────────────────────────────── V1 Foxified

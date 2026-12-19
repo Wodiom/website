@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Language Reactor in Firefox: the official extension</title>
+<meta name="description" content="Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn't official. Lavaduct converts the real one; dual subtitles worked on YouTube.">
+<link rel="canonical" href="https://wodiom.com/lavaduct/guides/language-reactor-firefox/">
+<meta name="theme-color" content="#0F0907">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<link rel="apple-touch-icon" href="/lavaduct/assets/lavaduct-appicon-dark-320.png">
+<meta property="og:title" content="Language Reactor in Firefox: the official extension">
+<meta property="og:description" content="Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn't official. Lavaduct converts the real one; dual subtitles worked on YouTube.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/lavaduct/guides/language-reactor-firefox/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/lavaduct/assets/lavaduct-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lavaduct poster: Chrome extensions, in Firefox, written inside the opening of an orange arch">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Language Reactor in Firefox: the official extension">
+<meta name="twitter:description" content="Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn't official. Lavaduct converts the real one; dual subtitles worked on YouTube.">
+<meta name="twitter:image" content="https://wodiom.com/lavaduct/assets/lavaduct-og.jpg">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Running Language Reactor in Firefox",
+ "description": "Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn't official. Lavaduct converts the real one; dual subtitles worked on YouTube.",
+ "url": "https://wodiom.com/lavaduct/guides/language-reactor-firefox/",
+ "mainEntityOfPage": "https://wodiom.com/lavaduct/guides/language-reactor-firefox/",
+ "inLanguage": "en",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "image": "https://wodiom.com/lavaduct/assets/lavaduct-og.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://wodiom.com/#organization",
+  "name": "Wodiom",
+  "url": "https://wodiom.com/"
+ },
+ "about": {
+  "@id": "https://wodiom.com/lavaduct/#app"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Wodiom",
+   "item": "https://wodiom.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavaduct",
+   "item": "https://wodiom.com/lavaduct/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Guides",
+   "item": "https://wodiom.com/lavaduct/guides/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Language Reactor in Firefox",
+   "item": "https://wodiom.com/lavaduct/guides/language-reactor-firefox/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Language Reactor sacrosanctx the official add-on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Language Reactor's staff said on their forum in July 2026 that it isn't theirs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on Netflix in Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unknown. The converter's tests ran it on YouTube only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will Language Reactor help if something breaks in Firefox?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Probably not. Its staff told Firefox users to use Chrome. Problems with the conversion itself go to Lavaduct."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Lavaduct cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free plan converts 2 extensions and removes them after 7 days. A license is $19 once and keeps them, with weekly updates from the Chrome Web Store. Lavaduct runs on Windows 10 or later, Linux on x86-64 or macOS 13 or later, with Firefox 153 or later."
+   }
+  }
+ ]
+}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/lavaduct/" class="brand" aria-label="Lavaduct home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span></a>
+    <div class="nav-links"><a href="/lavaduct/">The app</a><a href="/lavaduct/guides/">Guides</a></div>
+    <div class="nav-actions">
+      <a href="/lavaduct/#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main" class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct/">Lavaduct</a><span>/</span><a href="/lavaduct/guides/">Guides</a></nav>
+<article>
+<header class="lead">
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Running Language Reactor in Firefox</h1>
+<div class="answer"><p>Language Reactor's team publishes its extension for Chrome only. In July 2026 its support staff said Firefox isn't supported, and that the add-on called Language Reactor sacrosanctx on addons.mozilla.org isn't theirs. Lavaduct converts the official Chrome extension. In the converter's tests, version 6.0.1 put dual subtitles on a YouTube talk, opened its dictionary on a clicked word and paused at the end of each sentence. Netflix wasn't tested.</p></div>
+</header>
+
+<section>
+<h2>What Language Reactor does</h2>
+<p>Language Reactor turns Netflix and YouTube into language lessons. It shows subtitles in two languages at once, opens a dictionary when you click a word, and adds playback controls such as auto-pause after each line. It can also import text, translate it and read it aloud. Its store listing says it runs on Chrome on Windows and Mac computers. The extension is free, and its optional Pro mode is a separate purchase.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Language Reactor</th></tr></thead><tbody>
+<tr><th scope="row">Chrome Web Store ID</th><td><a href="https://chromewebstore.google.com/detail/hoombieeljmmljlkjmnheibnpciblicm"><code>hoombieeljmmljlkjmnheibnpciblicm</code></a></td></tr>
+<tr><th scope="row">Developer</th><td>Dioco (formerly Language Learning with Netflix)</td></tr>
+<tr><th scope="row">Version checked</th><td>6.0.1, updated October 20, 2026</td></tr>
+<tr><th scope="row">Firefox version from Dioco</th><td>None</td></tr>
+<tr><th scope="row">Tested in</th><td>Firefox 160, Works on YouTube</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Is there a Firefox version?</h2>
+<p>Language Reactor's <a href="https://www.languagereactor.com/">own site</a> links only to the Chrome Web Store. When a Firefox user reported subtitles stuck loading, a staff member replied on the <a href="https://forum.languagelearningwithnetflix.com/t/bug-loading-in-firefox/42008">Language Reactor forum</a> that it "is not currently supported in Firefox".</p>
+<p>A <a href="https://addons.mozilla.org/firefox/search/?q=Language%20Reactor">search of addons.mozilla.org</a> on December 18, 2026 found one listing with the name: Language Reactor sacrosanctx by colonelmd, version 5.1.4, last updated September 17, 2025, with 5,869 users. The same staff member said that one is "not our extension" and that they can't fix bugs in it. Its add-on ID is Language Reactor's Chrome ID followed by <code>@CWS_CRXInstaller</code>, the ID <a href="/lavaduct/vs/crx-installer/">CRX Installer</a> gives the Chrome packages it installs, so it looks like an old copy of the Chrome extension uploaded under another account. The Chrome version is 6.0.1.</p>
+</section>
+<section>
+<h2>Installing Language Reactor with Lavaduct</h2>
+<ol>
+<li>Open <a href="https://chromewebstore.google.com/detail/hoombieeljmmljlkjmnheibnpciblicm">Language Reactor's Chrome Web Store page</a> in Firefox and click Add to Firefox, if you've switched that button on in Lavaduct's Settings. Otherwise paste the page's address into Lavaduct's window and press Convert &amp; Install.</li>
+<li>Open a YouTube video that has subtitles. Language Reactor adds its subtitles to the player and a list of them beside it.</li>
+</ol>
+</section>
+<section>
+<h2>What the tests covered</h2>
+<p>These runs used Lavaduct's converter, the one the app runs underneath, with Language Reactor converted from the Chrome Web Store and loaded into release Firefox 160 on macOS.</p>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Dual subtitles</th><td>Showed in the player and in the side list, on a TED talk on YouTube</td></tr>
+<tr><th scope="row">Click a word</th><td>Opened the dictionary</td></tr>
+<tr><th scope="row">Keyboard</th><td><kbd>D</kbd> and <kbd>A</kbd> stepped forward and back between subtitles</td></tr>
+<tr><th scope="row">Auto-pause</th><td>Stopped at the end of each sentence</td></tr>
+<tr><th scope="row">Sidebar</th><td>Empty, as in Chrome: version 6.0.1 never loads the file that fills it</td></tr>
+<tr><th scope="row">Netflix, sign-in and Pro mode</th><td>Not tested</td></tr>
+</tbody></table></div><p class="note">Full row on the converter's <a href="/lavaduct-cli/docs/tested-extensions/">Tested extensions</a> page.</p>
+</section>
+<section class="faq">
+<h2>Questions</h2>
+<details><summary>Is Language Reactor sacrosanctx the official add-on?</summary><div><p>No. Language Reactor's staff said on their forum in July 2026 that it isn't theirs.</p></div></details>
+<details><summary>Does it work on Netflix in Firefox?</summary><div><p>Unknown. The converter's tests ran it on YouTube only.</p></div></details>
+<details><summary>Will Language Reactor help if something breaks in Firefox?</summary><div><p>Probably not. Its staff told Firefox users to use Chrome. Problems with the conversion itself go to Lavaduct.</p></div></details>
+<details><summary>What does Lavaduct cost?</summary><div><p>The free plan converts 2 extensions and removes them after 7 days. A license is $19 once and keeps them, with weekly updates from the Chrome Web Store. Lavaduct runs on Windows 10 or later, Linux on x86-64 or macOS 13 or later, with Firefox 153 or later.</p></div></details>
+</section>
+</article>
+<aside class="product">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
+<div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
+</aside>
+<section class="related"><h2>More Lavaduct guides</h2><ul>
+<li><a href="/lavaduct/guides/google-dictionary-firefox/"><span>Google Dictionary in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/vs/crx-installer/"><span>CRX Installer</span><small>Comparison</small></a></li>
+<li><a href="/lavaduct/guides/google-translate-extension-firefox/"><span>Google Translate in Firefox</span><small>Guide</small></a></li>
+<li><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/"><span>Install Chrome extensions in Firefox</span><small>Guide</small></a></li>
+</ul></section>
+</main>
+<noscript>
+  <footer class="noscript-footer">
+    <p><a href="/lavaduct/guides/">Guides</a> · <a href="/lavaduct/privacy.html">Privacy</a> · <a href="/lavaduct/terms.html">Terms</a> · <a href="/lavaduct/security.html">Security</a> · <a href="/lavaduct/license.html">License</a> · <a href="mailto:support@wodiom.com">Contact</a> · <a href="https://github.com/Wodiom/Lavaduct-app">Source</a> · <a href="/lavaduct-cli/">CLI</a></p>
+    <p><a href="/">Wodiom</a> · <a href="/lavaduct/">Lavaduct</a></p>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>
