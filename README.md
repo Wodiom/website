@@ -18,7 +18,7 @@ The site is static: hand-written HTML, no framework and no bundler. GitHub Pages
 - `viaduct/` holds the Viaduct product page, its legal pages, `viaduct/extensions/`, a set of SEO guide pages with a hub index (one page per popular Chrome extension), and `viaduct/guides/`, the topic guides (the 7-day limit, .crx files, moving from Chrome or Arc and so on).
 - `lector/` holds the Lector product page and its legal pages.
 - `lampblack/` holds the Lampblack product page and its legal pages.
-- `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags Gumroad buy links with where the visitor came from, and `analytics.js`, which loads Umami and counts Buy and Download clicks), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons, the web manifest, and `guides/`, the generator for the other products' guides.
+- `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags buy links with where the visitor came from, `analytics.js`, which loads Umami and counts Buy and Download clicks, and `handoff.js`, which turns Download into Send to Mac on phones), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons, the web manifest, and `guides/`, the generator for the other products' guides.
 - Lector, Spyglass, Lampblack, Lavaduct, Viaduct CLI and Lavaduct CLI each have guides at `/<app>/guides/<slug>/`, comparisons at `/<app>/vs/<competitor>/`, and a hub listing both at `/<app>/guides/`.
 - `DESIGN.md` covers the brand and visual rules. Read it before editing any page.
 - `PRODUCT.md` explains what the site is for and how it converts.
@@ -80,7 +80,9 @@ Visits are counted with [Umami Cloud](https://cloud.umami.is), which uses no coo
 
 Only `wodiom.com` is counted, so local previews send nothing. To stop counting your own visits on the live site, run `localStorage.setItem("umami.disabled", 1)` in that browser's console.
 
-The same file loads the Google tag (container `GTM-PKW9ZDW9`) and reports each Buy click to Google Ads as a conversion. Google sets cookies for this, and the site shows no consent banner. Like Umami it runs on `wodiom.com` only. Every page's CSP lists the Google hosts it needs: `www.googletagmanager.com`, `www.googleadservices.com`, `www.google.com` and `googleads.g.doubleclick.net` in `script-src`; those plus `ad.doubleclick.net` and `pagead2.googlesyndication.com` in `img-src` and `connect-src`; `www.googletagmanager.com` and `td.doubleclick.net` in `frame-src`. The guides take theirs from the `CSP` constant in `build.js`.
+On phones and tablets `/assets/handoff.js` replaces Download with Send to Mac, which shares the product page's address with the visit's own `utm_*` tags on it, and sends a `Send to Mac` event with the product. A page with a Download button loads it after `attribution.js`.
+
+`analytics.js` also loads the Google tag (container `GTM-PKW9ZDW9`) once the page has loaded and gone idle, and reports each Buy click to Google Ads as a conversion. Google sets cookies for this, and the site shows no consent banner. Like Umami it runs on `wodiom.com` only. Every page's CSP lists the Google hosts it needs: `www.googletagmanager.com`, `www.googleadservices.com`, `www.google.com` and `googleads.g.doubleclick.net` in `script-src`; those plus `ad.doubleclick.net` and `pagead2.googlesyndication.com` in `img-src` and `connect-src`; `www.googletagmanager.com` and `td.doubleclick.net` in `frame-src`. The guides take theirs from the `CSP` constant in `build.js`.
 
 ## Deployment
 

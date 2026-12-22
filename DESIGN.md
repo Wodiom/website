@@ -112,9 +112,12 @@ scheme is a bug.
 
 ## Signature moves
 
-- **Ruled structure.** Sections are organized by hairline rules: ledger-style
-  feature rows (title 4-col / body 8-col), stat rows split by vertical rules,
-  numbered columns.
+- **Space, not rules.** Sections, list rows and label/text rows are separated
+  by space and quiet titles. No hairline between any of them: the owner finds
+  them old and choppy. A wide table tints every other row with `--surface`
+  instead, and a set of questions sits in one rounded panel. Lines stay only
+  where they belong to something: a frame's edge, the rows inside a pricing
+  card, the footer's top edge, Lector's chisel cut.
 - **Bare numerals.** Process steps use large bare Cabinet Grotesk numerals in
   the accent color, and index rows use small mono numbers. Never numbers
   inside circles or chips.
@@ -167,11 +170,17 @@ scheme is a bug.
   cards, one centred line in body text sends Firefox users to Lavaduct (the
   Firefox app, on its own page at `/lavaduct/`); it has no price or button,
   so it can't read as a third offer.
-- **FAQ rows.** The extension guides end their content on a FAQ of
-  `<details>` rows split by hairlines, each with a chevron that turns when it
+- **FAQ rows.** The guides end their content on a FAQ of `<details>` rows in
+  one rounded `--surface` panel, each with a chevron that turns when it
   opens. The vertical padding sits on the `<summary>`, not on the
   `<details>`, so a tap anywhere in the row opens it. With the padding on
   `<details>`, only the 26px line of text took the tap.
+- **Download on a phone.** None of the apps run on a phone, so on iOS, iPadOS
+  and Android `assets/handoff.js` turns every Download button into "Send to
+  Mac" ("Send to computer" for Lavaduct). It opens the share sheet with the
+  product page's address, or copies it where there's no share sheet. Give a
+  new Download button a `btn…` class and a `/releases/latest` link and it is
+  picked up.
 - **Questions on product pages.** The five product pages use
   `assets/faq.css` and `assets/faq.js` instead: a centred "Questions" over one
   rounded `--surface` panel of rows, 820px wide. The open row lifts onto
@@ -208,7 +217,7 @@ scheme is a bug.
   product nav; Lector's still use a back link with Download and Buy pills. No
   `<hr>` before the footer; footer.js draws its own rule.
 - Studio pages (`/`, `/about/`, 404): see "The studio pages" below.
-- Section headers: left-aligned h2, optional hairline `border-top` rule above.
+- Section headers: left-aligned h2, no rule above.
 - Viaduct's guides (extension guides, topic guides, the general guide, the
   hub) share one page built by `viaduct/extensions/build.js` on the product
   page's system. The head holds only the crumb, a large h1 and one sentence.
@@ -235,7 +244,11 @@ scheme is a bug.
   No facts strip, callout cards, icons in the head, category eyebrow, closing
   price band or link arrows. The "Updated" date sits at the foot beside the
   trademark note. Only the hub has neither recording nor still; it is a
-  catalogue, with each extension's icon in its tables.
+  catalogue, with each extension's icon in its tables and a search field over
+  them (`viaduct/assets/find.js`) that hides what doesn't match by name or
+  category. A search with no match says Viaduct isn't limited to the list and
+  links to it. A link inside a sentence is underlined, never told apart by
+  colour alone.
 - The other products' guides and comparisons (`/<app>/guides/`, `/<app>/vs/`)
   share one plain article page from `assets/guides/build.mjs` and
   `assets/guides/guides.css`, coloured by the product's own tokens set in its
@@ -423,7 +436,7 @@ appears line by line, a `…` line a beat slower. Waiting lines are invisible
 but keep their space, so no terminal grows as it prints. The runs:
 `--strict` exiting 1, `--temp-load`, the build beside
 Dark Reader's popup in Safari, `--platforms ios`. Then the requirements: three
-facts (macOS, Xcode and Node.js 18, your extension) beside a recorded
+facts (macOS, Xcode and Node.js 18.11, your extension) beside a recorded
 `viaduct --doctor` that prints the same way; the paired-device lines are
 cut, since they name real devices. Upgrade steps from the old packages live in
 the docs, not here. Then the house Questions panel (`assets/faq.{css,js}`),
@@ -517,7 +530,9 @@ Viaduct follows one real extension, Dark Reader, through the page:
   enters the viewport (`data-sc-in`).
 - **Not just Dark Reader (`#extensions`):** one frame plays the recordings of
   22 more extensions back to back (`viaduct/assets/install/<slug>.mp4`, the
-  same clips their guides scrub), muted, then wraps to the first. Under it is
+  same clips their guides scrub; `-small.mp4` on phones), muted, then wraps to
+  the first. An extension whose main job fails in Safari doesn't go in it
+  (Zotero Connector was taken out for that). Under it is
   a row of their icons: the one playing is lit, with a teal bar that fills as
   its recording runs, and pressing any icon jumps there. On phones and touch
   screens the icons keep a 44px tap size and the row scrolls sideways, kept
@@ -531,9 +546,11 @@ Viaduct follows one real extension, Dark Reader, through the page:
   re-signed, pairing and Developer Mode) centred beside a framed still of
   Viaduct's "Install on iPhone or iPad" sheet, with a link to the iPhone and
   iPad guide. Under 960px the shot drops below the copy, capped at 460px.
-- **Features:** the heading sticks while the numbered rows scroll past it.
-  The grid must stretch its items (no `align-items: start`), or the sticky
-  heading's container is no taller than the heading and it never moves.
+- **Features:** a bento of four borderless `--surface` cells at 24px corners.
+  Import from Chrome (four of six columns) shows the browsers' names in
+  display type; the battery cell (two) counts the engines, 2 against 1 in
+  teal; the last two halves each hold a card cut from Viaduct's own Settings.
+  The three features with nothing to show sit under it as plain text columns.
 
 Under reduced motion the hero rays are off, the flip still happens as a
 crossfade (colour, band and word change with scroll; nothing travels), the
@@ -665,7 +682,7 @@ Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
   into in place (its bar fills with the scroll), Remove from Firefox. The three
   lines under the frame light with the state; phones show one at a time.
   Without the script the page shows Add to Firefox and all three lines.
-- **Compatibility (`#changes`):** a wiring diagram on hairline rules: the
+- **Compatibility (`#changes`):** a wiring diagram, its rows split by space: the
   Chrome piece, a wire that draws in as its row arrives, the Firefox piece in
   lava, one line on why. The why drops under its pair at 1000px; under 560px
   the wire turns a corner from the Chrome piece into the Firefox one.
@@ -765,6 +782,14 @@ scripts that make its images.
 
 ## Assets
 
+- `<app>/assets/<app>-appicon-dark-160.webp` and
+  `viaduct/assets/viaduct-icon-dark-160.webp` — each icon at 160px, 3 to 4 KB,
+  for every place it is drawn at 40 to 64px (home page, footer, guides). From
+  the PNG below: `cwebp -q 90 -alpha_q 100 -resize 160 160`. The PNGs stay
+  the favicons, touch icons and manifest icons.
+- `viaduct/assets/viaduct-weekly-updates-dark.webp` and
+  `viaduct-move-mac-dark.webp` — two cards cut from the media kit's
+  `screenshots/viaduct-settings-devices.png` (972px wide, `cwebp -q 90`).
 - `spyglass/assets/spyglass-appicon-dark-320.png` — Spyglass icon.
 - `viaduct/assets/viaduct-icon-dark.png` — Viaduct icon (256px, web).
 - `lector/assets/lector-appicon-dark-320.png` — Lector icon (favicon, touch
@@ -958,6 +983,10 @@ scripts that make its images.
     rather than scrub them. `viaduct-install-m.mp4` stays the product page's.
   - The step times each recording is annotated with live in `VIDEOS` in
     build.js; a re-encode that shifts the footage has to re-read them.
+  - `viaduct/assets/install/<slug>-small.mp4`: the whole frame at 960×540 for
+    the product page's reel on phones, made from the desktop cut
+    (`-vf scale=960:540:flags=lanczos,fps=24 -crf 30 -g 240`). The `-phone`
+    cut crops the extension's name away, so the reel can't use it.
   - `viaduct/assets/install/<slug>{,-phone}.mp4` + `-poster.webp`: each
     extension guide's own install, recorded in Safari by clicking Add to
     Safari on the extension's store listing and letting Viaduct build it.
@@ -997,14 +1026,14 @@ scripts that make its images.
   Lavaduct's lava). Generated by `brand/viaduct-cli/ascii/gen.py` in the
   workspace, outside this repo; paste its `arch-48-dense.svg.html` over the
   old `<svg>`.
-- Viaduct CLI's runs were recorded with viaduct 3.0.0 in an empty folder
+- Viaduct CLI's runs were recorded with viaduct 3.2.0 in an empty folder
   holding `dark-reader.zip` (Dark Reader's Web Store package): `--analyze`,
   `--analyze --strict` with `echo $?`, `--temp-load`, a default build,
   `--platforms ios --no-build` and `--doctor`. Lines
   between the ones shown
   are cut to a `…` line, never rewritten. Re-record them when the output's
   wording changes.
-- Lavaduct CLI's runs were recorded with lavaduct 0.1.6 in a folder holding
+- Lavaduct CLI's runs were recorded with lavaduct 0.1.7 in a folder holding
   `dark-reader.zip` and a `lavaduct.config.json` of
   `{"addon-id": "dark-reader@example.com"}` (the default ID carries a salt
   from the machine that ran it): `--analyze`, `--analyze --strict` with
@@ -1022,7 +1051,7 @@ scripts that make its images.
 ## Build
 
 Static, zero build step, except `viaduct/extensions/build.js` which generates
-the 29 extension guides, the general guide (`chrome-extensions-in-safari/`),
+the extension guides, the general guide (`chrome-extensions-in-safari/`),
 the hub (one compatibility table per category, then the topic guides), the 10
 topic guides in `viaduct/guides/` and the sitemap: `node build.js` after
 editing it. The topic guides use the extension guides' page, with their own

@@ -8,9 +8,9 @@
 - [Lavaduct: run Chrome extensions in Firefox](https://wodiom.com/lavaduct/): Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and macOS. Privacy: https://wodiom.com/lavaduct/privacy.html
 - [Lector: OCR and screen translator for your Mac](https://wodiom.com/lector/): Lector copies the text in any part of your screen, or paints a translation over it in place, all on your Mac. Press a shortcut and draw a box. Privacy: https://wodiom.com/lector/privacy.html
 - [Spyglass: Quick Look extension for Markdown, code and zips on Mac](https://wodiom.com/spyglass/): Spyglass gives Quick Look proper previews for Markdown, code, notebooks, archives, apps, SQLite and Google Drive files on your Mac. $9 once. Privacy: https://wodiom.com/spyglass/privacy.html
-- [Lampblack: dark icons for the Mac apps macOS leaves bright](https://wodiom.com/lampblack/): Lampblack finds the apps macOS still shows with a bright icon in the Dark style and gives each one its own logo on macOS's dark plate, without changing the app. $9, one time. Privacy: https://wodiom.com/lampblack/privacy.html
-- [Viaduct CLI: port a Chrome extension to Safari from your terminal](https://wodiom.com/viaduct-cli/): Viaduct CLI converts a Chrome extension for Safari in one command, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad. Free on npm.
-- [Lavaduct CLI: port a Chrome extension to Firefox from your terminal](https://wodiom.com/lavaduct-cli/): Lavaduct CLI turns a Chrome extension into a Firefox add-on in one command, reports what Firefox handles differently, and installs it. For Windows, Linux and macOS. Free on npm.
+- [Lampblack: dark icons for the Mac apps macOS leaves bright](https://wodiom.com/lampblack/): Lampblack finds the apps macOS leaves bright in the Dark icon style and gives each one a dark icon made from its own logo. The app isn't changed. $9 once. Privacy: https://wodiom.com/lampblack/privacy.html
+- [Viaduct CLI: port a Chrome extension to Safari from your terminal](https://wodiom.com/viaduct-cli/): Viaduct CLI converts a Chrome extension for Safari, reports what Safari handles differently and builds a signed app for Mac, iPhone or iPad. Free on npm.
+- [Lavaduct CLI: port a Chrome extension to Firefox from your terminal](https://wodiom.com/lavaduct-cli/): Lavaduct CLI turns a Chrome extension into a Firefox add-on, reports what Firefox handles differently and installs it. Windows, Linux, macOS. Free on npm.
 
 ## Viaduct CLI docs
 
@@ -20,6 +20,7 @@
 - [Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install.md)
 - [CLI Reference](https://wodiom.com/viaduct-cli/docs/cli-reference.md)
 - [Conversion Pipeline](https://wodiom.com/viaduct-cli/docs/conversion-pipeline.md)
+- [GitHub Action](https://wodiom.com/viaduct-cli/docs/github-action.md)
 - [Input Handling](https://wodiom.com/viaduct-cli/docs/input-handling.md)
 - [Limitations and FAQ](https://wodiom.com/viaduct-cli/docs/limitations-and-faq.md)
 - [Manifest Transform](https://wodiom.com/viaduct-cli/docs/manifest-transform.md)
@@ -57,7 +58,7 @@
 - [Move your Chrome extensions to Safari](https://wodiom.com/viaduct/guides/move-chrome-extensions-to-safari/): Switching from Chrome or Brave? Viaduct lists the extensions in every profile, converts the ones you pick for Safari and brings their settings along.
 - [Install a .crx file or unpacked extension in Safari on Mac](https://wodiom.com/viaduct/guides/install-crx-file-mac/): Safari can't open a .crx file. Viaduct converts a .crx, a .zip or an unpacked extension folder into a Safari extension on your Mac and installs it.
 - [An alternative to Apple's Safari extension converter](https://wodiom.com/viaduct/guides/safari-web-extension-converter-alternative/): Apple's safari-web-extension-converter gives you an Xcode project to build, sign and fix. Viaduct converts, signs and installs a Chrome extension in one go.
-- [Moving from Arc to Safari, extensions included](https://wodiom.com/viaduct/guides/arc-to-safari/): Arc stops working on December 22, 2026. Viaduct reads the extensions in your Arc profiles and converts them for Safari, with their settings.
+- [Moving from Arc to Safari, extensions included](https://wodiom.com/viaduct/guides/arc-to-safari/): Arc shut down on December 22, 2026, but its extensions are still on your Mac. Viaduct reads them from your Arc profiles and converts them for Safari.
 - [How to use Chrome extensions on iPhone and iPad](https://wodiom.com/viaduct/guides/chrome-extensions-on-iphone-ipad/): Chrome for iPhone runs no extensions. Safari runs App Store ones, Orion loads some in beta, and Viaduct sends any Chrome extension from your Mac.
 - [Install a Safari extension on iPhone without the App Store](https://wodiom.com/viaduct/guides/install-safari-extension-iphone-without-app-store/): Outside the App Store, a Safari extension has to be built, signed and installed on your iPhone or iPad with Xcode. Viaduct does all of it from your Mac.
 - [Why sideloaded extensions stop working on iPhone after 7 days](https://wodiom.com/viaduct/guides/iphone-extension-7-day-limit/): A free Apple ID signs apps on an iPhone or iPad for 7 days, 3 per device. Why a sideloaded Safari extension stops opening, and how Viaduct renews it.

@@ -12,7 +12,7 @@ and `assets/cli/build.mjs`.
 Brand / marketing. Design IS the product here: the site must sell $9–$19
 one-time utilities, plus Spyglass's optional Spyglass Drive subscription, to
 design-conscious Mac users. Pages: studio landing (`/`),
-five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), 29 SEO extension guides
+five product pages (`/spyglass/`, `/viaduct/`, `/lavaduct/`, `/lector/`, `/lampblack/`), SEO extension guides
 + hub (`/viaduct/extensions/`), 10 topic guides (`/viaduct/guides/`, four of them on iPhone and iPad), privacy pages,
 and the two command-line tools' pages, Viaduct CLI (`/viaduct-cli/`, Safari) and
 Lavaduct CLI (`/lavaduct-cli/`, Firefox), each with its docs (`<tool>/docs/`).
@@ -83,6 +83,9 @@ CLI.
   `utm_campaign` (Gumroad's UTM links need all three; defaults `referral` /
   `wodiom`). Polar checkout links get the same `utm_*` tags, which Polar
   keeps in the order's metadata; with no tag, the referrer's host is the source.
+- Phones: `/assets/handoff.js` turns Download into Send to Mac, a share sheet
+  with the product page's address. The address carries the visit's own tags,
+  so a video opened on a phone still gets credit for the sale on the Mac.
 - Analytics: Umami Cloud via `/assets/analytics.js` (cookieless, no consent
   banner). Page views and sources come from Umami itself; the script adds
   `Buy` (Gumroad `/l/` links and Polar checkout links, named by the link's
@@ -91,9 +94,8 @@ CLI.
 
 ## Constraints
 
-- Static, no framework, no bundler. Tailwind CDN already on product pages.
+- Static, no framework, no bundler.
 - Keep URL slugs, anchor IDs (`#how`, `#features`, `#pricing`, `#faq`, `#get`),
   and checkout attributes (`data-gumroad-*`, `data-polar-checkout`,
   `data-product`) stable.
-- Design system lives in DESIGN.md (editorial studio: Newsreader display serif,
-  brass/teal accents, hairline rules, no glass/glow decoration).
+- Design system lives in DESIGN.md.
