@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=32">
+<link rel="stylesheet" href="./assets/viaduct.css?v=33">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -49,7 +49,7 @@
   "description": "Viaduct converts any Chrome extension into a native Safari Web Extension in one click, on your Mac, and with Xcode on your iPhone and iPad.",
   "softwareVersion": "2.1.0",
   "datePublished": "2026-06-25",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-18",
   "releaseNotes": "https://github.com/Wodiom/Viaduct-app/releases/tag/v2.1.0",
   "image": "https://wodiom.com/viaduct/assets/viaduct-og.jpg",
   "publisher": { "@type": "Organization", "@id": "https://wodiom.com/#organization", "name": "Wodiom", "url": "https://wodiom.com/" },
@@ -232,7 +232,7 @@
         <a class="reel__icon" href="/viaduct/extensions/stylus/" data-ext="stylus" title="Stylus"><img src="./assets/icons/stylus.webp" width="28" height="28" alt="Stylus" loading="lazy"></a>
         <a class="reel__icon" href="/viaduct/extensions/refined-github/" data-ext="refined-github" title="Refined GitHub"><img src="./assets/icons/refined-github.webp" width="28" height="28" alt="Refined GitHub" loading="lazy"></a>
         <a class="reel__icon" href="/viaduct/extensions/react-developer-tools/" data-ext="react-developer-tools" title="React Developer Tools"><img src="./assets/icons/react-developer-tools.webp" width="28" height="28" alt="React Developer Tools" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/zotero-connector/" data-ext="zotero-connector" title="Zotero Connector"><img src="./assets/icons/zotero-connector.webp" width="28" height="28" alt="Zotero Connector" loading="lazy"></a>
+        <a class="reel__icon" href="/viaduct/extensions/return-youtube-dislike/" data-ext="return-youtube-dislike" title="Return YouTube Dislike"><img src="./assets/icons/return-youtube-dislike.webp" width="28" height="28" alt="Return YouTube Dislike" loading="lazy"></a>
         <a class="reel__icon" href="/viaduct/extensions/onetab/" data-ext="onetab" title="OneTab"><img src="./assets/icons/onetab.webp" width="28" height="28" alt="OneTab" loading="lazy"></a>
         <a class="reel__icon" href="/viaduct/extensions/violentmonkey/" data-ext="violentmonkey" title="Violentmonkey"><img src="./assets/icons/violentmonkey.webp" width="28" height="28" alt="Violentmonkey" loading="lazy"></a>
         <a class="reel__icon" href="/viaduct/extensions/enhancer-for-youtube/" data-ext="enhancer-for-youtube" title="Enhancer for YouTube"><img src="./assets/icons/enhancer-for-youtube.webp" width="28" height="28" alt="Enhancer for YouTube" loading="lazy"></a>
@@ -267,67 +267,51 @@
   </div>
 </section>
 
-<!-- FEATURES -->
+<!-- FEATURES: four framed cells that show something (the browsers it reads,
+     the engine count, two cards cut from Viaduct's Settings), then three
+     facts that need no picture. -->
 <section id="features" class="section" aria-labelledby="features-h">
-  <div class="wrap feat__grid">
-    <div class="feat__head">
-      <div class="feat__sticky" data-sc-in data-sc-stagger="70">
-        <h2 id="features-h">Native conversion, done properly.</h2>
+  <div class="wrap">
+    <h2 id="features-h" data-sc-in>Native conversion, done properly.</h2>
+    <div class="bento">
+      <div class="cell cell--import" data-sc-in>
+        <h3>Import from Chrome</h3>
+        <p>Viaduct lists the extensions you already have in other browsers. Pick the ones you want and it converts them in one batch, saved settings included. <a href="/viaduct/guides/arc-to-safari/">Moving from Arc</a> works too, even though Arc has shut down.</p>
+        <ul class="browsers" aria-label="Browsers Viaduct imports from">
+          <li>Chrome</li><li>Brave</li><li>Edge</li><li>Arc</li><li>Vivaldi</li><li>Opera</li><li>Chromium</li>
+        </ul>
+      </div>
+      <div class="cell cell--engine" data-sc-in>
+        <h3>Keeps Safari's battery life</h3>
+        <p>Converted extensions run inside Safari's own engine, with no second browser open in the background.</p>
+        <div class="eng" role="img" aria-label="Browser engines running: two if you keep Chrome for the extension, one with Viaduct">
+          <div><p class="eng__num">2</p><p class="eng__cap">engines with Chrome open</p></div>
+          <div><p class="eng__num teal">1</p><p class="eng__cap">with Viaduct</p></div>
+        </div>
+      </div>
+      <div class="cell cell--shot" data-sc-in>
+        <h3>Auto-updating extensions</h3>
+        <p>Installed one from the Chrome Web Store? With a license, Viaduct checks weekly and rebuilds it when a new version ships.</p>
+        <img src="./assets/viaduct-weekly-updates-dark.webp" width="972" height="324" alt="Viaduct's Chrome Web Store setting, with a switch for Update Chrome Web Store extensions weekly." loading="lazy" decoding="async">
+      </div>
+      <div class="cell cell--shot" data-sc-in>
+        <h3>Moves to a new Mac</h3>
+        <p>Export your converted extensions, import the file on the new Mac, and Viaduct converts them again there.</p>
+        <img src="./assets/viaduct-move-mac-dark.webp" width="972" height="227" alt="Viaduct's Move to another Mac setting, with Export and Import buttons." loading="lazy" decoding="async">
       </div>
     </div>
-    <div class="feats">
-      <div class="feat" data-sc-in>
-        <span class="feat__num">01</span>
-        <div>
-          <h3>Keeps Safari's battery life</h3>
-          <p>Converted extensions run inside Safari's native engine, not a second Chromium process running in the background. Faster, and far easier on your battery.</p>
-          <div class="eng" role="img" aria-label="Browser engines running: two if you keep Chrome for the extension, one with Viaduct">
-            <div class="eng__cell"><p class="eng__num">2</p><p class="eng__cap">engines running if you keep Chrome around for one extension</p></div>
-            <div class="eng__cell"><p class="eng__num teal">1</p><p class="eng__cap">with Viaduct. The extension lives inside Safari</p></div>
-          </div>
-        </div>
+    <div class="facts" data-sc-in data-sc-stagger="70">
+      <div>
+        <h3>MV2 &amp; MV3 aware</h3>
+        <p>Converts Manifest V2 and V3. If one can't work in Safari, Viaduct says so first. If its maker has a Safari version, it points you there.</p>
       </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">02</span>
-        <div>
-          <h3>Keeps itself up to date</h3>
-          <p>Viaduct and its conversion engine update themselves, so new fixes arrive without you reinstalling anything.</p>
-        </div>
+      <div>
+        <h3>Works with Shortcuts</h3>
+        <p>Two actions: Convert Chrome Extension and List Converted Extensions.</p>
       </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">03</span>
-        <div>
-          <h3>Auto-updating extensions</h3>
-          <p>Installed an extension from the Chrome Web Store? Turn on weekly updates with a license, and when it ships a new version Viaduct rebuilds and reinstalls it for you.</p>
-        </div>
-      </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">04</span>
-        <div>
-          <h3>MV2 &amp; MV3 aware</h3>
-          <p>Converts Manifest V2 and V3 extensions. If one can't work in Safari, Viaduct tells you before it converts. If the maker ships an official Safari version, it points you there.</p>
-        </div>
-      </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">05</span>
-        <div>
-          <h3>Import from Chrome</h3>
-          <p>Viaduct lists the extensions already installed in Chrome, Brave, Edge, Arc, Vivaldi, Opera or Chromium. Pick the ones you want and it converts them in one batch, saved settings included.</p>
-        </div>
-      </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">06</span>
-        <div>
-          <h3>Works with Shortcuts</h3>
-          <p>Shortcuts gets two actions: Convert Chrome Extension and List Converted Extensions.</p>
-        </div>
-      </div>
-      <div class="feat" data-sc-in>
-        <span class="feat__num">07</span>
-        <div>
-          <h3>Moves to a new Mac</h3>
-          <p>Export your converted extensions from Settings, import the file on the new Mac, and Viaduct converts them again there.</p>
-        </div>
+      <div>
+        <h3>Keeps itself up to date</h3>
+        <p>Viaduct and its conversion engine update themselves, so new fixes arrive on their own.</p>
       </div>
     </div>
   </div>
@@ -401,6 +385,11 @@
         <p>Yes. Viaduct is a universal app, so the same download runs natively on Intel and Apple Silicon. There's one build, not two, and Rosetta never comes into it.</p></div></div>
       </details>
       <details>
+        <summary>Can I install it with Homebrew?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes. Run <code>brew install --cask magicelk235/magicelklabs/viaduct</code> in Terminal.</p></div></div>
+      </details>
+      <details>
         <summary>I already have a license key. Does it still work?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
         <p>Yes. A Viaduct key from Polar or Gumroad still unlocks Viaduct. A key that covered both browsers unlocks Lavaduct too, and a key that only covered Firefox now unlocks Lavaduct instead of Viaduct.</p></div></div>
@@ -447,7 +436,7 @@
 
 <script src="./assets/scrollcraft.js?v=2"></script>
 <script src="./assets/nav.js?v=7"></script>
-<script src="./assets/viaduct.js?v=15"></script>
+<script src="./assets/viaduct.js?v=16"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 </body>

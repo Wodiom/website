@@ -253,8 +253,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .compat__sticky p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; }
 .compat__sticky .stat { margin-top: 36px; display: flex; align-items: baseline; font: 800 clamp(3.4rem, 6vw, 4.5rem)/1 var(--sc-font-display); letter-spacing: -.035em; color: var(--teal); }
 .compat__sticky .stat__cap { margin-top: 8px; font-size: 15px; max-width: 28ch; }
-.fixes { border-top: 1px solid var(--hair); }
-.fix { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 28px; padding: 28px 0; border-bottom: 1px solid var(--hair); }
+.fixes { display: grid; gap: clamp(36px, 4.5vw, 56px); align-content: start; }
+.fix { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 28px; }
 .fix b { grid-row: span 2; font: 700 19px/1.3 var(--sc-font-display); letter-spacing: -.01em; }
 .fix p { margin: 0; font-size: 15.5px; line-height: 1.6; }
 .fix p + p { margin-top: 10px; }
@@ -314,21 +314,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .devices__copy p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; max-width: 48ch; }
 .devices__slot img { display: block; width: 100%; height: auto; }
 
-/* ------------------------------------------------------------- features -- */
-.feat__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 5vw, 72px); }
-.feat__sticky { position: sticky; top: 112px; }
-.feat__sticky h2 { max-width: 14ch; }
-.feats { border-top: 1px solid var(--hair); }
-.feat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 28px; padding: 28px 0; border-bottom: 1px solid var(--hair); }
-.feat__num { font: 500 12px/1.9 var(--sc-font-mono); letter-spacing: .1em; color: var(--mute); }
-.feat h3 { font: 700 19px/1.3 var(--sc-font-display); letter-spacing: -.01em; margin-bottom: 8px; }
-.feat p { margin: 0; font-size: 15.5px; line-height: 1.65; max-width: 60ch; }
-.eng { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-top: 1px solid var(--hair-soft); }
-.eng__cell { padding: 16px 20px 0 0; }
-.eng__cell + .eng__cell { padding-left: 20px; border-left: 1px solid var(--hair-soft); }
-.eng__num { margin: 0; font: 800 44px/1 var(--sc-font-display); letter-spacing: -.03em; color: var(--ink); }
+/* ------------------------------------------------------------- features --
+   A bento of four frames: the import cell and the engine count share the
+   first row 4 to 2, the two Settings cards split the second. Each cell's
+   picture sits on its foot. The three facts under it have no frame. */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.cell { display: flex; flex-direction: column; grid-column: span 3; padding: 30px; border-radius: 24px; background: var(--surface); }
+.cell--import { grid-column: span 4; }
+.cell--engine { grid-column: span 2; }
+.cell h3, .facts h3 { font: 700 21px/1.25 var(--sc-font-display); letter-spacing: -.012em; margin-bottom: 10px; }
+.cell p, .facts p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 52ch; }
+.cell p a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(45, 212, 191, .55); }
+@media (hover: hover) { .cell p a:hover { text-decoration-color: var(--teal); } }
+.browsers {
+  display: flex; flex-wrap: wrap; gap: .1em .5em; list-style: none; margin: auto 0 0; padding: 44px 0 0;
+  font: 800 clamp(2rem, 4.1vw, 3.1rem)/1.12 var(--sc-font-display); letter-spacing: -.03em; color: var(--ink);
+}
+.cell--shot img { display: block; width: 100%; height: auto; margin-top: auto; border-radius: 1.8% / 5.5%; }
+.cell--shot p { margin-bottom: 28px; }
+.eng { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: auto; padding-top: 36px; }
+.eng__num { font: 800 clamp(4.2rem, 7.4vw, 6rem)/.9 var(--sc-font-display) !important; letter-spacing: -.045em; color: var(--mute); }
 .eng__num.teal { color: var(--teal); }
-.eng__cap { margin: 8px 0 0 !important; font-size: 14px !important; color: var(--body); }
+.eng__cap { margin-top: 10px !important; font-size: 14.5px !important; line-height: 1.4 !important; color: var(--body); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: 48px; padding-inline: 30px; }
+.facts h3 { font-size: 18px; margin-bottom: 8px; }
 
 /* -------------------------------------------------------------- pricing --
    The free plan and Viaduct Pro side by side. Under them, on no card, one
@@ -391,11 +400,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* ------------------------------------------------------------ responsive -- */
 @media (max-width: 960px) {
-  .compat__grid, .feat__grid, .devices__grid { grid-template-columns: 1fr; }
+  .compat__grid, .devices__grid { grid-template-columns: 1fr; }
+  .cell, .cell--import, .cell--engine { grid-column: span 6; }
+  .facts { grid-template-columns: 1fr; }
   .install__stage { grid-template-columns: 1fr; align-content: center; gap: 24px; padding-top: 88px; }
   .install__frame { width: min(100%, (100svh - 330px) * (var(--ar)) + 14px); justify-self: center; order: -1; }
   .install__copy h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 14px; }
-  .compat__sticky, .feat__sticky { position: static; }
+  .compat__sticky { position: static; }
   .devices__frame { width: min(100%, 460px); justify-self: center; }
 }
 /* On a phone the store act uses a tighter crop of the same capture (the
@@ -424,11 +435,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
   .br-wide { display: none; }
   .install__caps p { font-size: 16px; max-width: none; }
-  .fix { grid-template-columns: 1fr; padding: 22px 0; }
+  .fix { grid-template-columns: 1fr; }
   .fix b { grid-row: auto; margin-bottom: 6px; }
   .plans { grid-template-columns: 1fr; }
-  .eng__cell { padding-right: 12px; }
-  .eng__cell + .eng__cell { padding-left: 12px; }
+  .cell { padding: 24px 22px; }
+  .facts { padding-inline: 22px; }
   .foot { justify-content: center; text-align: center; }
 }
 /* A phone held sideways has well under 500px of height, so the store act and

@@ -102,6 +102,9 @@
     var icons = document.querySelectorAll('.reel__icon[data-ext]');
     if (!video || !strip || !icons.length) return;
     var still = reduce || !!(navigator.connection && navigator.connection.saveData);
+    // Phones get each recording at 960px. The guides' -phone cuts won't do
+    // here: they crop in on the button and lose the extension's name.
+    var small = matchMedia('(max-width: 720px)');
     var index = 0;
     var loaded = false;
     var onScreen = !window.IntersectionObserver;
@@ -118,7 +121,7 @@
       var slug = icons[i].getAttribute('data-ext');
       var name = icons[i].querySelector('img').alt;
       video.poster = './assets/install/' + slug + '-poster.webp';
-      video.src = './assets/install/' + slug + '.mp4';
+      video.src = './assets/install/' + slug + (small.matches ? '-small' : '') + '.mp4';
       video.setAttribute('aria-label', 'Screen recording in Safari: Add to Safari is clicked on the ' + name +
         ' listing in the Chrome Web Store, and Viaduct builds, signs and installs it.');
       for (var k = 0; k < icons.length; k++) icons[k].setAttribute('aria-pressed', String(k === i));
