@@ -82,7 +82,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .wrap--3 { max-width: 768px; }
 .wrap--2 { max-width: 672px; }
 .section { padding-block: clamp(80px, 9vw, 112px); }
-.section--surface { background: var(--surface); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.section--surface { background: var(--surface); }
 /* A chisel cut between acts, like the line across the icon's tablet: a dark
    groove with lamplight on its lower lip. */
 .rule-top { border-top: 1px solid rgba(0, 0, 0, .7); box-shadow: inset 0 1px 0 rgba(255, 225, 196, .07); }
@@ -181,7 +181,9 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
    Arabic glyphs from reordering the letters already resolved. */
 .tl { display: inline-block; height: 1.1em; line-height: 1.1; white-space: nowrap; vertical-align: top; unicode-bidi: bidi-override; direction: ltr; }
 .tl-in { animation: tl-in .7s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes tl-in { from { opacity: 0; transform: translateY(.18em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+/* Comes into focus rather than fading in from nothing: the headline is on
+   screen from the first paint, and that's the moment browsers time. */
+@keyframes tl-in { from { transform: translateY(.18em); filter: blur(6px); } to { transform: none; filter: none; } }
 .tl .s { color: var(--mute); }
 /* Each letter lands in lamplight and settles to its final colour, so the
    sweep follows the translation across the line. */
@@ -284,8 +286,8 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 
 /* ---------------------------------------------------------------- layout -- */
 /* A ledger: the fact on the left, the text before and after on the right. */
-.facts { margin-top: 24px; border-bottom: 1px solid var(--hair); }
-.fact { display: grid; grid-template-columns: 5fr 6fr; gap: 8px 40px; align-items: center; padding: 18px 0; border-top: 1px solid var(--hair); }
+.facts { margin-top: 32px; }
+.fact { display: grid; grid-template-columns: 5fr 6fr; gap: 8px 40px; align-items: center; padding: 18px 0; }
 .fact h3 { margin-bottom: 2px; font-size: 16px; }
 .fact p { margin: 0; font-size: 14.5px; line-height: 1.55; }
 .fact .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 17px; color: var(--body); }
@@ -335,8 +337,7 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .slab__face [dir="rtl"] span { clip-path: inset(0 0 0 100%); }
 .slab.cut .slab__face span { animation: carve .7s cubic-bezier(.3, .7, .2, 1) forwards; animation-delay: calc(var(--i) * .32s); }
 @keyframes carve { to { clip-path: inset(0 0 0 0); } }
-.row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--hair-soft); }
-.row:last-child { border-bottom: 1px solid var(--hair-soft); }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 14px 0; }
 .row b { font-family: var(--sc-font-display); font-size: 17px; font-weight: 700; color: var(--ink); }
 .row p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 62ch; }
 
@@ -393,7 +394,7 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-block: 80px; }
-.faq__title { font-size: clamp(1.7rem, 4vw, 2.4rem); padding-top: 40px; margin-bottom: 48px; border-top: 1px solid var(--hair); }
+.faq__title { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 48px; }
 .faq details + details { border-top: 1px solid var(--hair); }
 /* The padding sits on the summary, not the details around it, so the whole
    row takes the tap and not only the line of text. */

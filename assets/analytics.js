@@ -8,7 +8,9 @@
  * plus the Google hosts every page's CSP already lists (README.md, Analytics).
  *
  * The Google tag is container GTM-PKW9ZDW9. It loads on wodiom.com
- * only, like Umami, so local previews send Google nothing. A Buy click sends
+ * only, like Umami, so local previews send Google nothing, and only once the
+ * page has loaded and gone idle: it's the heaviest script on the site. A Buy
+ * click before that queues in dataLayer and loads the tag at once. It sends
  * the Ads conversion in GOOGLE_ADS_BUY. The link is left to open by itself:
  * the checkout is an overlay or a new page, so the click handler must not
  * navigate the way Google's stock gtag_report_conversion(url) does.
@@ -45,15 +47,27 @@
   var GOOGLE_TAG = "GTM-PKW9ZDW9";
   var GOOGLE_ADS_BUY = "AW-18552671806/Gaa7CJHmibQdEL6czY5F";
   var gtag = null;
-  if (location.hostname === "wodiom.com") {
+  var googleTagLoaded = false;
+  function loadGoogleTag() {
+    if (googleTagLoaded) return;
+    googleTagLoaded = true;
     var gtm = document.createElement("script");
     gtm.async = true;
     gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + GOOGLE_TAG;
     document.head.appendChild(gtm);
+  }
+  if (location.hostname === "wodiom.com") {
     window.dataLayer = window.dataLayer || [];
     // Google's tag reads the arguments object itself, so this can't push an array.
     gtag = function () { window.dataLayer.push(arguments); };
     gtag("js", new Date());
+    var whenIdle = function () {
+      // Safari has no requestIdleCallback.
+      if (window.requestIdleCallback) requestIdleCallback(loadGoogleTag, { timeout: 4000 });
+      else setTimeout(loadGoogleTag, 1500);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle);
   }
 
   // A Polar checkout link's path names no product, so a link without a
@@ -102,6 +116,7 @@
     if (window.umami) window.umami.track(ev.name, { product: ev.product });
     if (gtag && ev.name === "Buy") {
       gtag("event", "conversion", { send_to: GOOGLE_ADS_BUY, value: 1.0, currency: "USD", transaction_id: "" });
+      loadGoogleTag();
     }
   }
   document.addEventListener("click", onClick, true);

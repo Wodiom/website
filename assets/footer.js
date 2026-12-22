@@ -84,13 +84,13 @@
 
   // What the footer's first column shows for each product.
   var PRODUCTS = {
-    "Spyglass": { href: "/spyglass/", icon: "/spyglass/assets/spyglass-appicon-dark-320.png", tag: "Quick Look for the files Finder can't show." },
-    "Viaduct": { href: "/viaduct/", icon: "/viaduct/assets/viaduct-icon-dark.png", tag: "Chrome extensions in Safari." },
-    "Viaduct CLI": { href: "/viaduct-cli/", icon: "/viaduct/assets/viaduct-icon-dark.png", tag: "Chrome extensions to Safari in one command." },
-    "Lavaduct": { href: "/lavaduct/", icon: "/lavaduct/assets/lavaduct-appicon-dark-320.png", tag: "Chrome extensions in Firefox." },
-    "Lavaduct CLI": { href: "/lavaduct-cli/", icon: "/lavaduct/assets/lavaduct-appicon-dark-320.png", tag: "Chrome extensions to Firefox in one command." },
-    "Lector": { href: "/lector/", icon: "/lector/assets/lector-appicon-dark-320.png", tag: "Copy or translate any text on your screen." },
-    "Lampblack": { href: "/lampblack/", icon: "/lampblack/assets/lampblack-appicon-dark-320.png", tag: "Dark icons for the apps that don't ship one." }
+    "Spyglass": { href: "/spyglass/", icon: "/spyglass/assets/spyglass-appicon-dark-160.webp", tag: "Quick Look for the files Finder can't show." },
+    "Viaduct": { href: "/viaduct/", icon: "/viaduct/assets/viaduct-icon-dark-160.webp", tag: "Chrome extensions in Safari." },
+    "Viaduct CLI": { href: "/viaduct-cli/", icon: "/viaduct/assets/viaduct-icon-dark-160.webp", tag: "Chrome extensions to Safari in one command." },
+    "Lavaduct": { href: "/lavaduct/", icon: "/lavaduct/assets/lavaduct-appicon-dark-160.webp", tag: "Chrome extensions in Firefox." },
+    "Lavaduct CLI": { href: "/lavaduct-cli/", icon: "/lavaduct/assets/lavaduct-appicon-dark-160.webp", tag: "Chrome extensions to Firefox in one command." },
+    "Lector": { href: "/lector/", icon: "/lector/assets/lector-appicon-dark-160.webp", tag: "Copy or translate any text on your screen." },
+    "Lampblack": { href: "/lampblack/", icon: "/lampblack/assets/lampblack-appicon-dark-160.webp", tag: "Dark icons for the apps that don't ship one." }
   };
 
   // The Wodiom wordmark in Satoshi Bold, outlined, with the W swapped for the
