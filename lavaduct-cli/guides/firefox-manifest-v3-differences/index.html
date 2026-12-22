@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Event pages instead of service workers, blocking webRequest, a 30,000 rule limit and no offscreen or side panel API: how Firefox reads Manifest V3 differently.">
 <meta name="twitter:image" content="https://wodiom.com/lavaduct-cli/assets/lavaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
 <script type="application/ld+json">
 {
@@ -135,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/lavaduct-cli/">Overview</a><a href="/lavaduct-cli/guides/">Guides</a><a href="/lavaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Lavaduct" class="btn btn-ghost">GitHub</a>
@@ -155,7 +155,7 @@
 <section>
 <h2>The differences, row by row</h2>
 <p>The last column says what Lavaduct CLI changes during a conversion, so you can see which rows need your attention and which a tool can absorb.</p>
-<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">Area</th><th scope="col">Chrome MV3</th><th scope="col">Firefox MV3</th><th scope="col">What Lavaduct does</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="The differences, row by row" tabindex="0"><table class="cols-4"><thead><tr><th scope="col">Area</th><th scope="col">Chrome MV3</th><th scope="col">Firefox MV3</th><th scope="col">What Lavaduct does</th></tr></thead><tbody>
 <tr><th scope="row">Background</th><td><code>background.service_worker</code></td><td>Event page from <code>background.scripts</code>; a manifest with only <code>service_worker</code> is refused</td><td>Rewrites it to <code>scripts</code>, loads literal <code>importScripts</code> targets first, keeps <code>"type": "module"</code></td></tr>
 <tr><th scope="row">Add-on ID</th><td>Derived from the packing <code>key</code></td><td><code>browser_specific_settings.gecko.id</code>, required for MV3 submissions to AMO</td><td>Derives one from the Chrome ID and a per-user salt, or uses <code>--addon-id</code></td></tr>
 <tr><th scope="row">Minimum version</th><td><code>minimum_chrome_version</code></td><td><code>gecko.strict_min_version</code></td><td>Removes the Chrome key, writes the current Firefox ESR or <code>--min-firefox</code></td></tr>
@@ -206,7 +206,7 @@ lavaduct ./my-extension.zip --analyze --json --report firefox-report.json</code>
 </section>
 </article>
 <aside class="product">
-<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lavaduct CLI</p><p>A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.</p></div>
 <div class="product-actions"><a href="/lavaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -225,5 +225,6 @@ lavaduct ./my-extension.zip --analyze --json --report firefox-report.json</code>
 </noscript>
 <script src="/assets/footer.js" data-product="Lavaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/lavaduct-cli/guides/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/Wodiom/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

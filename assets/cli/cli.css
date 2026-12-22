@@ -50,6 +50,8 @@ h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so colour isn't the only sign. */
+:is(.prose, .docs-foot, .qa-in) a { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 b, strong { color: var(--ink); font-weight: 600; }
 code { font-family: var(--mono); font-size: .86em; font-weight: 500; color: var(--ink); }
 .accent { color: var(--accent); }
@@ -222,7 +224,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .prose h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 34px 0 10px; }
 .prose h4 { color: var(--ink); font-size: 16px; font-weight: 600; margin: 26px 0 8px; }
 .prose h2, .prose h3, .prose h4 { position: relative; scroll-margin-top: 96px; }
-.prose .anchor { position: absolute; left: -1.1em; width: 1em; color: var(--mute); font-weight: 500; opacity: 0; transition: opacity .15s; text-decoration: none; }
+.prose .anchor { position: absolute; left: -1.1em; width: 1em; color: var(--mute); font-weight: 500; opacity: 0; transition: opacity .15s; text-decoration-line: none; }
 .prose :is(h2, h3, h4):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose .code, .prose .table-wrap, .prose details { margin: 0 0 18px; }
 .prose ul, .prose ol { padding-left: 22px; }

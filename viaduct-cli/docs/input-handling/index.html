@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Input Handling · Viaduct CLI docs","description":"Before viaduct can transform a manifest or emit a Safari Web Extension, it has to get the extension onto disk and reduce it to a clean tree rooted at…","url":"https://wodiom.com/viaduct-cli/docs/input-handling/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Input Handling","item":"https://wodiom.com/viaduct-cli/docs/input-handling/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
       <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
-      <span>Viaduct</span><b class="brand-cli">CLI</b>
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/viaduct-cli/#features">Features</a>
@@ -57,7 +57,7 @@
         <p class="side-group">Understand</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
         <p class="side-group">Use</p>
-        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
         <p class="side-group">Subsystems</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/" aria-current="page">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
         <p class="side-group">Contribute</p>
@@ -95,7 +95,7 @@
 <td><strong>Stage</strong></td>
 <td><code>input/stage.ts</code></td>
 <td><code>stageExtension()</code></td>
-<td>Copy the tree into a clean <code>staged_extension/</code>, dropping dev cruft while preserving every manifest-declared runtime asset.</td>
+<td>Copy the tree into a clean <code>staged_extension/</code>, dropping dev cruft while preserving every runtime asset the manifest declares or the extension&#39;s code names.</td>
 </tr>
 <tr>
 <td><strong>Icons</strong></td>
@@ -117,13 +117,17 @@
 <ol>
 <li><p><strong>Chrome Web Store detail URL</strong>: <code>extractStoreId()</code> parses the URL and, if the host is <code>chromewebstore.google.com</code> or the legacy <code>chrome.google.com</code> (<code>/webstore/detail/…</code>), pulls out the <strong>32-char extension id</strong>. The id alphabet is <code>a</code> through <code>p</code> (<code>EXT_ID_RE = /^[a-p]{32}$/</code>), Chrome&#39;s base-16-ish encoding. The scan walks path segments <strong>last-to-first</strong> because store URLs put the id in the final segment.</p>
 </li>
-<li><p><strong>Direct <code>.crx</code> / <code>.zip</code> URL</strong>: anything <code>isUrl()</code> accepts (<code>http://</code> or <code>https://</code>) that is <em>not</em> a store URL is fetched verbatim.</p>
+<li><p><strong>Microsoft Edge Add-ons detail URL</strong> (<code>https://microsoftedge.microsoft.com/addons/detail/&lt;name&gt;/&lt;id&gt;</code>): <code>extractEdgeId()</code> pulls the 32-char id the same way. Edge&#39;s on-demand <code>?response=redirect</code> endpoint hands back a plain <code>http://</code> CDN link, which the downloader refuses, so viaduct instead POSTs an Omaha 3.1 update check (<code>edgeUpdateRequest()</code>) to <code>edge.microsoft.com/extensionwebstorebase/v1/crx</code> and downloads the <code>https://</code> <code>codebase</code> from the reply (<code>edgeCodebase()</code>). No codebase (unknown or delisted id) is a hard error.</p>
+</li>
+<li><p><strong>Opera add-ons detail URL</strong> (<code>https://addons.opera.com/&lt;lang&gt;/extensions/details/&lt;name&gt;/</code>, language segment optional): <code>extractOperaSlug()</code> takes the segment after <code>details</code>, and the package is fetched from <code>https://addons.opera.com/extensions/download/&lt;name&gt;/</code> (a CRX, no Referer needed). Themes are not accepted.</p>
+</li>
+<li><p><strong>Direct <code>.crx</code> / <code>.zip</code> URL</strong>: anything <code>isUrl()</code> accepts (<code>http://</code> or <code>https://</code>) that is <em>not</em> one of the store URLs above is fetched verbatim.</p>
 </li>
 </ol>
 <p><code>downloadExtension()</code> branches on <code>extractStoreId()</code>:</p>
 <ul>
 <li>Store id found → download from the CRX endpoint.</li>
-<li>Looks like a store URL but <strong>no id found</strong> → hard error with the expected <code>…/detail/&lt;name&gt;/&lt;id&gt;</code> shape, rather than blindly fetching an HTML page.</li>
+<li>Looks like a store URL but <strong>no id found</strong> → hard error with the expected <code>…/detail/&lt;name&gt;/&lt;id&gt;</code> shape, rather than blindly fetching an HTML page. Edge and Opera URLs get the same treatment with their own expected shape.</li>
 <li>Otherwise → fetch the URL directly.</li>
 </ul>
 <h3 id="how-the-crx-download-url-is-built"><a class="anchor" href="#how-the-crx-download-url-is-built" aria-hidden="true" tabindex="-1">#</a>How the CRX download URL is built</h3>
@@ -211,11 +215,14 @@
 <p><code>xattr -cr</code> is <strong>only</strong> run on extracted archives and the staged copy, never on a user&#39;s own source directory, since it is irreversible and that path is also hit by read-only <code>--analyze</code>.</p>
 </blockquote>
 <blockquote>
+<p><strong>Security callout, decompression bombs.</strong> Before a zip or CRX is unpacked, the uncompressed sizes in the archive&#39;s central directory are added up, and an archive that would expand past 2 GB is refused with <code>✗ Refusing archive: it expands to X GB, over the 2.0 GB limit for an extension (likely a decompression bomb).</code> and exit <code>1</code> (<code>fc5cf65</code>). Zip64 and zips with bytes in front of the first entry are read correctly. The largest real extension in the test corpus expands to about 130 MB, and a 100 MB download cap alone doesn&#39;t bound this, since deflate reaches about 1000:1. The check trusts the sizes the archive declares; a forged index could understate them.</p>
+</blockquote>
+<blockquote>
 <p><strong>Security callout, zip-slip / path-traversal guard.</strong> After every extraction, <code>assertNoPathEscape()</code> realpath-walks the whole tree. Both extractors already sanitize literal <code>../</code> entries, so this walk&#39;s real target is the <strong>symlink vector</strong>: any symbolic link is <strong>rejected outright</strong>: an in-tree symlink whose realpath happens to stay inside would pass a naive location check yet still let later <code>cpSync</code> staging follow it out of the package. Any entry whose realpath escapes the extraction root also fails, and the extraction dir is torn down on rejection. Added in <code>748a9eb</code>; hardened further in <code>7395bec</code>.</p>
 </blockquote>
 <hr>
 <h2 id="stage-inputstagets"><a class="anchor" href="#stage-inputstagets" aria-hidden="true" tabindex="-1">#</a>Stage (<code>input/stage.ts</code>)</h2>
-<p><code>stageExtension(sourceDir, stageDir, keep)</code> recreates <code>stageDir</code> from scratch and copies the extension into it, dropping development cruft and store metadata while preserving runtime assets. It returns the list of manifest-referenced assets that <strong>could not</strong> be staged (so the caller can warn).</p>
+<p><code>stageExtension(sourceDir, stageDir, keep)</code> recreates <code>stageDir</code> from scratch and copies the extension into it, dropping development cruft and store metadata while preserving runtime assets. It copies from the input&#39;s <strong>real path</strong>, so a symlinked input directory, or a symlinked manifest subdirectory it was resolved to, stages its contents instead of failing with <code>EEXIST</code> (<code>2a39c77</code>). It returns the list of referenced assets that <strong>could not</strong> be staged, which the run warns about as <code>Referenced asset not staged</code>.</p>
 <p><strong>Exported functions:</strong> <code>stageExtension</code>, plus the source-rewrite passes that run over the staged tree, <code>walkScripts</code>, <code>guardLocaleTailMessage</code>, <code>stripDanglingSourcemaps</code>, <code>inlineImmutableEnums</code>, <code>rewriteChromeSchemeLiterals</code>, <code>rewriteNativeMessagingCalls</code>, <code>rewriteExtensionIdPlaceholderUrls</code>, <code>rewriteRuntimeIdUrlMatchers</code>, <code>guardAncestorOriginsAccess</code>, <code>guardGeckoSettingsAccess</code>, <code>rewriteExtensionOriginFromRuntimeId</code>, <code>idempotentContentScriptGlobals</code>, <code>guardContentScriptReruns</code>, <code>rewriteSelfPageExtensionUrls</code>, <code>rewriteBackgroundContextChecks</code>. (The rewrite passes are Safari-compat surgery on the bundle source; they are documented under <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> / <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a>. This page covers only the copy/keep behavior.)</p>
 <blockquote>
 <p><strong><code>idempotentContentScriptGlobals</code></strong> is one of three rewrite passes that take the transformed manifest as well as the staged dir (<code>guardContentScriptReruns</code> and <code>rewriteBackgroundContextChecks</code> are the others): it only touches files an isolated-world <code>content_scripts</code> entry references, demoting their top-level <code>const</code>/<code>let</code> to <code>var</code> so a second Safari evaluation of the group into a shared world can&#39;t throw <em>&quot;Can&#39;t create duplicate variable&quot;</em>. It normalizes each <code>js</code> path the same way <code>collectReferencedPaths</code> does (<code>^\.?/</code>, <code>\</code>→<code>/</code>). See <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E4.</p>
@@ -232,6 +239,7 @@
 <p>The doc/lockfile regexes are intentionally <strong>not</strong> prefix matches: a runtime file that merely shares a doc name, <code>license.js</code>, <code>changelog.html</code>, <code>LICENSE_KEY.js</code>, <code>READMExporter.js</code>, must ship, or it 404s at runtime.</p>
 <blockquote>
 <p><strong>The key correctness behavior, manifest-asset preservation.</strong> The <code>keep</code> set is a set of manifest-relative paths (forward-slash) that the manifest <strong>declares as runtime assets</strong>. Any path in <code>keep</code> is copied <strong>even if its name matches an exclusion rule</strong>, and an excluded <em>directory</em> is still entered when a kept path lives inside it, otherwise <code>cpSync</code> wouldn&#39;t recurse into it and the kept child would be lost. This is why a <code>web_accessible_resources</code>-served <code>LICENSE.txt</code>, a content-script CSS file, or a <code>.map</code> a page actually fetches <strong>isn&#39;t 404&#39;d in Safari</strong>.</p>
+<p><strong>Files the extension&#39;s own code names are kept too</strong> (<code>6b3b65e</code>). An unbundled extension can load a file under an excluded name at runtime: <code>popup.html</code> with <code>&lt;script src=&quot;node_modules/webextension-polyfill/dist/browser-polyfill.js&quot;&gt;</code>, the same file through <code>importScripts</code> in the worker, a &quot;what&#39;s new&quot; page fetching <code>getURL(&quot;CHANGELOG.md&quot;)</code>. Dropping it would break the extension with nothing at build time to say why (a throwing <code>importScripts</code> kills the worker). So staging scans the extension&#39;s <code>.html</code>, <code>.htm</code>, <code>.js</code>, <code>.mjs</code> and <code>.css</code> files for literal references and keeps every excluded file they name, then scans the kept files the same way, so a kept ES module brings its own imports. The forms it reads: HTML <code>src</code>/<code>href</code>, <code>importScripts</code> with string arguments, <code>import</code>/<code>export … from</code>, <code>import(…)</code>, <code>getURL(…)</code> and <code>fetch(…)</code> with a literal, CSS <code>url()</code> and <code>@import</code>. A reference resolves against the referring file&#39;s directory and then the extension root (a leading <code>/</code> means the root). This is literal matching, not a parser, so a path the code computes at runtime is still dropped when its name is excluded; a false match only keeps a file that exists and was literally named.</p>
 <p>The <code>keep</code> set is built by <strong><code>collectReferencedPaths()</code></strong> (<code>manifest/manifest.ts</code>, part of <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a>), which sweeps every asset-bearing manifest slot: content-script <code>js</code>/<code>css</code>, <code>background.scripts</code>/<code>service_worker</code>/<code>page</code>, action/browser_action/page_action popups and icons, top-level <code>icons</code>, <code>options_page</code>/<code>options_ui</code>, <code>devtools_page</code>, <code>chrome_url_overrides</code>, <code>sandbox.pages</code>, <code>declarative_net_request</code> rule resources, <code>side_panel</code>/<code>sidebar_action</code>, <code>storage.managed_schema</code>, and <code>web_accessible_resources</code> in every form (MV2 <code>string[]</code>, MV3 <code>[{resources}]</code>, and the bare-string variant). Glob entries (<code>*</code>) are skipped and <code>#fragment</code>/<code>?query</code> suffixes are stripped so the concrete on-disk file is preserved.</p>
 </blockquote>
 <h3 id="symlink-handling-clean-copy-that-never-ships-a-link"><a class="anchor" href="#symlink-handling-clean-copy-that-never-ships-a-link" aria-hidden="true" tabindex="-1">#</a>Symlink handling (clean-copy that never ships a link)</h3>
@@ -239,13 +247,16 @@
 <blockquote>
 <p><strong>Security callout, symlink leak in staging.</strong> Dropping <em>all</em> symlinks would also drop a legitimately symlinked runtime asset (common with pnpm/monorepo asset linking). So for <strong>kept paths only</strong>, a second pass dereferences the link and copies the <em>actual target bytes</em>, but only when the realpath stays <strong>inside the source tree</strong>; a target that escapes, vanishes, or isn&#39;t a regular file is recorded as <em>dropped</em> and reported, never followed. This fixed the symlink-leak-in-staging in <code>b0c81a1</code>.</p>
 </blockquote>
-<p>The containment check compares against the <strong>realpath&#39;d</strong> root (<code>realRoot</code>), not <code>resolve()</code>. On macOS, scratch dirs live under <code>/tmp</code> (a symlink to <code>/private/tmp</code>); without realpathing the root, an in-tree target would realpath to <code>/private/…</code>, fail a naive <code>startsWith(root)</code>, and get silently dropped. That &quot;stage symlink base&quot; fix is <code>23aef5e</code>. After copying, the staged tree gets its own <code>xattr -cr</code> pass.</p>
+<p>The containment check compares against the <strong>realpath&#39;d</strong> root, the same path the copy starts from, not <code>resolve()</code>. On macOS, scratch dirs live under <code>/tmp</code> (a symlink to <code>/private/tmp</code>); without realpathing the root, an in-tree target would realpath to <code>/private/…</code>, fail a naive <code>startsWith(root)</code>, and get silently dropped. That &quot;stage symlink base&quot; fix is <code>23aef5e</code>. After copying, the staged tree gets its own <code>xattr -cr</code> pass.</p>
+<blockquote>
+<p><strong>Security callout, paths that leave the stage.</strong> Every later stage that reads or rewrites a file the manifest names (the worker, its <code>importScripts</code> targets, the popup it sizes, the OAuth bridge&#39;s background) resolves it with <code>stagePath</code>, which returns nothing for a path that climbs out of <code>staged_extension/</code>. Such a path is skipped with a warning and never read or rewritten, so a manifest can&#39;t point a rewrite at a file elsewhere on the Mac (<code>ea130ee</code>). The app icon source gets the same containment check, so an icon path with <code>../</code> can&#39;t pull an arbitrary image into the built app (<code>343a491</code>). See <a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a> stage 15.</p>
+</blockquote>
 <h3 id="--ci----clean-symlink-vs-copy-lives-downstream-not-here"><a class="anchor" href="#--ci----clean-symlink-vs-copy-lives-downstream-not-here" aria-hidden="true" tabindex="-1">#</a><code>--ci</code> / <code>--clean</code> (symlink-vs-copy lives downstream, not here)</h3>
 <p>A common point of confusion: <strong><code>stageExtension</code> does not implement a symlink-for-dev mode</strong>: it always clean-copies. The <code>--ci</code> flag controls how resources are wired into the <strong>Xcode project</strong> during packaging, not how this module stages:</p>
 <ul>
 <li><code>--ci</code> sets <code>copyResources: true</code>, which <code>runPackager()</code> forwards as <code>--copy-resources</code>, the packager <strong>clean-copies</strong> resources into the project (CI/TestFlight-safe).</li>
-<li>The default (<code>--ci</code> off) <strong>symlinks</strong> resources into the project so live source edits are picked up without re-staging. The staged dir is written to a <strong>persistent</strong> location (not scratch) precisely so those dev-mode symlinks survive scratch cleanup.</li>
-<li><code>--clean</code> wipes the <strong>output directory</strong> before staging, to drop stale leftovers.</li>
+<li>The default (<code>--ci</code> off) has the project <strong>reference</strong> the staged files in place, so a restage reaches the next build without regenerating the project. Source edits still need a restage first (the staged dir is a transformed copy) and a rebuild after (Xcode copies the files into the appex); <code>--watch</code> runs both. The staged dir is written to a <strong>persistent</strong> location (not scratch) precisely so those project references survive scratch cleanup.</li>
+<li><code>--clean</code> wipes the <strong>output directory</strong> before staging, to drop stale leftovers. It leaves the Xcode project directory and <code>viaduct-backups/</code>, whose developer files the run carries over (<a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>). It refuses, and fails the run, when the directory holds nothing a run writes, or is the home folder or a parent of the home folder or the current directory (<a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>, <code>f68d338</code>, <code>bdb3805</code>).</li>
 </ul>
 <p>See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> for the packaging step and <a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a> for the flags.</p>
 <hr>
@@ -264,7 +275,7 @@
 <li>Sizes <code>48, 128, 256, 512</code> (<code>SIZES</code>).</li>
 <li><code>colorFor(appName)</code> hashes the app name to a hue and converts HSL→RGB at mid-brightness, so the color is <strong>deterministic and stable across runs</strong> and the glyph stays visible on both light and dark chrome.</li>
 <li><code>solidPng(size, r, g, b)</code> hand-assembles a truecolor PNG: the 8-byte signature, an <code>IHDR</code> chunk (bit depth 8, color type 2), an <code>IDAT</code> chunk of the deflate-compressed raw scanlines (each row is a <code>0</code> filter byte + <code>size</code> RGB pixels), and <code>IEND</code>. Chunk CRCs are computed with a locally built CRC-32 table.</li>
-<li>Each file is written as <code>icon-&lt;size&gt;.png</code>, and the manifest is <strong>mutated</strong>: <code>manifest.icons</code> is set, and if an <code>action</code>/<code>browser_action</code> exists its <code>default_icon</code> is wired to the same set.</li>
+<li>Each file is written as <code>viaduct-placeholder-&lt;size&gt;.png</code>, so it never overwrites an <code>icon-128.png</code> the extension ships without declaring it (<code>1bef202</code>), and the manifest is <strong>mutated</strong>: <code>manifest.icons</code> is set, and if an <code>action</code>/<code>browser_action</code> exists its <code>default_icon</code> is wired to the same set.</li>
 </ol>
 <p>Because it mutates <code>manifest.icons</code>, this runs as part of building the transformed manifest, see <a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a> and, for the Safari icon-format constraint, <a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a>.</p>
 <hr>
@@ -296,7 +307,7 @@
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

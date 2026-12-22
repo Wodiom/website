@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install and Profiles · Lavaduct CLI docs","description":"This is the back half of the pipeline. Once the Conversion Pipeline has staged the add-on and packed it into an .xpi, lavaduct has to find a Firefox, pick…","url":"https://wodiom.com/lavaduct-cli/docs/install-and-profiles/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Install and Profiles","item":"https://wodiom.com/lavaduct-cli/docs/install-and-profiles/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -432,7 +432,7 @@
 <p>lavaduct doesn&#39;t set <code>extensions.webextensions.keepStorageOnUninstall</code> or <code>keepUuidOnUninstall</code>, and doesn&#39;t need to. At shutdown Firefox removes temporary add-ons through <code>BootstrapScope.uninstall()</code>, which never fires AddonManager&#39;s <code>onUninstalled</code>, so <code>Extension.clearOnUninstall</code> doesn&#39;t run: the UUID stays in <code>extensions.webextensions.uuids</code> and both storage folders remain (<a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> M7). Loading the add-on again after a restart gets the same <code>moz-extension://</code> UUID and its data, so a sign-in usually survives, and the shim&#39;s repeat-install correction reports the reload as <code>chrome_update</code>. This was seen on release 160, Beta 161, Developer Edition 161 and Nightly 162 in the November 2026 hunt; MDN and Extension Workshop describe the storage as cleared, which isn&#39;t what these releases do. Removing the add-on in about:debugging is a real uninstall and should clear it, but that wasn&#39;t tested. The captured test profile, <code>test/fixtures/storage/profile/prefs.js</code> (<code>02452dd</code>), sets the two prefs anyway.</p>
 <p>The same goes for <code>--logs</code>: the UUID lookup reads <code>prefs.js</code>, and both the entry and the log are still there after the Firefox that loaded the add-on quits. <code>--logs</code> after a quit printed the entry. The exception is <code>--headless</code>, whose Firefox quits right after loading the add-on, before the ring&#39;s first write.</p>
 <h3 id="--headless"><a class="anchor" href="#--headless" aria-hidden="true" tabindex="-1">#</a>--headless</h3>
-<p><code>installHeadless()</code> uses <code>BidiSession</code> (<code>bidi.ts</code>, on Node&#39;s built-in <code>WebSocket</code>). It starts Firefox with <code>--headless --remote-debugging-port 0 --profile &lt;path&gt;</code>, deletes any stale <code>WebDriverBiDiServer.json</code> first, reads the port Firefox writes there, connects to <code>ws://127.0.0.1:&lt;port&gt;/session</code> (Node sends no <code>Origin</code> header, which the agent requires), and sends <code>session.new</code>, <code>webExtension.install</code> and <code>browser.close</code>. <code>webExtension.install</code> exists from Firefox 137 but only installs temporarily, without a signature check, from 138, so older versions are refused up front. Nobody browses in that Firefox, so <code>navigator.webdriver</code> doesn&#39;t matter, and BiDi can close Firefox, which the devtools protocol has no command for. <code>closeBrowser()</code> waits up to 30 s for both the process and the profile lock, since Firefox may have restarted itself into a new process.</p>
+<p><code>installHeadless()</code> uses <code>BidiSession</code> (<code>bidi.ts</code>, on Node&#39;s built-in <code>WebSocket</code>). It starts Firefox with <code>--headless --remote-debugging-port 0 --profile &lt;path&gt;</code>, deletes any stale <code>WebDriverBiDiServer.json</code> first, reads the port Firefox writes there, connects to <code>ws://127.0.0.1:&lt;port&gt;/session</code> (Node sends no <code>Origin</code> header, which the agent requires; each attempt gets the time left of the 30 s start deadline, so an agent that accepts the connection and never finishes the handshake can&#39;t hang the run, <code>2b8a890</code>), and sends <code>session.new</code>, <code>webExtension.install</code> and <code>browser.close</code>. <code>webExtension.install</code> exists from Firefox 137 but only installs temporarily, without a signature check, from 138, so older versions are refused up front. Nobody browses in that Firefox, so <code>navigator.webdriver</code> doesn&#39;t matter, and BiDi can close Firefox, which the devtools protocol has no command for. <code>closeBrowser()</code> waits up to 30 s for both the process and the profile lock, since Firefox may have restarted itself into a new process.</p>
 <p><code>8c38a89</code> briefly let a BiDi session attach to a Firefox an earlier run left running; that went away when the visible route moved to RDP (<code>2f42a38</code>).</p>
 <hr>
 <h2 id="static-rule-limit"><a class="anchor" href="#static-rule-limit" aria-hidden="true" tabindex="-1">#</a>Static rule limit</h2>
@@ -511,7 +511,7 @@
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

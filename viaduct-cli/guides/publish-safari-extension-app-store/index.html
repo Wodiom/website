@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self' blob:; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Publishing a Chrome Extension to the Safari App Store</title>
-<meta name="description" content="Apple's App Store Connect packager builds the app from your extension files with no Mac. Here is that route, the Xcode route, and checks that catch rejections.">
+<meta name="description" content="Three ways to put your Chrome extension on the App Store for Safari: Apple's packager with no Mac, Xcode, or one viaduct command, plus checks to run first.">
 <link rel="canonical" href="https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/">
 <meta name="theme-color" content="#070908">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
 <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
 <meta property="og:title" content="Publishing a Chrome Extension to the Safari App Store">
-<meta property="og:description" content="Apple's App Store Connect packager builds the app from your extension files with no Mac. Here is that route, the Xcode route, and checks that catch rejections.">
+<meta property="og:description" content="Three ways to put your Chrome extension on the App Store for Safari: Apple's packager with no Mac, Xcode, or one viaduct command, plus checks to run first.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/">
 <meta property="og:site_name" content="Wodiom">
@@ -23,21 +23,21 @@
 <meta property="og:image:alt" content="The word viaduct in large monospace type with a teal terminal cursor, above the line: Port your Chrome extension to Safari, in one command">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Publishing a Chrome Extension to the Safari App Store">
-<meta name="twitter:description" content="Apple's App Store Connect packager builds the app from your extension files with no Mac. Here is that route, the Xcode route, and checks that catch rejections.">
+<meta name="twitter:description" content="Three ways to put your Chrome extension on the App Store for Safari: Apple's packager with no Mac, Xcode, or one viaduct command, plus checks to run first.">
 <meta name="twitter:image" content="https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "TechArticle",
  "headline": "Publishing your Chrome extension on the App Store for Safari",
- "description": "Apple's App Store Connect packager builds the app from your extension files with no Mac. Here is that route, the Xcode route, and checks that catch rejections.",
+ "description": "Three ways to put your Chrome extension on the App Store for Safari: Apple's packager with no Mac, Xcode, or one viaduct command, plus checks to run first.",
  "url": "https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/",
  "mainEntityOfPage": "https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg",
  "author": {
@@ -107,7 +107,7 @@
    "name": "Does Viaduct CLI upload to App Store Connect?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. It has no archive, upload or submit step. It analyzes, converts, builds and installs for development."
+    "text": "Yes. --export app-store --upload sends the build there. You create the app record, fill in the listing and submit it for review in App Store Connect."
    }
   },
   {
@@ -123,7 +123,7 @@
    "name": "Can I distribute a Mac version outside the App Store?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Sign the app with a Developer ID and notarize it."
+    "text": "Yes. Sign the app with a Developer ID and notarize it. viaduct --export developer-id does the signing; you run the notarization."
    }
   }
  ]
@@ -135,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
@@ -147,9 +147,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Publishing your Chrome extension on the App Store for Safari</h1>
-<div class="answer"><p>A Safari extension ships inside an app, so it goes through App Store Connect, TestFlight and App Review, and you need an Apple Developer Program membership. Apple's packager in App Store Connect builds that app from your uploaded extension files with no Mac. On a Mac, you can package with <code>xcrun safari-web-extension-packager</code> and archive in Xcode instead. Viaduct CLI doesn't archive, upload or submit; it helps before that, with a check that catches common rejections and test installs on your own devices.</p></div>
+<div class="answer"><p>A Safari extension ships inside an app, so it goes through App Store Connect, TestFlight and App Review, and you need an Apple Developer Program membership. Apple's packager in App Store Connect builds that app from your uploaded extension files with no Mac. On a Mac, you can package with <code>xcrun safari-web-extension-packager</code> and archive in Xcode, or let Viaduct CLI convert, archive and upload in one command. On every route you create the app record, fill in the listing and submit for review in App Store Connect.</p></div>
 </header>
 
 <section>
@@ -173,12 +173,26 @@
 <p>Set your team for the app and extension targets, choose Product → Archive, and distribute with the App Store Connect method. This route suits you if the container app needs native code, such as a <code>SafariWebExtensionHandler</code> that answers native messages. To ship a Mac version outside the Mac App Store, <a href="https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension">Apple's distribution guide</a> covers signing with a Developer ID and notarizing.</p>
 </section>
 <section>
+<h2>Route 3: viaduct on a Mac</h2>
+<p>Create the app record in App Store Connect first, with the same bundle ID. Then:</p>
+<pre><code>viaduct ./my-extension --platforms all \
+  --bundle-id com.example.myextension \
+  --export app-store --upload</code></pre>
+<p>This converts the extension, builds a release archive for Mac and one for iPhone and iPad, signs them for App Store Connect and uploads them with the Apple account signed in to Xcode. Leave out <code>--upload</code> to get a <code>.pkg</code> and an <code>.ipa</code> in the output folder instead. <code>--export testflight</code> makes a build only internal testers can install.</p>
+<ul>
+<li><strong>Certificates.</strong> The export needs an Apple Distribution certificate, and a Mac installer certificate for the Mac app. Only the team's Account Holder or an Admin can create them.</li>
+<li><strong>Version.</strong> It comes from your manifest, cut to three numbers. The build number is the current time unless you pass <code>--build-number</code>, so each upload gets a higher one.</li>
+<li><strong>Category.</strong> The Mac app is marked as productivity. <code>--app-category</code> changes that.</li>
+</ul>
+<p>To hand out the Mac app yourself, use <code>--export developer-id</code> and notarize the result. <code>--archive</code> on its own leaves the archive for Xcode's Organizer. More in the <a href="/viaduct-cli/docs/build-and-install/#distribution-archive-export-upload">distribution docs</a>.</p>
+</section>
+<section>
 <h2>Check the extension before you package it</h2>
 <p>A few problems only surface at build time or in review. The analyzer catches them on your source:</p>
 <pre><code>npm i -g @wodiom/viaduct
 viaduct ./my-extension --analyze --strict --platforms all</code></pre>
 <p><code>--strict</code> makes warnings count as blocking, and <code>--platforms all</code> adds the iOS caveats. The findings that matter most for the store:</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Finding</th><th scope="col">Why it matters for the App Store</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="Check the extension before you package it" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">Finding</th><th scope="col">Why it matters for the App Store</th></tr></thead><tbody>
 <tr><th scope="row">Non-PNG icon</th><td>Safari shows a blank icon and the App Store rejects it</td></tr>
 <tr><th scope="row">Icon file missing from the package</th><td>Safari fails to load the extension</td></tr>
 <tr><th scope="row">Unresolved <code>__MSG_appName__</code> in <code>name</code></th><td>The literal placeholder becomes the name, which review rejects</td></tr>
@@ -189,8 +203,8 @@ viaduct ./my-extension --analyze --strict --platforms all</code></pre>
 </tbody></table></div><p class="note">Severities and the full list are in the <a href="/viaduct-cli/docs/analyzer/#master-table">analyzer docs</a>. Guideline text checked December 1, 2026 on <a href="https://developer.apple.com/app-store/review/guidelines/">developer.apple.com</a>.</p>
 </section>
 <section>
-<h2>Fix your source; ship your own code</h2>
-<p>Viaduct's converted output carries its runtime shim and a rewritten manifest. That's built for development and testing, not for a store build. Apply the fixes to your own extension, then package it with one of Apple's routes above. The <code>[shimmed]</code> lines in the report are the APIs to handle natively, because the shim was covering for them.</p>
+<h2>Fix your source first</h2>
+<p>With routes 1 and 2, your files ship as they are, so apply the fixes to your own extension before you package it. The <code>[shimmed]</code> lines in the report are APIs you have to handle yourself there. With route 3, the app carries viaduct's runtime shim and rewritten manifest, so test the features those lines name on the converted build.</p>
 <p>Before you upload, try the build on real hardware under a bundle ID of your own:</p>
 <pre><code>viaduct ./my-extension --install --team auto --bundle-id com.example.myextension.dev
 viaduct ./my-extension --platforms ios --install --bundle-id com.example.myextension.dev</code></pre>
@@ -198,7 +212,7 @@ viaduct ./my-extension --platforms ios --install --bundle-id com.example.myexten
 </section>
 <section>
 <h2>Native messaging and the App Sandbox</h2>
-<p>Apps on the Mac App Store must be sandboxed (<a href="https://developer.apple.com/app-store/review/guidelines/#2.4.5">guideline 2.4.5</a>). When an extension declares <code>nativeMessaging</code>, viaduct removes the sandbox from the container app so its broker can launch a Chrome-style native host; the extension itself stays sandboxed. That build is fine on your own Mac and can't go to the Mac App Store as is. For the store, answer native messages inside the sandboxed app's <code>SafariWebExtensionHandler</code>, which is where Safari sends them.</p>
+<p>Apps on the Mac App Store must be sandboxed (<a href="https://developer.apple.com/app-store/review/guidelines/#2.4.5">guideline 2.4.5</a>). When an extension declares <code>nativeMessaging</code>, viaduct removes the sandbox from the container app so its broker can launch a Chrome-style native host; the extension itself stays sandboxed. That build is fine on your own Mac and can't go to the Mac App Store, and an App Store export of one prints a warning. For the store, package with route 2 and answer native messages inside the sandboxed app's <code>SafariWebExtensionHandler</code>, which is where Safari sends them.</p>
 </section>
 <section>
 <h2>What App Review looks at</h2>
@@ -207,13 +221,13 @@ viaduct ./my-extension --platforms ios --install --bundle-id com.example.myexten
 <section class="faq">
 <h2>Questions</h2>
 <details><summary>Do I need a Mac to publish a Safari extension?</summary><div><p>No. The packager in App Store Connect works from any browser. You still need the Apple Developer Program.</p></div></details>
-<details><summary>Does Viaduct CLI upload to App Store Connect?</summary><div><p>No. It has no archive, upload or submit step. It analyzes, converts, builds and installs for development.</p></div></details>
+<details><summary>Does Viaduct CLI upload to App Store Connect?</summary><div><p>Yes. <code>--export app-store --upload</code> sends the build there. You create the app record, fill in the listing and submit it for review in App Store Connect.</p></div></details>
 <details><summary>Can I sell the Mac and iPhone versions as one purchase?</summary><div><p>Apple suggests offering them together as one product when you ship on more than one platform. Choose both platforms when you create the app record.</p></div></details>
-<details><summary>Can I distribute a Mac version outside the App Store?</summary><div><p>Yes. Sign the app with a Developer ID and notarize it.</p></div></details>
+<details><summary>Can I distribute a Mac version outside the App Store?</summary><div><p>Yes. Sign the app with a Developer ID and notarize it. <code>viaduct --export developer-id</code> does the signing; you run the notarization.</p></div></details>
 </section>
 </article>
 <aside class="product">
-<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<img src="/viaduct/assets/viaduct-icon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
 <div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -232,5 +246,6 @@ viaduct ./my-extension --platforms ios --install --bundle-id com.example.myexten
 </noscript>
 <script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

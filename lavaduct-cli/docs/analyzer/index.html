@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Analyzer · Lavaduct CLI docs","description":"The analyzer reads a Chrome extension and lists what Firefox will refuse, ignore or run differently. Each finding is an issue with a severity. It runs at…","url":"https://wodiom.com/lavaduct-cli/docs/analyzer/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Analyzer","item":"https://wodiom.com/lavaduct-cli/docs/analyzer/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -621,7 +621,7 @@ interface Issue {
 <li>Text files of 5 MiB or more (<code>.js</code>, <code>.mjs</code>, <code>.jsm</code>, <code>.html</code>, <code>.htm</code>, <code>.json</code>, <code>.properties</code>, <code>.ftl</code>, <code>.dtd</code>), which AMO&#39;s validator refuses (<code>category: &quot;amo&quot;</code>, warning; <code>acc9489</code>). The amo route stops before uploading over them, <code>--force</code> or not (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>).</li>
 </ul>
 <p>Under <code>--strict</code> a conversion fails after the build when one of these is a warning, as <code>--analyze</code> would.</p>
-<p>A conversion always writes <code>CONVERSION_REPORT.md</code> into the output directory (<code>writeReportFile()</code>). The Markdown has a title, a status line that uses the same blocking count (and wording under <code>--strict</code>) as the terminal, version, manifest version, platforms and per-severity counts, then &quot;Removed permissions&quot;, &quot;Manifest changes&quot;, and the grouped issues tagged <code>_(shimmed, handled at runtime)_</code> or <code>_(auto-fixed)_</code>. When AMO rejects a submission, its validation messages (category <code>amo-validation</code>, with AMO&#39;s own severities) and errors (category <code>amo</code>) are appended and the report is written again (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>).</p>
+<p>A conversion always writes <code>CONVERSION_REPORT.md</code> into the output directory (<code>writeReportFile()</code>). The Markdown has a title, a status line that uses the same blocking count (and wording under <code>--strict</code>) as the terminal, version, manifest version, platforms and per-severity counts, then &quot;Removed permissions&quot;, &quot;Manifest changes&quot;, and the grouped issues tagged <code>_(shimmed, handled at runtime)_</code> or <code>_(auto-fixed)_</code>. The title&#39;s name and each issue&#39;s message and fix are Markdown-escaped, since they quote the extension&#39;s own strings (<code>__MSG_name__</code>, <code>&lt;all_urls&gt;</code>, <code>*://*/*</code>), which would otherwise render as emphasis or HTML or, in a crafted manifest, as links (<code>30ec8df</code>, <code>test/report-markdown-escape.test.js</code>). When AMO rejects a submission, its validation messages (category <code>amo-validation</code>, with AMO&#39;s own severities) and errors (category <code>amo</code>) are appended and the report is written again (<a href="/lavaduct-cli/docs/amo-signing/">AMO Signing</a>).</p>
 <h3 id="exit-codes"><a class="anchor" href="#exit-codes" aria-hidden="true" tabindex="-1">#</a>Exit codes</h3>
 <p><code>--analyze</code> exits 1 when anything blocks (or the input can&#39;t be read), 0 otherwise. A conversion with blocking issues and no <code>--force</code> prints the issues and <code>&lt;n&gt; blocking error(s). Re-run with --force to convert anyway.</code>, writes nothing to the output directory, and exits 1. In a batch the exit code is 1 if any input failed. See <a href="/lavaduct-cli/docs/cli-reference/">CLI Reference</a>.</p>
 <hr>
@@ -664,7 +664,7 @@ interface Issue {
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.">
 <meta name="twitter:image" content="https://wodiom.com/lavaduct-cli/assets/lavaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/",
  "mainEntityOfPage": "https://wodiom.com/lavaduct-cli/guides/port-chrome-extension-to-firefox/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/lavaduct-cli/assets/lavaduct-cli-og.jpg",
  "author": {
@@ -135,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home"><img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt=""><span>Lavaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/lavaduct-cli/">Overview</a><a href="/lavaduct-cli/guides/">Guides</a><a href="/lavaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Lavaduct" class="btn btn-ghost">GitHub</a>
@@ -147,7 +147,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/lavaduct-cli/">Lavaduct CLI</a><span>/</span><a href="/lavaduct-cli/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>How to port a Chrome extension to Firefox</h1>
 <div class="answer"><p>Firefox runs most Manifest V3 extension code as it is, including calls on the <code>chrome.*</code> namespace. A port is mostly manifest work: give the add-on a Gecko ID, give the background a <code>scripts</code> list next to the service worker, and drop the keys and permissions Firefox doesn't know. Test it in <code>about:debugging</code>, then have it signed on addons.mozilla.org (AMO) so it stays installed.</p><p>Every step can be done by hand with free Mozilla tools. Lavaduct CLI automates the rewrite, shims several Chrome APIs Firefox lacks, and installs the result.</p></div>
 </header>
@@ -203,7 +203,7 @@ web-ext run --source-dir ./my-extension</code></pre>
 lavaduct ./my-extension.zip --analyze
 lavaduct ./my-extension.zip --install</code></pre>
 <p><code>--analyze</code> converts nothing. It rates each finding as an error, a warning or info, tags the ones the conversion handles with <code>[auto-fixed]</code> or <code>[shimmed]</code>, and previews the manifest changes. Run on Dark Reader's store package, it reported 6 warnings and 4 info notes, 6 of them auto-fixed, and nothing blocking. A real conversion writes <code>./&lt;Name&gt;_Firefox/</code> holding the <code>.xpi</code>, the staged folder and <code>CONVERSION_REPORT.md</code>.</p>
-<p>Past the manifest, a runtime shim stands in for <code>chrome.sidePanel</code> and for <code>chrome.offscreen</code> (as a hidden frame in the background page). It can't invent what Firefox lacks entirely, such as tab capture or WebUSB; the analyzer names those before you convert. In CI, <code>--analyze --strict</code> exits 1 on any warning, and <code>--analyze --json</code> prints one machine-readable object.</p>
+<p>Past the manifest, a runtime shim stands in for <code>chrome.sidePanel</code> and for <code>chrome.offscreen</code> (as a hidden frame in the background page). It can't invent what Firefox lacks entirely, such as tab capture or WebUSB; the analyzer names those before you convert. In CI, <code>--analyze --strict</code> exits 1 on any warning the conversion doesn't fix, and <code>--analyze --json</code> prints one machine-readable object.</p>
 <figure class="shot"><img src="/lavaduct-cli/docs/_diagrams/16be8114bec1.svg" width="1643" height="210" alt="Flowchart of a Lavaduct run: extract and stage, analyze, transform the manifest, add the shim and bridges, pack the .xpi, then sign through AMO, install unsigned, or load temporarily." loading="lazy" decoding="async"><figcaption>One run, from the Chrome package to an add-on in Firefox.</figcaption></figure>
 </section>
 <section>
@@ -219,7 +219,7 @@ lavaduct ./my-extension.zip --install</code></pre>
 </section>
 </article>
 <aside class="product">
-<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lavaduct CLI</p><p>A command-line tool that converts a Chrome extension into a Firefox add-on, lists what Firefox handles differently, and installs it. Runs on macOS, Windows and Linux with Node.js 22.13 or newer.</p></div>
 <div class="product-actions"><a href="/lavaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/lavaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -238,5 +238,6 @@ lavaduct ./my-extension.zip --install</code></pre>
 </noscript>
 <script src="/assets/footer.js" data-product="Lavaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/lavaduct-cli/guides/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/Wodiom/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

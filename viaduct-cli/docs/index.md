@@ -8,9 +8,9 @@ viaduct <input> [options]
 ```
 
 - **Package:** [`@wodiom/viaduct`](https://www.npmjs.com/package/@wodiom/viaduct) (current version on npm; see [Release History](https://wodiom.com/viaduct-cli/docs/release-history/)) · **License:** PolyForm Shield 1.0.0
-- **Platform:** macOS only (needs a full Xcode install) · **Runtime:** Node.js 18+
+- **Platform:** macOS only (needs a full Xcode install) · **Runtime:** Node.js 18.11+
 - **Repo:** [Wodiom/Viaduct-CLI](https://github.com/Wodiom/Viaduct-CLI), where the source lives and bugs get filed.
-- **Safari only.** Firefox conversion is a separate tool, [lavaduct](https://github.com/Wodiom/Lavaduct) (`npm install -g @wodiom/lavaduct`), and the [Lavaduct app](https://wodiom.com/lavaduct) runs it without a terminal.
+- **Safari only.** Firefox conversion is a separate tool, [lavaduct](https://github.com/Wodiom/Lavaduct) (`npm install -g @wodiom/lavaduct`), and the [Lavaduct app](https://wodiom.com/lavaduct/) runs it without a terminal.
 - **History:** releases up to and including 1.18.0 shipped as [`@magicelk235/viaduct`](https://www.npmjs.com/package/@magicelk235/viaduct). From 1.18.1 to 1.18.3 the converter shipped as `@magicelk235/aqueduct` (`a07965f`) while `@magicelk235/viaduct` 2.x routed Safari conversions to it. Viaduct 3.0 brings the converter back under its own name as `@wodiom/viaduct`.
 
 > This wiki is contributor-grade documentation, verified against the source under `src/` and grounded in the git history. Every non-obvious behavior cites the commit that introduced it; the [Release History](https://wodiom.com/viaduct-cli/docs/release-history/) maps each version tag to what shipped.
@@ -69,6 +69,7 @@ The two hardest problems are handled by dedicated subsystems: the **[Runtime Shi
 ### Use it
 - **[CLI Reference](https://wodiom.com/viaduct-cli/docs/cli-reference/)**: every flag, default, standalone mode, exit code, and recipe.
 - **[Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install/)**: Xcode packaging, ad-hoc vs team signing, install/uninstall/verify, temp-load.
+- **[GitHub Action](https://wodiom.com/viaduct-cli/docs/github-action/)**: check an extension's Safari compatibility on every pull request, failing only on new issues.
 - **[Tested Extensions](https://wodiom.com/viaduct-cli/docs/tested-extensions/)**: which extensions have been converted and used in Safari, and what happened.
 - **[Limitations and FAQ](https://wodiom.com/viaduct-cli/docs/limitations-and-faq/)**: what conversion *can't* fix (platform limits, not bugs) + troubleshooting.
 

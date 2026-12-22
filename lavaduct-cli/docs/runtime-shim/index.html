@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Runtime Shim · Lavaduct CLI docs","description":"The runtime shim is the script lavaduct loads ahead of an add-on's own code in its background, its content scripts and its extension pages. It covers the…","url":"https://wodiom.com/lavaduct-cli/docs/runtime-shim/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Runtime Shim","item":"https://wodiom.com/lavaduct-cli/docs/runtime-shim/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -784,6 +784,30 @@
 <td><code>70ab179</code></td>
 </tr>
 <tr>
+<td><code>webNavigation.&lt;event&gt;.addListener</code></td>
+<td>wrap</td>
+<td>A filter without <code>url</code> is left out, one with <code>url</code> is cut down to it (F34)</td>
+<td>Contexts with <code>webNavigation</code></td>
+<td>A script names <code>webNavigation</code></td>
+<td><code>0f36797</code></td>
+</tr>
+<tr>
+<td><code>runtime.connect</code>, <code>runtime.connectNative</code>, <code>tabs.connect</code></td>
+<td>wrap</td>
+<td>The port&#39;s <code>onDisconnect</code> listeners run with <code>lastError</code> set to <code>port.error</code>, in Chrome&#39;s words for native hosts (E13)</td>
+<td>All contexts</td>
+<td>A script names both <code>onDisconnect</code> and <code>lastError</code></td>
+<td><code>0f36797</code></td>
+</tr>
+<tr>
+<td><code>runtime.lastError</code>, <code>extension.lastError</code></td>
+<td>wrap</td>
+<td>Firefox&#39;s getter, with <code>null</code> read as <code>undefined</code> (F35)</td>
+<td>All contexts</td>
+<td>A script compares <code>lastError</code> with <code>undefined</code></td>
+<td><code>0f36797</code></td>
+</tr>
+<tr>
 <td><code>userScripts.*</code>, <code>action</code>/<code>browserAction</code> <code>getBadgeTextColor</code>, <code>setBadgeTextColor</code>, <code>isEnabled</code>, <code>openPopup</code>, <code>pageAction.setPopup</code>, <code>tabs.discard</code>, <code>tabs.ungroup</code></td>
 <td>wrap</td>
 <td>Takes Chrome&#39;s trailing callback off methods Firefox only promises and answers it, with <code>runtime.lastError</code> on rejection; promise calls unchanged</td>
@@ -1080,7 +1104,7 @@ if (self.serviceWorker?.state === &quot;activated&quot;) queue.activate();</code
 <h3 id="web-lock-names"><a class="anchor" href="#web-lock-names" aria-hidden="true" tabindex="-1">#</a>Web Lock names</h3>
 <p>In Chrome the background&#39;s <code>location</code> is its script (<code>/sw.js</code>); in the event page it is <code>/_generated_background_page.html</code>. A worker that holds a lock named after its own location for as long as it runs lets its pages notice when it stops, by waiting on that lock under the script&#39;s path. Stylus reconnects that way. Held under the event page&#39;s name, nobody would be waiting on the lock, and the pages would keep sending requests to a background Firefox had suspended. So <code>navigator.locks.request()</code> in the background takes a lock named after the event page&#39;s path, or its full URL, under the worker script&#39;s instead (<code>4473416</code>).</p>
 <h3 id="webpack-chunks-listed-ahead-of-the-worker"><a class="anchor" href="#webpack-chunks-listed-ahead-of-the-worker" aria-hidden="true" tabindex="-1">#</a>webpack chunks listed ahead of the worker</h3>
-<p>A webpack worker loads an async chunk with <code>importScripts</code>, which runs it synchronously, so startup code can <code>require</code> the chunk a moment later. The conversion lists such chunks in <code>background.scripts</code> instead. Only files that are a single two-element push into the worker&#39;s own <code>webpackChunk*</code> array qualify: a third element is a startup callback, which would boot a foreign entry point inside the background. Comments, <code>&quot;use strict&quot;</code> and Sentry&#39;s debug-ID snippet may come before the push (<code>e574bca</code>), any other code may not. When the worker&#39;s chunk filename function is a plain concatenation, only chunks whose path matches its fixed prefix and suffix under the worker&#39;s folder are listed, so the pages&#39; chunks that share the same chunk global stay out (<code>805c18f</code>; Hola&#39;s pages and worker share one). When it is just the chunk ID between fixed strings, which the pages&#39; build can share too, only the chunks the worker reaches through <code>__webpack_require__.e(&lt;id&gt;)</code>, directly or through a chunk it loads, are listed (<code>1986b1d</code>; Bardeen). With the shim in the build, the chunks load ahead of the worker (<code>4473416</code>; before that they loaded after it). Each one queues its registration in the array before webpack&#39;s runtime exists, and webpack 5&#39;s runtime only installs pushes made after it takes over the array&#39;s <code>push</code>. The shim therefore turns <code>push</code> into an accessor on that array: when the runtime assigns its own <code>push</code>, the queued entries are handed to it at once. Without the shim nothing would replay them, so a <code>--no-shim</code> build lists the chunks after the worker.</p>
+<p>A webpack worker loads an async chunk with <code>importScripts</code>, which runs it synchronously, so startup code can <code>require</code> the chunk a moment later. The conversion lists such chunks in <code>background.scripts</code> instead. Only files that are a single two-element push into the worker&#39;s own <code>webpackChunk*</code> array qualify: a third element is a startup callback, which would boot a foreign entry point inside the background. Comments, <code>&quot;use strict&quot;</code> and Sentry&#39;s debug-ID snippet may come before the push (<code>e574bca</code>), any other code may not. A block comment in that check ends at its first <code>*/</code>; before <code>1f3e506</code> it could run on into the next comment, and rejecting a file with a few dozen comments ahead of real code took exponential time (28 empty comments and one stray character held a conversion for about 15 s). When the worker&#39;s chunk filename function is a plain concatenation, only chunks whose path matches its fixed prefix and suffix under the worker&#39;s folder are listed, so the pages&#39; chunks that share the same chunk global stay out (<code>805c18f</code>; Hola&#39;s pages and worker share one). When it is just the chunk ID between fixed strings, which the pages&#39; build can share too, only the chunks the worker reaches through <code>__webpack_require__.e(&lt;id&gt;)</code>, directly or through a chunk it loads, are listed (<code>1986b1d</code>; Bardeen). With the shim in the build, the chunks load ahead of the worker (<code>4473416</code>; before that they loaded after it). Each one queues its registration in the array before webpack&#39;s runtime exists, and webpack 5&#39;s runtime only installs pushes made after it takes over the array&#39;s <code>push</code>. The shim therefore turns <code>push</code> into an accessor on that array: when the runtime assigns its own <code>push</code>, the queued entries are handed to it at once. Without the shim nothing would replay them, so a <code>--no-shim</code> build lists the chunks after the worker.</p>
 <h2 id="repeated-install-events-on-temporary-loads"><a class="anchor" href="#repeated-install-events-on-temporary-loads" aria-hidden="true" tabindex="-1">#</a>Repeated install events on temporary loads</h2>
 <p>Firefox fires <code>runtime.onInstalled</code> with <code>reason: &quot;install&quot;</code> and <code>temporary: true</code> every time it loads a temporary add-on, so an extension loaded that way at every Firefox start would open its welcome page at every start. In the background the shim wraps <code>onInstalled.addListener</code>, <code>removeListener</code> and <code>hasListener</code>, and rewrites events that carry <code>temporary: true</code> (<code>2c96733</code>):</p>
 <div class="table-wrap"><table>
@@ -1142,6 +1166,8 @@ if (self.serviceWorker?.state === &quot;activated&quot;) queue.activate();</code
 <p>Each of these is gated on the bundle naming what it fixes, and <a href="/lavaduct-cli/docs/firefox-quirks/">Firefox Quirks</a> has the full story: Chrome&#39;s <code>proxy.settings</code> on <code>proxy.onRequest</code> (F13), <code>storage.set</code> values Firefox can&#39;t clone or reads through Xrays (F12, F22), the promise-only methods that refuse a callback (F14), a relative <code>import()</code> in registered user-script code (F15), listener filters passed as <code>false</code> (F16), <code>browserAction</code> in MV3 (F17), the <code>browser_action</code> menu context (F18), the shim in injected files (F19), <code>declarativeContent</code> (F20), the default cookie store (F21), <code>json()</code> in content scripts (J6), and the <code>externally_connectable.ids</code> filter (E10).</p>
 <h3 id="smaller-wrappers-from-the-round-of-2026-11-14"><a class="anchor" href="#smaller-wrappers-from-the-round-of-2026-11-14" aria-hidden="true" tabindex="-1">#</a>Smaller wrappers from the round of 2026-11-14</h3>
 <p>Same rule, same place for the details: Chrome&#39;s error names for blocked and aborted requests in <code>webRequest.onErrorOccurred</code> (F24), <code>tabs.query</code>&#39;s <code>frozen</code> (F26), injected file paths from the add-on&#39;s root (F27), <code>hasListeners()</code> on every event (F28), <code>downloads.onDeterminingFilename</code> (F29), <code>homepageUrl</code> from <code>management</code> (F30), <code>setExtensionActionOptions</code> (I13), messages to the add-on&#39;s own Chrome ID (E12), its Chrome origin and shipped manifest (D10), and five content-script parts that make <code>window</code> behave more like Chrome&#39;s isolated-world global: console methods (J11) and DOM prototype and window methods (J15) that can be assigned more than once, the script&#39;s own globals (J12) and built-ins (J13) read off <code>window</code>, and window methods called without the window (J14).</p>
+<h3 id="smaller-wrappers-from-the-round-of-2026-12-16"><a class="anchor" href="#smaller-wrappers-from-the-round-of-2026-12-16" aria-hidden="true" tabindex="-1">#</a>Smaller wrappers from the round of 2026-12-16</h3>
+<p>Same rule again: <code>webNavigation</code> filters without a url list or with keys Firefox refuses (F34), <code>lastError</code> while a port&#39;s <code>onDisconnect</code> runs (E13), and <code>lastError</code> read as <code>undefined</code> rather than <code>null</code> when there is no error (F35). The <code>runtime.onMessage</code> wrapper that hides the shim&#39;s own messages keeps its listener wrappers in a <code>WeakMap</code>, so a listener the add-on removes and drops can be collected (<code>bce08e4</code>, <code>test/shim-onmessage-listener-released.test.js</code>).</p>
 <h3 id="favicon-urls"><a class="anchor" href="#favicon-urls" aria-hidden="true" tabindex="-1">#</a>Favicon URLs</h3>
 <p><code>chrome://favicon/[size/16@2x/]&lt;url&gt;</code> (MV2) and <code>&lt;extension&gt;/_favicon/?pageUrl=&lt;url&gt;</code> (MV3) don&#39;t exist in Firefox (<code>d8947c5</code>). For an add-on that references them, the shim:</p>
 <ul>
@@ -1584,6 +1610,10 @@ if (self.serviceWorker?.state === &quot;activated&quot;) queue.activate();</code
 <td>The content-script <code>window</code> parts: built-ins, declared globals, method receivers, assignable console, DOM prototype and window methods</td>
 </tr>
 <tr>
+<td><code>shim-webnavigation-filters.test.js</code>, <code>firefox-webnavigation-filter.test.js</code>, <code>shim-port-disconnect-last-error.test.js</code>, <code>firefox-port-disconnect-last-error.test.js</code>, <code>shim-last-error-undefined.test.js</code>, <code>firefox-last-error-undefined.test.js</code>, <code>shim-onmessage-listener-released.test.js</code></td>
+<td><code>webNavigation</code> filters, a port&#39;s error as <code>lastError</code>, <code>lastError</code> undefined without an error, and removed <code>onMessage</code> listeners let go</td>
+</tr>
+<tr>
 <td><code>firefox-user-script-tab-message.test.js</code>, <code>firefox-user-script-world-event-detail.test.js</code></td>
 <td>Tab messages to the USER_SCRIPT world, its CustomEvent details and missing <code>cloneInto</code></td>
 </tr>
@@ -1670,7 +1700,7 @@ if (self.serviceWorker?.state === &quot;activated&quot;) queue.activate();</code
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

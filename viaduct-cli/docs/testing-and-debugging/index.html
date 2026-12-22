@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Testing and Debugging · Viaduct CLI docs</title>
-<meta name="description" content="How the converter is tested, how to run the suite, the manifest corpus behind it, and the field protocol for debugging a converted extension running live…">
+<meta name="description" content="How the converter is tested, how to run the suite, the manifest corpus behind it, --test for checking a conversion in a hidden Safari Technology Preview,…">
 <link rel="canonical" href="https://wodiom.com/viaduct-cli/docs/testing-and-debugging/">
 <link rel="alternate" type="text/markdown" href="/viaduct-cli/docs/testing-and-debugging.md">
 <meta property="og:title" content="Testing and Debugging · Viaduct CLI docs">
-<meta property="og:description" content="How the converter is tested, how to run the suite, the manifest corpus behind it, and the field protocol for debugging a converted extension running live…">
+<meta property="og:description" content="How the converter is tested, how to run the suite, the manifest corpus behind it, --test for checking a conversion in a hidden Safari Technology Preview,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wodiom.com/viaduct-cli/docs/testing-and-debugging/">
 <meta property="og:site_name" content="Wodiom">
@@ -22,9 +22,9 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Testing and Debugging · Viaduct CLI docs","description":"How the converter is tested, how to run the suite, the manifest corpus behind it, and the field protocol for debugging a converted extension running live…","url":"https://wodiom.com/viaduct-cli/docs/testing-and-debugging/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Testing and Debugging","item":"https://wodiom.com/viaduct-cli/docs/testing-and-debugging/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Testing and Debugging · Viaduct CLI docs","description":"How the converter is tested, how to run the suite, the manifest corpus behind it, --test for checking a conversion in a hidden Safari Technology Preview,…","url":"https://wodiom.com/viaduct-cli/docs/testing-and-debugging/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Testing and Debugging","item":"https://wodiom.com/viaduct-cli/docs/testing-and-debugging/"}]}]}
 </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
       <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
-      <span>Viaduct</span><b class="brand-cli">CLI</b>
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/viaduct-cli/#features">Features</a>
@@ -57,7 +57,7 @@
         <p class="side-group">Understand</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
         <p class="side-group">Use</p>
-        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
         <p class="side-group">Subsystems</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
         <p class="side-group">Contribute</p>
@@ -69,7 +69,7 @@
     <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>Testing and Debugging</p>
     <article class="prose">
       <h1>Testing and Debugging</h1>
-<p>How the converter is tested, how to run the suite, the manifest corpus behind it, and the field protocol for debugging a converted extension running live in Safari.</p>
+<p>How the converter is tested, how to run the suite, the manifest corpus behind it, <code>--test</code> for checking a conversion in a hidden Safari Technology Preview, and the field protocol for debugging a converted extension running live in Safari.</p>
 <blockquote>
 <p><strong>The suite is committed.</strong> <code>test/</code> used to be gitignored, back when the suite was local-only, and for a while <code>test/content-blocker.test.js</code> was the only tracked test. Once CI gated publishing on <code>npm test</code>, an ignored suite meant the gate ran whatever happened to be committed (19 of 51 files at that point), so <code>c0cdd48</code> <em>&quot;Track the test suite CI already gates on&quot;</em> tracked the whole directory. A fresh <code>git clone</code> gets every test file. What stays local is <code>reports/</code> (per-extension QA notes) and the real extension corpus in <code>test extensions/</code>, both gitignored.</p>
 </blockquote>
@@ -85,11 +85,11 @@ npm run typecheck # tsc --noEmit — types only, no build</code></pre></div>
 <li><strong><code>test/*.test.js</code> is a shell glob, not a runner feature.</strong> Your shell expands it to the file list that <code>node --test</code> receives. The runner is Node&#39;s built-in <a rel="noopener" href="https://nodejs.org/api/test.html"><code>node:test</code></a>, no Jest, Mocha, Vitest, or other dependency. Tests use <code>node:test</code>&#39;s <code>test()</code> and <code>node:assert/strict</code>; several build a temp dir under <code>os.tmpdir()</code>, write a <code>manifest.json</code>, run the real pipeline function against it, and clean up in a <code>finally</code>.</li>
 </ol>
 <p><code>npm run typecheck</code> runs <code>tsc --noEmit</code> and is the fast &quot;did I break the types&quot; check, it does not emit <code>dist/</code> and does not run any test.</p>
-<p>CI runs the same two commands. The <em>Conversion regression</em> workflow (<code>.github/workflows/conversion-regression.yml</code>) runs on every push to <code>main</code> and every pull request: its <em>Build, typecheck, test</em> job runs <code>npm run typecheck</code> then <code>npm test</code>, and its <em>Corpus analyze</em> job builds and runs <code>--analyze --json</code> over two synthesized extensions, one MV2 and one MV3, failing if either stops being convertible or reports a blocking issue. <em>Publish to npm</em> (<code>.github/workflows/publish.yml</code>) runs <code>npm test</code> again before it publishes a release.</p>
+<p>CI runs the same steps. The <em>Conversion regression</em> workflow (<code>.github/workflows/conversion-regression.yml</code>) runs on every push to <code>main</code> and every pull request. Its <em>Build, typecheck, test</em> job installs, typechecks and builds on Node 24, then runs <code>node --test test/*.test.js</code> against that build on Node 18.20, 20 and 24, the engines floor, the Node Viaduct.app bundles, and current, the way the published <code>dist/</code> runs (<code>4015cce</code>). Its <em>Corpus analyze</em> job checks the runner&#39;s Xcode, <code>xcodebuild</code> and <code>safari-web-extension-packager</code> (<code>d0321f6</code>), then builds and runs <code>--analyze --json</code> over two synthesized extensions, one MV2 and one MV3, failing if either stops being convertible or reports a blocking issue. <em>Publish to npm</em> (<code>.github/workflows/publish.yml</code>) stops with an error unless the release tag is <code>v&lt;package.json version&gt;</code> (<code>bc7647a</code>), and runs <code>npm test</code> again before it publishes. The release steps in <code>docs/guide.md</code> end, on a promotion to <code>latest</code> only, by moving the <a href="/viaduct-cli/docs/github-action/">GitHub Action</a>&#39;s <code>v3</code> tag to the release (<code>9ee70b8</code>).</p>
 <p><em>Publish to npm</em> authenticates through npm&#39;s trusted publishing (OIDC, <code>id-token: write</code>) rather than a stored token, so the package&#39;s settings on npmjs.com list a trusted publisher: GitHub Actions, <code>Wodiom/Viaduct-CLI</code>, workflow <code>publish.yml</code>. npm only lets a trusted publisher be added to a package that already exists, so the first <code>@wodiom/viaduct</code> version, 3.0.0, is published by hand and the publisher is added after that. Every later release goes through the workflow.</p>
 <hr>
 <h2 id="the-test-suite"><a class="anchor" href="#the-test-suite" aria-hidden="true" tabindex="-1">#</a>The test suite</h2>
-<p><code>test/</code> holds <strong>110 <code>*.test.js</code> files, about 570 <code>test(...)</code> cases in total</strong>. Most are named after the behavior they pin (<code>tabs-get-current-non-tab.test.js</code>, <code>dnr-partial-rules.test.js</code>). The tables below are a selection, grouped by the subsystem each exercises:</p>
+<p><code>test/</code> holds <strong>225 <code>*.test.js</code> files, about 940 <code>test(...)</code> cases in total</strong>. Most are named after the behavior they pin (<code>tabs-get-current-non-tab.test.js</code>, <code>dnr-partial-rules.test.js</code>). The tables below are a selection, grouped by the subsystem each exercises:</p>
 <h3 id="runtime-shim-messaging-actions-injection"><a class="anchor" href="#runtime-shim-messaging-actions-injection" aria-hidden="true" tabindex="-1">#</a>Runtime shim, messaging, actions, injection</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -144,7 +144,31 @@ npm run typecheck # tsc --noEmit — types only, no build</code></pre></div>
 </tr>
 <tr>
 <td><code>xhr-proxy.test.js</code></td>
-<td>the XHR/fetch proxying path</td>
+<td>the XHR/fetch proxying path; its fake XHR models WebKit&#39;s <code>dispatchEvent</code>, which runs <code>on&lt;type&gt;</code> and the added listeners and doesn&#39;t let a throwing listener propagate (<code>c39c1aa</code>)</td>
+</tr>
+<tr>
+<td><code>xhr-proxy-handlers-fire-once.test.js</code>, <code>xhr-proxy-abort.test.js</code></td>
+<td>each proxied XHR handler fires once; <code>abort()</code> fires <code>readystatechange</code>/<code>abort</code>/<code>loadend</code>, ends UNSENT and cancels the fetch (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D6)</td>
+</tr>
+<tr>
+<td><code>relay-unanswered-heartbeat-stops.test.js</code>, <code>relay-sendmessage-extension-id.test.js</code></td>
+<td>the storage relay&#39;s heartbeat ends with the sender&#39;s request; <code>sendMessage(extensionId, message)</code> relays the message</td>
+</tr>
+<tr>
+<td><code>connect-partner-disconnect.test.js</code>, <code>internal-message-hidden.test.js</code>, <code>storage-internal-keys-hidden.test.js</code></td>
+<td>a background disconnect reaches <code>onDisconnect</code> after the 500 ms early window; shim messages and <code>__c2s</code>/<code>__viaduct</code> storage keys never reach the extension</td>
+</tr>
+<tr>
+<td><code>cookies-onchanged-listener-identity.test.js</code>, <code>lasterror-cleared-after-callback.test.js</code>, <code>windows-create-callback-on-reject.test.js</code>, <code>create-retry-keeps-callback.test.js</code></td>
+<td>listener identity through the null guard; <code>runtime.lastError</code> set for one callback only; callbacks that still run after a rejection or a no-callback retry</td>
+</tr>
+<tr>
+<td><code>bookmarks-move-into-descendant.test.js</code>, <code>readinglist-cross-context.test.js</code>, <code>tabgroups-new-group-window.test.js</code>, <code>tabs-query-active-fallback-scope.test.js</code></td>
+<td>Chrome&#39;s <code>bookmarks.move</code> refusals; reading-list writes from two contexts; a new group&#39;s window; the active-tab retry limited to the popover&#39;s plain query</td>
+</tr>
+<tr>
+<td><code>userscripts-publish-newest-wins.test.js</code>, <code>nav-report-needs-webnavigation.test.js</code>, <code>background-page-any-name.test.js</code>, <code>dnr-own-request-tab-none.test.js</code></td>
+<td>newest <code>userScripts</code> publish wins; nav reports gated on <code>webNavigation</code>; an MV2 background page by any name; own-request header rules with <code>tabIds: [-1]</code></td>
 </tr>
 <tr>
 <td><code>mv2-background-shim.test.js</code></td>
@@ -228,7 +252,7 @@ npm run typecheck # tsc --noEmit — types only, no build</code></pre></div>
 </tr>
 <tr>
 <td><code>cancel-stops-xcodebuild.test.js</code></td>
-<td><code>SIGTERM</code> and <code>SIGINT</code> during a (stubbed) <code>xcodebuild</code> stop it at once, exit <code>130</code>, and remove the build&#39;s DerivedData and the conversion&#39;s scratch dir; before, the signal waited for the build to finish</td>
+<td><code>SIGTERM</code> and <code>SIGINT</code> during a (stubbed) <code>xcodebuild</code> stop it at once, exit <code>130</code>, and remove the build&#39;s DerivedData and the conversion&#39;s scratch dir; before, the signal waited for the build to finish. A <code>SIGHUP</code> cancels the same way, with the same cleanup (<code>6df8c8f</code>)</td>
 </tr>
 <tr>
 <td><code>cancel-stops-devicectl.test.js</code></td>
@@ -278,6 +302,20 @@ npm run typecheck # tsc --noEmit — types only, no build</code></pre></div>
 </ul>
 <p><strong>How the bugs were found, the multi-agent bug-hunt.</strong> The project&#39;s QA method is a repeated multi-agent audit: many agents read the codebase and cross-reference it against the real-world corpus, and each pass lands as a batch fix. The commit log is full of them, <code>fix: 28 bugs from multi-agent bug hunt (shim semantics, manifest, OAuth, analyze)</code>, <code>fix: 13 bugs from multi-agent bug hunt (iOS build, crashes, OAuth, codegen)</code>, <code>fix: 22 issues from multi-agent bug hunt (runtime, CLI, analyze accuracy)</code>, <code>fix: 8 more shim runtime gaps found via real-world corpus cross-reference</code>, and several <code>deep multi-agent audit</code> rounds. That process is what produced both the bug fixes and the regression tests that pin them.</p>
 <hr>
+<p><a id="fastest-way-to-iterate"></a></p>
+<h2 id="the-fastest-way-to-iterate"><a class="anchor" href="#the-fastest-way-to-iterate" aria-hidden="true" tabindex="-1">#</a>The fastest way to iterate</h2>
+<p>Point viaduct at the unpacked folder you edit and let it watch:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension --temp-load --watch          # restage only; Reload in Safari
+viaduct ./my-extension --watch --install --team auto --no-safari-restart   # rebuild + reinstall</code></pre></div>
+<p>The staged folder is a transformed copy of the source (rewrites, guards, the shim), and an installed app&#39;s appex is a copy of that, so no edit reaches Safari on its own. <code>--watch</code> re-runs the cheapest stage that gets it there, 300 ms after a burst of saves settles:</p>
+<ul>
+<li><strong><code>--temp-load</code></strong>: every change restages <code>&lt;output&gt;/staged_extension/</code> in well under a second. Click <strong>Reload</strong> on the temporary extension in Safari → Settings → Extensions. Add it once per Safari launch.</li>
+<li><strong><code>--no-build</code></strong>: a content edit restages; a new or deleted file or a manifest edit also regenerates the Xcode project. Build and run in Xcode.</li>
+<li><strong>a build</strong>: every change is a full conversion and rebuild, about 20 s for a small extension. With <code>--install</code> the app is replaced, which reloads the extension in Safari; no Safari quit and no host-app window on re-runs.</li>
+</ul>
+<p>An edit saved while the first conversion is still running is picked up as soon as the watch starts (<code>a9759f9</code>). A failing re-run (a half-saved <code>manifest.json</code>, a blocking issue) prints the error and keeps watching. Ctrl-C exits <code>130</code>, and so do SIGTERM and SIGHUP. Full rules, including what is ignored and what counts as structural, are in <a href="/viaduct-cli/docs/cli-reference/#watch">CLI Reference</a>.</p>
+<p>A <code>--debug</code> build doesn&#39;t change the reload step: <code>runtime.reload()</code> through the RPC bridge restarts the extension with the resources Safari already read, so it can&#39;t pick up an edit (see <a href="/viaduct-cli/docs/cli-reference/#watch">CLI Reference</a>).</p>
+<hr>
 <h2 id="live-safari-debug-protocol"><a class="anchor" href="#live-safari-debug-protocol" aria-hidden="true" tabindex="-1">#</a>Live-Safari debug protocol</h2>
 <p>When a converted extension misbehaves <strong>in Safari</strong>, the failure is usually a Safari platform quirk the shim hasn&#39;t handled, not a plain logic bug, and Safari&#39;s error surface is misleading. Follow this protocol (it is the authoritative process from the project&#39;s historical <code>CLAUDE.md</code>):</p>
 <ol>
@@ -315,6 +353,7 @@ node dist/cli.js &lt;input&gt; --install --force --clean</code></pre></div>
   const log = r.__viaduct_debug_log__ || [];
   console.log(log.map(e =&gt; `${new Date(e.t).toISOString()} [${e.ctx}] ${e.msg}`).join(&quot;\n&quot;));
 });</code></pre></div>
+<p>Each context also keeps its last 500 entries in memory, on the non-enumerable global <code>__viaductDebugRecent</code> (<code>get self.__viaductDebugRecent</code> over the <a href="#the-debug-rpc-bridge">RPC bridge</a>). The stored copy is a read-merge-write of one key from every context, so two contexts flushing at once can drop one&#39;s batch: a background&#39;s top-level throw went missing from it while a content script flushed in the same second. <code>--test</code> reads both.</p>
 <p>A <code>--debug</code> build is a diagnostic artifact: it logs request URLs and trace state a shipped extension must not. Convert again without the flag before distributing anything.</p>
 <p><a id="the-debug-rpc-bridge"></a></p>
 <h3 id="driving-a-converted-extension-without-touching-safari-the---debug-rpc-bridge"><a class="anchor" href="#driving-a-converted-extension-without-touching-safari-the---debug-rpc-bridge" aria-hidden="true" tabindex="-1">#</a>Driving a converted extension without touching Safari: the --debug RPC bridge</h3>
@@ -363,6 +402,72 @@ window.addEventListener(&quot;message&quot;, e =&gt; { if (e.data.__viaduct_rpc_
 <ul>
 <li><code>pluginkit -e use -i &lt;bundle-id&gt;.Extension</code> records the election, but Safari&#39;s own on/off state lives in <code>~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/Extensions.plist</code>, keyed <code>&quot;&lt;bundle-id&gt;.Extension (&lt;team&gt;)&quot;</code>. With Safari quit, set <code>Enabled</code> to true there (plistlib; the file is binary and holds dates PlistBuddy chokes on), relaunch Safari, and the extension runs — permissions the manifest declares are already listed as granted.</li>
 <li>Sign with <code>--team auto</code>. An unsigned install needs the session-scoped unsigned toggle, which resets on exactly the Safari relaunch the test needs to perform.</li>
+</ul>
+<hr>
+<p><a id="testing-a-conversion"></a></p>
+<h2 id="testing-a-conversion-in-safari-technology-preview---test"><a class="anchor" href="#testing-a-conversion-in-safari-technology-preview---test" aria-hidden="true" tabindex="-1">#</a>Testing a conversion in Safari Technology Preview: <code>--test</code></h2>
+<p>The suite proves the transform; only a browser proves the extension runs. <code>viaduct &lt;input&gt; --test</code> does the first pass of that check without anyone clicking through Safari: after the build it loads the extension in a hidden Safari Technology Preview, opens each <code>--test-url</code> (default <code>https://example.com/</code>, repeatable) and reports:</p>
+<ul>
+<li>whether the background started,</li>
+<li>which <code>content_scripts</code> entries injected on each page, against the ones whose <code>matches</code>/<code>exclude_matches</code>/globs say they should (judged on the tab&#39;s final URL, after redirects; a <code>?</code> in a match pattern is a literal character, as in Chrome, <code>dc2f617</code>),</li>
+<li>uncaught errors and unhandled rejections from the background, extension pages and content scripts,</li>
+<li><code>console.error</code> calls from the extension.</li>
+</ul>
+<p>The run exits <code>1</code> when the background didn&#39;t start, a page didn&#39;t load or can&#39;t take content scripts at all, an expected entry didn&#39;t inject, a content-script file threw, or any extension context had an uncaught error or unhandled rejection. <code>console.error</code> calls are listed but don&#39;t fail it: extensions log expected conditions (offline, signed out) that way. <code>--json</code> prints the same verdict as one object on stdout (<code>ok</code>, <code>failures</code>, <code>background</code>, <code>pages[].contentScripts[]</code> with <code>expected</code>/<code>injected</code>/<code>threw</code>, <code>errors</code>, <code>consoleErrors</code>, <code>unattributedErrors</code>, plus <code>extension</code>, <code>bundleId</code>, <code>app</code>, <code>browser</code>).</p>
+<p>Against Dark Reader 4.9.125 (exit <code>0</code>):</p>
+<div class="code"><pre><code>› Testing in Safari Technology Preview 27.0 (22627.1.8.19.1), hidden …
+✓ Background started
+✓ https://example.com/: injected #0 inject/proxy.js (MAIN); #1 inject/fallback.js, inject/index.js; #2 inject/color-scheme-watcher.js
+✓ https://en.wikipedia.org/wiki/Safari_(web_browser): injected #0 inject/proxy.js (MAIN); #1 inject/fallback.js, inject/index.js; #2 inject/color-scheme-watcher.js
+› 6 uncaught error(s) with no source the extension can be blamed for (the pages' own scripts, or Safari's message-less &quot;Script error.&quot;); not counted.
+✓ Test passed in Safari Technology Preview 27.0 (22627.1.8.19.1)</code></pre></div>
+<p>Dark Reader passed three of four runs. The fourth failed on a real, intermittent unhandled rejection in its background, <code>undefined is not an object (evaluating &#39;trie.regexps&#39;)</code> from <code>getSitesFixesFor</code> while answering a tab&#39;s first connection. It&#39;s Dark Reader&#39;s own startup race: its <code>DOCUMENT_CONNECT</code> handler awaits <code>Extension.loadData()</code>, which loads settings and state but not the site-fix configs, and doesn&#39;t wait on <code>Extension.startBarrier</code>. A page that connects while <code>ConfigManager.load()</code> is still reading <code>config/*.config</code> reaches <code>getDetectorHintsFor</code> with <code>DETECTOR_HINTS_INDEX</code> still undefined. <code>--test</code> opens its page as soon as the background answers, which lands inside that window; in real use it&#39;s the tabs Safari restores at launch, and those pages don&#39;t get styled on that first connection. Nothing in the conversion causes it (it reproduces on builds from before and after the 2026-12-16 fixes), and a fix would belong in Dark Reader.</p>
+<p>Bitwarden 2026.5.1 shows what <code>--test</code> can&#39;t explain by itself. Its background answered <code>ping</code> in only 1 of 5 runs, and the persisted ring held no background entries at all. A WebContent process at 85% CPU and a <code>sample</code> of it showed why: the main thread never left one microtask checkpoint, so nothing else, including the ring&#39;s timed flush, ever ran. Making the ring write each entry straight to storage (a throwaway build) turned up two causes:</p>
+<ol>
+<li>At boot, Bitwarden&#39;s WASM SDK asks for a webpack chunk at top level, before its pre-registered tag has run; fixed in viaduct (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> G2, <code>0832432</code>). The background now starts every time.</li>
+<li>Right after, Bitwarden&#39;s own Safari code path takes over. It picks its Safari branch from <code>navigator.userAgent</code>, which the shim deliberately leaves truthful in extension pages, and that branch runs a vault-timeout loop, <code>for(;;) { yield sendMessageToApp(&quot;sleep&quot;); … }</code>, that relies on Bitwarden&#39;s own Safari app answering <code>&quot;sleep&quot;</code> after a delay. This Chrome build declares <code>nativeMessaging</code> only as an optional permission, so <code>runtime.sendNativeMessage</code> doesn&#39;t exist, the call throws, the loop catches it and goes straight round again without ever yielding. The test page then never loads. That&#39;s Bitwarden&#39;s Safari build assumptions meeting its Chrome build&#39;s manifest; no general shim change fixes it, so Bitwarden needs its own Safari extension.</li>
+</ol>
+<p>The Web Inspector couldn&#39;t help here: it runs on the same main thread, so neither its console nor its Pause button responds once the loop starts.</p>
+<p>Against a fixture whose background and one content script throw at top level and whose other content script calls <code>console.error</code> (exit <code>1</code>; the harness page counts as a second page for an <code>&lt;all_urls&gt;</code> script):</p>
+<div class="code"><pre><code>› Testing in Safari Technology Preview 27.0 (22627.1.8.19.1), hidden …
+✓ Background started
+✓ https://example.com/: injected #0 content.js; #2 throws.js
+✗ https://example.com/: throws.js (content script #2) threw an uncaught error; Safari hides the message from content scripts, run it with the page's Web Inspector open to see it
+✗ Uncaught error in background: Error: smoke fixture: background threw at top level @safari-web-extension://…/background.js:2:64
+! 3 console.error call(s) from the extension (reported, not failing the test):
+    [content] smoke fixture: content script ran and logged an error (×2)
+    [background] [idpoly] GLOBAL ERROR: Error: smoke fixture: background threw at top level …
+› 3 uncaught error(s) with no source the extension can be blamed for (the pages' own scripts, or Safari's message-less &quot;Script error.&quot;); not counted.
+✗ Test failed in Safari Technology Preview 27.0 (22627.1.8.19.1): 2 problem(s)</code></pre></div>
+<p>&quot;Background started&quot; means the background&#39;s shim answered, which it does before the extension&#39;s own code runs; a background whose code then throws still starts, and the throw is what fails the run.</p>
+<h3 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>How it works</h3>
+<p>It is built on the <code>--debug</code> build (<a href="#the-debug-build">ring buffer</a> and <a href="#the-debug-rpc-bridge">RPC bridge</a>), so <code>--test</code> implies <code>--debug</code>. <code>wireSmokeTest</code> (<code>src/build/smoke.ts</code>) runs right after <code>transformManifest</code>, before viaduct wires content scripts of its own, and adds to the staged copy:</p>
+<ul>
+<li>a marker at the end of each of the extension&#39;s <code>content_scripts</code> entries (<code>__viaduct-smoke-&lt;i&gt;.js</code>) that records the entry index: in the isolated world in a global, for a <code>world: &quot;MAIN&quot;</code> entry as a <code>data-viaduct-smoke</code> attribute on <code>&lt;html&gt;</code>, the only thing the two worlds share;</li>
+<li>in front of each of the extension&#39;s isolated-world files, a marker naming the file about to run, so the <code>Script error.</code> Safari reports for that file&#39;s uncaught throw can be blamed on it (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E21);</li>
+<li>a probe entry on <code>&lt;all_urls&gt;</code> that carries the polyfill and the shim, so every page has an RPC endpoint even when none of the extension&#39;s entries match it, and &quot;the probe didn&#39;t inject&quot; tells a page that can&#39;t take content scripts from an entry that failed;</li>
+<li>the <code>storage</code> permission, without which Safari refuses the ring buffer&#39;s writes and a broken extension would come back with no errors recorded;</li>
+<li>a background when the extension declares none (an MV3 worker that goes through the usual worker-to-page conversion), and in front of a <code>background.scripts</code> list, which never gets the shim (<a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>), a standalone agent built from the same <code>debug-ring.js</code> and <code>debug-rpc.js</code>.</li>
+</ul>
+<p>The build gets bundle id <code>com.viaduct.test.&lt;app&gt;</code> unless <code>--bundle-id</code> is given, is team-signed (STP loads an ad-hoc build only after a manual <em>Allow Unsigned Extensions</em> each session, so no usable team exits <code>1</code> before building), and stays in the output directory. Then <code>runSmokeTest</code>:</p>
+<ol>
+<li>refuses if STP is running (its extension settings live in memory and would overwrite ours, and it may be someone&#39;s session), checked before the build and again here;</li>
+<li>registers the appex with <code>pluginkit -a</code> (no host app launch) and checks PlugInKit elected this copy, not another one with the same id;</li>
+<li>enables it in STP&#39;s <code>WebExtensions/Extensions.plist</code> (through Foundation via <code>osascript -l JavaScript</code>; the file is a binary plist with dates) with every manifest permission and <code>*://*/*</code> granted, what a user would click through in Settings;</li>
+<li>serves a harness page on <code>127.0.0.1</code> and launches STP on it with <code>open -g -j</code>, hidden and without focus. The page long-polls the CLI for RPC requests, posts them into its content script and sends the replies back, so nothing needs AppleScript. Until the probe answers it reloads the page every 8 s, in case STP loaded the page before the extension;</li>
+<li>pings the background, then for each URL has the background open a background tab, waits for <code>status: &quot;complete&quot;</code> (30 s), and asks the tab&#39;s top frame which markers ran (<code>tabs.sendMessage</code> to <code>frameId: 0</code>, answered by the RPC listener the shim installs in every content script), waiting up to 6 s for <code>document_idle</code> entries;</li>
+<li>waits 2 s for the ring to flush and reads it: the in-memory entries of the background, the harness page and each test page (read before its tab closes), plus the stored copy through the background (or from disk with the <code>--logs</code> reader when the background never answered). It keeps one of each entry written since the test began and sorts them;</li>
+<li>closes its tabs, quits the STP it launched (quit Apple event, <code>SIGTERM</code> only to its own pid if that fails), removes its <code>Extensions.plist</code> entry, and unregisters the build (<code>pluginkit -r</code>, <code>lsregister -u</code>). The cleanup is synchronous and also runs from an exit handler, so Ctrl-C leaves nothing behind either. The extension&#39;s storage under STP&#39;s <code>WebExtensions/Default/</code> stays, so <code>viaduct --logs com.viaduct.test.&lt;app&gt;</code> can still read the full ring afterwards.</li>
+</ol>
+<p>Safari itself is never quit, focused or reconfigured, but it isn&#39;t isolated either: PlugInKit registrations are system-wide, so a running Safari discovers the test build the moment step 2 registers it, and again when step 7 removes it. Safari 27.3 (22626.1.17) can crash on that when its Settings → Extensions pane is open. While inserting the new row, <code>-[ExtensionsPreferences tableView:viewForTableColumn:row:]</code> asks whether the extension is enabled, Safari decides to disable and block it (<code>-[WBSExtensionsController _disableAndBlockExtension:]</code>), and removing the row in the middle of the insert throws inside <code>NSTableRowData</code>, which aborts Safari (seen once in a Bitwarden <code>--test</code>, 2026-12-17). Close that pane before running <code>--test</code>.</p>
+<p>Registration isn&#39;t the only leak. During one Bitwarden run, Safari&#39;s own <code>WebExtensions/Extensions.plist</code> gained an entry for <code>com.viaduct.test.BitwardenPasswordManager.Extension</code> with <code>Enabled: true</code>, the same <code>AddedDate</code> as STP&#39;s, and the year-4001 permission grants step 3 writes, although viaduct only ever writes STP&#39;s file. From then on every <code>--test</code> of that build also loaded it into regular Safari, where its spinning background held a WebContent process at 85% CPU until it was killed. How the state crossed over isn&#39;t known (extension sync between the two browsers is the likely path). If a regular Safari process spins after a <code>--test</code>, check Safari → Settings → Extensions for a <code>com.viaduct.test.*</code> entry and turn it off.</p>
+<h3 id="what-it-cant-tell-you"><a class="anchor" href="#what-it-cant-tell-you" aria-hidden="true" tabindex="-1">#</a>What it can&#39;t tell you</h3>
+<ul>
+<li>The message of a content script&#39;s uncaught error. Safari hides it (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E21); the run names the file and the page, and the page&#39;s Web Inspector shows the message.</li>
+<li>Errors in <code>world: &quot;MAIN&quot;</code> scripts: the ring buffer doesn&#39;t run in the page world. Whether they injected is still checked.</li>
+<li>Subframes: markers are read from the top frame only.</li>
+<li>Anything a page only does after user input, a popup or side panel, or a login. It is a boot check, not a functional test; drive the rest through the RPC bridge.</li>
+<li>Uncaught errors the content world hears from the page&#39;s own scripts are listed under <code>unattributedErrors</code> and never fail a run, together with the rerun guard&#39;s deliberate throws (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E4, E20), which Safari reports as the same bare <code>Script error.</code>.</li>
 </ul>
 <hr>
 <h2 id="when-each-attempt-costs-someone-a-reinstall"><a class="anchor" href="#when-each-attempt-costs-someone-a-reinstall" aria-hidden="true" tabindex="-1">#</a>When each attempt costs someone a reinstall</h2>
@@ -428,7 +533,7 @@ remains unverified. A wrong platform claim in the wiki is more expensive than a 
 <h3 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true" tabindex="-1">#</a>See also</h3>
 <ul>
 <li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>, <code>safari-compat-shim.js</code>, the <code>__C2S_DEBUG__</code> gate, the ring-buffer logger, and the traced sections</li>
-<li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>, <code>--debug</code>, <code>--logs</code>, <code>--uninstall</code>, <code>--install</code>, <code>--force</code>, <code>--clean</code>, <code>--doctor</code></li>
+<li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>, <code>--debug</code>, <code>--logs</code>, <code>--test</code>, <code>--uninstall</code>, <code>--install</code>, <code>--force</code>, <code>--clean</code>, <code>--doctor</code></li>
 <li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>, the reinstall cycle and verifying the shim reached the installed <code>.appex</code></li>
 <li><a href="/viaduct-cli/docs/architecture/">Architecture</a>, the pipeline and the build-before-<code>dist/</code> rule</li>
 </ul>
@@ -440,7 +545,7 @@ remains unverified. A wrong platform claim in the wiki is more expensive than a 
     </nav>
     <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/Testing-and-Debugging" rel="noopener">This page on GitHub</a></p>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#the-test-suite">The test suite</a></li><li><a href="#the-corpus">The corpus</a></li><li><a href="#live-safari-debug-protocol">Live-Safari debug protocol</a></li><li><a href="#when-each-attempt-costs-someone-a-reinstall">When each attempt costs someone a reinstall</a></li><li><a href="#per-extension-reports-local-only">Per-extension reports (local-only)</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#the-test-suite">The test suite</a></li><li><a href="#the-corpus">The corpus</a></li><li><a href="#the-fastest-way-to-iterate">The fastest way to iterate</a></li><li><a href="#live-safari-debug-protocol">Live-Safari debug protocol</a></li><li><a href="#testing-a-conversion-in-safari-technology-preview---test">Testing a conversion in Safari Technology Preview: --test</a></li><li><a href="#when-each-attempt-costs-someone-a-reinstall">When each attempt costs someone a reinstall</a></li><li><a href="#per-extension-reports-local-only">Per-extension reports (local-only)</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
 <script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
@@ -458,7 +563,7 @@ remains unverified. A wrong platform claim in the wiki is more expensive than a 
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

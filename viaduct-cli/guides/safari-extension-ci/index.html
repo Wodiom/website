@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Apple ships no CI action for Safari extensions. Set up a macOS runner job that fails on Safari compatibility warnings and builds the app without secrets.">
 <meta name="twitter:image" content="https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/viaduct-cli/guides/safari-extension-ci/",
  "mainEntityOfPage": "https://wodiom.com/viaduct-cli/guides/safari-extension-ci/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg",
  "author": {
@@ -123,7 +123,7 @@
    "name": "Can I analyze several extensions in one step?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, pass several inputs. --json, --report and -o name a single extension, so they are rejected in a batch run; use one step per extension for those."
+    "text": "Yes, pass several inputs. --json, --report, --baseline and -o cover a single extension, so they are rejected in a batch run; use one step per extension for those."
    }
   }
  ]
@@ -135,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
@@ -147,9 +147,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Checking and building a Safari extension in GitHub Actions</h1>
-<div class="answer"><p>Apple doesn't publish a CI action for Safari Web Extensions. You need a macOS runner with Xcode, which GitHub's hosted macOS images include, and you call Apple's packager and <code>xcodebuild</code> yourself. Viaduct CLI fits in that job as a compatibility gate: <code>viaduct ./extension --analyze --strict</code> exits 1 on any Safari warning, and a <code>--ci</code> build compiles the app with no Apple account or secrets. It doesn't sign for distribution or upload.</p></div>
+<div class="answer"><p>Apple doesn't publish a CI action for Safari Web Extensions. You need a macOS runner with Xcode, which GitHub's hosted macOS images include, and you call Apple's packager and <code>xcodebuild</code> yourself. Viaduct CLI fits in that job as a compatibility gate: <code>viaduct ./extension --analyze --strict</code> exits 1 on any Safari warning the conversion doesn't fix, and a <code>--ci</code> build compiles the app with no Apple account or secrets. Signing for distribution and uploading need both, so they go in a separate job.</p></div>
 </header>
 
 <section>
@@ -195,11 +195,24 @@ jobs:
           path: |
             safari-report.md
             build/safari/CONVERSION_REPORT.md</code></pre>
-<p><code>--doctor</code> fails the job early if the runner's Xcode is missing the packager or <code>xcodebuild</code>. <code>--report</code> writes the Markdown report even when the gate fails, so the artifact step uses <code>if: always()</code>. <code>--ci</code> copies resources into the generated project instead of symlinking them, which is what you want on a throwaway runner, and <code>-o</code> pins the output path so later steps can find it.</p>
+<p><code>--doctor</code> fails the job early if the runner's Xcode is missing the packager or <code>xcodebuild</code>. <code>--report</code> writes the Markdown report even when the gate fails, so the artifact step uses <code>if: always()</code>. <code>--ci</code> copies resources into the generated project, so the project doesn't depend on the staged folder next to it, and <code>-o</code> pins the output path so later steps can find it.</p>
+<p>If you only want the check, the viaduct GitHub Action does it in one step:</p>
+<pre><code>- uses: Wodiom/Viaduct-CLI@v3
+  with:
+    path: extension
+    strict: true</code></pre>
+<p>It still needs a macOS runner. It writes the result to the job summary and can post it as a pull request comment. Its inputs are in the <a href="/viaduct-cli/docs/github-action/">GitHub Action docs</a>.</p>
 </section>
 <section>
-<h2>Gating on JSON instead</h2>
-<p><code>--strict</code> fails on every warning, which can be too much for an extension with known, accepted differences. The JSON report lets you choose the rule:</p>
+<h2>Gating on new issues only</h2>
+<p><code>--strict</code> fails on every warning left to fix, which can be too much for an extension with known, accepted differences. Save a report once, commit it, and pass it back as the baseline:</p>
+<pre><code>viaduct ./extension --analyze --json --report viaduct-baseline.json
+viaduct ./extension --analyze --strict --baseline viaduct-baseline.json</code></pre>
+<p>The second command fails only on issues the baseline doesn't list. Issues match by category, message and file, so one that moved to another line still counts as known. Run the first command again when you accept new ones.</p>
+</section>
+<section>
+<h2>Writing your own rule on the JSON report</h2>
+<p>The JSON report lets you choose the rule yourself:</p>
 <pre><code>viaduct ./extension --analyze --json &gt; safari.json
 jq -e '.convertible' safari.json        # same verdict as a real conversion
 jq -e '.shimmed == 0' safari.json       # fail if any API relies on the shim
@@ -211,21 +224,23 @@ jq '.counts' safari.json                # {"error":0,"warning":2,"info":3}</code
   "min-safari": "15.4",
   "ci": true
 }</code></pre>
-<p>One-shot flags like <code>analyze</code>, <code>json</code> and <code>report</code> can't go in the file.</p>
+<p>One-shot flags like <code>analyze</code>, <code>json</code>, <code>report</code> and <code>baseline</code> can't go in the file.</p>
 </section>
 <section>
 <h2>Exit codes</h2>
 <p>Every run ends with one of four codes, so a step fails for the right reason:</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Code</th><th scope="col">What it means in a job</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="Exit codes" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">Code</th><th scope="col">What it means in a job</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td>Converted, built, or analysis found nothing blocking</td></tr>
-<tr><th scope="row">1</th><td>Blocking issues (or any warning with <code>--strict</code>), a failed build, a failed <code>--doctor</code> check, or an input that couldn't be found or downloaded</td></tr>
-<tr><th scope="row">2</th><td>A usage error: unknown flag, bad value, or flags that can't be combined, such as <code>--json</code> without <code>--analyze</code></td></tr>
+<tr><th scope="row">1</th><td>Blocking issues (or any unfixed warning with <code>--strict</code>), a failed build, export or upload, a failed <code>--doctor</code> check, or an input that couldn't be found or downloaded</td></tr>
+<tr><th scope="row">2</th><td>A usage error: unknown flag, bad value, or flags that can't be combined, such as <code>--report</code> without <code>--analyze</code></td></tr>
 <tr><th scope="row">130</th><td>The job was cancelled; xcodebuild is stopped first</td></tr>
 </tbody></table></div><p class="note">Full list in the <a href="/viaduct-cli/docs/cli-reference/#exit-codes">CLI reference</a>.</p>
 </section>
 <section>
 <h2>Signing and uploading are a separate job</h2>
-<p>Viaduct builds ad-hoc by default and never archives, signs for distribution or uploads. A paid team can sign with <code>--team &lt;id&gt;</code>, but that needs your certificate in the runner's keychain, and the result is still a development build. For the release half of the pipeline, people use <a href="https://fastlane.tools/">fastlane</a>, rxliuli's <a href="https://github.com/rxliuli/safari-webext-publish-action">safari-webext-publish-action</a>, or Apple's packager in App Store Connect, which runs on Xcode Cloud. The <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a> covers those routes.</p>
+<p>The jobs above build ad-hoc, so they need no secrets. A release needs your Apple team:</p>
+<pre><code>viaduct ./extension --export app-store --upload --team &lt;id&gt; --bundle-id com.example.myextension</code></pre>
+<p>That builds a release archive, signs it for App Store Connect and uploads it. It needs the team's distribution certificate and an Apple account signed in to Xcode, so it suits a Mac you control, such as a self-hosted runner. On a hosted runner, people use <a href="https://fastlane.tools/">fastlane</a>, rxliuli's <a href="https://github.com/rxliuli/safari-webext-publish-action">safari-webext-publish-action</a>, or Apple's packager in App Store Connect, which runs on Xcode Cloud. Each upload of a version needs a higher build number; viaduct uses the current time unless you pass <code>--build-number</code>. The <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a> covers those routes.</p>
 <p>A common split: the viaduct gate runs on every pull request, and the release job runs on tags. For what the gate's findings mean and how to fix them, see <a href="/viaduct-cli/guides/port-chrome-extension-to-safari/">porting your extension to Safari</a>.</p>
 </section>
 <section class="faq">
@@ -233,11 +248,11 @@ jq '.counts' safari.json                # {"error":0,"warning":2,"info":3}</code
 <details><summary>Can I run this on a Linux or Windows runner?</summary><div><p>No. Both Apple's packager and <code>xcodebuild</code> exist only in Xcode, so the job needs a macOS runner.</p></div></details>
 <details><summary>Does the CI build need an Apple Developer account?</summary><div><p>Not for an ad-hoc build. You need an account only to sign with a team, and the Developer Program to upload.</p></div></details>
 <details><summary>Why does --strict fail an extension that converts fine?</summary><div><p>Without <code>--strict</code>, only errors block. With it, warnings block too. Findings tagged <code>[auto-fixed]</code> never count, because the conversion already resolves them.</p></div></details>
-<details><summary>Can I analyze several extensions in one step?</summary><div><p>Yes, pass several inputs. <code>--json</code>, <code>--report</code> and <code>-o</code> name a single extension, so they are rejected in a batch run; use one step per extension for those.</p></div></details>
+<details><summary>Can I analyze several extensions in one step?</summary><div><p>Yes, pass several inputs. <code>--json</code>, <code>--report</code>, <code>--baseline</code> and <code>-o</code> cover a single extension, so they are rejected in a batch run; use one step per extension for those.</p></div></details>
 </section>
 </article>
 <aside class="product">
-<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<img src="/viaduct/assets/viaduct-icon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
 <div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -256,5 +271,6 @@ jq '.counts' safari.json                # {"error":0,"warning":2,"info":3}</code
 </noscript>
 <script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

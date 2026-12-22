@@ -38,6 +38,32 @@
     });
   }
 
+  /* ---- Docs: a code block, table or diagram wider than its column scrolls
+     sideways, so it takes keyboard focus, named after the heading above it.
+     One that fits stays out of the tab order. */
+  if ('ResizeObserver' in window) {
+    var headingAbove = function (el) {
+      while (el.parentElement && !el.parentElement.classList.contains('prose')) el = el.parentElement;
+      while (el && !/^H[1-4]$/.test(el.tagName)) el = el.previousElementSibling;
+      return el ? el.textContent.replace(/^#/, '').trim() : '';
+    };
+    var fit = new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        if (el.scrollWidth <= el.clientWidth) {
+          ['tabindex', 'role', 'aria-label'].forEach(function (a) { el.removeAttribute(a); });
+          return;
+        }
+        var kind = el.tagName === 'PRE' ? 'Code' : el.classList.contains('diagram') ? 'Diagram' : 'Table';
+        var heading = headingAbove(el);
+        el.tabIndex = 0;
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-label', heading ? kind + ': ' + heading : kind);
+      });
+    });
+    document.querySelectorAll('.prose .code pre, .prose .table-wrap, .prose .diagram').forEach(function (el) { fit.observe(el); });
+  }
+
   /* ---- The terminal, played back once it scrolls into view: the command
      types itself, then the output prints a few lines at a time. Reduced
      motion, or no IntersectionObserver, shows it whole. */

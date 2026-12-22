@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Apple's safari-web-extension-converter, now called safari-web-extension-packager, makes the Xcode project. See what Viaduct CLI adds on top, flag by flag.">
 <meta name="twitter:image" content="https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/",
  "mainEntityOfPage": "https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg",
  "author": {
@@ -115,7 +115,7 @@
    "name": "Can I keep editing the generated Xcode project?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. --no-build --open-xcode stops after the project is created and opens it. By default the project links to viaduct's staged copy of the extension; --ci copies the files into the project instead."
+    "text": "Yes. --no-build --open-xcode stops after the project is created and opens it. By default the project links to viaduct's staged copy of the extension; --ci copies the files into the project instead. Converting into the same output folder again keeps the files you added, but regenerates the ones viaduct wrote and saves your edits to those as backups."
    }
   }
  ]
@@ -127,7 +127,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
@@ -139,9 +139,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Apple's safari-web-extension-converter and Viaduct CLI, compared</h1>
-<div class="answer"><p>Apple's tool, renamed <code>safari-web-extension-packager</code>, comes with Xcode. It creates an Xcode project with an app that installs your extension and warns about unsupported manifest keys; building, signing and code changes are up to you. Viaduct CLI runs that same packager inside one command, and adds a full-extension analysis, a manifest rewrite, a shim for missing <code>chrome.*</code> APIs, and the build, sign and install steps. Apple's tool is the better pick when you have no Mac or want a project with nothing added.</p></div>
+<div class="answer"><p>Apple's tool, renamed <code>safari-web-extension-packager</code>, comes with Xcode. It creates an Xcode project with an app that installs your extension and warns about unsupported manifest keys; building, signing and code changes are up to you. Viaduct CLI runs that same packager inside one command, and adds a full-extension analysis, a manifest rewrite, a shim for missing <code>chrome.*</code> APIs, and the build, sign, install and App Store export steps. Apple's tool is the better pick when you have no Mac or want a project with nothing added.</p></div>
 </header>
 
 <section>
@@ -160,7 +160,7 @@ offline_enabled</code></pre>
 <h2>What viaduct adds around it</h2>
 <p>One run goes through these steps in order:</p>
 <ol>
-<li>Reads the input: a <code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, unpacked folder, or a Chrome Web Store link it downloads. The archive type comes from the file's bytes, so a renamed CRX still works.</li>
+<li>Reads the input: a <code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, unpacked folder, or a Chrome Web Store, Edge Add-ons or Opera add-ons link it downloads. The archive type comes from the file's bytes, so a renamed CRX still works.</li>
 <li>Scans the manifest and the JS, CSS and HTML for what Safari handles differently, and stops on blocking errors unless you pass <code>--force</code>.</li>
 <li>Rewrites the manifest: drops Chrome-only keys and unsupported permissions, turns an MV3 service worker into a non-persistent background page, and sets a Safari minimum version.</li>
 <li>Injects a runtime shim that stubs or emulates <code>chrome.*</code> APIs Safari lacks, so pages don't throw.</li>
@@ -174,45 +174,45 @@ viaduct ./my-extension --no-build --open-xcode # stop at the Xcode project</code
 <section>
 <h2>Side by side</h2>
 <p>Both command-line tools need a Mac with the full Xcode app.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Apple's packager</th><th scope="col">Viaduct CLI</th></tr></thead><tbody>
-<tr><th scope="row">Input</th><td>A folder with your extension files</td><td><code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, folder, Chrome Web Store link, or download URL; several in one run</td></tr>
+<div class="table-wrap" role="region" aria-label="Side by side" tabindex="0"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Apple's packager</th><th scope="col">Viaduct CLI</th></tr></thead><tbody>
+<tr><th scope="row">Input</th><td>A folder with your extension files</td><td><code>.zip</code>, <code>.crx</code>, <code>.xpi</code>, folder, a Chrome Web Store, Edge Add-ons or Opera add-ons link, or download URL; several in one run</td></tr>
 <tr><th scope="row">Compatibility report</th><td>Manifest keys the installed Safari doesn't support</td><td>Manifest, permissions and source code, each with file, line and a fix (<code>--analyze</code>)</td></tr>
 <tr><th scope="row">Manifest changes</th><td>None; you edit it</td><td>Rewritten for Safari; preview with <code>--analyze</code></td></tr>
 <tr><th scope="row">Missing <code>chrome.*</code> APIs</th><td>Left to you</td><td>Runtime shim; turn off with <code>--no-shim</code></td></tr>
 <tr><th scope="row">Xcode project</th><td>Swift or Objective-C</td><td>Swift, generated by Apple's packager</td></tr>
-<tr><th scope="row">Build</th><td>You build in Xcode</td><td>Runs <code>xcodebuild</code>; ad-hoc unless you pass a team</td></tr>
+<tr><th scope="row">Build</th><td>You build in Xcode</td><td>Runs <code>xcodebuild</code>; ad-hoc unless you pass a team or <code>--install</code> finds one</td></tr>
 <tr><th scope="row">Signing</th><td>You pick a team in Xcode</td><td><code>--team &lt;id&gt;</code>, or <code>--team auto</code> to detect it</td></tr>
 <tr><th scope="row">Install in Safari</th><td>Run the app from Xcode</td><td><code>--install</code>, with <code>--verify</code> to confirm</td></tr>
 <tr><th scope="row">iPhone and iPad</th><td><code>--ios-only</code> or <code>--rebuild-project</code>, then run on a device from Xcode</td><td><code>--platforms ios --install</code> or <code>--ipa</code></td></tr>
 <tr><th scope="row">Output for scripts</th><td>Text warnings</td><td><code>--json</code>, <code>--strict</code>, exit codes 0, 1, 2 and 130</td></tr>
 <tr><th scope="row">Without a Mac</th><td>Yes, in App Store Connect</td><td>No</td></tr>
-<tr><th scope="row">App Store upload</th><td>Yes, from App Store Connect or an Xcode archive</td><td>No</td></tr>
+<tr><th scope="row">App Store upload</th><td>Yes, from App Store Connect or an Xcode archive</td><td><code>--export app-store --upload</code></td></tr>
 </tbody></table></div><p class="note">Checked December 1, 2026 on developer.apple.com: <a href="https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari">Packaging a web extension for Safari</a> and <a href="https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect">Packaging and distributing Safari Web Extensions with App Store Connect</a>. Viaduct CLI rows are from its <a href="/viaduct-cli/docs/cli-reference/">CLI reference</a>.</p>
 </section>
 <section>
 <h2>Where Apple's tool is the better pick</h2>
 <ul>
 <li><strong>You don't have a Mac.</strong> Only Apple's App Store Connect version works from a browser.</li>
-<li><strong>You're shipping to the App Store.</strong> The store build should be your own code packaged by Apple's tool, with no third-party shim inside. Viaduct is useful before that step, not as the release build.</li>
+<li><strong>You want a store build with only your own code in it.</strong> Viaduct can archive and upload the app, but that app carries its shim and rewritten manifest.</li>
 <li><strong>You want Objective-C</strong> for the container app. Viaduct always generates Swift.</li>
 <li><strong>You'll maintain the project by hand</strong> and want only what Apple generates, with nothing patched in.</li>
-<li><strong>You want nothing extra installed.</strong> The packager is already in Xcode; viaduct also needs Node.js 18 or newer.</li>
+<li><strong>You want nothing extra installed.</strong> The packager is already in Xcode; viaduct also needs Node.js 18.11 or newer.</li>
 </ul>
 </section>
 <section>
 <h2>Using both</h2>
-<p>The two work well together. Run <code>viaduct --analyze</code> to get the list of differences, fix them in your source, and use <code>--temp-load</code> or <code>--install</code> to try each change in Safari without opening Xcode. When it's ready, package the release with Apple's tool. The <a href="/viaduct-cli/guides/port-chrome-extension-to-safari/">porting guide</a> walks through the differences and the <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a> covers the release.</p>
+<p>The two work well together. Run <code>viaduct --analyze</code> to get the list of differences, fix them in your source, and use <code>--temp-load</code> or <code>--install</code> to try each change in Safari without opening Xcode. When it's ready, package the release with Apple's tool, or export it with <code>viaduct --export app-store</code>. The <a href="/viaduct-cli/guides/port-chrome-extension-to-safari/">porting guide</a> walks through the differences and the <a href="/viaduct-cli/guides/publish-safari-extension-app-store/">publishing guide</a> covers the release.</p>
 <p>Not a developer, and just want a Chrome extension in your own Safari? Viaduct for Mac runs the same converter with no terminal; its <a href="/viaduct/guides/safari-web-extension-converter-alternative/">comparison with Apple's tool</a> is written for that case.</p>
 </section>
 <section class="faq">
 <h2>Questions</h2>
 <details><summary>Why does xcrun say "unable to find utility safari-web-extension-converter"?</summary><div><p>Usually the active developer directory points at the Command Line Tools, which don't include the packager. Install Xcode and run <code>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</code>. Recent Xcode releases call the tool <code>safari-web-extension-packager</code>, so try that name too. <code>viaduct --doctor</code> checks for it.</p></div></details>
 <details><summary>Does Viaduct CLI replace Apple's packager?</summary><div><p>No. It calls Apple's packager to generate the Xcode project, so the project matches what Apple's tool makes, with viaduct's changes on top.</p></div></details>
-<details><summary>Can I keep editing the generated Xcode project?</summary><div><p>Yes. <code>--no-build --open-xcode</code> stops after the project is created and opens it. By default the project links to viaduct's staged copy of the extension; <code>--ci</code> copies the files into the project instead.</p></div></details>
+<details><summary>Can I keep editing the generated Xcode project?</summary><div><p>Yes. <code>--no-build --open-xcode</code> stops after the project is created and opens it. By default the project links to viaduct's staged copy of the extension; <code>--ci</code> copies the files into the project instead. Converting into the same output folder again keeps the files you added, but regenerates the ones viaduct wrote and saves your edits to those as backups.</p></div></details>
 </section>
 </article>
 <aside class="product">
-<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<img src="/viaduct/assets/viaduct-icon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
 <div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -231,5 +231,6 @@ viaduct ./my-extension --no-build --open-xcode # stop at the Xcode project</code
 </noscript>
 <script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

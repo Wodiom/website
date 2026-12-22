@@ -12,14 +12,15 @@ If something here bites you, please **don't** open a conversion bug. Read the re
   - [Blocking `webRequest` can't block in Safari](#1-blocking-webrequest-cant-block-in-safari)
   - [`chrome.identity` / hardcoded OAuth redirect can't complete login](#2-chromeidentity--hardcoded-oauth-redirect-cant-complete-login)
   - [A site's `frame-ancestors` allowlist cannot name a Safari extension](#2b-a-sites-frame-ancestors-allowlist-cannot-name-a-safari-extension)
-  - [`storage.sync` doesn't sync across devices](#3-storagesync-doesnt-sync-across-devices)
+  - [`storage.sync` doesn't sync across devices (unless `--icloud-sync`)](#3-storagesync-doesnt-sync-across-devices)
   - [Native messaging has no host manifest / host binary](#4-native-messaging-has-no-host-manifest--host-binary)
-  - [`declarativeNetRequest` header rules do nothing in Safari](#5-declarativenetrequest-header-rules-do-nothing-in-safari)
+  - [`declarativeNetRequest` header rules do nothing on web pages](#5-declarativenetrequest-header-rules-do-nothing-on-web-pages)
   - [APIs with no Safari equivalent are stubbed](#6-apis-with-no-safari-equivalent-are-stubbed)
   - [Platform-internal issues that are NOT converter bugs](#7-platform-internal-issues-that-are-not-converter-bugs)
   - [Code evaluated in a `sandbox` page can't run](#8-code-evaluated-in-a-sandbox-page-cant-run)
   - [`runtime.id` is a bundle id, not a URL host](#9-runtimeid-is-a-bundle-id-not-a-url-host)
   - [No bookmarks API](#10-no-bookmarks-api)
+  - [Files conversion skips or refuses](#11-files-conversion-skips-or-refuses)
 - [Requirements](#requirements)
 - [FAQ](#faq)
 - [Issue taxonomy, which template to file](#issue-taxonomy-which-template-to-file)
@@ -32,7 +33,7 @@ Each entry below follows the same shape: **What breaks**, **Why** (the platform 
 
 ### 1. Blocking `webRequest` can't block in Safari
 
-**What breaks.** Ad/content blockers built on the blocking form of `webRequest`, full **uBlock Origin**, AdGuard's blocking engine, and similar, do not block network requests in Safari. The extension still installs, and its **cosmetic / element-hiding** features (CSS injection that hides ad slots) still run. viaduct reports this class of extension with an `error`.
+**What breaks.** Ad/content blockers built on the blocking form of `webRequest`, full **uBlock Origin**, AdGuard's blocking engine, and similar, do not block network requests in Safari. The extension still installs, and its **cosmetic / element-hiding** features (CSS injection that hides ad slots) still run. viaduct reports this class of extension with an `error`. An MV2 password manager or proxy VPN that asks for `webRequestBlocking` only to answer `onAuthRequired` isn't in this class and converts; the error needs a blocking listener on `onBeforeRequest`, `onBeforeSendHeaders` or `onHeadersReceived` (`b9d03fd`, see [Analyzer](https://wodiom.com/viaduct-cli/docs/analyzer/)).
 
 **Why.** WebKit decides whether to allow, redirect, or cancel each request **before** any extension JavaScript runs, and it ignores the blocking return value your listener produces. The decision happens *below* the JS layer, so there is nothing for a shim to intercept, no polyfill can change an outcome that is already decided by the time your code executes.
 
@@ -65,11 +66,20 @@ Stripping the header is not available either: Safari's `declarativeNetRequest` a
 
 ### 3. `storage.sync` doesn't sync across devices
 
-**What breaks.** `chrome.storage.sync` reads and writes keep working, and data **persists**: but it does not sync across a user's devices.
+**What breaks.** By default, `chrome.storage.sync` reads and writes keep working and data **persists**, but it does not sync across a user's devices.
 
-**Why.** viaduct maps `storage.sync` onto `storage.local` because **Safari has no iCloud-backed sync** surface for web extensions. Local persistence is preserved; cross-device replication is simply not available on the platform.
+**Why.** Safari gives web extensions no iCloud-backed sync: its own `storage.sync` is a local-only area (and the shim maps `storage.sync` onto `storage.local` where a host has none). Replicating needs a native piece with an iCloud entitlement, which only a team-signed app can carry.
 
-**Real fix.** None at the extension layer for true sync. If cross-device state is essential, back it with your own hosted sync service. For most extensions, local persistence is enough and no action is needed.
+**Real fix.** Convert with **`--icloud-sync`** and a paid Apple Developer Program team (`--team <id|auto>` or `--install`). `storage.sync` then replicates through iCloud key-value storage across the Macs, iPhones and iPads signed in to the same Apple Account that have the app installed. What to expect:
+
+- **Not instant.** The extension's appex is a short-lived process, so iCloud can't push a change into the extension. The background page pulls when it starts, shortly after a write, and every minute while it runs; a change from another device shows up then (plus however long iCloud takes to deliver it, usually seconds, longer under Apple's throttling).
+- **Conflicts:** when this device and iCloud both changed the same key since they last agreed, iCloud's value wins, as Chrome's own first sync does, so a fresh install's defaults never overwrite the settings you already have elsewhere.
+- **Free personal teams can't use iCloud**, so the flag refuses them; an ad-hoc, unsigned or `--temp-load` build can't carry the entitlement either.
+- **Not migrated:** values a build without the flag stored in `storage.sync` stay in Safari's local area and aren't copied over.
+- **Only `.storage.sync` member accesses are rerouted** (rewritten to the shim's `storage.__viaductSync` at conversion, since Safari's own `storage.sync` slot can't be replaced from JS). A bundle that destructures `const { sync } = chrome.storage` or reads `storage["sync"]` keeps Safari's local-only area.
+- Chrome's quotas apply (`QUOTA_BYTES` 102400, `QUOTA_BYTES_PER_ITEM` 8192, `MAX_ITEMS` 512) with Chrome's error messages; the per-minute and per-hour write limits are not enforced.
+
+Without the flag nothing changes. If cross-device state must also reach browsers other than Safari, back it with your own hosted sync service.
 
 ### 4. Native messaging has no host manifest / host binary
 
@@ -77,15 +87,19 @@ Stripping the header is not available either: Safari's `declarativeNetRequest` a
 
 **Why.** Safari routes native messages to the **containing macOS app**, not to a standalone host process registered by a JSON manifest. There is no equivalent of Chrome's native-messaging host registration.
 
-**Real fix.** viaduct ships a **native-messaging broker** (the container app runs a loopback broker that can launch a Chrome native-messaging host from its on-disk manifest and pipe the stdio framing; the sandboxed app extension relays to it). But the broker only carries the frames, **you implement the actual response** in the app's `SafariWebExtensionHandler` (its `beginRequest` method). The permission stays; the host model changes. See **[Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install/)** for where the handler lives in the generated Xcode project. *(Broker added in `05cc244`; usage flagging in `a9c2e80`.)*
+**Real fix.** viaduct ships a **native-messaging broker**: the container app runs a loopback broker that launches the Chrome native-messaging host from its on-disk manifest and pipes the stdio framing, and the sandboxed app extension relays to it. The extension's `runtime.connectNative` / `runtime.sendNativeMessage(host, …)` calls go there, so an installed Chrome host keeps answering. The calls are rerouted at conversion, so one made through a variable holding `runtime` (`const r = chrome.runtime; r.connectNative(…)`) isn't seen and reaches Safari's own slot instead of the broker (`e29b25d`). The permission stays; the host model changes. *(Broker added in `05cc244`; usage flagging in `a9c2e80`.)*
 
-### 5. `declarativeNetRequest` header rules do nothing in Safari
+To answer in Swift instead, write the code in **`ViaductNativeHooks.swift`**, next to `SafariWebExtensionHandler.swift` in the generated project. The generated handler hands it every message that isn't viaduct's own, and messages reach it through Safari's own slot, `browser.runtime["sendNativeMessage"]("application.id", message)`, from the background or an extension page. Don't edit `SafariWebExtensionHandler.swift` itself (earlier versions of this page said to): viaduct regenerates it on every run. Re-running viaduct into the same output dir keeps the hooks file and any files you add to the project, in their targets, and saves edits to generated files under `viaduct-backups/`. Details under *Your own native code* in **[Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install/)**.
 
-**What breaks.** Every `modifyHeaders` rule, in both **static rulesets** and **dynamic** `updateSessionRules` / `updateDynamicRules` calls. Spoofing `User-Agent` or `Referer`, stripping `Cookie`, injecting an auth header, a **CORS bypass**, removing `X-Frame-Options` — none of it converts. Every other rule in the ruleset is kept and works.
+### 5. `declarativeNetRequest` header rules do nothing on web pages
+
+**What breaks.** Every `modifyHeaders` rule that targets **web pages**, in both **static rulesets** and **dynamic** `updateSessionRules` / `updateDynamicRules` calls: navigations, a page's subresources, rules scoped to a page's domain or tab, and every response-header rule. Spoofing `User-Agent` or `Referer` for a site, stripping `Cookie`, a **CORS bypass**, removing `X-Frame-Options` — none of it converts. Every other rule in the ruleset is kept and works.
+
+**What still works.** Header rules aimed at the extension's **own** `fetch`/XHR requests, static or dynamic: the shim applies them itself (an auth or client header on the extension's API calls, for example). Settable headers go out with the request; forbidden ones such as `User-Agent` only reach the server when the request is retried through the native-host proxy. The conversion note says how many dropped rules fall on each side ([Safari Quirks](https://wodiom.com/viaduct-cli/docs/safari-quirks/) D1a).
 
 **Why.** Safari *accepts* such a rule, stores it and lists it back, and then never applies it to a request. Measured on Safari 26.6.2 against a live server, with a `block` rule in the same call blocking correctly as the control — so the rule list is compiled and live and the header action alone is inert. Response headers are not implemented at all (WebKit bug 263818), and a header name off WebKit's 93-name allowlist makes the call throw *synchronously*, which would abort the extension's own registration code. Full evidence table in [Safari Quirks](https://wodiom.com/viaduct-cli/docs/safari-quirks/) D1.
 
-**Real fix.** Move the header rewrite to a **native-messaging proxy** — the native host fetches server-side and can set anything. There is no in-browser substitute: JS cannot set forbidden headers, blocking `webRequest` cannot rewrite them, and DNR ignores them.
+**Real fix.** For web pages, none in the browser: page requests never pass through extension code, JS cannot set forbidden headers, blocking `webRequest` cannot rewrite them, and DNR ignores them. A header the extension needs on its own backend calls can be set by a **native-messaging proxy**, which fetches server-side and can set anything; that is what the shim's proxy retry does.
 
 **Two related DNR warnings** (rules are *dropped*, not crashed):
 
@@ -124,12 +138,20 @@ Safari's `runtime.id` is the app extension's bundle id, for example `com.viaduct
 
 Safari has no `chrome.bookmarks`. The shim keeps an in-memory tree so the API answers, but it isn't Safari's bookmarks, so a bookmark sync extension like Floccus has nothing real to sync.
 
+### 11. Files conversion skips or refuses
+
+Conversion reads the bundle as text and doesn't follow it outside the extension:
+
+- **A computed path to an excluded file.** Staging drops dev files by name (`node_modules/`, `*.md`, `package.json`, …) and keeps one when the manifest or the extension's own HTML, JS or CSS names it literally. A file the code loads through a path it builds at runtime is still dropped (`6b3b65e`, see [Input Handling](https://wodiom.com/viaduct-cli/docs/input-handling/)).
+- **Paths outside the extension.** A `service_worker`, `importScripts` target, `default_popup` or icon path that climbs out of the extension (`../`) is ignored with a warning, never read or rewritten (`ea130ee`, `343a491`).
+- **Archives over 2 GB.** A zip or CRX that would expand past 2 GB is refused before it is unpacked, as a likely decompression bomb (`fc5cf65`). The largest real extension tested expands to about 130 MB.
+
 ## Requirements
 
 Recapping what you need to run viaduct at all:
 
 - **macOS with a full Xcode install**: *not* just the Command Line Tools. The packaging and build steps call `xcrun safari-web-extension-packager` and `xcodebuild`, which ship with Xcode. (This is also why viaduct is **macOS-only**: there is no Xcode on Windows or Linux.)
-- **Node.js 18 or newer.**
+- **Node.js 18.11 or newer** (`4cee6e2`).
 - For `--platforms ios --install`: Xcode 15 or newer (it ships `devicectl`), an Apple ID signed in to Xcode → Settings → Accounts, and an iPhone or iPad paired with the Mac, with Developer Mode on and unlocked when the run starts.
 - **No runtime dependencies.** TypeScript and `@types/node` are the only dev dependencies.
 
@@ -155,7 +177,7 @@ For persistence across restarts, **team-sign it**: `--team` (or `--team auto`, o
 
 Safari **does not dispatch `action.onClicked`** on the toolbar button. viaduct wires a workaround at convert time: if your background registers `action.onClicked`, it installs a **synthetic popup** that replays the click to your listeners on open (a brief popover), or an **in-page hotkey** path that avoids the popover entirely.
 
-The catch: the bridge only fires listeners it can **statically determine** at convert time. If your click handler is registered dynamically or indirectly, viaduct can't see it to bridge it. Check that your `action.onClicked` registration is a statically-determinable message. See **[Safari Quirks](https://wodiom.com/viaduct-cli/docs/safari-quirks/)**.
+The catch: both paths read the click handler at convert time. viaduct looks for an `onClicked.addListener` on the action (`action`, `browserAction`, `pageAction`, or an alias of one) in the background files; a handler registered some other way isn't seen. The hotkey also needs the message the handler sends to the tab to be a literal all the way down, such as `{type: "TOGGLE"}`; a message built from variables falls back to the popup bridge (`217437a`). An action that has a `default_popup` gets neither, and keeps its popup and its `_execute_action` shortcut, because Chrome never fires `onClicked` for it either (`7f059f6`). See **[Safari Quirks](https://wodiom.com/viaduct-cli/docs/safari-quirks/)** A5.
 
 ### The popup / sidebar toggles but never appears.
 
@@ -172,6 +194,14 @@ Usually one of two dynamic-URL problems:
 
 **No, not for development.** For local dev / temp-load, no signing account is needed. For a build that **persists across Safari restarts**, use **team signing** (`--team`). The **App Store is only for distribution** to other users, not required to run your own converted extension.
 
+When you do want to ship it, viaduct builds what Xcode's Organizer would, with a paid Apple Developer Program team:
+
+- `--export app-store` or `--export testflight` (internal testers only) exports for App Store Connect, and `--upload` sends it there with the Apple account signed in to Xcode. Create the app in App Store Connect with the same bundle id first. The version is the manifest's, and the build number defaults to the current time, so every upload gets a higher one; `--build-number` sets it yourself.
+- `--export developer-id` makes a Mac app you can hand out yourself, once you notarize it (`xcrun notarytool`, then `xcrun stapler staple`).
+- `--archive` alone leaves the `.xcarchive` for Xcode → Window → Organizer.
+
+The distribution exports need an Apple Distribution or Developer ID certificate, which only the team's Account Holder or an Admin can create. An extension that uses native messaging can't go to the Mac App Store: its container app has to run unsandboxed to launch the native host, and the run warns about it. Screenshots, description, privacy answers and export compliance are still done in App Store Connect. See [Build and Install](https://wodiom.com/viaduct-cli/docs/build-and-install/) → Distribution.
+
 ### How do I edit an extension's keyboard shortcuts?
 
 In **Safari → Settings → Extensions**. Safari has **no `chrome://extensions/shortcuts` page**. Note also that Safari honors at most **4** command shortcuts with a suggested key; if your extension declares more, viaduct keeps the first four's default chords and strips the rest's, those commands still exist and stay **bindable by the user in Safari → Settings → Extensions**, they just ship without a default shortcut. Shortcuts also require a **Ctrl/Command/Alt modifier** or Safari ignores them.
@@ -182,13 +212,13 @@ Use the **DNR-based** build, not the blocking-`webRequest` one. For uBlock Origi
 
 ### What's the fastest way to iterate?
 
-**`--temp-load`.** It stages the extension for Safari 18+'s **"Add Temporary Extension"** (Develop menu), **no Xcode build, no signing**, fastest edit-reload loop:
+**`--temp-load --watch`** on the unpacked folder. `--temp-load` stages the extension for Safari 18+'s **"Add Temporary Extension…"** (Settings → Developer), **no Xcode build, no signing**; `--watch` restages it on every save, new files and manifest edits included:
 
 ```
-viaduct ./my-extension.zip --temp-load
+viaduct ./my-extension --temp-load --watch
 ```
 
-Then in Safari: Settings → Developer → enable "Allow Unsigned Extensions", then Develop → "Add Temporary Extension". See **[Testing and Debugging](https://wodiom.com/viaduct-cli/docs/testing-and-debugging/)**.
+Add the staged folder once in Safari (Settings → Developer → enable "Allow Unsigned Extensions", then click "Add Temporary Extension…" on the same tab, `d7e94ab`), then after each save click **Reload** on it in Settings → Extensions. A temporary extension is gone after a Safari quit, so add it again then. When you need the real app (native messaging, a proxy host, anything that persists), `--watch` with a build rebuilds and, with `--install`, reinstalls on every save; Safari reloads the extension when the app is replaced. See **[Testing and Debugging](https://wodiom.com/viaduct-cli/docs/testing-and-debugging/)**.
 
 ### Free vs. paid Apple account, what's the difference for persistence?
 
@@ -224,7 +254,7 @@ The three issue templates on [Viaduct-CLI](https://github.com/Wodiom/Viaduct-CLI
 | **It converted fine but misbehaves in Safari**: no conversion error, wrong runtime behavior. | **Converted but broken** (`bug`) | **Extension** name/version, **expected** vs **actual** behavior (with **Safari console errors**), exact **steps to reproduce** (convert command → load → …), and **Safari & macOS version**. |
 | **You want a capability viaduct doesn't have yet.** | **Feature request** (`enhancement`) | The **problem/motivation** (what you can't do today), a **proposed solution**, and any **alternatives / workarounds** you tried. |
 
-**Before filing anything**, check this page: if your symptom is a documented limitation (blocking `webRequest`, `chrome.identity` OAuth, `storage.sync` not syncing, DNR header rules being inert, a stubbed API, or a WebKit-internal issue), it is **working as designed** and a bug report won't change the platform. The right move there is the listed remediation, or a **Feature request** if you have a concrete idea for a bridge viaduct could add.
+**Before filing anything**, check this page: if your symptom is a documented limitation (blocking `webRequest`, `chrome.identity` OAuth, `storage.sync` not syncing, DNR header rules being inert on web pages, a stubbed API, or a WebKit-internal issue), it is **working as designed** and a bug report won't change the platform. The right move there is the listed remediation, or a **Feature request** if you have a concrete idea for a bridge viaduct could add.
 
 ---
 

@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"CLI Reference · Viaduct CLI docs","description":"viaduct is the command-line interface that converts a Chrome extension into a Safari Web Extension. This page documents every flag, its default, the…","url":"https://wodiom.com/viaduct-cli/docs/cli-reference/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"CLI Reference","item":"https://wodiom.com/viaduct-cli/docs/cli-reference/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
       <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
-      <span>Viaduct</span><b class="brand-cli">CLI</b>
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/viaduct-cli/#features">Features</a>
@@ -57,7 +57,7 @@
         <p class="side-group">Understand</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
         <p class="side-group">Use</p>
-        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/" aria-current="page">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/" aria-current="page">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
         <p class="side-group">Subsystems</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
         <p class="side-group">Contribute</p>
@@ -71,7 +71,7 @@
       <h1>CLI Reference</h1>
 <p><code>viaduct</code> is the command-line interface that converts a Chrome extension into a Safari Web Extension. This page documents every flag, its default, the standalone modes, exit codes, and copy-paste recipes.</p>
 <p>It is installed with <code>npm install -g @wodiom/viaduct</code> and converts for Safari only. Firefox conversion moved to <a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a> in 3.0; see <a href="#browser"><code>--browser</code></a>.</p>
-<p>All flags on this page are parsed in <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/src/cli.ts"><code>src/cli.ts</code></a> via Node&#39;s <code>node:util</code> <code>parseArgs</code>. Where the <code>## Options</code> block in the <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/README.md">README</a> and <code>cli.ts</code> disagree, this page follows <code>cli.ts</code> and calls out the discrepancy.</p>
+<p>All flags on this page are parsed in <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/src/cli.ts"><code>src/cli.ts</code></a> via Node&#39;s <code>node:util</code> <code>parseArgs</code>. Where the <code>## Options</code> block in the <a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI/blob/main/README.md">README</a> and <code>cli.ts</code> disagree, this page follows <code>cli.ts</code>.</p>
 <h2 id="synopsis"><a class="anchor" href="#synopsis" aria-hidden="true" tabindex="-1">#</a>Synopsis</h2>
 <div class="code"><pre><code class="language-bash">viaduct &lt;input&gt; [options]
 viaduct &lt;in1&gt; &lt;in2&gt; …              # batch: several inputs in one run
@@ -79,7 +79,9 @@ viaduct &lt;input&gt; --analyze          # report only, no conversion
 viaduct --doctor                   # check local toolchain
 viaduct --list                     # list registered Safari Web Extensions
 viaduct --uninstall &lt;AppName&gt;      # remove a previously installed app
-viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debug log</code></pre></div>
+viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debug log
+viaduct &lt;input&gt; --export &lt;method&gt;  # release archive + export for distribution
+viaduct &lt;input&gt; --test [--test-url &lt;url&gt;]…  # build, then run it in a hidden Safari Technology Preview</code></pre></div>
 <h3 id="what-input-accepts"><a class="anchor" href="#what-input-accepts" aria-hidden="true" tabindex="-1">#</a>What <code>&lt;input&gt;</code> accepts</h3>
 <p><code>&lt;input&gt;</code> is a positional argument. It may be any of:</p>
 <div class="table-wrap"><table>
@@ -110,6 +112,14 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td>e.g. <code>https://chromewebstore.google.com/detail/&lt;name&gt;/&lt;id&gt;</code> (legacy <code>chrome.google.com/webstore/detail/…</code> also works). The 32-char extension id is pulled from the URL and the <code>.crx</code> is fetched from Google&#39;s <code>clients2</code> CRX endpoint.</td>
 </tr>
 <tr>
+<td>Edge Add-ons URL</td>
+<td>e.g. <code>https://microsoftedge.microsoft.com/addons/detail/&lt;name&gt;/&lt;id&gt;</code>. The <code>.crx</code> is fetched over https from Microsoft&#39;s extension update service.</td>
+</tr>
+<tr>
+<td>Opera add-ons URL</td>
+<td>e.g. <code>https://addons.opera.com/en/extensions/details/&lt;name&gt;/</code>. The <code>.crx</code> is fetched from <code>addons.opera.com/extensions/download/&lt;name&gt;/</code>.</td>
+</tr>
+<tr>
 <td>Direct <code>.crx</code> / <code>.zip</code> download URL</td>
 <td><code>http(s)</code> link to the package itself; downloaded and detected by magic bytes.</td>
 </tr>
@@ -118,7 +128,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <p><strong>Magic-byte detection.</strong> Archive type is sniffed from the file&#39;s leading bytes (<code>Cr24</code> → CRX, <code>PK\x03\x04</code> → ZIP), <em>not</em> from the file extension, so a CRX renamed to <code>.zip</code>, or a zip-based <code>.xpi</code>, still converts. The suffix is only a fallback when the bytes are inconclusive. (Verified in <code>src/input/extract.ts</code> <code>sniffArchiveKind</code> / <code>extractExtension</code>, and <code>src/input/download.ts</code> <code>inferKind</code> for downloads.)</p>
 <p>For URLs, if the endpoint returns HTML (an error page or captcha) or an empty body, viaduct fails with an actionable message instead of writing a broken archive. Very large or policy-gated Web Store extensions that the on-demand CRX endpoint declines will report that explicitly, download the <code>.crx</code> manually and pass the local path.</p>
 <p><strong>Batch.</strong> Passing more than one input converts each independently; one bad input does not abort the rest, and the run exits non-zero if any input failed (<code>33e9bce</code>). See <a href="#batch-mode">Batch mode and exit codes</a> below.</p>
-<p>Security: extraction rejects archives containing symlinks and any entry that escapes the extraction directory (zip-slip guard) in <code>assertNoPathEscape</code>.</p>
+<p>Security: extraction rejects archives containing symlinks and any entry that escapes the extraction directory (zip-slip guard) in <code>assertNoPathEscape</code>. A zip or CRX whose entries add up to more than 2 GB uncompressed is refused before anything is unpacked, with <code>✗ Refusing archive: it expands to X GB, over the 2.0 GB limit for an extension (likely a decompression bomb).</code> and exit <code>1</code> (<code>fc5cf65</code>).</p>
 <h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
 <p>Grouped logically. Every flag below is parsed in <code>cli.ts</code>. Booleans default to <code>false</code> unless noted.</p>
 <h3 id="input--output"><a class="anchor" href="#input--output" aria-hidden="true" tabindex="-1">#</a>Input / Output</h3>
@@ -137,7 +147,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>-o</code></td>
 <td><code>&lt;dir&gt;</code></td>
 <td><code>./&lt;AppName&gt;_Safari</code></td>
-<td>Output directory. Default is <code>&lt;AppName&gt;_Safari</code> under the current working directory (<code>src/convert.ts</code> <code>outputDir</code>).</td>
+<td>Output directory. Default is <code>&lt;AppName&gt;_Safari</code> under the current working directory (<code>src/convert.ts</code> <code>outputDir</code>). A blank value (<code>-o &quot;&quot;</code>, or <code>&quot;output&quot;: &quot;&quot;</code> in a config file) exits <code>2</code> with <code>--output needs a directory (got an empty value).</code> rather than resolving to the current directory (<code>6507b98</code>). Converting into the same directory again regenerates the Xcode project but keeps your own files in it, <code>ViaductNativeHooks.swift</code> included, in the targets they were in, and saves edits to generated files under <code>viaduct-backups/</code> (<em>Your own native code</em> on <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>).</td>
 </tr>
 <tr>
 <td><code>--bundle-id</code></td>
@@ -194,13 +204,19 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--ci</code></td>
 <td></td>
 <td>off</td>
-<td>Clean-copy resources into the generated project instead of symlinking them. Use for CI / TestFlight. Default (off) <strong>symlinks</strong> resources so you can live-edit extension files and reload in Safari (<code>src/convert.ts</code>: <code>copyResources: values.ci</code>).</td>
+<td>Clean-copy resources into the generated project instead of referencing the staged files in place. Use for CI / TestFlight. Default (off) the project points at <code>&lt;output&gt;/staged_extension/</code>, so a restage reaches the next Xcode build without regenerating the project (<code>src/convert.ts</code>: `copyResources: values.ci</td>
 </tr>
 <tr>
 <td><code>--temp-load</code></td>
 <td></td>
 <td>off</td>
-<td>Stage the extension only, no Xcode project, no build. Produces a folder + instructions for Safari 18&#39;s <strong>Develop → Add Temporary Extension…</strong> (<code>src/build/tempload.ts</code>). Cannot be combined with <code>--install</code> (exits <code>2</code>).</td>
+<td>Stage the extension only, no Xcode project, no build. Produces a folder + instructions for <strong>Add Temporary Extension…</strong> in Safari → Settings → Developer (<code>src/build/tempload.ts</code>, <code>d7e94ab</code>). Cannot be combined with <code>--install</code> (exits <code>2</code>).</td>
+</tr>
+<tr>
+<td><code>--watch</code></td>
+<td></td>
+<td>off</td>
+<td>Convert, then keep watching the extension directory and re-run on every change until Ctrl-C (see <a href="#watch">below</a>). Needs a single unpacked directory as input; an archive, a URL, a batch, <code>--analyze</code> or <code>--result</code> exits <code>2</code>. Not persistable.</td>
 </tr>
 <tr>
 <td><code>--zip</code></td>
@@ -212,7 +228,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--clean</code></td>
 <td></td>
 <td>off</td>
-<td>Wipe the output directory before staging, dropping stale leftovers (<code>a40114e</code>).</td>
+<td>Wipe the output directory before staging, dropping stale leftovers (<code>a40114e</code>). It leaves <code>&lt;AppName&gt;/</code>, the Xcode project, which the packager replaces anyway and whose files of yours the run carries over, and <code>viaduct-backups/</code>; the project is recognized even though the packager writes its name decomposed (NFD, <code>21563d4</code>). Delete those yourself to start from nothing. It refuses, with <code>✗ Refusing to --clean &lt;dir&gt;: …</code> and exit <code>1</code>, when the directory holds something but nothing a run writes (<code>staged_extension/</code>, <code>CONVERSION_REPORT.md</code>, <code>SAFARI_LOAD_INSTRUCTIONS.md</code>, <code>viaduct-backups/</code>, <code>.&lt;AppName&gt;.previous/</code>, or an <code>&lt;AppName&gt;/</code> holding <code>.viaduct-files.json</code> or its <code>.xcodeproj</code>), and when it is the home folder or a parent of the home folder or of the current directory (<code>f68d338</code>). The current directory itself is fine when a run wrote it, so <code>cd MyExt_Safari &amp;&amp; viaduct ../ext -o . --clean</code> works (<code>bdb3805</code>).</td>
 </tr>
 <tr>
 <td><code>--no-build</code></td>
@@ -228,6 +244,48 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 </tr>
 </tbody></table>
 </div>
+<p><a id="watch"></a></p>
+<blockquote>
+<p><strong><code>--watch</code></strong> (<code>src/watch.ts</code>). After the first conversion, viaduct watches the extension&#39;s root (the folder holding <code>manifest.json</code>) recursively, waits until changes have been quiet for 300 ms, and compares the tree with the last conversion that succeeded. The first comparison point is the tree as it was just before the first conversion started, and the watch checks against it once as soon as it starts, so a file saved while that conversion was running (a build takes minutes) is picked up (<code>a9759f9</code>). Dotfiles and dot-directories (<code>.git</code>, editor swap files), <code>node_modules</code> and an output directory inside the tree are ignored. An edit to an existing file is a <strong>content</strong> change; a file added, removed or renamed, or any edit to <code>manifest.json</code>, is <strong>structural</strong>. Then it re-runs the cheapest stage that gets the change into Safari:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Content change</th>
+<th>Structural change</th>
+<th>Then, in Safari</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--temp-load</code></td>
+<td>restage</td>
+<td>restage</td>
+<td>Settings → Extensions → <strong>Reload</strong> on the temporary extension</td>
+</tr>
+<tr>
+<td><code>--no-build</code></td>
+<td>restage</td>
+<td>restage + regenerate the Xcode project</td>
+<td>build and run in Xcode</td>
+</tr>
+<tr>
+<td><code>--no-build --ci</code></td>
+<td>regenerate the project</td>
+<td>regenerate the project</td>
+<td>build and run in Xcode</td>
+</tr>
+<tr>
+<td>a build</td>
+<td>full conversion: rebuild</td>
+<td>full conversion: rebuild</td>
+<td>with <code>--install</code>, nothing: replacing the app reloads the extension</td>
+</tr>
+</tbody></table>
+</div>
+<p>Staging is part of every row because the staged folder is a transformed copy of the source, never a link to it. A build rebuilds for any change because Xcode copies the staged files into the appex. A <code>--no-build</code> restage that adds a top-level entry to the staged folder regenerates the project too, since the project lists those entries one by one.</p>
+<p>Re-runs print what a normal run prints, framed by <code>↻ changed cs.js: restaging …</code> and <code>✓ Restaged in 0.4s. &lt;what to do next&gt;</code>. They never wipe the output (<code>--clean</code>), open Xcode (<code>--open-xcode</code>), quit Safari, or bring the host app forward (a reinstall launches it hidden, as with <code>--background-launch</code>). A failed re-run prints its error and <code>✗ Re-conversion failed; fix the error and save again. Still watching.</code>; the next change is compared against the last conversion that succeeded, so a structural change whose run failed is still handled when the fix is a plain edit. A failed first conversion starts the watch too, and the next change runs a full conversion. Ctrl-C, SIGTERM or SIGHUP prints <code>Stopped watching.</code> and exits <code>130</code>, stopping a build in progress first (<code>6df8c8f</code>).</p>
+<p>A <code>--debug</code> build does not reload itself through the RPC bridge. The bridge&#39;s <code>runtime.reload()</code> restarts the context Safari already holds with the resources it already read (WebKit&#39;s <code>WebExtensionContext::reload</code> unloads and loads the same <code>WebExtension</code> object, whose resource cache survives), and reaching the bridge from the CLI would mean <code>do JavaScript</code> into a Safari tab, which posts the token to whatever site that tab shows. Safari&#39;s own Reload button is what re-reads a temporary extension&#39;s folder.</p>
+</blockquote>
 <h3 id="signing--install"><a class="anchor" href="#signing--install" aria-hidden="true" tabindex="-1">#</a>Signing &amp; Install</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -302,12 +360,55 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--result</code></td>
 <td><code>&lt;file&gt;</code></td>
 <td>none</td>
-<td>With <code>--platforms ios --install</code>: write the outcome of the install to <code>&lt;file&gt;</code> as one JSON object, however the run ends. Success: <code>{ok: true, bundleId, version, teamId, account, profileExpires, device}</code>, where <code>version</code> is the manifest version, <code>account</code> is <code>free</code> (7-day profile) or <code>paid</code>, and <code>profileExpires</code> is ISO 8601 (<code>teamId</code>, <code>account</code> and <code>profileExpires</code> are <code>null</code> when the profile can&#39;t be read). Failure: <code>{ok: false, errorKind, error, device}</code>, with <code>errorKind</code> one of <code>locked</code>, <code>unreachable</code>, <code>developerModeOff</code>, <code>appLimit</code>, <code>signing</code>, <code>build</code>, <code>other</code>. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>. Without <code>--platforms ios --install</code> exit <code>2</code>; in a batch exit <code>2</code>. Not persistable.</td>
+<td>With <code>--platforms ios --install</code>: write the outcome of the install to <code>&lt;file&gt;</code> as one JSON object, however the run ends. Success: <code>{ok: true, bundleId, version, teamId, account, profileExpires, device}</code>, where <code>version</code> is the manifest version, <code>account</code> is <code>free</code> (7-day profile) or <code>paid</code>, and <code>profileExpires</code> is ISO 8601 (<code>teamId</code>, <code>account</code> and <code>profileExpires</code> are <code>null</code> when the profile can&#39;t be read). Failure: <code>{ok: false, errorKind, error, device}</code>, with <code>errorKind</code> one of <code>locked</code>, <code>unreachable</code>, <code>developerModeOff</code>, <code>appLimit</code>, <code>signing</code>, <code>build</code>, <code>other</code>. It is written for the early stops too: a cancel during the device lookup, a missing input, a failed download, and no team to sign with (<code>signing</code>) (<code>955efdf</code>). See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>. Without <code>--platforms ios --install</code> exit <code>2</code>; in a batch exit <code>2</code>. Not persistable.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="distribution"><a class="anchor" href="#distribution" aria-hidden="true" tabindex="-1">#</a>Distribution</h3>
+<p>Build a release archive and export it for the App Store, TestFlight or Developer ID, in place of the dev build (<code>6dd9d54</code>). How it works, what App Store Connect checks and which certificates each method needs: <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> → Distribution.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Argument</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--archive</code></td>
+<td></td>
+<td>off</td>
+<td>Build a team-signed release <code>.xcarchive</code> per <code>--platforms</code> target: <code>&lt;output&gt;/&lt;AppName&gt;-macOS.xcarchive</code> and/or <code>&lt;AppName&gt;-iOS.xcarchive</code>. Needs a team: <code>--team</code>, or detected when <code>--team</code> is omitted; none found exits <code>1</code>, with no ad-hoc fallback. Carries the manifest version as <code>CFBundleShortVersionString</code>, copies resources as <code>--ci</code> does, and adds the Mac app&#39;s <code>LSApplicationCategoryType</code>. Rejects <code>--install</code>, <code>--temp-load</code>, <code>--no-build</code>, <code>--unsigned</code>, <code>--ipa</code>, <code>--device</code> and <code>--watch</code> (exit <code>2</code>). Prints <code>  Archive: &lt;path&gt;</code> per platform.</td>
+</tr>
+<tr>
+<td><code>--export</code></td>
+<td><code>app-store</code> | <code>testflight</code> | <code>developer-id</code> | <code>development</code></td>
+<td>none</td>
+<td>Archive (implies <code>--archive</code>), then <code>xcodebuild -exportArchive</code> with a generated <code>ExportOptions.plist</code> (automatic signing, the team, <code>destination export</code>) into <code>&lt;output&gt;/&lt;AppName&gt;-&lt;platform&gt;-&lt;method&gt;/</code>: <code>.pkg</code> (macOS App Store/TestFlight), <code>.ipa</code> (iOS) or <code>.app</code>. <code>testflight</code> is an App Store Connect build for internal testers only. <code>developer-id</code> is macOS only (<code>--platforms ios</code>/<code>all</code> exit <code>2</code>) and is not notarized. A <code>--debug</code> build exported for anything but <code>development</code> exits <code>2</code>. Prints <code>  Export:  &lt;path&gt;</code>. A failed export keeps the archive and exits <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>--upload</code></td>
+<td></td>
+<td>off</td>
+<td>With <code>--export app-store</code> or <code>testflight</code>: <code>destination upload</code>, sending the build to App Store Connect with the Apple account signed in to Xcode instead of writing it locally. Any other method, or no <code>--export</code>, exits <code>2</code>. Prints <code>  Uploaded: App Store Connect (&lt;macOS|iOS&gt;)</code>.</td>
+</tr>
+<tr>
+<td><code>--build-number</code></td>
+<td><code>&lt;n&gt;</code></td>
+<td>Unix time</td>
+<td>With <code>--archive</code>/<code>--export</code>: <code>CFBundleVersion</code>, 1 to 3 dot-separated numbers (else exit <code>2</code>). App Store Connect refuses a build number it has already seen for a version. Not persistable: a fixed one fails the second upload.</td>
+</tr>
+<tr>
+<td><code>--app-category</code></td>
+<td><code>&lt;c&gt;</code></td>
+<td><code>productivity</code></td>
+<td>With <code>--archive</code>/<code>--export</code>: the Mac app&#39;s <code>LSApplicationCategoryType</code>, as a short name (<code>utilities</code>, <code>developer-tools</code>) or the full UTI (<code>public.app-category.utilities</code>). Only Apple&#39;s App Store categories are accepted, the games subcategories (<code>action-games</code>, …) included; anything else exits <code>2</code> (<code>979601b</code>). A config-file <code>app-category</code> is ignored on runs that don&#39;t archive.</td>
 </tr>
 </tbody></table>
 </div>
 <blockquote>
-<p><strong>README discrepancy:</strong> the README shows <code>--team [&lt;id&gt;]</code> (bracketed optional argument). In <code>cli.ts</code>, <code>team</code> is <code>{ type: &quot;string&quot; }</code>, the value is <strong>not</strong> optional at the parser level: <code>--team</code> must be followed by a value (<code>auto</code> or a team id). &quot;Plain <code>--install</code> auto-detects&quot; is achieved by <em>omitting</em> <code>--team</code>, not by a bare <code>--team</code>. The README also says auto-detection reads the team from &quot;a provisioning profile&quot;. <code>detectXcodeTeam</code> never takes a team from a profile alone: only Xcode&#39;s accounts and the keychain&#39;s signing certificates nominate a team, and the profiles only pick between those.</p>
+<p><strong><code>--team</code> takes a value.</strong> In <code>cli.ts</code>, <code>team</code> is <code>{ type: &quot;string&quot; }</code>, so <code>--team</code> must be followed by <code>auto</code> or a team id; the README writes it <code>--team &lt;id|auto&gt;</code>. &quot;Plain <code>--install</code> auto-detects&quot; is achieved by <em>omitting</em> <code>--team</code>, not by a bare <code>--team</code>. <code>detectXcodeTeam</code> never takes a team from a provisioning profile alone: only Xcode&#39;s accounts and the keychain&#39;s signing certificates nominate a team, and the profiles only pick between those.</p>
 </blockquote>
 <h3 id="conversion-toggles"><a class="anchor" href="#conversion-toggles" aria-hidden="true" tabindex="-1">#</a>Conversion toggles</h3>
 <div class="table-wrap"><table>
@@ -335,7 +436,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--keep-module</code></td>
 <td></td>
 <td>off (strips it)</td>
-<td>Keep <code>background.type: &quot;module&quot;</code> instead of stripping it. Also affects <code>--analyze</code> (the preview honors this, so the previewed manifest matches an actual convert).</td>
+<td>Keep <code>background.type: &quot;module&quot;</code> instead of stripping it. The converted background page then loads the service worker as <code>&lt;script type=&quot;module&quot;&gt;</code> (<code>69b1cb4</code>). Also affects <code>--analyze</code> (the preview honors this, so the previewed manifest matches an actual convert).</td>
 </tr>
 <tr>
 <td><code>--panel-query</code></td>
@@ -356,6 +457,12 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td>Emit the shim with debug tracing enabled: <code>shimSource({ debug: true })</code> flips the compiled-in <code>__C2S_DEBUG__</code> gate to <code>true</code> and splices the persistent ring-buffer logger (<code>src/runtime/debug-ring.js</code>) into the staged shim. Every gated trace then also lands in <code>storage.local</code> under <code>__viaduct_debug_log__</code> (last 2000 entries, writes batched ~1 s), tagged with a timestamp and a <code>background</code>/<code>content</code>/<code>page</code> context label. The ring also tees <code>console.error</code>/<code>console.warn</code>. A <code>--debug</code> build additionally carries the token-gated RPC bridge (<code>src/runtime/debug-rpc.js</code>) that lets a page drive the extension headlessly; its token is written next to the report as <code>debug-rpc.token</code>. Read the log with <code>--logs</code> or the console one-liner in <a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>. A default conversion carries <strong>no</strong> ring-buffer write path and no bridge at all. Rejects <code>--no-shim</code> (exits <code>2</code>). Dev builds only.</td>
 </tr>
 <tr>
+<td><code>--icloud-sync</code></td>
+<td></td>
+<td>off</td>
+<td>Make <code>chrome.storage.sync</code> sync across the user&#39;s Macs, iPhones and iPads through iCloud key-value storage (<code>NSUbiquitousKeyValueStore</code>) instead of staying on the device (<code>src/build/icloud-sync.ts</code>, <code>src/runtime/icloud-sync.js</code>). The app and the appex both sign with <code>com.apple.developer.ubiquity-kvstore-identifier = $(TeamIdentifierPrefix)&lt;bundle id&gt;</code> (one store shared by both; on iOS too), the native handler gains the <code>__c2sSync</code> op, the staged manifest gains <code>nativeMessaging</code> (without it Safari hides <code>runtime.sendNativeMessage</code> from the background), and the bundle&#39;s <code>.storage.sync</code> is rewritten to <code>.storage.__viaductSync</code>. Needs a team-signed build from a <strong>paid</strong> Apple Developer Program team: refuses (exit <code>2</code>) no team (<code>--team</code> absent without <code>--install</code>, or nothing detected), <code>--temp-load</code>, <code>--unsigned</code>, <code>--no-shim</code>, and a team Xcode lists as a free personal team (<code>isFreeProvisioningTeam = 1</code>), since Apple gives free teams no iCloud. A detected team that can&#39;t sign fails instead of falling back to ad-hoc. Allowed with <code>--no-build</code> without a team. A change on another device arrives when the extension&#39;s background next reconciles (2 s after it starts, 1.5 s after a local write, then every minute), not instantly: the appex is short-lived, so iCloud can&#39;t push into it. Persistable. How it works: <a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a> → storage.sync over iCloud, <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a> → iCloud sync.</td>
+</tr>
+<tr>
 <td><code>--force</code></td>
 <td></td>
 <td>off</td>
@@ -365,7 +472,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--strict</code></td>
 <td></td>
 <td>off</td>
-<td>Treat warnings as blocking too (CI gate). Changes <code>countBlocking</code> to also count <code>warning</code>-severity issues (<code>src/analyze/report.ts</code> <code>countBlocking</code>). With <code>--analyze</code>, exits <code>1</code> if any warning/error remains.</td>
+<td>Treat warnings as blocking too (CI gate). Changes <code>countBlocking</code> to also count <code>warning</code>-severity issues (<code>src/analyze/report.ts</code> <code>countBlocking</code>). With <code>--analyze</code>, exits <code>1</code> if any warning or error that isn&#39;t auto-fixed remains (<code>877982c</code>).</td>
 </tr>
 </tbody></table>
 </div>
@@ -389,13 +496,43 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--json</code></td>
 <td></td>
 <td>off</td>
-<td>With <code>--analyze</code>, print a machine-readable JSON report. <strong>Only valid with <code>--analyze</code></strong> (else exit <code>2</code>). In JSON mode, even a corrupt archive / missing manifest emits parseable <code>{&quot;error&quot;: …, &quot;convertible&quot;: false}</code> rather than a stack trace.</td>
+<td>With <code>--analyze</code>, print a machine-readable JSON report. <strong>Only valid with <code>--analyze</code>, <code>--devices</code> or <code>--test</code></strong> (else exit <code>2</code>). In JSON mode, even a corrupt archive / missing manifest, or a manifest field of the wrong type that the analysis trips over, emits parseable <code>{&quot;error&quot;: …, &quot;convertible&quot;: false}</code> rather than a stack trace (<code>8cd6fd3</code>). A missing input or a failed download prints that object too, under <code>--analyze --json</code> and <code>--test --json</code>, and so does a <code>--test</code> pre-check that fails (<code>955efdf</code>). The <code>--analyze</code> report always carries <code>hostAppFeatures</code>, the features that need the Xcode-built host app (<code>nativeMessaging</code> for native messaging, <code>downloads</code> for <code>chrome.downloads</code> files, <code>proxy</code> for backend requests sent with Chrome&#39;s origin or a forbidden header), <code>[]</code> when none apply (see <a href="/viaduct-cli/docs/analyzer/">Analyzer</a>). With <code>--test</code>, print the test result as one JSON object (see <a href="#testing">Testing</a>); stdout then holds only that object, and the lines a conversion normally prints there move to stderr. A conversion that fails before the test prints <code>{&quot;ok&quot;: false, &quot;error&quot;: …}</code>.</td>
 </tr>
 <tr>
 <td><code>--report</code></td>
 <td><code>&lt;file&gt;</code></td>
 <td>,</td>
 <td>With <code>--analyze</code>, also write the report to <code>&lt;file&gt;</code>, JSON if <code>--json</code>, else Markdown. <strong>Only valid with <code>--analyze</code></strong> (else exit <code>2</code>).</td>
+</tr>
+<tr>
+<td><code>--baseline</code></td>
+<td><code>&lt;file&gt;</code></td>
+<td>,</td>
+<td>With <code>--analyze</code>, compare against an earlier <code>--analyze --json</code> report and gate the exit code only on issues it doesn&#39;t list. Issues match on category + message + file, never the line, so an issue that only moved is still known. An issue reported once per extension (<code>extensionWide</code>: the favicon, hardcoded extension URL and chrome://settings checks) matches its baseline entry in any file, so one that moved to another file doesn&#39;t count as new and doesn&#39;t fail <code>--strict</code> (<code>499b4a6</code>). Output tags each issue <code>[new]</code> or <code>[baseline]</code>, lists the ones fixed since, and the JSON gains <code>new</code> per issue plus a <code>baseline</code> object (see <a href="/viaduct-cli/docs/analyzer/">Analyzer</a>). <strong>Only valid with <code>--analyze</code></strong> and a single input (else exit <code>2</code>); a missing or malformed baseline also exits <code>2</code>. Used by the <a href="/viaduct-cli/docs/github-action/">GitHub Action</a>.</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="testing"><a class="anchor" href="#testing" aria-hidden="true" tabindex="-1">#</a>Testing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Argument</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--test</code></td>
+<td></td>
+<td>off</td>
+<td>After the build, run the extension in a hidden Safari Technology Preview and report what ran (<code>src/build/smoke.ts</code>): whether the background started, which <code>content_scripts</code> entries injected on each <code>--test-url</code>, the uncaught errors and unhandled rejections from extension contexts (these fail the run), and the <code>console.error</code> calls (reported, not failing). Exits <code>1</code> on any failure. The build is a <code>--debug</code> build (it rides on the ring buffer and the RPC bridge) with test markers added, signed with a team (auto-detected as with <code>--install</code>; no usable team exits <code>1</code> before building), and gets bundle id <code>com.viaduct.test.&lt;app&gt;</code> unless <code>--bundle-id</code> is given, so it never shares storage, enable state or an install path with a real conversion. It is registered with PlugInKit from the output directory, enabled in STP&#39;s <code>Extensions.plist</code>, and unregistered afterwards; the STP it launched is quit and its settings entry removed. Safari itself is never touched. Needs STP installed and <strong>not running</strong> (exit <code>1</code> otherwise, before building). Full walkthrough in <a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a>.</td>
+</tr>
+<tr>
+<td><code>--test-url</code></td>
+<td><code>&lt;url&gt;</code></td>
+<td><code>https://example.com/</code></td>
+<td>With <code>--test</code>, a page to open. Repeatable; pages are opened one after another in background tabs. Must be <code>http://</code> or <code>https://</code> (else exit <code>2</code>).</td>
 </tr>
 </tbody></table>
 </div>
@@ -455,7 +592,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <td><code>--config</code></td>
 <td></td>
 <td><code>./viaduct.config.json</code> if present</td>
-<td>Load defaults from a JSON file keyed by long-flag name. CLI flags override config; explicit path that doesn&#39;t exist, or a file that isn&#39;t valid JSON, exits <code>2</code>. See <a href="#config-file">Config file</a>. (<code>33e9bce</code>)</td>
+<td>Load defaults from a JSON file keyed by long-flag name. CLI flags override config; explicit path that doesn&#39;t exist, a file that isn&#39;t valid JSON, or one that isn&#39;t a JSON object, exits <code>2</code>. See <a href="#config-file">Config file</a>. (<code>33e9bce</code>)</td>
 </tr>
 <tr>
 <td><code>--list</code></td>
@@ -478,7 +615,7 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 </tbody></table>
 </div>
 <h2 id="standalone-modes"><a class="anchor" href="#standalone-modes" aria-hidden="true" tabindex="-1">#</a>Standalone modes</h2>
-<p>These modes run before the conversion path and do not take an input archive the usual way. They are checked in <code>main()</code> in this order: <code>--version</code>, <code>--help</code>, <code>--doctor</code>, <code>--devices</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>. The first one present wins.</p>
+<p>These modes run before the conversion path and do not take an input archive the usual way. They are checked in <code>main()</code> in this order: <code>--version</code>, <code>--help</code>, <code>--doctor</code>, <code>--devices</code>, <code>--list</code>, <code>--uninstall</code>, <code>--logs</code>. The first one present wins. <code>--version</code> and <code>--help</code> run before the config file is read, so they exit <code>0</code> whatever config is present (<code>df6144c</code>).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -534,23 +671,24 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
   &quot;ci&quot;: true
 }</code></pre></div>
 <ul>
-<li><strong>Precedence:</strong> a flag the user typed on the CLI always wins; config fills the rest. (Provenance is detected by scanning <code>argv</code>, including the <code>-o</code> short alias for <code>--output</code>.)</li>
-<li><strong>Allowed keys</strong> (<code>CONFIG_KEYS</code>): <code>output</code>, <code>bundle-id</code>, <code>app-name</code>, <code>min-safari</code>, <code>platforms</code>, <code>ci</code>, <code>zip</code>, <code>no-build</code>, <code>open-xcode</code>, <code>install</code>, <code>install-dir</code>, <code>no-safari-restart</code>, <code>background-launch</code>, <code>team</code>, <code>no-shim</code>, <code>no-oauth-bridge</code>, <code>keep-module</code>, <code>panel-query</code>, <code>page-script</code>, <code>force</code>, <code>strict</code>, <code>verify</code>, <code>clean</code>, <code>debug</code>. One-shot/meta flags (<code>analyze</code>, <code>doctor</code>, <code>list</code>, <code>version</code>, <code>json</code>, <code>report</code>, <code>config</code>, <code>help</code>, <code>quiet</code>, <code>verbose</code>, <code>uninstall</code>, <code>logs</code>, <code>temp-load</code>, <code>device</code>, <code>ipa</code>, <code>unsigned</code>) are <strong>not</strong> persistable.</li>
+<li><strong>Precedence:</strong> a flag the user typed on the CLI always wins; config fills the rest. (Provenance is detected by scanning <code>argv</code>, including the <code>-o</code> short alias for <code>--output</code>.) That holds for conflicts too: a config boolean (<code>install</code>, <code>no-build</code>, <code>archive</code>, <code>debug</code>, <code>icloud-sync</code>, <code>test</code>, …) that can&#39;t run with a flag typed on the command line is dropped with <code>Config &quot;&lt;key&gt;&quot; ignored: it can&#39;t run with --&lt;flag&gt;.</code> instead of failing the run. A config <code>verify</code> on a run that installs nothing is dropped with a warning too. A config <code>export</code> is a method, not a boolean, so it doesn&#39;t give way. Two typed flags that conflict, or two config keys, still exit <code>2</code> (<code>75f5225</code>).</li>
+<li><strong>Shape:</strong> the file must be a JSON object. An array, a string or <code>null</code> exits <code>2</code> with <code>Could not use &lt;path&gt;: it must be a JSON object of options …</code> (<code>df6144c</code>). <code>--version</code> and <code>--help</code> answer before the config is read, so a broken config never stops them.</li>
+<li><strong>Allowed keys</strong> (<code>CONFIG_KEYS</code>): <code>output</code>, <code>bundle-id</code>, <code>app-name</code>, <code>min-safari</code>, <code>platforms</code>, <code>ci</code>, <code>zip</code>, <code>no-build</code>, <code>open-xcode</code>, <code>install</code>, <code>install-dir</code>, <code>no-safari-restart</code>, <code>background-launch</code>, <code>team</code>, <code>no-shim</code>, <code>no-oauth-bridge</code>, <code>keep-module</code>, <code>panel-query</code>, <code>page-script</code>, <code>force</code>, <code>strict</code>, <code>verify</code>, <code>clean</code>, <code>debug</code>, <code>icloud-sync</code>, <code>test</code>, <code>archive</code>, <code>export</code>, <code>upload</code>, <code>app-category</code>. One-shot/meta flags (<code>analyze</code>, <code>doctor</code>, <code>list</code>, <code>version</code>, <code>json</code>, <code>report</code>, <code>baseline</code>, <code>config</code>, <code>help</code>, <code>quiet</code>, <code>verbose</code>, <code>uninstall</code>, <code>logs</code>, <code>temp-load</code>, <code>watch</code>, <code>device</code>, <code>ipa</code>, <code>unsigned</code>, <code>build-number</code>, <code>test-url</code>) are <strong>not</strong> persistable (<code>test-url</code> is a list, and config values are strings or booleans).</li>
 <li><strong>Type-checked:</strong> boolean keys must be a real <code>true</code>/<code>false</code>, a string like <code>&quot;false&quot;</code> is rejected (it would be truthy in JS and silently flip the flag on). Unknown keys warn and are skipped.</li>
 <li>Config-supplied values are overlaid <em>before</em> validation, so a config <code>bundle-id</code>/<code>team</code>/<code>min-safari</code> is validated exactly like a CLI one.</li>
 <li><strong>Batch:</strong> per-extension keys (<code>output</code>, <code>app-name</code>, <code>bundle-id</code>) from config are dropped with a note for batch runs.</li>
 </ul>
-<p><a id="batch-mode"></a></p>
 <h3 id="batch-mode"><a class="anchor" href="#batch-mode" aria-hidden="true" tabindex="-1">#</a>Batch mode</h3>
 <p>Passing multiple positionals converts each independently (<code>33e9bce</code>). Single-file / single-extension flags are rejected for batch and exit <code>2</code>:</p>
 <ul>
 <li><code>--output</code> (one directory can&#39;t hold several extensions, omit it; each gets its default <code>./&lt;App&gt;_Safari</code>)</li>
 <li><code>--report</code> (names a single file)</li>
+<li><code>--baseline</code> (describes one extension)</li>
 <li><code>--json</code> (emits one object per extension → not parseable as one stream; run one at a time)</li>
 <li><code>--app-name</code> / <code>--bundle-id</code> (apply to one extension)</li>
 <li><code>--ipa</code> (names a single file)</li>
 </ul>
-<p>One failing input does not abort the batch; the run exits <code>1</code> if any input failed, <code>0</code> if all succeeded. Ctrl-C mid-download is routed through cleanup so scratch dirs don&#39;t leak.</p>
+<p>One failing input does not abort the batch; the run exits <code>1</code> if any input failed, <code>0</code> if all succeeded. That includes <code>--analyze</code>: an input whose analysis throws is reported and the batch goes on (<code>8cd6fd3</code>). Ctrl-C mid-download is routed through cleanup so scratch dirs don&#39;t leak.</p>
 <h2 id="exit-codes"><a class="anchor" href="#exit-codes" aria-hidden="true" tabindex="-1">#</a>Exit codes</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -565,15 +703,15 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 </tr>
 <tr>
 <td><code>1</code></td>
-<td>Runtime failure or blocking result: conversion didn&#39;t complete, an input that doesn&#39;t exist or couldn&#39;t be downloaded, a blocking issue count <code>&gt; 0</code> without <code>--force</code>, <code>--analyze</code> found blocking issues, an install/verify the user requested didn&#39;t land, a team that reached <code>xcodebuild</code> but produced an ad-hoc (or wrong-team, or unsigned) bundle, <code>--doctor</code> failed a check, <code>--uninstall</code> or <code>--logs</code> failed (including an empty name), an iOS device build with no team that can sign, no usable iPhone or iPad (or several) for <code>--install</code>, a device with Developer Mode off for <code>--install</code>, a device install or on-device <code>--verify</code> that failed, or (in batch) any input failed.</td>
+<td>Runtime failure or blocking result: conversion didn&#39;t complete, an input that doesn&#39;t exist or couldn&#39;t be downloaded, an archive over the 2 GB expansion limit, a <code>--clean</code> that refused its directory, a blocking issue count <code>&gt; 0</code> without <code>--force</code>, <code>--analyze</code> found blocking issues (with <code>--baseline</code>, new ones), an install/verify the user requested didn&#39;t land, a team that reached <code>xcodebuild</code> but produced an ad-hoc (or wrong-team, or unsigned) bundle, <code>--doctor</code> failed a check, <code>--uninstall</code> or <code>--logs</code> failed (including an empty name), an iOS device build or <code>--archive</code> with no team that can sign, an archive that failed or an <code>--export</code>/<code>--upload</code> that failed (the archive is kept), no usable iPhone or iPad (or several) for <code>--install</code>, a device with Developer Mode off for <code>--install</code>, a device install or on-device <code>--verify</code> that failed, a <code>--test</code> that found a problem or could not run (Safari Technology Preview missing or already running, no team that can sign, a build that came out ad-hoc), or (in batch) any input failed.</td>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td>Usage error: unknown/invalid flag, invalid <code>--platforms</code>/<code>--bundle-id</code>/<code>--min-safari</code>/<code>--team</code>, a <code>--browser</code> other than <code>safari</code>, illegal flag combination (<code>--install</code> with <code>--no-build</code>/<code>--temp-load</code>, <code>--verify</code> without <code>--install</code>, <code>--debug</code> with <code>--no-shim</code>, <code>--json</code> without <code>--analyze</code> or <code>--devices</code>, <code>--report</code> without <code>--analyze</code>, <code>--result</code> without <code>--platforms ios --install</code> or in a batch, <code>--devices</code> with an input or another option, <code>--ipa</code>/<code>--device</code>/<code>--unsigned</code> without <code>--platforms ios</code>, <code>--ipa</code> with <code>--install</code> or a path not ending in <code>.ipa</code>, <code>--device</code> without <code>--install</code>/<code>--ipa</code>, <code>--unsigned</code> without <code>--ipa</code> or with <code>--team</code>/<code>--device</code>), missing <code>&lt;input&gt;</code>, a bad <code>--config</code>/batch flag. An unknown flag or a missing <code>&lt;input&gt;</code> also prints the help text.</td>
+<td>Usage error: unknown/invalid flag, invalid <code>--platforms</code>/<code>--bundle-id</code>/<code>--min-safari</code>/<code>--team</code>, a <code>--browser</code> other than <code>safari</code>, illegal flag combination (<code>--install</code> with <code>--no-build</code>/<code>--temp-load</code>, <code>--verify</code> without <code>--install</code>, <code>--debug</code> with <code>--no-shim</code>, <code>--json</code> without <code>--analyze</code> or <code>--devices</code>, <code>--report</code> or <code>--baseline</code> without <code>--analyze</code>, <code>--result</code> without <code>--platforms ios --install</code> or in a batch, <code>--devices</code> with an input or another option, <code>--ipa</code>/<code>--device</code>/<code>--unsigned</code> without <code>--platforms ios</code>, <code>--ipa</code> with <code>--install</code> or a path not ending in <code>.ipa</code>, <code>--device</code> without <code>--install</code>/<code>--ipa</code>, <code>--unsigned</code> without <code>--ipa</code> or with <code>--team</code>/<code>--device</code>, <code>--test</code> with <code>--analyze</code>/<code>--no-build</code>/<code>--temp-load</code>/<code>--install</code>/<code>--no-shim</code>/<code>--platforms ios</code>/<code>--archive</code>/<code>--export</code>/<code>--watch</code>, <code>--test-url</code> without <code>--test</code> or not <code>http(s)://</code>, <code>--watch</code> with an archive or URL input, a batch, <code>--analyze</code> or <code>--result</code>, <code>--archive</code>/<code>--export</code> with <code>--install</code>/<code>--temp-load</code>/<code>--no-build</code>/<code>--unsigned</code>/<code>--ipa</code>/<code>--device</code>/<code>--watch</code>, an unknown <code>--export</code> method, <code>--upload</code> without <code>--export app-store</code>/<code>testflight</code>, <code>--export developer-id</code> for iOS, <code>--debug</code> with an <code>app-store</code>/<code>testflight</code>/<code>developer-id</code> export, an invalid <code>--build-number</code>/<code>--app-category</code> or either without an archive, <code>--icloud-sync</code> with <code>--temp-load</code>/<code>--unsigned</code>/<code>--no-shim</code>, without a team-signed build or with a free personal team), missing <code>&lt;input&gt;</code>, a bad <code>--config</code> (missing, not JSON, or not a JSON object) or batch flag, a blank <code>--output</code>, an <code>--app-category</code> outside Apple&#39;s list. An unknown flag or a missing <code>&lt;input&gt;</code> also prints the help text.</td>
 </tr>
 <tr>
 <td><code>130</code></td>
-<td>Interrupted (SIGINT/SIGTERM); routed through cleanup. A running <code>xcodebuild</code> or <code>devicectl</code> gets the same signal first (its whole process group), and the run exits once it has stopped.</td>
+<td>Interrupted (SIGINT, SIGTERM or SIGHUP); routed through cleanup (<code>6df8c8f</code>). A running <code>xcodebuild</code> or <code>devicectl</code> gets the same signal first (its whole process group), and the run exits once it has stopped. The only way a <code>--watch</code> run ends, unless the watcher itself fails (<code>1</code>).</td>
 </tr>
 </tbody></table>
 </div>
@@ -581,7 +719,8 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <p>The blocking count comes from <code>countBlocking(issues, strict)</code>, issues with <code>severity === &quot;error&quot;</code>, plus <code>warning</code>-severity issues when <code>--strict</code>, <strong>excluding</strong> anything already <code>autoFixed</code>.</p>
 <ul>
 <li><strong>Convert path</strong> (<code>src/convert.ts</code>): if blocking <code>&gt; 0</code> and <strong>not</strong> <code>--force</code>, it prints <code>&quot;&lt;n&gt; blocking … Re-run with --force to convert anyway.&quot;</code> and the run exits <code>1</code>. <code>--force</code> proceeds regardless. <code>--strict</code> widens what counts as blocking.</li>
-<li><strong>Analyze path</strong> (<code>--analyze</code>): returns <code>1</code> when the blocking count is <code>&gt; 0</code>, else <code>0</code>. Because auto-fixed issues are excluded, <code>--analyze</code> and a real convert agree on the verdict. With <code>--strict</code>, <code>--analyze</code> exits <code>1</code> if <strong>any</strong> warning or error is present. The analyze exit code was fixed in <code>146b6ca</code> (and <code>process.exitCode</code> is set rather than calling <code>process.exit()</code> so a piped <code>--json</code> payload isn&#39;t truncated).</li>
+<li><strong>Analyze path</strong> (<code>--analyze</code>): returns <code>1</code> when the blocking count is <code>&gt; 0</code>, else <code>0</code>. Because auto-fixed issues are excluded, <code>--analyze</code> and a real convert agree on the verdict. With <code>--strict</code>, <code>--analyze</code> exits <code>1</code> if <strong>any</strong> warning or error that isn&#39;t auto-fixed remains. The analyze exit code was fixed in <code>146b6ca</code> (and <code>process.exitCode</code> is set rather than calling <code>process.exit()</code> so a piped <code>--json</code> payload isn&#39;t truncated).</li>
+<li><strong>Analyze with <code>--baseline</code></strong>: the same <code>countBlocking(…, strict)</code>, but over the issues the baseline doesn&#39;t list. A known error doesn&#39;t fail the run; a new one does. With <code>--strict</code> a new warning fails it too, a known one doesn&#39;t. <code>--force</code> doesn&#39;t change the analyze exit code, with or without a baseline. The JSON <code>blocking</code> and <code>convertible</code> still describe the whole extension (what a convert would do); the gate count is <code>baseline.blocking</code>.</li>
 </ul>
 <h2 id="common-recipes"><a class="anchor" href="#common-recipes" aria-hidden="true" tabindex="-1">#</a>Common recipes</h2>
 <p>Convert directly from a Chrome Web Store URL (the <code>.crx</code> is fetched automatically):</p>
@@ -590,15 +729,29 @@ viaduct --logs &lt;name&gt;              # dump a --debug build's persisted debu
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --analyze</code></pre></div>
 <p>Machine-readable analysis for CI (pipe to <code>jq</code>):</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --analyze --json | jq '.convertible'</code></pre></div>
+<p>Build and check the conversion in a hidden Safari Technology Preview, on two pages, with a JSON verdict for CI (STP must be closed):</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --test --test-url https://example.com/ --test-url https://github.com/ --json | jq '.ok, .failures'</code></pre></div>
 <p>Strict CI gate, fail the analysis if there is any warning or error:</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --analyze --strict</code></pre></div>
-<p>Stage for Safari 18 &quot;Add Temporary Extension…&quot; (no Xcode, no build):</p>
+<p>Fail only on issues introduced since a saved report (the <a href="/viaduct-cli/docs/github-action/">GitHub Action</a> does this on every pull request):</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension --analyze --json --report viaduct-baseline.json   # once, commit the file
+viaduct ./my-extension --analyze --baseline viaduct-baseline.json        # exits 1 only on new blocking issues</code></pre></div>
+<p>Stage for Safari&#39;s &quot;Add Temporary Extension…&quot; (no Xcode, no build):</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.crx --temp-load
-# then in Safari: Develop → Add Temporary Extension… → pick the staged folder</code></pre></div>
+# then in Safari: Settings → Developer → Add Temporary Extension… → pick the staged folder</code></pre></div>
+<p>Iterate on an unpacked extension: restage on every save, then hit Reload in Safari:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension --temp-load --watch</code></pre></div>
 <p>Generate the Xcode project but skip <code>xcodebuild</code> (open it yourself):</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --no-build --open-xcode</code></pre></div>
+<p>Add Swift of your own, then pick up a new version of the extension without losing it. Write it in <code>ViaductNativeHooks.swift</code> or in files you add to the project; re-running into the same <code>-o</code> keeps them:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip -o MyExt_Safari --no-build
+# edit MyExt_Safari/&lt;App&gt;/&lt;App&gt; Extension/ViaductNativeHooks.swift, add files in Xcode
+viaduct ./my-extension-v2.zip -o MyExt_Safari --install</code></pre></div>
 <p>CI / TestFlight-safe build (clean-copy resources instead of symlinking):</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --ci</code></pre></div>
+<p>Archive for distribution and upload to TestFlight (internal testers), with an explicit build number:</p>
+<div class="code"><pre><code class="language-bash">viaduct ./my-extension --export testflight --upload --build-number 42
+# --export developer-id for a Mac app you hand out yourself (notarize it afterwards)</code></pre></div>
 <p>Build, sign with an auto-detected Apple team, and install to Safari (persists across restarts):</p>
 <div class="code"><pre><code class="language-bash">viaduct ./my-extension.zip --install --team auto
 # (plain --install also auto-detects the team; use an explicit ID to pin it: --team A1B2C3D4E5)</code></pre></div>
@@ -622,6 +775,7 @@ viaduct --list</code></pre></div>
 <ul>
 <li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a>, how an input becomes a staged/built Safari extension.</li>
 <li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a>, the issue checks behind <code>--analyze</code> and the blocking-vs-warning model.</li>
+<li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a>, <code>--analyze --baseline</code> on every pull request.</li>
 <li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>, Xcode project generation, signing, and Safari registration (<code>--install</code>, <code>--team</code>, <code>--verify</code>).</li>
 <li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a>, the compatibility shim injected unless <code>--no-shim</code>.</li>
 <li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a>, Safari-specific constraints (e.g. the 4-shortcut <code>commands</code> cap <code>d3fcb9a</code>, stripped permission tokens <code>774d0a8</code>).</li>
@@ -652,7 +806,7 @@ viaduct --list</code></pre></div>
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

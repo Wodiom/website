@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Firefox Quirks · Lavaduct CLI docs","description":"Firefox implements most of chrome.* itself, so lavaduct's shim is much smaller than the Safari engine's. The gaps that remain are specific, and each one…","url":"https://wodiom.com/lavaduct-cli/docs/firefox-quirks/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Firefox Quirks","item":"https://wodiom.com/lavaduct-cli/docs/firefox-quirks/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -490,6 +490,12 @@
 <p><strong>Workaround.</strong> For a bundle whose code holds its Chrome ID, <code>runtime.sendMessage</code> and <code>runtime.connect</code> replace a first argument equal to the Chrome ID (any case) with <code>runtime.id</code>. A lone string to <code>sendMessage</code> is a message, as in Chrome. lavaduct&#39;s own <code>lavaduct-*</code> files don&#39;t count toward the gate.</p>
 <p><strong>Source.</strong> <code>src/runtime/firefox-compat-shim.js</code> <code>installOwnChromeIdMessages</code>; gate <code>chromeIdLiteral</code> in <code>scanUsage</code> (<code>src/runtime/shim.ts</code>, CONFIG <code>ownIdMessages</code>). Commit <code>d2bf45a</code>.</p>
 <p><strong>Tests.</strong> <code>test/shim-own-chrome-id-messages.test.js</code> (vm, and a Firefox run: an extension page reaches its background&#39;s <code>onMessage</code> and <code>onConnect</code> through the Chrome ID).</p>
+<h3 id="e13-a-ports-ondisconnect-runs-with-lasterror-null"><a class="anchor" href="#e13-a-ports-ondisconnect-runs-with-lasterror-null" aria-hidden="true" tabindex="-1">#</a>E13. A port&#39;s <code>onDisconnect</code> runs with <code>lastError</code> null</h3>
+<p><strong>Firefox.</strong> Chrome says why a port went down through <code>runtime.lastError</code> while the port&#39;s <code>onDisconnect</code> listeners run: &quot;Could not establish connection. Receiving end does not exist.&quot; for a <code>connect</code> nobody answered, &quot;Specified native messaging host not found.&quot; for <code>connectNative</code> to a host that isn&#39;t installed. Firefox 161 puts the error on <code>port.error</code> (&quot;No such native application <name>&quot;) and leaves <code>lastError</code> null.</p>
+<p><strong>Symptom.</strong> Adobe Acrobat&#39;s background checks for its native host with <code>&quot;Specified native messaging host not found.&quot; === chrome.runtime.lastError.message</code> in <code>onDisconnect</code>, and threw &quot;can&#39;t access property &quot;message&quot;, chrome.runtime.lastError is null&quot;. Code that tests <code>lastError</code> there never sees the failure.</p>
+<p><strong>Workaround.</strong> For a bundle that reads <code>lastError</code> and listens for <code>onDisconnect</code>, ports from <code>runtime.connect</code>, <code>runtime.connectNative</code> and <code>tabs.connect</code> get an <code>onDisconnect</code> whose listeners run with <code>lastError</code> set to the port&#39;s error on every namespace. Firefox&#39;s native messaging errors are put in Chrome&#39;s words (host not found, access forbidden); other messages pass as they are. The add-on&#39;s function is wrapped once per port, keyed by itself, so <code>removeListener</code> and <code>hasListener</code> still find it. Ports handed to <code>onConnect</code> listeners aren&#39;t wrapped.</p>
+<p><strong>Source.</strong> <code>src/runtime/firefox-compat-shim.js</code> <code>installPortDisconnectError</code>, <code>chromePortError</code>; gate <code>ON_DISCONNECT_RE</code> and <code>LAST_ERROR_RE</code> in <code>src/runtime/shim.ts</code> (CONFIG <code>portDisconnectError</code>). Commit <code>0f36797</code>.</p>
+<p><strong>Tests.</strong> <code>test/shim-port-disconnect-last-error.test.js</code>, <code>test/firefox-port-disconnect-last-error.test.js</code> (Firefox-driven).</p>
 <hr>
 <h2 id="f-apis-firefox-lacks-or-answers-differently"><a class="anchor" href="#f-apis-firefox-lacks-or-answers-differently" aria-hidden="true" tabindex="-1">#</a>F. APIs Firefox lacks or answers differently</h2>
 <p>See <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a> for how each part is gated. Most parts are only emitted for an add-on whose code uses the API.</p>
@@ -764,6 +770,18 @@
 <p><strong>Workaround.</strong> None needed.</p>
 <p><strong>Source.</strong> Seen in the round of 2026-11-14.</p>
 <p><strong>Tests.</strong> None.</p>
+<h3 id="f34-webnavigation-filters-need-a-url-list-and-nothing-else"><a class="anchor" href="#f34-webnavigation-filters-need-a-url-list-and-nothing-else" aria-hidden="true" tabindex="-1">#</a>F34. <code>webNavigation</code> filters need a url list and nothing else</h3>
+<p><strong>Firefox.</strong> Every key of Chrome&#39;s <code>webNavigation</code> event filter is optional: <code>addListener(fn, {})</code> hears every navigation, and keys Chrome doesn&#39;t filter on are ignored. Firefox 161&#39;s schema requires a non-empty <code>url</code> array and refuses any other key: &quot;Type error for parameter filters (Property &quot;url&quot; is required)&quot; or &quot;(Unexpected property &quot;frameType&quot;)&quot;, thrown from <code>addListener</code>.</p>
+<p><strong>Symptom.</strong> Adobe Acrobat registers <code>onBeforeNavigate.addListener(handler, { frameType: &quot;outermost_frame&quot; })</code> in the middle of a comma expression in its service worker. The throw ended the statement, so neither that listener nor the ones after it were added.</p>
+<p><strong>Workaround.</strong> For a bundle that names <code>webNavigation</code>, every <code>webNavigation</code> event&#39;s <code>addListener</code> takes a filter object without <code>url</code> as no filter, and passes one with <code>url</code> on as <code>{ url }</code> alone. Firefox still checks the url list itself, so an empty list or a wrong type throws as it does in Chrome. The add-on&#39;s function goes to Firefox unchanged.</p>
+<p><strong>Source.</strong> <code>src/runtime/firefox-compat-shim.js</code> <code>installWebNavigationFilters</code>; gate <code>WEB_NAVIGATION_RE</code> in <code>src/runtime/shim.ts</code> (CONFIG <code>webNavigationFilters</code>). Commit <code>0f36797</code>.</p>
+<p><strong>Tests.</strong> <code>test/shim-webnavigation-filters.test.js</code>, <code>test/firefox-webnavigation-filter.test.js</code> (Firefox-driven).</p>
+<h3 id="f35-runtimelasterror-is-null-not-undefined-when-there-is-no-error"><a class="anchor" href="#f35-runtimelasterror-is-null-not-undefined-when-there-is-no-error" aria-hidden="true" tabindex="-1">#</a>F35. <code>runtime.lastError</code> is null, not undefined, when there is no error</h3>
+<p><strong>Firefox.</strong> Chrome&#39;s <code>runtime.lastError</code> is <code>undefined</code> outside a failed call&#39;s callback. Firefox 161&#39;s is <code>null</code>, at top level and in a callback that succeeded.</p>
+<p><strong>Symptom.</strong> LastPass turns off the browser&#39;s own password saving through <code>privacy.services.passwordSavingEnabled.set</code> and checks <code>void 0 === chrome.runtime.lastError</code> in the callback, so a change that worked rejects with &quot;Oops, we couldn&#39;t update your setting, please do so manually&quot;. Found in its code during the round of 2026-12-16; the prompt itself wasn&#39;t driven in Firefox.</p>
+<p><strong>Workaround.</strong> For a bundle that compares <code>lastError</code> with <code>undefined</code> (<code>void 0</code>, <code>undefined</code> or <code>typeof</code>), <code>runtime.lastError</code> and <code>extension.lastError</code> keep Firefox&#39;s getter and setter and read <code>null</code> as <code>undefined</code>. Reading the property still goes through Firefox&#39;s getter, so Firefox&#39;s &quot;Unchecked lastError&quot; bookkeeping is unchanged.</p>
+<p><strong>Source.</strong> <code>src/runtime/firefox-compat-shim.js</code> <code>installLastErrorUndefined</code>; gate <code>LAST_ERROR_UNDEFINED_RE</code> in <code>src/runtime/shim.ts</code> (CONFIG <code>lastErrorUndefined</code>). Commit <code>0f36797</code>.</p>
+<p><strong>Tests.</strong> <code>test/shim-last-error-undefined.test.js</code>, <code>test/firefox-last-error-undefined.test.js</code> (Firefox-driven).</p>
 <hr>
 <h2 id="g-side-panel-to-sidebar"><a class="anchor" href="#g-side-panel-to-sidebar" aria-hidden="true" tabindex="-1">#</a>G. Side panel to sidebar</h2>
 <p>Firefox has no side panel. It has a sidebar: one per window, opened by the user or from a user action, and shown across every tab of that window. See <a href="/lavaduct-cli/docs/runtime-shim/">Runtime Shim</a>.</p>
@@ -1388,7 +1406,7 @@
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

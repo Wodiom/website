@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Architecture · Viaduct CLI docs","description":"Contributor-facing overview of how viaduct is structured and how a conversion flows through it. For step-by-step depth on each conversion stage, see…","url":"https://wodiom.com/viaduct-cli/docs/architecture/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Architecture","item":"https://wodiom.com/viaduct-cli/docs/architecture/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
       <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
-      <span>Viaduct</span><b class="brand-cli">CLI</b>
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/viaduct-cli/#features">Features</a>
@@ -57,7 +57,7 @@
         <p class="side-group">Understand</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/" aria-current="page">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
         <p class="side-group">Use</p>
-        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
         <p class="side-group">Subsystems</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
         <p class="side-group">Contribute</p>
@@ -93,7 +93,7 @@
 </tr>
 <tr>
 <td>Node</td>
-<td><code>&gt;=18</code> (uses <code>node:util</code> <code>parseArgs</code>, <code>structuredClone</code>, etc.)</td>
+<td><code>&gt;=18.11</code> (<code>4cee6e2</code>; uses <code>node:util</code> <code>parseArgs</code>, <code>structuredClone</code>, etc.)</td>
 </tr>
 <tr>
 <td>Platform</td>
@@ -115,6 +115,7 @@
 <div class="code"><pre><code>src/
 ├── cli.ts            entry point — arg/config parsing, subcommands, calls convert()
 ├── convert.ts        the orchestrator — runs the whole pipeline in order
+├── watch.ts          --watch: watch the source dir, classify changes, re-run convert()
 ├── types.ts          Manifest, Issue, ConvertOptions, ConvertResult, Platforms, Severity
 ├── util.ts           run() (child_process), logging (info/ok/warn/fail), moveBundle, commandExists
 ├── paths.ts          single source of truth for bundled-asset dirs (templates/, runtime/)
@@ -141,6 +142,7 @@
 │   ├── packager.ts     run the Apple packager, patch bundle ids/version, native handler, xcodebuild
 │   ├── xcproj.ts       read/patch the Xcode project file (project.pbxproj, or Xcode 27's JSON project.xcproj)
 │   ├── appicon.ts      Icon Composer AppIcon.icon (system derives every icon style) beside the packager's asset catalog
+│   ├── developer-files.ts  ViaductNativeHooks.swift, and carrying developer files into a re-run's new project
 │   ├── installer.ts    move app → ~/Applications, register with Safari, uninstall, broker agent
 │   ├── tempload.ts     write Safari-18 &quot;Add Temporary Extension…&quot; instructions
 │   ├── verify.ts       check pluginkit registered/enabled the extension; read back its signature
@@ -167,6 +169,10 @@
 <tr>
 <td><code>convert.ts</code></td>
 <td>The orchestrator. A single <code>convert(opts)</code> function that runs the full pipeline (see below) inside a scratch dir with SIGINT/SIGTERM cleanup. Owns the blocking-error gate and the input↔output overlap guard.</td>
+</tr>
+<tr>
+<td><code>watch.ts</code></td>
+<td><code>--watch</code>. Snapshots the source tree (<code>snapshotTree</code>, skipping <code>isIgnored</code> paths), debounces file events (<code>createDebouncer</code>), sorts a diff into content vs. structural (<code>classifyChanges</code>), picks restage or full conversion for the run&#39;s mode (<code>planAction</code>), and calls <code>convert()</code> again, with <code>stageOnly</code> for a <code>--no-build</code> restage. See <a href="/viaduct-cli/docs/cli-reference/#watch">CLI Reference</a>.</td>
 </tr>
 <tr>
 <td><code>types.ts</code></td>
@@ -303,6 +309,10 @@
 <td><code>writeAppearanceAwareIcon(...)</code> writes an Icon Composer <code>AppIcon.icon</code> (one white fill plus the extension&#39;s glyph; macOS 27 derives Dark/Clear/Tinted from it) next to every asset catalog and registers it in the project file (pbxproj or xcproj); <code>sourceIconFor</code> picks the glyph, <code>imageSize</code> sizes it, <code>glyphStats</code> / <code>invertsInDark</code> decide whether a dark silhouette is repainted white; <code>xcodeMajorVersion</code> gates it on Xcode 26+.</td>
 </tr>
 <tr>
+<td><code>developer-files.ts</code></td>
+<td><code>ensureNativeHooks</code> writes <code>ViaductNativeHooks.swift</code> beside the generated handler once and registers it in the handler&#39;s targets. <code>setAsidePreviousProject</code> / <code>finishProject</code> / <code>settlePreviousProject</code> carry the files a developer added to the project, and their target membership, across the packager&#39;s <code>--force</code> wipe on a re-run; <code>cleanOutputDir</code> is <code>--clean</code>. <code>readProjectModel</code> / <code>registerFiles</code> read and add file references in either project format. See <a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>.</td>
+</tr>
+<tr>
 <td><code>installer.ts</code></td>
 <td><code>installToSafari(...)</code> moves the built app into <code>~/Applications</code> and registers it with LaunchServices/Safari; <code>uninstallFromSafari</code>, <code>listSafariExtensions</code> / <code>parsePluginkitList</code>, and cleanup of the broker LaunchAgent earlier installs wrote (<code>removeLegacyBrokerAgent</code>).</td>
 </tr>
@@ -364,10 +374,12 @@ raiseMinVersionForMainWorld         manifest/manifest  → strict_min_version �
 writeManifest + injectPopupSizing   manifest + runtime → write manifest.json, size the popup/side panel
 writeReportFile                     analyze/report.ts  → &lt;output&gt;/CONVERSION_REPORT.md
 ── if --temp-load: writeTempLoadInstructions and STOP ──
+setAsidePreviousProject             build/developer-files → move an earlier run's project out of the packager's way
 runPackager                         build/packager.ts  → safari-web-extension-packager → .xcodeproj
 patchProjectBundleIds + setBuildVersion   build/packager → unique bundle ids + per-build version
 writeAppearanceAwareIcon            build/appicon.ts   → (Xcode 26+) AppIcon.icon that follows Light/Dark Mode
-writeNativeHandler / writeAppBroker build/packager.ts  → (if proxy hosts, nativeMessaging, or downloads)
+writeNativeHandler / writeAppBroker build/packager.ts  → (if proxy hosts, nativeMessaging, downloads, or earlier hooks) + ViaductNativeHooks.swift
+finishProject                       build/developer-files → developer files back with their targets, edits saved, record written
 ── if --no-build: STOP with the project ──
 buildXcodeProject → verifyBuiltBundleId   build/packager → xcodebuild, then confirm compiled ids
 ── if --install: installToSafari, else moveBundle to a stable path ──</code></pre></div>
@@ -427,7 +439,7 @@ buildXcodeProject → verifyBuiltBundleId   build/packager → xcodebuild, then 
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

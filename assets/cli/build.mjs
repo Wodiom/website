@@ -32,8 +32,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const SITE = 'https://wodiom.com';
 const STUDIO = 'Wodiom';
-const CSS = '/assets/cli/cli.css?v=1';
-const JS = '/assets/cli/cli.js?v=1';
+const CSS = '/assets/cli/cli.css?v=2';
+const JS = '/assets/cli/cli.js?v=2';
 const NAV_CSS = '/viaduct/assets/nav.css?v=7';
 const NAV_JS = '/viaduct/assets/nav.js?v=7';
 
@@ -231,8 +231,14 @@ async function renderDiagrams(p, sources) {
 }
 
 // --------------------------------------------------------------- markdown --
-// Turns a wiki href into a site URL when it points at one of the wikis.
+// Turns a wiki href into a site URL when it points at one of the wikis or at
+// this site. Pages here are folders, so their links end in a slash.
 function resolveHref(href, p) {
+  const own = /^https?:\/\/(?:www\.)?wodiom\.com(\/[^?#]*)?([?#].*)?$/i.exec(href);
+  if (own) {
+    const route = own[1] || '/';
+    return `${/\/$|\.[^/]*$/.test(route) ? route : `${route}/`}${own[2] || ''}`;
+  }
   const abs = /^https?:\/\/github\.com\/(?:magicelk235|Wodiom)\/([^/]+)\/wiki\/?([^#?]*)(?:#(.*))?$/i.exec(href);
   if (abs) {
     const repo = abs[1].toLowerCase();
@@ -247,10 +253,30 @@ function resolveHref(href, p) {
   return p.names.has(page) ? urlOf(p, page, hash) : href;
 }
 
+// The wikis write <a id="…"></a> on the line above some headings. Those ids are
+// taken before any heading gets its slug, so no id appears twice; an anchor
+// right above a heading goes to that heading, which drops it when it only
+// repeats the heading's own slug.
+function claimAnchors(marked, tokens, state) {
+  marked.walkTokens(tokens, (token) => {
+    const id = token.type === 'html' && /^<a\s+(?:id|name)="([^"]+)"/.exec(token.raw)?.[1];
+    if (id) state.ids.add(id);
+  });
+  for (let i = tokens.length - 1; i > 0; i--) {
+    if (tokens[i].type !== 'heading' || tokens[i - 1].type !== 'paragraph') continue;
+    const id = /^<a\s+(?:id|name)="([^"]+)"><\/a>\s*$/.exec(tokens[i - 1].raw)?.[1];
+    if (!id) continue;
+    tokens[i].anchor = id;
+    tokens.splice(i - 1, 1);
+  }
+  return tokens;
+}
+
 function makeRenderer(p, state) {
   const marked = new Marked({ gfm: true });
   const base = new Renderer();
   marked.use({
+    hooks: { processAllTokens: (tokens) => claimAnchors(marked, tokens, state) },
     extensions: [{
       name: 'wikilink',
       level: 'inline',
@@ -270,13 +296,16 @@ function makeRenderer(p, state) {
       if (token.type === 'link') token.href = resolveHref(token.href, p);
     },
     renderer: {
-      heading({ tokens, depth }) {
+      heading({ tokens, depth, anchor }) {
         const inner = this.parser.parseInline(tokens);
         const text = plain(inner);
+        if (anchor) state.ids.delete(anchor);
         const id = githubSlug(text, state.ids);
-        if (depth === 1 && !state.title) { state.title = text; return ''; }
+        const extra = anchor && anchor !== id ? `<p><a id="${esc(anchor)}"></a></p>\n` : '';
+        if (extra) state.ids.add(anchor);
+        if (depth === 1 && !state.title) { state.title = text; return extra; }
         if (depth === 2) state.toc.push({ id, text });
-        return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${inner}</h${depth}>\n`;
+        return `${extra}<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${inner}</h${depth}>\n`;
       },
       code({ text, lang }) {
         if ((lang || '').trim() === 'mermaid') {
@@ -302,7 +331,7 @@ function nav(p) {
   <nav class="nav-pill" aria-label="Primary">
     <a href="/${p.dir}/" class="brand" aria-label="${p.name} home">
       <img src="${p.mark.src}" width="${p.mark.w}" height="${p.mark.h}" alt="">
-      <span>${p.mark.word}</span><b class="brand-cli">CLI</b>
+      <span>${p.mark.word}</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/${p.dir}/#features">Features</a>

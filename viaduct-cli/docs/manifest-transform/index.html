@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Manifest Transform · Viaduct CLI docs","description":"How viaduct rewrites a Chrome manifest.json into one Safari will load, plus the declarativeNetRequest sanitizer and the Safari compat-data tables that…","url":"https://wodiom.com/viaduct-cli/docs/manifest-transform/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Manifest Transform","item":"https://wodiom.com/viaduct-cli/docs/manifest-transform/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
       <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
-      <span>Viaduct</span><b class="brand-cli">CLI</b>
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/viaduct-cli/#features">Features</a>
@@ -57,7 +57,7 @@
         <p class="side-group">Understand</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
         <p class="side-group">Use</p>
-        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
         <p class="side-group">Subsystems</p>
         <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/" aria-current="page">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
         <p class="side-group">Contribute</p>
@@ -122,8 +122,8 @@
 </tr>
 <tr>
 <td><code>version</code></td>
-<td><strong>Clamped</strong></td>
-<td>Xcode needs dot-separated integers, ≤ 3 components, each ≤ 65535; keep leading numeric parts, stop at the first non-numeric, else fall back to <code>1.0.0</code>.</td>
+<td><strong>Clamped</strong> when it is a string</td>
+<td>Xcode needs dot-separated integers, ≤ 3 components, each ≤ 65535; keep leading numeric parts, stop at the first non-numeric, else fall back to <code>1.0.0</code>. A non-string <code>version</code> is a blocking <a href="/viaduct-cli/docs/analyzer/">Analyzer</a> error; under <code>--force</code> it passes through unchanged <code>(4a7a8f8)</code>.</td>
 <td><code>transformManifest</code></td>
 </tr>
 <tr>
@@ -145,6 +145,12 @@
 <td><code>transformManifest</code></td>
 </tr>
 <tr>
+<td><code>&lt;all_urls&gt;</code> for the CDP shim</td>
+<td><strong>Added</strong> when the <code>debugger</code> shim is on: to <code>host_permissions</code> for MV3, to <code>permissions</code> for MV2, never twice</td>
+<td>CDP attaches to any tab. Safari reads <code>host_permissions</code> only under MV3, so in an MV2 manifest it would grant nothing (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> A13).</td>
+<td><code>transformManifest</code> <code>(8965ee2)</code></td>
+</tr>
+<tr>
 <td>MV2 <code>background.persistent</code></td>
 <td><strong>Forced <code>false</code></strong></td>
 <td>Safari does not honor a persistent MV2 background page.</td>
@@ -153,7 +159,7 @@
 <tr>
 <td>MV3 <code>background.type: &quot;module&quot;</code></td>
 <td><strong>Deleted</strong> (unless <code>--keep-module</code>)</td>
-<td>A module background produces silent popup / listener failures on Safari.</td>
+<td>A module background produces silent popup / listener failures on Safari. When <code>--keep-module</code> keeps it, the converted background page loads the worker as <code>&lt;script type=&quot;module&quot;&gt;</code> <code>(69b1cb4)</code>.</td>
 <td><code>transformManifest</code></td>
 </tr>
 <tr>
@@ -206,13 +212,13 @@
 </tr>
 <tr>
 <td><code>action</code> / <code>browser_action</code></td>
-<td><strong>Normalized</strong> to the key valid for this MV; a mismatched key is migrated, a duplicate wrong key deleted; a <code>default_popup</code> is wired only when safe</td>
-<td>Safari rejects <code>action</code> in an MV2 manifest and ignores <code>browser_action</code> under MV3; wiring a popup onto a code-driven button hijacks the click.</td>
+<td><strong>Normalized</strong> to the key valid for this MV; a mismatched key is migrated, a duplicate wrong key deleted. A missing <code>default_popup</code> is filled from <code>side_panel.default_path</code>, or else guessed from a root <code>popup.html</code> / <code>sidepanel.html</code> / <code>panel.html</code> / <code>index.html</code>, but the guess runs only when the source declared <code>action</code>, <code>browser_action</code> or <code>page_action</code> (an empty <code>{}</code> counts) and the background registers no action <code>onClicked</code></td>
+<td>Safari rejects <code>action</code> in an MV2 manifest and ignores <code>browser_action</code> under MV3; wiring a popup onto a code-driven button hijacks the click. An extension with no declared action never asked for a toolbar button, and its <code>index.html</code> is usually a new-tab or options page that would open whole in a popover <code>(65cd5b1)</code>. The declared side panel is still wired without an action, because the sidePanel emulation needs it.</td>
 <td><code>transformManifest</code></td>
 </tr>
 <tr>
 <td><code>content_scripts[].js</code></td>
-<td><strong>Shim + polyfill prepended</strong> (order: <code>[polyfill, shim, ...original]</code>); <code>world:&quot;MAIN&quot;</code> scripts skipped</td>
+<td><strong>Shim + polyfill prepended</strong> (order: <code>[polyfill, shim, ...original]</code>); <code>world:&quot;MAIN&quot;</code> scripts skipped, and so are <code>null</code> entries <code>(4a7a8f8)</code></td>
 <td>The page context has no <code>chrome</code>/<code>browser</code>; the bundled polyfill throws there.</td>
 <td><code>transformManifest</code></td>
 </tr>
@@ -235,10 +241,11 @@
 <h3 id="toolbar-button-behavior-popover-free-toggle--synthetic-popup"><a class="anchor" href="#toolbar-button-behavior-popover-free-toggle--synthetic-popup" aria-hidden="true" tabindex="-1">#</a>Toolbar-button behavior: popover-free toggle &amp; synthetic popup</h3>
 <p><code>(e9ba1e3)</code> Safari never dispatches <code>action.onClicked</code> to a converted background, so a popup-less, code-driven toolbar button is inert. The pipeline (<code>convert.ts</code>) prefers, in order:</p>
 <ol>
-<li><strong><code>wireActionHotkey</code></strong>: a <strong>popover-free</strong> in-page hotkey that toggles the extension; the toolbar button stays inert, avoiding the popover Safari draws for any toolbar popup.</li>
+<li><strong><code>wireActionHotkey</code></strong>: a <strong>popover-free</strong> in-page hotkey that toggles the extension; the toolbar button stays inert, avoiding the popover Safari draws for any toolbar popup. The run prints its shortcut in Mac terms, e.g. <code>✓ Action hotkey: Command+Shift+U</code>, since a command&#39;s <code>Ctrl</code> is ⌘ on macOS; with no usable declared command it is <code>Control+Shift+Y</code> <code>(d4bb723)</code>.</li>
 <li><strong><code>wireActionClickBridge</code></strong>: fallback <strong>synthetic popup</strong> (<code>__viaduct-action.html</code>) that, on open, replays the shim-captured <code>onClicked</code> listeners for the active tab and closes itself.</li>
 </ol>
-<p><code>transformManifest</code> deliberately <strong>does not</strong> guess a <code>default_popup</code> when the background registers <code>action.onClicked</code>, it leaves the slot empty so the click bridge can replay the real handler instead of hijacking it into an orphan popover <code>(5b1bd03)</code>. This is a high-level summary; the full popover mechanics are on <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong>.</p>
+<p>Neither runs for an action that has a <code>default_popup</code>: Chrome opens that popup and never fires <code>onClicked</code>, so the button already works, and its <code>_execute_action</code> command is never consumed as the hotkey <code>(7f059f6)</code>.</p>
+<p><code>transformManifest</code> deliberately <strong>does not</strong> guess a <code>default_popup</code> when the background registers <code>action.onClicked</code>, it leaves the slot empty so the click bridge can replay the real handler instead of hijacking it into an orphan popover <code>(5b1bd03)</code>. Only an <code>onClicked.addListener</code> on the action counts (<code>action</code>, <code>browserAction</code>, <code>pageAction</code>, or an alias in a file that reads one of them); a background that registers only <code>contextMenus.onClicked</code> or <code>notifications.onClicked</code> still gets the guess <code>(7f059f6)</code>. This is a high-level summary; the full popover mechanics are on <strong><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></strong> A5.</p>
 <h3 id="page-world-injections--worldmain"><a class="anchor" href="#page-world-injections--worldmain" aria-hidden="true" tabindex="-1">#</a>Page-world injections → <code>world:&quot;MAIN&quot;</code></h3>
 <p><code>(d35e3ad)</code> A content script that injects a page-world <code>&lt;script src=getURL(X)&gt;</code> is CSP-blocked in Safari (Chrome exempts web-accessible-resource scripts from the page CSP; Safari doesn&#39;t). <code>wirePageWorldMainInjection</code> (<code>src/runtime/shim.ts</code>, called from <code>convert.ts</code>) re-declares each such <code>X</code> as a <code>world:&quot;MAIN&quot;</code> content script, which Safari runs CSP-exempt (Safari 18.4+). Note <code>transformManifest</code> treats existing MAIN-world scripts as read-only (skips prepending the polyfill to them), because they run where <code>chrome</code>/<code>browser</code> do not exist.</p>
 <h3 id="chrome-extension-scheme-references"><a class="anchor" href="#chrome-extension-scheme-references" aria-hidden="true" tabindex="-1">#</a><code>chrome-extension:</code> scheme references</h3>
@@ -250,13 +257,15 @@
 <hr>
 <h2 id="b-dnr-sanitizer-applydnr"><a class="anchor" href="#b-dnr-sanitizer-applydnr" aria-hidden="true" tabindex="-1">#</a>B) DNR sanitizer, <code>applyDnr</code></h2>
 <p><code>src/manifest/dnr.ts</code>, called from <code>convert.ts</code>. <code>applyDnr(stageDir, manifest)</code> sanitizes <code>declarativeNetRequest</code> static rule files on disk and returns human-readable <code>notes</code> (surfaced as warnings). It iterates <code>manifest.declarative_net_request.rule_resources</code>.</p>
-<p><strong>Drops <code>modifyHeaders</code> action rules</strong>, via the exported <code>stripModifyHeaders(rules)</code>. Safari accepts a header rule, stores it, lists it back, and never applies it — measured, with a <code>block</code> rule in the same call blocking as the control (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1). They are dead weight in a rule store that has a cap, and a header name off WebKit&#39;s allowlist makes <code>update{Session,Dynamic}Rules</code> throw <em>synchronously</em> and take the batch&#39;s working rules with it. The file is rewritten and a note reports the count. The runtime shim drops the same rules from dynamic <code>updateSessionRules</code> / <code>updateDynamicRules</code>, but static <code>rule_resources</code> files load straight from disk and never pass through it, hence this pass. <code>block</code> / <code>redirect</code> / <code>allow</code> / <code>upgradeScheme</code> rules pass through untouched.</p>
+<p><strong>Drops <code>modifyHeaders</code> action rules</strong>, via the exported <code>stripModifyHeaders(rules)</code>. Safari accepts a header rule, stores it, lists it back, and never applies it — measured, with a <code>block</code> rule in the same call blocking as the control (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1). They are dead weight in a rule store that has a cap, and a header name off WebKit&#39;s allowlist makes <code>update{Session,Dynamic}Rules</code> throw <em>synchronously</em> and take the batch&#39;s working rules with it. The file is rewritten and a note reports the count, split into the rules that still apply to the extension&#39;s own <code>fetch</code>/XHR and the ones that are inert (page-only conditions, or response headers only):</p>
+<div class="code"><pre><code>Dropped 3 modifyHeaders rule(s) from DNR ruleset &quot;api&quot; (Safari never applies header rules): 2 still apply to the extension's own fetch/XHR requests, set by the runtime shim; 1 can only affect web pages or response headers and is inert in Safari. Other rules kept.</code></pre></div>
+<p>The own-request ones are not lost: <code>collectStaticHeaderRules</code> reads them from each ruleset <strong>before</strong> this pass (<code>convert.ts</code> calls it ahead of <code>writeShim</code>) and the build bakes them into the shim with their ruleset&#39;s <code>enabled</code> flag, so the shim applies them to the extension&#39;s own requests on the same path as runtime-registered header rules and follows <code>updateEnabledRulesets</code>. A rule counts as own-request when nothing in it names a web page: no <code>domains</code> or <code>initiatorDomains</code>, and a <code>tabIds</code> list only if it includes <code>-1</code> (<code>TAB_ID_NONE</code>); <code>excludedInitiatorDomains</code> doesn&#39;t disqualify it, and <code>excludedTabIds</code> containing <code>-1</code> does <code>(25043af)</code>. Hosts those rules set a forbidden header for (<code>User-Agent</code>, <code>Referer</code>, …) join the native proxy allowlist, the only route such a header has to the server (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1a). A disabled ruleset&#39;s note adds &quot;once the extension enables the ruleset&quot;. With <code>--no-shim</code> nothing applies them, so none are carried, no host is added and the note says none of them apply. A ruleset the strip would leave empty keeps one rule that never matches (a <code>block</code> on a <code>.invalid</code> host). Safari&#39;s <code>updateEnabledRulesets</code> fails when the rulesets left enabled hold no rules at all (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> D1b). The runtime shim drops the same rules from dynamic <code>updateSessionRules</code> / <code>updateDynamicRules</code>, but static <code>rule_resources</code> files load straight from disk and never pass through it, hence this pass. <code>block</code> / <code>redirect</code> / <code>allow</code> / <code>upgradeScheme</code> rules pass through untouched.</p>
 <p><strong>Warns (does not strip)</strong> on:</p>
 <ul>
 <li><strong><code>regexFilter</code> rules</strong>: Safari supports only a limited regex subset and <em>silently drops</em> rules it can&#39;t compile; the note advises preferring <code>urlFilter</code>.</li>
 <li><strong>Rule-count over the honored cap</strong>: enabled static rules beyond <code>SAFARI_STATIC_RULE_GUIDELINE = 30000</code> load in Chrome but are silently ignored in Safari; warn so the author splits/trims rather than ships a half-applied ruleset. (Disabled rulesets, <code>res.enabled === false</code>, don&#39;t count.)</li>
 </ul>
-<p><strong>Robustness / safety.</strong> Paths are resolved with <code>resolveInside</code> (a <code>path.relative</code>-based containment check), <code>res.path</code> comes from the untrusted manifest, and the <code>writeFileSync</code> back to it would otherwise be an arbitrary-overwrite primitive from a malicious extension. Rule files are parsed with the same lenient <code>parseJsonc</code> the manifest uses (Chrome tolerates BOM/comments/trailing commas); a missing path, escaping path, missing file, non-JSON, or non-array ruleset each yields a note and is skipped rather than crashing.</p>
+<p><strong>Robustness / safety.</strong> Paths are resolved with <code>resolveInside</code> (a <code>path.relative</code>-based containment check), <code>res.path</code> comes from the untrusted manifest, and the <code>writeFileSync</code> back to it would otherwise be an arbitrary-overwrite primitive from a malicious extension. A leading <code>/</code> means the extension root, as it does in Chrome and WebKit, so <code>&quot;/rules/r.json&quot;</code> is read, stripped and carried like any other ruleset; only a path that climbs out (<code>..</code>, or one starting <code>../</code>) is refused, so a root file named <code>..rules.json</code> is fine <code>(8ad5493)</code>. Rule files are parsed with the same lenient <code>parseJsonc</code> the manifest uses (Chrome tolerates BOM/comments/trailing commas); a missing path, escaping path, missing file, non-JSON, or non-array ruleset each yields a note and is skipped rather than crashing.</p>
 <p><strong>Anthropic CORS note</strong> <code>(cd9b73c, 5d1d542)</code>. When the extension talks to <code>api.anthropic.com</code> (<code>needsAnthropicCorsBypass</code>), <code>applyDnr</code> emits a note only, no CORS-bypass ruleset is shipped. The org CORS gate keys on <code>sec-fetch-site</code>, a forbidden header JS cannot set and that is off Safari&#39;s DNR header allowlist; the viable path is the native-messaging retry through <code>SafariWebExtensionHandler</code>, so the note flags whether <code>nativeMessaging</code> is declared. (The earlier &quot;pin Origin&quot; ruleset that commit <code>5d1d542</code> introduced was superseded by this native-host retry.)</p>
 <hr>
 <h2 id="c-compat-data-the-source-of-truth"><a class="anchor" href="#c-compat-data-the-source-of-truth" aria-hidden="true" tabindex="-1">#</a>C) Compat data, the source of truth</h2>
@@ -399,7 +408,7 @@
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

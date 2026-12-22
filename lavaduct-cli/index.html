@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lavaduct CLI: port a Chrome extension to Firefox from your terminal</title>
-<meta name="description" content="Lavaduct CLI turns a Chrome extension into a Firefox add-on in one command, reports what Firefox handles differently, and installs it. For Windows, Linux and macOS. Free on npm.">
+<meta name="description" content="Lavaduct CLI turns a Chrome extension into a Firefox add-on, reports what Firefox handles differently and installs it. Windows, Linux, macOS. Free on npm.">
 <link rel="canonical" href="https://wodiom.com/lavaduct-cli/">
 <meta property="og:title" content="Lavaduct CLI: port a Chrome extension to Firefox">
 <meta property="og:description" content="One command converts the extension, reports what Firefox handles differently, and installs the add-on.">
@@ -30,7 +30,7 @@
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
 <link rel="stylesheet" href="/lavaduct-cli/assets/scrollcraft.css?v=1">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="/lavaduct-cli/assets/lavaduct-cli.css?v=1">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -46,7 +46,7 @@
   "downloadUrl": "https://www.npmjs.com/package/@wodiom/lavaduct",
   "installUrl": "https://www.npmjs.com/package/@wodiom/lavaduct",
   "description": "One command converts the extension, reports what Firefox handles differently, and installs the add-on.",
-  "softwareVersion": "0.1.6",
+  "softwareVersion": "0.1.7",
   "softwareRequirements": "Node.js 22.13 or newer, and Firefox",
   "license": "https://github.com/Wodiom/Lavaduct/blob/main/LICENSE",
   "image": "https://wodiom.com/lavaduct-cli/assets/lavaduct-cli-og.jpg",
@@ -72,7 +72,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="#top" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
@@ -96,7 +96,7 @@
      down the duct and pours the new key into Firefox's file, where it cools.
      Keys lavaduct adds come from the spout at the top; keys it drops drain out
      the bottom. Both files are real: Dark Reader's manifest from its Web Store
-     zip, and the one lavaduct 0.1.6 staged (DESIGN.md, Assets); "…" rows stand
+     zip, and the one lavaduct 0.1.7 staged (DESIGN.md, Assets); "…" rows stand
      for keys that don't change. lavaduct-cli.js plays it from the act's
      progress on desktop, on a clock on phones, and shows it finished under
      reduced motion or without JavaScript. -->
@@ -158,7 +158,7 @@
     <div class="split">
       <figure class="pane pane--chrome">
         <figcaption class="pane__bar"><b>Chrome</b> dark-reader.zip / manifest.json</figcaption>
-        <div class="pane__code" tabindex="0" role="region" aria-label="Chrome: manifest.json in dark-reader.zip">
+        <div class="pane__code" tabindex="0" role="group" aria-label="Chrome: manifest.json in dark-reader.zip">
           <span class="ln">{</span>
           <span class="ln">  <span class="mt" data-step="1" id="c-update"><span class="k">"update_url"</span>: <span class="s">"https://clients2.google.com/service/update2/crx"</span>,</span></span>
           <span class="ln">  <span class="k">"manifest_version"</span>: <span class="s">3</span>,</span>
@@ -188,7 +188,7 @@
            .del-only key show what Chrome's file had there. -->
       <figure class="pane pane--firefox">
         <figcaption class="pane__bar"><b>Firefox</b> DarkReader.xpi / manifest.json</figcaption>
-        <div class="pane__code" tabindex="0" role="region" aria-label="Firefox: manifest.json in DarkReader.xpi">
+        <div class="pane__code" tabindex="0" role="group" aria-label="Firefox: manifest.json in DarkReader.xpi">
           <span class="ln">{</span>
           <span class="ln ln--del">  <span class="mt" data-step="1"><span class="k">"update_url"</span>: <span class="s">"https://clients2.google.com/service/update2/crx"</span>,</span></span>
           <span class="ln">  <span class="k">"manifest_version"</span>: <span class="s">3</span>,</span>
@@ -236,7 +236,7 @@
   <div class="wrap">
     <h2 class="cmds-sec__title">From the first report to CI.</h2>
     <div class="cmds" data-cmds>
-      <article class="cmd" id="cmd-analyze" data-flag="--analyze">
+      <div class="cmd" id="cmd-analyze" data-flag="--analyze">
         <div class="cmd__copy">
           <h3>The whole report</h3>
           <p>Past the manifest, it flags code Firefox runs differently, by file and line, with the fix. <code>--json</code> prints it for your own tools.</p>
@@ -244,10 +244,10 @@
         </div>
         <div class="term">
           <p class="term__bar">lavaduct analyzing Dark Reader</p>
-          <div class="term__out" tabindex="0" role="region" aria-label="lavaduct analyzing Dark Reader">
+          <div class="term__out" tabindex="0" role="group" aria-label="lavaduct analyzing Dark Reader">
             <span class="ln tm-cmd"><span class="tm-prompt" aria-hidden="true">$ </span><span class="tm-typed">lavaduct dark-reader.zip --analyze</span></span>
             <span class="ln"><span class="tm-mute">› Using config lavaduct.config.json</span></span>
-            <span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+            <span class="ln"><span class="tm-mute">› lavaduct 0.1.7</span></span>
             <span class="ln"><span class="tm-mute">› Dark Reader (MV3)</span></span>
             <span class="ln"></span>
             <span class="ln"><span class="tm-warn">WARN (6)</span></span>
@@ -273,8 +273,8 @@
             <span class="ln tm-mute tm-ell">…</span>
           </div>
         </div>
-      </article>
-      <article class="cmd" id="cmd-build" data-flag="ext.zip">
+      </div>
+      <div class="cmd" id="cmd-build" data-flag="ext.zip">
         <div class="cmd__copy">
           <h3>The add-on</h3>
           <p>With no flags it writes the <code>.xpi</code>, the staged folder and <code>CONVERSION_REPORT.md</code> into <code>./DarkReader_Firefox</code>.</p>
@@ -282,10 +282,10 @@
         </div>
         <div class="term">
           <p class="term__bar">lavaduct converting Dark Reader</p>
-          <div class="term__out" tabindex="0" role="region" aria-label="lavaduct converting Dark Reader">
+          <div class="term__out" tabindex="0" role="group" aria-label="lavaduct converting Dark Reader">
             <span class="ln tm-cmd"><span class="tm-prompt" aria-hidden="true">$ </span><span class="tm-typed">lavaduct dark-reader.zip</span></span>
             <span class="ln"><span class="tm-mute">› Using config lavaduct.config.json</span></span>
-            <span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+            <span class="ln"><span class="tm-mute">› lavaduct 0.1.7</span></span>
             <span class="ln"><span class="tm-mute">› Extracting dark-reader.zip …</span></span>
             <span class="ln"><span class="tm-ok">✓</span> Loaded "Dark Reader" (MV3)</span>
             <span class="ln"><span class="tm-mute">› Staging clean extension assets …</span></span>
@@ -306,8 +306,8 @@
             <span class="ln">  through AMO with --sign amo, or use Nightly, Developer Edition or ESR.</span>
           </div>
         </div>
-      </article>
-      <article class="cmd" id="cmd-headless" data-flag="--headless">
+      </div>
+      <div class="cmd" id="cmd-headless" data-flag="--headless">
         <div class="cmd__copy">
           <h3>A load check</h3>
           <p><code>--install</code> puts it in Firefox. With <code>--headless</code>, Firefox loads it without a window and quits again, so CI knows it loads.</p>
@@ -315,10 +315,10 @@
         </div>
         <div class="term">
           <p class="term__bar">lavaduct loading Dark Reader into a headless Firefox</p>
-          <div class="term__out" tabindex="0" role="region" aria-label="lavaduct loading Dark Reader into a headless Firefox">
+          <div class="term__out" tabindex="0" role="group" aria-label="lavaduct loading Dark Reader into a headless Firefox">
             <span class="ln tm-cmd"><span class="tm-prompt" aria-hidden="true">$ </span><span class="tm-typed">lavaduct dark-reader.zip --install --headless --profile ./ci-profile</span></span>
             <span class="ln"><span class="tm-mute">› Using config lavaduct.config.json</span></span>
-            <span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+            <span class="ln"><span class="tm-mute">› lavaduct 0.1.7</span></span>
             <span class="ln"><span class="tm-mute">› Extracting dark-reader.zip …</span></span>
             <span class="ln"><span class="tm-ok">✓</span> Loaded "Dark Reader" (MV3)</span>
             <span class="ln tm-mute tm-ell">…</span>
@@ -330,8 +330,8 @@
             <span class="ln"><span class="tm-ok">✓</span> Done: Dark Reader</span>
           </div>
         </div>
-      </article>
-      <article class="cmd" id="cmd-strict" data-flag="--strict">
+      </div>
+      <div class="cmd" id="cmd-strict" data-flag="--strict">
         <div class="cmd__copy">
           <h3>A gate for CI</h3>
           <p><code>--strict</code> counts warnings as blocking and exits 1. Keep your flags in <code>lavaduct.config.json</code>.</p>
@@ -339,10 +339,10 @@
         </div>
         <div class="term">
           <p class="term__bar">lavaduct --strict on Dark Reader</p>
-          <div class="term__out" tabindex="0" role="region" aria-label="lavaduct --strict on Dark Reader">
+          <div class="term__out" tabindex="0" role="group" aria-label="lavaduct --strict on Dark Reader">
             <span class="ln tm-cmd"><span class="tm-prompt" aria-hidden="true">$ </span><span class="tm-typed">lavaduct dark-reader.zip --analyze --strict</span></span>
             <span class="ln"><span class="tm-mute">› Using config lavaduct.config.json</span></span>
-            <span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+            <span class="ln"><span class="tm-mute">› lavaduct 0.1.7</span></span>
             <span class="ln"><span class="tm-mute">› Dark Reader (MV3)</span></span>
             <span class="ln tm-mute tm-ell">…</span>
             <span class="ln"><b>6 warnings · 4 info (6 auto-fixed)</b></span>
@@ -353,7 +353,7 @@
             <span class="ln">1</span>
           </div>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -364,10 +364,10 @@
   <div class="wrap needs__grid">
     <div class="term term--doctor">
       <p class="term__bar">lavaduct checking Firefox, Node and AMO</p>
-      <div class="term__out" data-print tabindex="0" role="region" aria-label="lavaduct checking Firefox, Node and AMO">
+      <div class="term__out" data-print tabindex="0" role="group" aria-label="lavaduct checking Firefox, Node and AMO">
         <span class="ln tm-cmd"><span class="tm-prompt" aria-hidden="true">$ </span><span class="tm-typed">lavaduct --doctor</span></span>
         <span class="ln"><span class="tm-mute">› Using config lavaduct.config.json</span></span>
-        <span class="ln"><span class="tm-mute">› lavaduct 0.1.6</span></span>
+        <span class="ln"><span class="tm-mute">› lavaduct 0.1.7</span></span>
         <span class="ln"></span>
         <span class="ln"><b>Firefox</b></span>
         <span class="ln"><span class="tm-ok">✓</span> Firefox 161.0, release channel (used by default): /Applications/Firefox.app/Contents/MacOS</span>
@@ -375,7 +375,7 @@
         <span class="ln">    Default profile: default-release</span>
         <span class="ln tm-mute tm-ell">…</span>
         <span class="ln"><b>Node</b></span>
-        <span class="ln"><span class="tm-ok">✓</span> Node 26.13.0</span>
+        <span class="ln"><span class="tm-ok">✓</span> Node 26.15.0</span>
         <span class="ln"></span>
         <span class="ln"><b>AMO</b></span>
         <span class="ln"><span class="tm-mute">›</span> No AMO credentials, so the amo route is off. Set LAVADUCT_AMO_KEY and LAVADUCT_AMO_SECRET (or WEB_EXT_API_KEY and WEB_EXT_API_SECRET) to sign through AMO.</span>

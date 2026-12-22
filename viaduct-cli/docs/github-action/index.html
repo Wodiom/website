@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" class="p-viaduct">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub Action · Viaduct CLI docs</title>
+<meta name="description" content="A Chrome extension's own repository can check Safari compatibility on every pull request with the viaduct GitHub Action. It runs viaduct --analyze on a…">
+<link rel="canonical" href="https://wodiom.com/viaduct-cli/docs/github-action/">
+<link rel="alternate" type="text/markdown" href="/viaduct-cli/docs/github-action.md">
+<meta property="og:title" content="GitHub Action · Viaduct CLI docs">
+<meta property="og:description" content="A Chrome extension's own repository can check Safari compatibility on every pull request with the viaduct GitHub Action. It runs viaduct --analyze on a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wodiom.com/viaduct-cli/docs/github-action/">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:image" content="https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070908">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
+<link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"GitHub Action · Viaduct CLI docs","description":"A Chrome extension's own repository can check Safari compatibility on every pull request with the viaduct GitHub Action. It runs viaduct --analyze on a…","url":"https://wodiom.com/viaduct-cli/docs/github-action/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"GitHub Action","item":"https://wodiom.com/viaduct-cli/docs/github-action/"}]}]}
+</script>
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav" class="nav">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home">
+      <img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt="">
+      <span>Viaduct</span> <b class="brand-cli">CLI</b>
+    </a>
+    <div class="nav-links">
+      <a href="/viaduct-cli/#features">Features</a>
+      <a href="/viaduct-cli/#requirements">Requirements</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn-ghost btn-sm nav-download">GitHub</a>
+      <a href="/viaduct-cli/docs/" class="btn-accent btn-sm">Start using</a>
+    </div>
+  </nav>
+</header>
+<div class="docs-shell">
+  <aside class="docs-side">
+    <details class="docs-menu" open>
+      <summary>Contents</summary>
+      <nav aria-label="Viaduct CLI docs">
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/">Overview</a></li></ul>
+        <p class="side-group">Understand</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/architecture/">Architecture</a></li><li><a href="/viaduct-cli/docs/conversion-pipeline/">Conversion Pipeline</a></li></ul>
+        <p class="side-group">Use</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a></li><li><a href="/viaduct-cli/docs/build-and-install/">Build and Install</a></li><li><a href="/viaduct-cli/docs/github-action/" aria-current="page">GitHub Action</a></li><li><a href="/viaduct-cli/docs/tested-extensions/">Tested Extensions</a></li><li><a href="/viaduct-cli/docs/limitations-and-faq/">Limitations and FAQ</a></li></ul>
+        <p class="side-group">Subsystems</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/input-handling/">Input Handling</a></li><li><a href="/viaduct-cli/docs/manifest-transform/">Manifest Transform</a></li><li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a></li><li><a href="/viaduct-cli/docs/runtime-shim/">Runtime Shim</a></li><li><a href="/viaduct-cli/docs/oauth-bridge/">OAuth Bridge</a></li><li><a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a></li></ul>
+        <p class="side-group">Contribute</p>
+        <ul class="side-list"><li><a href="/viaduct-cli/docs/testing-and-debugging/">Testing and Debugging</a></li><li><a href="/viaduct-cli/docs/release-history/">Release History</a></li></ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="main" class="docs-main">
+    <p class="crumb"><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/docs/">Docs</a><span>/</span>GitHub Action</p>
+    <article class="prose">
+      <h1>GitHub Action</h1>
+<p>A Chrome extension&#39;s own repository can check Safari compatibility on every pull request with the viaduct GitHub Action. It runs <a href="/viaduct-cli/docs/analyzer/"><code>viaduct --analyze</code></a> on a macOS runner, writes the result to the job summary, can post it as a pull request comment, and fails the check when the analysis finds blocking issues. With a baseline it fails only on issues the pull request introduced, so an extension with known Safari problems can still adopt it.</p>
+<p>The action lives at the root of the viaduct repo (<code>action.yml</code>), so workflows reference it as <code>Wodiom/Viaduct-CLI@v3</code>. It analyzes only: no Xcode project, no build, no signing.</p>
+<hr>
+<h2 id="example-workflow"><a class="anchor" href="#example-workflow" aria-hidden="true" tabindex="-1">#</a>Example workflow</h2>
+<p><code>.github/workflows/safari.yml</code> in the extension&#39;s repository:</p>
+<div class="code"><pre><code class="language-yaml">name: Safari compatibility
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write   # only needed for comment: true
+
+jobs:
+  safari:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Wodiom/Viaduct-CLI@v3
+        with:
+          path: extension                    # the folder holding manifest.json
+          baseline: viaduct-baseline.json    # optional, see below
+          comment: true</code></pre></div>
+<p>Create the baseline once, on a Mac with viaduct installed, and commit it:</p>
+<div class="code"><pre><code class="language-bash">viaduct extension --analyze --json --report viaduct-baseline.json
+git add viaduct-baseline.json</code></pre></div>
+<p>From then on a pull request fails only when it adds an issue the baseline doesn&#39;t list. When you fix issues, or decide to accept new ones, run the same command again and commit the new file. A fixed issue never fails the check, so the baseline can lag behind; the summary lists what was fixed since.</p>
+<h3 id="comparing-against-the-base-branch-instead"><a class="anchor" href="#comparing-against-the-base-branch-instead" aria-hidden="true" tabindex="-1">#</a>Comparing against the base branch instead</h3>
+<p>Without a committed baseline, analyze the pull request&#39;s base branch in the same job and use that report:</p>
+<div class="code"><pre><code class="language-yaml">    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          path: .viaduct-base
+
+      # The base branch may have blocking issues of its own; that's what the
+      # baseline is for, so its exit code doesn't matter. A failed analysis writes
+      # no report, and the next step then exits 2 on the missing baseline.
+      - run: npx --yes @wodiom/viaduct .viaduct-base/extension --analyze --json --report &quot;$RUNNER_TEMP/base.json&quot; &gt; /dev/null || true
+
+      - uses: Wodiom/Viaduct-CLI@v3
+        with:
+          path: extension
+          baseline: ${{ runner.temp }}/base.json</code></pre></div>
+<hr>
+<h2 id="inputs"><a class="anchor" href="#inputs" aria-hidden="true" tabindex="-1">#</a>Inputs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>path</code></td>
+<td><code>.</code></td>
+<td>The extension to check, relative to the workspace: an unpacked directory, <code>.zip</code>, <code>.crx</code> or <code>.xpi</code>.</td>
+</tr>
+<tr>
+<td><code>baseline</code></td>
+<td>(none)</td>
+<td>An earlier <code>viaduct --analyze --json</code> report. Passed as <a href="/viaduct-cli/docs/cli-reference/#analysis"><code>--baseline</code></a>: only issues it doesn&#39;t list fail the check.</td>
+</tr>
+<tr>
+<td><code>strict</code></td>
+<td><code>false</code></td>
+<td><code>true</code> passes <code>--strict</code>: warnings count as blocking too. With a baseline, only new warnings do.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>latest</code></td>
+<td>The <code>@wodiom/viaduct</code> version installed from npm. Pin it to a release for reproducible checks; <code>--baseline</code> needs a version that has it, and 3.1.0 and earlier don&#39;t.</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td><code>false</code></td>
+<td><code>true</code> posts the summary as a pull request comment. Later runs edit that comment instead of adding new ones. Ignored outside pull request events.</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td><code>github.token</code></td>
+<td>The token the comment is posted with. Needs <code>pull-requests: write</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="outputs"><a class="anchor" href="#outputs" aria-hidden="true" tabindex="-1">#</a>Outputs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>report</code></td>
+<td>Path of the JSON report viaduct wrote (in <code>RUNNER_TEMP</code>), empty when it exited before writing one. Upload it with <code>actions/upload-artifact</code> if you want to keep it; the action uploads nothing.</td>
+</tr>
+<tr>
+<td><code>exit-code</code></td>
+<td>viaduct&#39;s exit code: <code>0</code> passed, <code>1</code> blocking issues or a failed analysis, <code>2</code> a usage error such as a malformed baseline.</td>
+</tr>
+</tbody></table>
+</div>
+<hr>
+<h2 id="what-it-does-step-by-step"><a class="anchor" href="#what-it-does-step-by-step" aria-hidden="true" tabindex="-1">#</a>What it does, step by step</h2>
+<ol>
+<li><strong>Checks the runner.</strong> viaduct&#39;s npm package is <code>os: darwin</code>, so on a Linux or Windows runner the action stops at once with <code>viaduct needs macOS</code> and a pointer to <code>runs-on: macos-latest</code>. It also needs <code>node</code> on <code>PATH</code>; GitHub&#39;s macOS images ship one.</li>
+<li><strong>Installs viaduct</strong> with <code>npm install --prefix</code> into a fresh directory under <code>RUNNER_TEMP</code>. Nothing is installed globally, and two uses of the action in one job don&#39;t share files.</li>
+<li><strong>Analyzes</strong> with <code>viaduct &lt;path&gt; --analyze --json --report &lt;tmp&gt;/report.json</code>, plus <code>--baseline</code> and <code>--strict</code> when set. The exit code is kept for the last step, so the summary and comment are written even when the check fails.</li>
+<li><strong>Writes the job summary</strong> (<code>GITHUB_STEP_SUMMARY</code>) with <code>action/summary.mjs</code>: the verdict, the counts, a table of the issues that matter, and the rest folded away. With a baseline the open table is <strong>New issues</strong>; <strong>Known from the baseline</strong> and <strong>Fixed since the baseline</strong> are folded. Without one, errors and warnings are open and info is folded. Tables stop at 50 rows. When viaduct wrote no report (exit <code>2</code>), the summary shows the end of its log instead; when the analysis itself failed (no manifest, corrupt archive), it shows that error.</li>
+<li><strong>Comments</strong>, when <code>comment: true</code> on a pull request. The summary&#39;s first line is a hidden marker naming the <code>path</code>, <code>&lt;!-- viaduct-action path=&quot;extension&quot; --&gt;</code>; the action looks for a comment starting with it through <code>gh api</code> and edits it, or posts a new one. Checking two extensions in one workflow gives two comments. Pull requests from forks get a read-only token: the comment step then logs a warning and the check result stands on its own.</li>
+<li><strong>Fails the step</strong> with viaduct&#39;s exit code when it isn&#39;t <code>0</code>.</li>
+</ol>
+<p>Text taken from the extension (messages, file names) is HTML-escaped in the summary and comment, <code>|</code> can&#39;t break a table and <code>@</code> can&#39;t mention anyone, since a pull request controls that content.</p>
+<hr>
+<h2 id="for-contributors"><a class="anchor" href="#for-contributors" aria-hidden="true" tabindex="-1">#</a>For contributors</h2>
+<ul>
+<li><code>action.yml</code> and <code>action/summary.mjs</code> are at the repo root and outside <code>package.json</code>&#39;s <code>files</code>, so they never ship in the npm tarball; <code>test/package.test.js</code> pins that. The action runs from the tag the workflow names (<code>@v3</code>), and installs the CLI separately from npm per the <code>version</code> input, so the summary script must keep reading reports from older CLI versions: every field it uses is optional.</li>
+<li><code>summary.mjs</code> is plain Node with no dependencies, since nothing is built in the action&#39;s checkout. <code>test/action-summary.test.js</code> covers the rendering and escaping.</li>
+<li>The JSON report fields it reads are the documented ones (<a href="/viaduct-cli/docs/analyzer/">Analyzer</a>, JSON and Baseline sections).</li>
+<li>Tags: <code>uses: Wodiom/Viaduct-CLI@v3</code> resolves a <code>v3</code> branch or tag. The release tags are <code>v3.x.y</code>, and the release steps in <code>docs/guide.md</code> end with <code>git tag -f v3 v&lt;version&gt; &amp;&amp; git push -f origin v3</code> when a release is promoted to <code>latest</code>, never for a pre-release (<code>9ee70b8</code>). <code>@v3</code> resolves only once that has run for a release that contains <code>action.yml</code>.</li>
+</ul>
+<h2 id="related"><a class="anchor" href="#related" aria-hidden="true" tabindex="-1">#</a>Related</h2>
+<ul>
+<li><a href="/viaduct-cli/docs/analyzer/">Analyzer</a>: the checks, the blocking gate and the baseline matching rules.</li>
+<li><a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>: <code>--analyze</code>, <code>--json</code>, <code>--report</code>, <code>--baseline</code>, <code>--strict</code>.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Pages">
+      <a class="pager-prev" href="/viaduct-cli/docs/build-and-install/"><small>Previous</small>Build and Install</a>
+      <a class="pager-next" href="/viaduct-cli/docs/tested-extensions/"><small>Next</small>Tested Extensions</a>
+    </nav>
+    <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Viaduct-CLI">Viaduct-CLI</a> · <code>@wodiom/viaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Viaduct-CLI/wiki/GitHub-Action" rel="noopener">This page on GitHub</a></p>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#example-workflow">Example workflow</a></li><li><a href="#inputs">Inputs</a></li><li><a href="#outputs">Outputs</a></li><li><a href="#what-it-does-step-by-step">What it does, step by step</a></li><li><a href="#for-contributors">For contributors</a></li><li><a href="#related">Related</a></li></ul></aside>
+</div>
+<div id="site-footer"></div>
+<script src="/assets/footer.js" data-product="Viaduct CLI" data-links-only="1" data-links="Viaduct CLI|/viaduct-cli/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
+<noscript>
+  <footer class="foot">
+    <p><a href="/">Wodiom</a> · Viaduct CLI</p>
+    <nav aria-label="Footer">
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/viaduct-cli/docs/">Docs</a>
+      <a href="https://github.com/Wodiom/Viaduct-CLI">GitHub</a>
+      <a href="https://www.npmjs.com/package/@wodiom/viaduct">npm</a>
+      <a href="/viaduct/">Viaduct for Mac</a>
+      <a href="/viaduct/security.html">Security</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

@@ -41,7 +41,8 @@ export default {
       description: 'Port a Manifest V3 Chrome extension to Firefox: the manual steps with about:debugging and web-ext, the APIs that break, and where a converter saves time.',
       h1: 'How to port a Chrome extension to Firefox',
       crumb: 'Port a Chrome extension to Firefox',
-      updated: UPDATED,
+      published: UPDATED,
+      updated: '2026-12-22',
       answer: `<p>Firefox runs most Manifest V3 extension code as it is, including calls on the <code>chrome.*</code> namespace. A port is mostly manifest work: give the add-on a Gecko ID, give the background a <code>scripts</code> list next to the service worker, and drop the keys and permissions Firefox doesn't know. Test it in <code>about:debugging</code>, then have it signed on addons.mozilla.org (AMO) so it stays installed.</p><p>Every step can be done by hand with free Mozilla tools. Lavaduct CLI automates the rewrite, shims several Chrome APIs Firefox lacks, and installs the result.</p>`,
       sections: [
         {
@@ -95,7 +96,7 @@ web-ext run --source-dir ./my-extension</code></pre>
 lavaduct ./my-extension.zip --analyze
 lavaduct ./my-extension.zip --install</code></pre>
 <p><code>--analyze</code> converts nothing. It rates each finding as an error, a warning or info, tags the ones the conversion handles with <code>[auto-fixed]</code> or <code>[shimmed]</code>, and previews the manifest changes. Run on Dark Reader's store package, it reported 6 warnings and 4 info notes, 6 of them auto-fixed, and nothing blocking. A real conversion writes <code>./&lt;Name&gt;_Firefox/</code> holding the <code>.xpi</code>, the staged folder and <code>CONVERSION_REPORT.md</code>.</p>
-<p>Past the manifest, a runtime shim stands in for <code>chrome.sidePanel</code> and for <code>chrome.offscreen</code> (as a hidden frame in the background page). It can't invent what Firefox lacks entirely, such as tab capture or WebUSB; the analyzer names those before you convert. In CI, <code>--analyze --strict</code> exits 1 on any warning, and <code>--analyze --json</code> prints one machine-readable object.</p>`,
+<p>Past the manifest, a runtime shim stands in for <code>chrome.sidePanel</code> and for <code>chrome.offscreen</code> (as a hidden frame in the background page). It can't invent what Firefox lacks entirely, such as tab capture or WebUSB; the analyzer names those before you convert. In CI, <code>--analyze --strict</code> exits 1 on any warning the conversion doesn't fix, and <code>--analyze --json</code> prints one machine-readable object.</p>`,
           media: { src: '/lavaduct-cli/docs/_diagrams/16be8114bec1.svg', w: 1643, h: 210, alt: 'Flowchart of a Lavaduct run: extract and stage, analyze, transform the manifest, add the shim and bridges, pack the .xpi, then sign through AMO, install unsigned, or load temporarily.', caption: 'One run, from the Chrome package to an add-on in Firefox.' },
         },
         {
@@ -328,7 +329,8 @@ lavaduct ./my-extension.zip --data-collection none --install</code></pre>
       description: 'chrome2moz and Lavaduct CLI both turn Chrome MV3 extensions into Firefox add-ons. Licenses, inputs, shims, signing and CI, and when each is the better pick.',
       h1: 'chrome2moz vs Lavaduct CLI',
       crumb: 'chrome2moz vs Lavaduct CLI',
-      updated: UPDATED,
+      published: UPDATED,
+      updated: '2026-12-22',
       answer: `<p>Both convert a Chrome MV3 extension into a Firefox add-on: they rewrite the manifest, turn the service worker into an event page and add shims for Chrome-only APIs. chrome2moz is a Rust tool with a browser UI, an MIT license and a shortcut-conflict checker. Lavaduct CLI is an npm package that also takes Chrome Web Store links, signs the add-on through AMO and installs it into the Firefox and profile you pick.</p>`,
       sections: [
         {
@@ -350,7 +352,7 @@ lavaduct ./my-extension.zip --data-collection none --install</code></pre>
               ['declarativeNetRequest', 'Not mentioned', 'Drops rules Firefox can\'t evaluate, rewrites <code>data:</code> redirects, raises the static rule limit'],
               ['Output', '<code>.xpi</code>', '<code>.xpi</code>, staged folder, <code>CONVERSION_REPORT.md</code>'],
               ['Signing and install', 'Not mentioned; load it yourself in <code>about:debugging</code>', '<code>--sign amo</code>, <code>unsigned</code> or <code>temporary</code>, with <code>--install</code>, <code>--firefox</code>, <code>--profile</code>'],
-              ['CI', 'Differential e2e tests of the converter itself', '<code>--strict</code>, <code>--headless</code> load check, exit codes 0, 1, 2'],
+              ['CI', 'Differential e2e tests of the converter itself', '<code>--strict</code>, <code>--headless</code> load check, exit codes 0, 1, 2 and 130'],
             ],
             note: 'Checked December 1, 2026 on <a href="https://github.com/OtsoBear/chrome2moz">github.com/OtsoBear/chrome2moz</a> (README and source; the repository has no LICENSE file, its README states MIT) and in the <a href="https://github.com/Wodiom/Lavaduct">Lavaduct README</a>.',
           },
@@ -370,7 +372,7 @@ lavaduct ./my-extension.zip --data-collection none --install</code></pre>
 <li><strong>You want the add-on installed, not just converted.</strong> One run can sign through AMO, install unsigned into Nightly, Developer Edition or ESR, or load the add-on temporarily into its own profile. <code>--doctor</code>, <code>--list</code> and <code>--uninstall</code> manage what's there afterwards.</li>
 <li><strong>You start from the Chrome Web Store.</strong> Paste the store link; Lavaduct downloads the CRX and recovers its public key, which keeps the Chrome ID available to the conversion.</li>
 <li><strong>The extension uses APIs chrome2moz's README doesn't mention.</strong> <code>chrome.debugger</code>, native messaging, <code>externally_connectable</code> pages and large declarativeNetRequest rulesets all have handling.</li>
-<li><strong>You want a CI gate.</strong> <code>--analyze --json</code> returns a fixed set of keys, <code>--strict</code> fails on warnings, and <code>--headless</code> checks that Firefox 138 or later actually loads the add-on.</li>
+<li><strong>You want a CI gate.</strong> <code>--analyze --json</code> returns a fixed set of keys, <code>--strict</code> fails on warnings the conversion doesn't fix, and <code>--headless</code> checks that Firefox 138 or later actually loads the add-on.</li>
 </ul>`,
         },
         {

@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tested Extensions · Lavaduct CLI docs","description":"Which real Chrome extensions have been converted with lavaduct and run in Firefox, and what was checked. A row gets a status only from something that ran…","url":"https://wodiom.com/lavaduct-cli/docs/tested-extensions/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Tested Extensions","item":"https://wodiom.com/lavaduct-cli/docs/tested-extensions/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -80,6 +80,7 @@
 <li><a href="#the-18-extension-round-november-2026">The 18-extension round, November 2026</a></li>
 <li><a href="#the-overnight-round-november-2026">The overnight round, November 2026</a></li>
 <li><a href="#the-2026-11-14-round">The 2026-11-14 round</a></li>
+<li><a href="#the-2026-12-16-load-check">The 2026-12-16 load check</a></li>
 <li><a href="#analyzed-or-unpacked-not-run">Analyzed or unpacked, not run</a></li>
 <li><a href="#couldnt-be-downloaded">Couldn&#39;t be downloaded</a></li>
 <li><a href="#what-hasnt-been-tested">What hasn&#39;t been tested</a></li>
@@ -1479,6 +1480,75 @@
 <p>Web Store IDs: VisBug <code>cdockenadnadldjbbgcallicgledbeoc</code>, WAVE <code>jbbplnpkjmmeebjpijfedlgcdilocofh</code>, OpenDyslexic <code>cdnapgfjopgaggbmfgbiinmmbdcglnam</code>, Turn Off the Lights <code>bfbmjmiodbnnpllbbbfblcplfjjepjdn</code>, Reader View <code>ecabifbgmdmgdllomnfinbmaellmclnh</code>, User-Agent Switcher and Manager <code>bhchdcejhohfmigjafbampogmaanbfkg</code>, High Contrast <code>djcfdncoelnlbldjfhinnjlhdjlikmph</code>, CSS Peeper <code>mbnbehikldjhnfehhnaidhjhoofhpehk</code>, Window Resizer <code>kkelicaakdanhinjdeammmilcgefonfh</code>, Apollo Client Devtools <code>jdkknkkbebbapilgoeccciglkfbmbnfm</code>, LeechBlock NG <code>blaaajhemilngeeffpbfkdjjoefldkok</code>, Tab Wrangler <code>egnjhciaieeiiohknchakcodbpgjnchh</code>, Fonts Ninja <code>eljapbgkmlngdpckoiiibecpemleclhh</code>, NaturalReader <code>kohfgcgbkjodfcfkcackpagifgbcmimk</code>, Image Downloader <code>cnpniohnfphhjihaiiggeabnkjhpaldj</code>, BlockSite <code>eiimnmioipafcokbfikbljfdeojpcgbh</code>, StayFocusd <code>laankejkbhbdhmipfmgcngdelahlfoji</code>, Screenity <code>kbbdabhdfibnancpjfhlkhafgdilcnji</code>.</p>
 <p>Four extensions picked for this round couldn&#39;t be downloaded; they are listed <a href="#couldnt-be-downloaded">below</a>.</p>
 <hr>
+<h2 id="the-2026-12-16-load-check"><a class="anchor" href="#the-2026-12-16-load-check" aria-hidden="true" tabindex="-1">#</a>The 2026-12-16 load check</h2>
+<p>A bug hunt on 2026-12-16 converted 16 Web Store extensions from their store URLs with the unsigned route and <code>--no-launch</code>, loaded each into a headless Firefox 161 on macOS through WebDriver BiDi, opened example.com, and read the browser console for 12 seconds. No UI was opened, so none of these rows gets a status; the column says what the console showed. uBlock Origin Lite, Dark Reader, React Developer Tools and Bitwarden also went through <code>--install --headless</code>, which loaded them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Version</th>
+<th>Console</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Adobe Acrobat</td>
+<td>26.12.1.1</td>
+<td>The background threw on a <code>webNavigation</code> filter with <code>frameType</code> (F34) and on <code>lastError</code> null in a native port&#39;s <code>onDisconnect</code> (E13); both fixed in <code>0f36797</code>. Left: &quot;Promised response from onMessage listener went out of scope&quot; from its own listeners, and its viewer&#39;s <code>featureGroups</code> of undefined</td>
+</tr>
+<tr>
+<td>LastPass</td>
+<td>4.159.0</td>
+<td>Clean. Its code checks <code>void 0 === chrome.runtime.lastError</code> after a privacy setting change, which Firefox&#39;s null failed (F35, <code>0f36797</code>)</td>
+</tr>
+<tr>
+<td>Bitwarden</td>
+<td>2026.11.1</td>
+<td>&quot;Could not establish connection. Receiving end does not exist.&quot; from its own <code>sendMessage</code> calls nobody answers, as in Chrome</td>
+</tr>
+<tr>
+<td>uBlock Origin Lite</td>
+<td>2026.1214.1444</td>
+<td>Uncaught <code>Object { message }</code> rejections, also with <code>--no-shim</code></td>
+</tr>
+<tr>
+<td>Grammarly</td>
+<td>14.1356.0</td>
+<td>Signed-out errors (no session token, 401s) and uncaught <code>Object { message }</code> rejections</td>
+</tr>
+<tr>
+<td>Loom</td>
+<td>5.5.222</td>
+<td>Uncaught <code>Object { message }</code> rejections, &quot;Missing host permission for the tab&quot;, a long-running script warning in <code>js/sw.js</code></td>
+</tr>
+<tr>
+<td>SponsorBlock</td>
+<td>6.1.6</td>
+<td>Uncaught <code>Object { message }</code> rejections</td>
+</tr>
+<tr>
+<td>Wappalyzer</td>
+<td>6.12.11</td>
+<td>One uncaught <code>Object { message }</code> rejection</td>
+</tr>
+<tr>
+<td>Momentum</td>
+<td>2.29.0</td>
+<td>A long-running script warning in <code>serviceWorker.js</code></td>
+</tr>
+<tr>
+<td>Tampermonkey</td>
+<td>5.5.1</td>
+<td>One <code>NetworkError</code> from a fetch</td>
+</tr>
+<tr>
+<td>Dark Reader, React Developer Tools, Google Translate, ColorZilla, Video Speed Controller, Return YouTube Dislike</td>
+<td>4.9.135, 8.0.1, 2.0.18, 4.1, 0.12.0, 4.1.7</td>
+<td>Clean</td>
+</tr>
+</tbody></table>
+</div>
+<p>The uncaught <code>Object { message }</code> rejections have no file or line in Firefox&#39;s console, and uBlock Origin Lite logs as many without the shim, so they aren&#39;t the shim&#39;s; nobody traced them further.</p>
+<hr>
 <h2 id="analyzed-or-unpacked-not-run"><a class="anchor" href="#analyzed-or-unpacked-not-run" aria-hidden="true" tabindex="-1">#</a>Analyzed or unpacked, not run</h2>
 <p>The maintainer keeps a local corpus of Chrome extension archives, shared with the Safari engine. It isn&#39;t in the repository: the README and <code>docs/design.md</code> say the large corpus stays local, and <code>.gitignore</code> excludes a <code>test extensions/</code> folder.</p>
 <ul>
@@ -1488,7 +1558,7 @@
 </ul>
 <hr>
 <h2 id="couldnt-be-downloaded"><a class="anchor" href="#couldnt-be-downloaded" aria-hidden="true" tabindex="-1">#</a>Couldn&#39;t be downloaded</h2>
-<p>Two of the 48 extensions picked for the October round, two picked for the 18-extension round, eleven picked overnight and four picked on 2026-11-14 never arrived from the Web Store:</p>
+<p>Two of the 48 extensions picked for the October round, two picked for the 18-extension round, eleven picked overnight, four picked on 2026-11-14 and one picked on 2026-12-16 never arrived from the Web Store:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1537,6 +1607,11 @@
 <td><code>giejhjebcalaheckengmchjekofhhmal</code></td>
 <td>The store&#39;s CRX endpoint returned no package, 2026-11-14 round</td>
 </tr>
+<tr>
+<td>JSON Formatter</td>
+<td><code>bcjindcccaagfpapjjmafapmmgkkhgoa</code></td>
+<td>The store&#39;s CRX endpoint answered 204 for every <code>prodversion</code>, and its detail page now redirects to an empty listing, 2026-12-16</td>
+</tr>
 </tbody></table>
 </div>
 <p>See <a href="/lavaduct-cli/docs/input-handling/">Input Handling</a> for how downloads work.</p>
@@ -1556,7 +1631,7 @@
     </nav>
     <p class="docs-foot"><a rel="noopener" href="https://github.com/Wodiom/Lavaduct">lavaduct</a> · <code>@wodiom/lavaduct</code> · PolyForm Shield 1.0.0 · Verified against <code>src/</code> and grounded in git history.<br><a href="https://github.com/Wodiom/Lavaduct/wiki/Tested-Extensions" rel="noopener">This page on GitHub</a></p>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#how-to-read-a-status">How to read a status</a></li><li><a href="#claude-in-chrome">Claude in Chrome</a></li><li><a href="#the-46-extension-round-october-2026">The 46-extension round, October 2026</a></li><li><a href="#the-18-extension-round-november-2026">The 18-extension round, November 2026</a></li><li><a href="#the-overnight-round-november-2026">The overnight round, November 2026</a></li><li><a href="#the-2026-11-14-round">The 2026-11-14 round</a></li><li><a href="#analyzed-or-unpacked-not-run">Analyzed or unpacked, not run</a></li><li><a href="#couldnt-be-downloaded">Couldn't be downloaded</a></li><li><a href="#what-hasnt-been-tested">What hasn't been tested</a></li><li><a href="#adding-a-result">Adding a result</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#how-to-read-a-status">How to read a status</a></li><li><a href="#claude-in-chrome">Claude in Chrome</a></li><li><a href="#the-46-extension-round-october-2026">The 46-extension round, October 2026</a></li><li><a href="#the-18-extension-round-november-2026">The 18-extension round, November 2026</a></li><li><a href="#the-overnight-round-november-2026">The overnight round, November 2026</a></li><li><a href="#the-2026-11-14-round">The 2026-11-14 round</a></li><li><a href="#the-2026-12-16-load-check">The 2026-12-16 load check</a></li><li><a href="#analyzed-or-unpacked-not-run">Analyzed or unpacked, not run</a></li><li><a href="#couldnt-be-downloaded">Couldn't be downloaded</a></li><li><a href="#what-hasnt-been-tested">What hasn't been tested</a></li><li><a href="#adding-a-result">Adding a result</a></li></ul></aside>
 </div>
 <div id="site-footer"></div>
 <script src="/assets/footer.js" data-product="Lavaduct CLI" data-links-only="1" data-links="Lavaduct CLI|/lavaduct-cli/, Docs|/lavaduct-cli/docs/, GitHub|https://github.com/Wodiom/Lavaduct, npm|https://www.npmjs.com/package/@wodiom/lavaduct, Lavaduct app|/lavaduct/, Security|/lavaduct/security.html"></script>
@@ -1574,7 +1649,7 @@
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>

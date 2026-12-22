@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Porting your own Chrome extension to Safari? Start with Apple's packager, then work through the manifest keys and chrome.* APIs Safari treats differently.">
 <meta name="twitter:image" content="https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#070908;--surface:#0E1211;--elevated:#151A19;--card:#1B211F;--ink:#ECF2F0;--body:#A3B0AD;--mute:#85938F;--accent:#2DD4BF;--on-accent:#04211D}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/viaduct-cli/guides/port-chrome-extension-to-safari/",
  "mainEntityOfPage": "https://wodiom.com/viaduct-cli/guides/port-chrome-extension-to-safari/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/viaduct-cli/assets/viaduct-cli-og.jpg",
  "author": {
@@ -115,7 +115,7 @@
    "name": "Does chrome.storage.sync work in Safari?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It reads and writes, and the data stays on that device. It doesn't sync between devices."
+    "text": "It reads and writes, and the data stays on that device. Converting with --icloud-sync and a paid Apple Developer team syncs it through iCloud to the user's other Macs, iPhones and iPads."
    }
   },
   {
@@ -135,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span><b class="brand-cli">CLI</b></a>
+    <a href="/viaduct-cli/" class="brand" aria-label="Viaduct CLI home"><img src="/viaduct/assets/viaduct-appicon.png" width="21" height="21" alt=""><span>Viaduct</span> <b class="brand-cli">CLI</b></a>
     <div class="nav-links"><a href="/viaduct-cli/">Overview</a><a href="/viaduct-cli/guides/">Guides</a><a href="/viaduct-cli/docs/">Docs</a></div>
     <div class="nav-actions">
       <a href="https://github.com/Wodiom/Viaduct-CLI" class="btn btn-ghost">GitHub</a>
@@ -147,7 +147,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/viaduct-cli/">Viaduct CLI</a><span>/</span><a href="/viaduct-cli/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Porting your Chrome extension to Safari: what Safari handles differently</h1>
 <div class="answer"><p>Run Apple's packager, <code>xcrun safari-web-extension-packager</code>, on your extension folder. It gives you an Xcode project with an app that installs the extension, and it warns about manifest keys Safari doesn't support. It says nothing about your JavaScript, so the API differences below usually show up only when you test.</p><p><code>viaduct my-extension.zip --analyze</code> reads the whole extension and lists those differences with a file, a line and a fix, before anything is converted.</p></div>
 </header>
@@ -178,7 +178,7 @@
 <h3>Background timers</h3>
 <p>Safari suspends background pages aggressively. <code>setTimeout</code> and <code>setInterval</code> in the background are unreliable; use <code>chrome.alarms</code> and keep state in <code>storage.local</code>.</p>
 <h3>storage.sync</h3>
-<p>Calls work and data persists, but nothing syncs between a user's devices. If cross-device state matters, you need your own sync service.</p>
+<p>Calls work and data persists, but Safari keeps it on one device. Converting with <code>--icloud-sync</code> syncs it through iCloud, which takes a paid Apple Developer team. To share state with browsers other than Safari, you need your own sync service.</p>
 <h3>Toolbar buttons with no popup</h3>
 <p>In viaduct's testing, Safari 26 doesn't deliver <code>action.onClicked</code> to a converted background, and <code>commands.onCommand</code> doesn't fire either. A button that toggles in-page UI does nothing. Giving the action a real <code>default_popup</code> is the dependable fix.</p>
 <h3>Hardcoded extension URLs</h3>
@@ -186,15 +186,15 @@
 <h3>Sign-in with chrome.identity</h3>
 <p>OAuth clients registered against your Chrome extension's ID and scheme can't complete in Safari. The provider needs a Safari redirect or a hosted HTTPS callback.</p>
 <h3>Blocking webRequest and header rules</h3>
-<p>Safari ignores a blocking <code>webRequest</code> return value, so request blocking has to move to <code>declarativeNetRequest</code>. DNR <code>modifyHeaders</code> rules are accepted and then never applied.</p>
+<p>Safari ignores a blocking <code>webRequest</code> return value, so request blocking has to move to <code>declarativeNetRequest</code>. DNR <code>modifyHeaders</code> rules are accepted and then never applied. In a converted extension, viaduct's shim applies the request-header rules that target the extension's own <code>fetch</code> and XHR calls. Rules for web pages still do nothing.</p>
 <h3>Native messaging</h3>
-<p>There's no host manifest. Messages go to the app that contains the extension, and you answer them in its <code>SafariWebExtensionHandler</code>.</p>
+<p>There's no host manifest. Messages go to the app that contains the extension, and you answer them in its <code>SafariWebExtensionHandler</code>. In a project viaduct generates, put that code in <code>ViaductNativeHooks.swift</code>, which later conversions keep.</p>
 <h3>MAIN-world content scripts</h3>
 <p><code>world: "MAIN"</code> needs Safari 18.4 or later. On older versions the script doesn't run at all.</p>
 </section>
 <section>
 <h2>Get the list for your own extension</h2>
-<p>Install the CLI with <code>npm i -g @wodiom/viaduct</code> (macOS, Xcode, Node.js 18 or newer). It takes a <code>.zip</code>, a <code>.crx</code>, an unpacked folder or a Chrome Web Store link. Then:</p>
+<p>Install the CLI with <code>npm i -g @wodiom/viaduct</code> (macOS, Xcode, Node.js 18.11 or newer). It takes a <code>.zip</code>, a <code>.crx</code>, an unpacked folder, or a link from the Chrome Web Store, Edge Add-ons or Opera add-ons. Then:</p>
 <pre><code>viaduct ./my-extension --analyze --report safari-report.md</code></pre>
 <p>Nothing is converted. Each finding is tagged: <code>[auto-fixed]</code> means the manifest rewrite handles it, and <code>[shimmed]</code> means viaduct's runtime shim emulates the API so the feature keeps working. Untagged findings need a look from you. The run also prints the exact manifest changes a conversion would make. Here is part of a run on Dark Reader's Web Store package:</p>
 <pre><code>• [content_scripts] manifest.json
@@ -204,8 +204,8 @@
 5 warnings · 8 info (3 auto-fixed, 1 shimmed)
 Convertible: no blocking issues.</code></pre>
 <p>To try it in Safari without an Xcode build, stage it for Safari's Add Temporary Extension:</p>
-<pre><code>viaduct ./my-extension --temp-load</code></pre>
-<p>Then turn on Settings → Advanced → Show features for web developers and Settings → Developer → Allow Unsigned Extensions, and pick the staged folder from Develop → Add Temporary Extension. It has to be added again after Safari restarts. For a build that stays installed, <code>viaduct ./my-extension --install --team auto</code> signs it with the Apple team in your Xcode.</p>
+<pre><code>viaduct ./my-extension --temp-load --watch</code></pre>
+<p>Then turn on Settings → Advanced → Show features for web developers. In Settings → Developer, turn on Allow Unsigned Extensions, click Add Temporary Extension and pick the staged folder. <code>--watch</code> stages the extension again each time you save; press Reload on it in Settings → Extensions to see the edit. It has to be added again after Safari restarts. For a build that stays installed, <code>viaduct ./my-extension --install --team auto</code> signs it with the Apple team in your Xcode.</p>
 </section>
 <section>
 <h2>Fix it in your code or let the shim cover it</h2>
@@ -216,12 +216,12 @@ Convertible: no blocking issues.</code></pre>
 <h2>Questions</h2>
 <details><summary>Why does Safari say "a manifest_version >= 3 must be non-persistent"?</summary><div><p>Your MV3 background is declared persistent, or a service worker was carried over as-is. Safari requires a non-persistent background. Mark it <code>"persistent": false</code>; viaduct does this automatically when it converts.</p></div></details>
 <details><summary>Can I port a Manifest V2 extension?</summary><div><p>Yes. viaduct converts both MV2 and MV3. It detects which one it has and sets <code>persistent: false</code> on MV2 backgrounds too.</p></div></details>
-<details><summary>Does chrome.storage.sync work in Safari?</summary><div><p>It reads and writes, and the data stays on that device. It doesn't sync between devices.</p></div></details>
+<details><summary>Does chrome.storage.sync work in Safari?</summary><div><p>It reads and writes, and the data stays on that device. Converting with <code>--icloud-sync</code> and a paid Apple Developer team syncs it through iCloud to the user's other Macs, iPhones and iPads.</p></div></details>
 <details><summary>Which Safari version should I target?</summary><div><p>viaduct sets <code>strict_min_version</code> to 15.4 by default. Use <code>--min-safari 18.4</code> if you rely on MAIN-world content scripts.</p></div></details>
 </section>
 </article>
 <aside class="product">
-<img src="/viaduct/assets/viaduct-icon-dark.png" width="64" height="64" alt="">
+<img src="/viaduct/assets/viaduct-icon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Viaduct CLI</p><p>A macOS command-line tool that converts your Chrome extension for Safari, reports what Safari handles differently, and builds a signed app for Mac, iPhone or iPad.</p></div>
 <div class="product-actions"><a href="/viaduct-cli/" class="btn btn-ghost">Read about it</a><a href="/viaduct-cli/docs/" class="btn btn-accent">Start using</a></div>
 </aside>
@@ -240,5 +240,6 @@ Convertible: no blocking issues.</code></pre>
 </noscript>
 <script src="/assets/footer.js" data-product="Viaduct CLI" data-more="0" data-links-only="1" data-links="Guides|/viaduct-cli/guides/, Docs|/viaduct-cli/docs/, GitHub|https://github.com/Wodiom/Viaduct-CLI, npm|https://www.npmjs.com/package/@wodiom/viaduct, Viaduct for Mac|/viaduct/, Security|/viaduct/security.html"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

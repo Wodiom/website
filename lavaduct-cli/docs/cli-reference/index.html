@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
-<link rel="stylesheet" href="/assets/cli/cli.css?v=1">
+<link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"CLI Reference · Lavaduct CLI docs","description":"lavaduct converts a Chrome extension into a Firefox add-on (.xpi) and can install it. This page covers every flag, the standalone modes, the config file,…","url":"https://wodiom.com/lavaduct-cli/docs/cli-reference/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lavaduct CLI","item":"https://wodiom.com/lavaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/lavaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"CLI Reference","item":"https://wodiom.com/lavaduct-cli/docs/cli-reference/"}]}]}
 </script>
@@ -34,7 +34,7 @@
   <nav class="nav-pill" aria-label="Primary">
     <a href="/lavaduct-cli/" class="brand" aria-label="Lavaduct CLI home">
       <img src="/lavaduct/assets/lavaduct-mark.png" width="25" height="24" alt="">
-      <span>Lavaduct</span><b class="brand-cli">CLI</b>
+      <span>Lavaduct</span> <b class="brand-cli">CLI</b>
     </a>
     <div class="nav-links">
       <a href="/lavaduct-cli/#features">Features</a>
@@ -457,7 +457,6 @@ lavaduct --logs &lt;name|id&gt;           # print a --debug build's persisted de
 </tbody></table>
 </div>
 <p><code>--list</code> and <code>--logs</code> accept <code>--profile &lt;dir&gt;</code> on a machine with no Firefox installed (<code>pickProfile</code>), which is how the tests run them against fixture profiles. <code>--uninstall</code> needs a Firefox to drive. How the log is decoded is on <a href="/lavaduct-cli/docs/install-and-profiles/">Install and Profiles</a>.</p>
-<p><a id="config-file"></a></p>
 <h2 id="config-file"><a class="anchor" href="#config-file" aria-hidden="true" tabindex="-1">#</a>Config file</h2>
 <p>lavaduct reads <code>./lavaduct.config.json</code> from the working directory if it exists, or the file <code>--config</code> names (<code>CONFIG_FILE</code>, <code>src/name.ts</code>). It is a JSON object keyed by long flag name:</p>
 <div class="code"><pre><code class="language-json">{
@@ -475,7 +474,6 @@ lavaduct --logs &lt;name|id&gt;           # print a --debug build's persisted de
 <li>In a batch, config <code>output</code>, <code>addon-id</code> and <code>addon-version</code> are dropped with a note. The same flags typed on the command line fail the run.</li>
 <li>A missing explicit <code>--config</code> file, unparseable JSON, or a value that isn&#39;t an object exits <code>2</code>.</li>
 </ul>
-<p><a id="batch-mode"></a></p>
 <h2 id="batch-mode"><a class="anchor" href="#batch-mode" aria-hidden="true" tabindex="-1">#</a>Batch mode</h2>
 <p>Several positionals convert one after another, each into its own <code>./&lt;Name&gt;_Firefox</code>. Two inputs whose names strip to the same folder don&#39;t overwrite each other: the later one moves to <code>./&lt;Name&gt;_Firefox_2</code>, <code>_3</code> and so on, with a <code>!</code> note. These are refused for a batch with exit <code>2</code>:</p>
 <ul>
@@ -635,7 +633,7 @@ lavaduct --uninstall &quot;My Extension&quot; --firefox nightly</code></pre></di
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/cli/cli.js?v=1"></script>
+<script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>
 </html>
