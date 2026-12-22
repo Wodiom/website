@@ -36,7 +36,7 @@ const LANG_PAGES = [
   {
     slug: 'japanese-ocr-mac',
     title: 'Copy Japanese Text From a Screenshot on Mac',
-    description: 'Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, how short kanji labels are read, and why vertical text fails.',
+    description: 'Copy Japanese out of any window, image or game on a Mac, and translate it in place. What Live Text covers, and why vertical text fails.',
     h1: 'Copy and translate Japanese text on a Mac',
     crumb: 'Japanese',
     blurb: "Read by Apple's recognizer, with no spaces added. Vertical columns don't read.",
@@ -528,7 +528,7 @@ export default {
 
   hub: {
     title: 'Lector guides: reading and translating your screen',
-    description: 'Guides for copying and translating text on a Mac: images, paused videos, games, Live Text languages, guides by language from Japanese to Persian, and how Lector compares with TextSniper.',
+    description: 'How to copy and translate text on a Mac from images, paused videos and games, language by language, and how Lector compares with TextSniper.',
     h1: 'Guides for reading text off your Mac screen',
     intro: "How to copy text you can't select, translate an app or a game in another language, and read scripts that macOS skips. Each guide starts with what your Mac already does for free.",
     appsHeading: 'By language',

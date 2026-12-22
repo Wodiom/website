@@ -11,7 +11,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..');
 const SITE = 'https://wodiom.com';
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wodiom', url: `${SITE}/` };
-const CSS_V = 2;
+const CSS_V = 3;
 
 // The extension guides' policy (viaduct/extensions/build.js), Umami and the Google tag included, without
 // upgrade-insecure-requests so WebKit previews over http still load the page's assets.
@@ -65,7 +65,7 @@ ${jsonld.map(ld).join('\n')}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <nav class="nav-pill" aria-label="Primary">
-    <a href="${p.dir}" class="brand" aria-label="${esc(p.name)} home"><img src="${p.mark.src}" width="${p.mark.w}" height="${p.mark.h}" alt=""><span>${esc(p.brand || p.name)}</span>${p.cli ? '<b class="brand-cli">CLI</b>' : ''}</a>
+    <a href="${p.dir}" class="brand" aria-label="${esc(p.name)} home"><img src="${p.mark.src}" width="${p.mark.w}" height="${p.mark.h}" alt=""><span>${esc(p.brand || p.name)}</span>${p.cli ? ' <b class="brand-cli">CLI</b>' : ''}</a>
     <div class="nav-links"><a href="${p.dir}">${p.cli ? 'Overview' : 'The app'}</a><a href="${p.dir}guides/"${page === 'hub' ? ' aria-current="page"' : ''}>Guides</a>${p.cli ? `<a href="${p.dir}docs/">Docs</a>` : ''}</div>
     <div class="nav-actions">
       <a href="${p.secondary.href}" class="btn btn-ghost">${esc(p.secondary.label)}</a>
@@ -86,6 +86,7 @@ function foot(p) {
 </noscript>
 <script src="/assets/footer.js" data-product="${esc(p.name)}" data-more="${p.cli ? '0' : '1'}" data-links-only="1" data-links="${esc(p.footerLinks.map(([l, h]) => `${l}|${h}`).join(', '))}"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>
 `;
@@ -112,11 +113,13 @@ function media(m) {
   return `<figure class="shot">${inner}${m.caption ? `<figcaption>${m.caption}</figcaption>` : ''}</figure>`;
 }
 
-function table(tb) {
+// On phones a wide table scrolls inside its wrapper, so the wrapper takes
+// keyboard focus, named after its section.
+function table(tb, heading) {
   if (!tb) return '';
   const th = tb.head.map((h) => `<th scope="col">${h}</th>`).join('');
   const rows = tb.rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n');
-  return `<div class="table-wrap"><table class="cols-${Math.min(tb.head.length, 5)}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table></div>${tb.note ? `<p class="note">${tb.note}</p>` : ''}`;
+  return `<div class="table-wrap" role="region" aria-label="${esc(strip(heading))}" tabindex="0"><table class="cols-${Math.min(tb.head.length, 5)}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table></div>${tb.note ? `<p class="note">${tb.note}</p>` : ''}`;
 }
 
 function article(p, g) {
@@ -132,7 +135,7 @@ function article(p, g) {
   ];
   if (g.faq?.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
 
-  const sections = g.sections.map((s) => `<section>\n<h2>${s.h}</h2>\n${[s.html, table(s.table) + media(s.media)].filter(Boolean).join('\n')}\n</section>`).join('\n');
+  const sections = g.sections.map((s) => `<section>\n<h2>${s.h}</h2>\n${[s.html, table(s.table, s.h) + media(s.media)].filter(Boolean).join('\n')}\n</section>`).join('\n');
   const faq = g.faq?.length ? `<section class="faq">\n<h2>Questions</h2>\n${g.faq.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join('\n')}\n</section>` : '';
   const rel = related(p, g).map((x) => `<li><a href="${pagePath(p, x)}"><span>${esc(x.crumb || x.h1)}</span><small>${esc(x.kind === 'vs' ? 'Comparison' : 'Guide')}</small></a></li>`).join('\n');
 
@@ -149,7 +152,7 @@ ${sections}
 ${faq}
 </article>
 <aside class="product">
-<img src="${p.icon}" width="64" height="64" alt="">
+<img src="${p.icon.replace(/(-320)?\.png$/, '-160.webp')}" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">${esc(p.name)}</p><p>${p.pitch}</p></div>
 <div class="product-actions"><a href="${p.dir}" class="btn btn-ghost">${p.cli ? 'Read about it' : 'See the app'}</a><a href="${p.primary.href}" class="btn btn-accent">${esc(p.primary.label)}</a></div>
 </aside>

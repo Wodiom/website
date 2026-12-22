@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Translate Korean in any Mac app or copy it as text. Which Apple tools cover Korean, why translating into Korean needs Apple's language download, and what to expect.">
 <meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
 <script type="application/ld+json">
 {
@@ -147,7 +147,7 @@
 <section>
 <h2>Apple's tools and Korean</h2>
 <p>Apple's Mac Live Text page doesn't name Korean, though the framework behind Live Text reports it on macOS 27.3. Try Preview before anything else. Translation is on firmer ground: Korean is on Apple's list in both directions.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Korean</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="Apple's tools and Korean" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Korean</th></tr></thead><tbody>
 <tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
 <tr><th scope="row">Apple's Live Text list for iPhone</th><td>Listed</td></tr>
 <tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Korean</td></tr>
@@ -172,7 +172,7 @@
 <section>
 <h2>What we saw in a test</h2>
 <p>The sentence came back exactly from both engines. Apple's recognizer gave the two labels a middling confidence score, and Lector kept them and named every line Korean.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What we saw in a test" tabindex="0"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
 <tr><th scope="row"><span lang="ko">설정이 저장되었습니다. 다음에 다시 시작할 때 적용됩니다.</span> (Settings saved. They apply the next time you restart.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Korean</td></tr>
 <tr><th scope="row"><span lang="ko">파일</span> (File) and <span lang="ko">편집</span> (Edit)</th><td>Read, confidence 0.5</td><td>Both read, Korean</td></tr>
 </tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
@@ -189,7 +189,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lector/assets/lector-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
 <div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -208,5 +208,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

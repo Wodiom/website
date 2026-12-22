@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Google makes its Dictionary extension for Chrome only. Lavaduct converts it for Firefox, where a lookup from its toolbar popup returned Google's definition.">
 <meta name="twitter:image" content="https://wodiom.com/lavaduct/assets/lavaduct-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
 <script type="application/ld+json">
 {
@@ -147,7 +147,7 @@
 <section>
 <h2>What Google Dictionary does</h2>
 <p>Its store listing promises three things: double-click a word on a page to see its definition in a small bubble, look up any word or phrase from the toolbar button, and, if you opt in, keep a history of the words you looked up that you can download as a CSV file. It has 18 dictionaries, from Arabic to Turkish, and translates foreign words into the language you choose.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Google Dictionary</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What Google Dictionary does" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Google Dictionary</th></tr></thead><tbody>
 <tr><th scope="row">Chrome Web Store ID</th><td><a href="https://chromewebstore.google.com/detail/mgijmajocgfcbeboacabfgobmjgjcoja"><code>mgijmajocgfcbeboacabfgobmjgjcoja</code></a></td></tr>
 <tr><th scope="row">Developer</th><td>Google (store name dictionary-extension-dev)</td></tr>
 <tr><th scope="row">Version checked</th><td>4.2.6, updated February 9, 2026</td></tr>
@@ -178,7 +178,7 @@
 <section>
 <h2>What the tests covered</h2>
 <p>These runs used Lavaduct's converter, the one the app runs underneath, with Google Dictionary converted from the Chrome Web Store and loaded into release Firefox 160 on macOS.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What the tests covered" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><th scope="row">Popup lookup</th><td>Looked up "serendipity": Google's service answered and the definition showed</td></tr>
 <tr><th scope="row">Double-click bubble on a page</th><td>Not tested. It goes through the same lookup code</td></tr>
 <tr><th scope="row">Options page</th><td>Renders. On first install it logs one error from its own settings migration</td></tr>
@@ -193,7 +193,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
 <div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
 </aside>
@@ -212,5 +212,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

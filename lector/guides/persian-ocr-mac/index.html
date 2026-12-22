@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Copy Farsi text on a Mac without چ, پ, ژ and گ turning into Arabic letters, and translate it in place. What Apple's tools miss, and where short labels still slip.">
 <meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
 <script type="application/ld+json">
 {
@@ -147,7 +147,7 @@
 <section>
 <h2>What Apple's tools do with Persian</h2>
 <p>Persian is missing from every Apple list we checked, including the languages the Live Text framework reports on macOS 27.3. Pointed at Persian, Apple's recognizer still returns text, with Arabic letters swapped in: <span lang="fa" dir="rtl">چطور</span> became <span lang="ar" dir="rtl">جطور</span>, <span lang="fa" dir="rtl">یک</span> became <span lang="ar" dir="rtl">يك</span>, and <span lang="fa" dir="rtl">می‌خواهم</span> lost its half-space. Apps that use Apple's recognizer get that same reading.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Persian</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What Apple's tools do with Persian" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Persian</th></tr></thead><tbody>
 <tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
 <tr><th scope="row">Apple's Live Text list for iPhone</th><td>Not listed</td></tr>
 <tr><th scope="row">Live Text API on macOS 27.3</th><td>Not reported</td></tr>
@@ -176,7 +176,7 @@
 <section>
 <h2>What we saw in a test</h2>
 <p>On the sentence, Lector kept every Persian letter and the half-space, and swapped the Persian comma for a Latin one. On short labels it did no better than Apple's recognizer.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What we saw in a test" tabindex="0"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
 <tr><th scope="row"><span lang="fa" dir="rtl">سلام، حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.</span> (Hello, how are you? I want to buy a train ticket to Tehran for tomorrow morning.)</th><td><span lang="fa" dir="rtl">سلام، حال شما جطور است؟ من مى خواهم يك بليت قطار براى فردا صبح به تهران بخرم.</span> Arabic letters, no half-space</td><td><span lang="fa" dir="rtl">سلام, حال شما چطور است؟ من می‌خواهم یک بلیت قطار برای فردا صبح به تهران بخرم.</span> Detected as Persian</td></tr>
 <tr><th scope="row"><span lang="fa" dir="rtl">تنظیمات</span> (Settings), <span lang="fa" dir="rtl">ذخیره</span> (Save), <span lang="fa" dir="rtl">پرونده</span> (File)</th><td><span lang="ar" dir="rtl">تنظيمات</span>, <span lang="ar" dir="rtl">ذخيره</span>, <span lang="ar" dir="rtl">يرونده</span></td><td>The same, detected as Arabic</td></tr>
 </tbody></table></div><p class="note">Tested December 18, 2026 on macOS 27.3. Each sample was drawn black on white in the system font at 15 points and Retina scale, then read by Apple's Vision recognizer and by Lector's reader. Apple's recognizer rates each line 0.3, 0.5 or 1.</p>
@@ -189,7 +189,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lector/assets/lector-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
 <div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -208,5 +208,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

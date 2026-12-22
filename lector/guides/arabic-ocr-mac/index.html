@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Copy Arabic from images, PDFs and apps on a Mac in reading order, and translate it in place. What Apple's tools read, and how Lector handles right-to-left text.">
 <meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0C0808;--surface:#140E0D;--elevated:#1C1413;--card:#231917;--ink:#F8EAD2;--body:#B9A9A2;--mute:#908079;--accent:#E58A82;--on-accent:#1A0B0A}</style>
 <script type="application/ld+json">
 {
@@ -147,7 +147,7 @@
 <section>
 <h2>What Apple's tools do with Arabic</h2>
 <p>Translation is the strong part: Arabic is on Apple's system-wide Translation list, so selectable Arabic on a web page or in an email translates in a popover. Reading Arabic out of pixels is newer and less documented.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Arabic</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What Apple's tools do with Arabic" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Arabic</th></tr></thead><tbody>
 <tr><th scope="row">Apple's Live Text list for Mac</th><td>Not listed</td></tr>
 <tr><th scope="row">Apple's Live Text list for iPhone</th><td>Not listed</td></tr>
 <tr><th scope="row">Live Text API on macOS 27.3</th><td>Reports Arabic</td></tr>
@@ -171,7 +171,7 @@
 <section>
 <h2>What we saw in a test</h2>
 <p>Apple's recognizer read Arabic perfectly on macOS 27.3, and Lector returned the same text. The difference showed on the mixed sample, where the Hebrew line was invisible to Apple's recognizer.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What we saw in a test" tabindex="0"><table class="cols-3"><thead><tr><th scope="col">What we drew</th><th scope="col">Apple's recognizer</th><th scope="col">Lector</th></tr></thead><tbody>
 <tr><th scope="row"><span lang="ar" dir="rtl">تم حفظ الإعدادات. ستطبق عند إعادة التشغيل.</span> (Settings saved. They apply on restart.)</th><td>Read exactly, confidence 1</td><td>Read exactly, detected as Arabic</td></tr>
 <tr><th scope="row"><span lang="ar" dir="rtl">ملف</span> (File) and <span lang="ar" dir="rtl">تحرير</span> (Edit)</th><td>Read, confidence 1</td><td>Both read</td></tr>
 <tr><th scope="row"><span lang="ar" dir="rtl">مرحبا بكم في المدينة</span> above <span lang="he" dir="rtl">ברוכים הבאים לעיר</span> (Welcome to the city, in Arabic and Hebrew)</th><td>The Arabic line only</td><td>Both lines, detected as Arabic and Hebrew</td></tr>
@@ -189,7 +189,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lector/assets/lector-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lector/assets/lector-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lector</p><p>A menu-bar app that copies any text on your Mac's screen, or paints a translation over it in place. Free for 100 grabs and 10 translations a month.</p></div>
 <div class="product-actions"><a href="/lector/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -208,5 +208,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|/lector/privacy.html, Terms|/lector/terms.html, Security|/lector/security.html, License|/lector/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

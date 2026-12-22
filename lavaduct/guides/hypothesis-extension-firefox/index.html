@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Hypothesis offers Firefox a bookmarklet, not its extension. Lavaduct converts the extension: annotations show on web pages, but not in Firefox's PDF viewer.">
 <meta name="twitter:image" content="https://wodiom.com/lavaduct/assets/lavaduct-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
 <script type="application/ld+json">
 {
@@ -155,7 +155,7 @@
 <section>
 <h2>What Hypothesis does</h2>
 <p>Hypothesis lets you highlight and annotate web pages, PDFs and EPUBs, as private notes or in public and group discussions. The extension adds a toolbar button whose badge shows how many annotations a page has, and a sidebar where you read and write them. A personal account is free; schools and companies pay for Hypothesis's Education and Enterprise plans.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Hypothesis</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What Hypothesis does" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Hypothesis</th></tr></thead><tbody>
 <tr><th scope="row">Chrome Web Store ID</th><td><a href="https://chromewebstore.google.com/detail/bjfhmglciegochdpefhhlphglcehbmek"><code>bjfhmglciegochdpefhhlphglcehbmek</code></a></td></tr>
 <tr><th scope="row">Developer</th><td>Annotation Unlimited PBC (Hypothesis)</td></tr>
 <tr><th scope="row">Version checked</th><td>1.1769.0.0 tested; 1.1772.0.0 in the store, updated November 25, 2026</td></tr>
@@ -183,7 +183,7 @@
 <section>
 <h2>What the tests covered</h2>
 <p>These runs used Lavaduct's converter, the one the app runs underneath, with Hypothesis converted from the Chrome Web Store and loaded into release Firefox 160 on macOS.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What the tests covered" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><th scope="row">Annotation count badge</th><td>132 on web.hypothes.is</td></tr>
 <tr><th scope="row">Sidebar</th><td>The toolbar button opened it in the page</td></tr>
 <tr><th scope="row">Highlights</th><td>30 anchored in the page text</td></tr>
@@ -200,7 +200,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
 <div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
 </aside>
@@ -219,5 +219,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Language Reactor has no Firefox add-on, and the one on addons.mozilla.org isn't official. Lavaduct converts the real one; dual subtitles worked on YouTube.">
 <meta name="twitter:image" content="https://wodiom.com/lavaduct/assets/lavaduct-og.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F0907;--surface:#170F0C;--elevated:#1E1612;--card:#251B16;--ink:#F7EEE8;--body:#B7A79E;--mute:#94857C;--accent:#EF7A3B;--on-accent:#1F0A05}</style>
 <script type="application/ld+json">
 {
@@ -155,7 +155,7 @@
 <section>
 <h2>What Language Reactor does</h2>
 <p>Language Reactor turns Netflix and YouTube into language lessons. It shows subtitles in two languages at once, opens a dictionary when you click a word, and adds playback controls such as auto-pause after each line. It can also import text, translate it and read it aloud. Its store listing says it runs on Chrome on Windows and Mac computers. The extension is free, and its optional Pro mode is a separate purchase.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Language Reactor</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What Language Reactor does" tabindex="0"><table class="cols-2"><thead><tr><th scope="col"></th><th scope="col">Language Reactor</th></tr></thead><tbody>
 <tr><th scope="row">Chrome Web Store ID</th><td><a href="https://chromewebstore.google.com/detail/hoombieeljmmljlkjmnheibnpciblicm"><code>hoombieeljmmljlkjmnheibnpciblicm</code></a></td></tr>
 <tr><th scope="row">Developer</th><td>Dioco (formerly Language Learning with Netflix)</td></tr>
 <tr><th scope="row">Version checked</th><td>6.0.1, updated October 20, 2026</td></tr>
@@ -178,7 +178,7 @@
 <section>
 <h2>What the tests covered</h2>
 <p>These runs used Lavaduct's converter, the one the app runs underneath, with Language Reactor converted from the Chrome Web Store and loaded into release Firefox 160 on macOS.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What the tests covered" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><th scope="row">Dual subtitles</th><td>Showed in the player and in the side list, on a TED talk on YouTube</td></tr>
 <tr><th scope="row">Click a word</th><td>Opened the dictionary</td></tr>
 <tr><th scope="row">Keyboard</th><td><kbd>D</kbd> and <kbd>A</kbd> stepped forward and back between subtitles</td></tr>
@@ -196,7 +196,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/lavaduct/assets/lavaduct-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/lavaduct/assets/lavaduct-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Lavaduct</p><p>Lavaduct turns a Chrome extension into a Firefox add-on that stays installed after Firefox quits, release Firefox included. For Windows, Linux and the Mac.</p></div>
 <div class="product-actions"><a href="/lavaduct/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/Lavaduct-app/releases/latest" class="btn btn-accent">Download</a></div>
 </aside>
@@ -215,5 +215,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Lavaduct" data-more="1" data-links-only="1" data-links="Guides|/lavaduct/guides/, Privacy|/lavaduct/privacy.html, Terms|/lavaduct/terms.html, Security|/lavaduct/security.html, License|/lavaduct/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lavaduct-app, CLI|/lavaduct-cli/"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

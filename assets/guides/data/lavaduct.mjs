@@ -341,7 +341,7 @@ export default {
 
   hub: {
     title: 'Lavaduct guides: Chrome extensions in Firefox',
-    description: 'How Firefox handles Chrome extensions, temporary and unsigned add-ons, CRX files and Chrome-only tools like Google Dictionary and Hypothesis, plus how Lavaduct compares with other converters.',
+    description: 'How Firefox handles Chrome extensions, temporary add-ons and CRX files, guides for Chrome-only extensions, and how Lavaduct compares with other converters.',
     h1: 'Chrome extensions in Firefox',
     intro: 'Guides to getting Chrome extensions into Firefox, from the routes Firefox already has to the cases where you need a converter. Each one starts with what you can do for free.',
     appsHeading: 'Chrome-only extensions in Firefox',

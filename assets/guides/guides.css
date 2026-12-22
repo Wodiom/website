@@ -39,7 +39,11 @@ kbd { background: var(--elevated); border: 1px solid var(--hair); border-bottom-
 .btn-accent:hover { color: var(--on-accent); transform: translateY(-1px); }
 .btn-ghost { background: rgba(255, 255, 255, .05); color: var(--ink); border: 1px solid rgba(255, 255, 255, .13); box-shadow: var(--lip); }
 .btn-ghost:hover { color: var(--ink); background: rgba(255, 255, 255, .09); }
-@media (max-width: 760px) { .nav-links { display: none; } }
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  /* A command wraps on a phone instead of scrolling out of sight. */
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
 @media (max-width: 380px) { .nav-actions .btn-ghost { display: none; } }
 
 /* page */
@@ -70,23 +74,30 @@ strong { color: var(--ink); font-weight: 600; }
 .pair img { display: block; width: min(168px, 100%); height: auto; margin: 0 auto; }
 .pair figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
 
-.table-wrap { overflow-x: auto; margin: 20px 0 8px; border: 1px solid var(--hair); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.table-wrap { overflow-x: auto; margin: 20px 0 8px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; min-width: 520px; }
 table.cols-4 { min-width: 680px; }
 table.cols-5 { min-width: 820px; }
 th code, td code { overflow-wrap: normal; word-break: normal; }
-th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--hair-soft); }
-thead th { font: 600 13px/1.3 var(--text); color: var(--mute); background: var(--surface); }
+/* Every other row sits on the surface, which keeps wide tables readable
+   without rules. */
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; }
+thead th { font: 600 13px/1.3 var(--text); color: var(--mute); padding-block: 0 10px; }
 tbody th { color: var(--ink); font-weight: 500; }
-tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:nth-child(odd) > * { background: var(--surface); }
+tbody tr > :first-child { border-radius: 12px 0 0 12px; }
+tbody tr > :last-child { border-radius: 0 12px 12px 0; }
 
-.faq details { border-top: 1px solid var(--hair); padding: 4px 0; }
-.faq details:last-child { border-bottom: 1px solid var(--hair); }
-.faq summary { cursor: pointer; list-style: none; padding: 14px 32px 14px 0; position: relative; color: var(--ink); font-weight: 600; }
+/* One rounded panel, like the product pages' (assets/faq.css). */
+.faq details { background: var(--surface); }
+.faq details:first-of-type { border-radius: 18px 18px 0 0; padding-top: 6px; }
+.faq details:last-of-type { border-radius: 0 0 18px 18px; padding-bottom: 6px; }
+.faq details:only-of-type { border-radius: 18px; }
+.faq summary { cursor: pointer; list-style: none; padding: 14px 48px 14px 20px; position: relative; color: var(--ink); font-weight: 600; line-height: 1.4; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--accent); }
-.faq details[open] summary::after { content: "–"; }
-.faq details div { padding: 0 0 14px; }
+.faq summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid var(--accent); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .3s; }
+.faq details[open] summary::after { margin-top: -2px; rotate: 225deg; }
+.faq details div { padding: 0 20px 12px; }
 .faq details div p { margin: 0 0 10px; }
 
 .product { margin: 64px 0 0; display: grid; grid-template-columns: 64px 1fr; gap: 16px 18px; align-items: center; padding: 22px; background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; box-shadow: var(--lip); }
