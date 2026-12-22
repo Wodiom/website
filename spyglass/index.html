@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
-<link rel="stylesheet" href="./assets/spyglass.css?v=6">
+<link rel="stylesheet" href="./assets/spyglass.css?v=7">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -43,11 +43,11 @@
   "operatingSystem": "macOS 14.0 or later",
   "url": "https://wodiom.com/spyglass/",
   "downloadUrl": "https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg",
-  "description": "Spyglass gives Quick Look real previews for Markdown, code, notebooks, archives, apps, SQLite and Google Drive files on your Mac. $9 once for all your Macs.",
-  "softwareVersion": "2.1.0",
+  "description": "Spyglass gives Quick Look real previews for Markdown, code, notebooks, archives, apps, SQLite, MKV video, comics, design files, 3D models and Google Drive files on your Mac. $9 once for all your Macs.",
+  "softwareVersion": "2.2.0",
   "datePublished": "2026-07-30",
-  "dateModified": "2026-12-10",
-  "releaseNotes": "https://github.com/Wodiom/Spyglass/releases/tag/v2.1.0",
+  "dateModified": "2026-12-13",
+  "releaseNotes": "https://github.com/Wodiom/Spyglass/releases/tag/v2.2.0",
   "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
   "publisher": { "@type": "Organization", "@id": "https://wodiom.com/#organization", "name": "Wodiom", "url": "https://wodiom.com/" },
   "sameAs": [
@@ -140,7 +140,7 @@
 
     <div class="gx-intro">
       <h1 id="gx-h">See inside<br><em>any file.</em></h1>
-      <p class="lede">Spyglass gives Quick Look real previews for Markdown, code, notebooks, archives, apps and Google Drive files.</p>
+      <p class="lede">Spyglass gives Quick Look real previews for Markdown, code, notebooks, archives, MKV video, design files, apps and Google Drive files.</p>
       <div class="gx-cta">
         <a class="btn-ghost btn-lg" href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg">Download</a>
         <a class="btn-brass btn-lg" href="https://buy.polar.sh/polar_cl_DfMvRZc8P5OMZIzuY8duXI1SfOvQdELriv42m0La9Dm" data-polar-checkout data-polar-checkout-theme="dark">Get Pro</a>
@@ -158,7 +158,7 @@
     <ol class="gx-objs" aria-labelledby="gx-list-h">
       <li class="gx-obj" id="f-markdown">
         <img class="gx-icon" src="./assets/files/md.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Markdown</h3><p class="ext">.md .markdown .mdx</p><p class="fact">Rendered the way GitHub shows it: tables, task lists, footnotes, alerts, math and Mermaid diagrams. Images next to the file show up too.</p></div>
+        <div class="gx-lbl"><h3>Markdown</h3><p class="ext">.md .markdown .mdx .rmd .qmd .mermaid</p><p class="fact">Rendered the way GitHub shows it: tables, task lists, footnotes, alerts, math and Mermaid diagrams. Images next to the file show up too.</p></div>
         <figure class="gx-pv" data-focus="0.3 0.56"><img src="./assets/formats/markdown-1000.webp" srcset="./assets/formats/markdown-1000.webp 1000w, ./assets/formats/markdown-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" fetchpriority="high" decoding="async" alt="A project README rendered in Quick Look, with a note callout, a formats table, a Mermaid flowchart, a haversine formula and a contents sidebar" /></figure>
       </li>
       <li class="gx-obj" id="f-code">
@@ -188,27 +188,27 @@
       </li>
       <li class="gx-obj" id="f-jsonl">
         <img class="gx-icon" src="./assets/files/jsonl.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Tables</h3><p class="ext">.tsv .jsonl .ndjson</p><p class="fact">TSV and JSON Lines files open as a table you can sort, up to the first 10,000 rows.</p></div>
+        <div class="gx-lbl"><h3>Tables</h3><p class="ext">.tsv .jsonl .ndjson .har .srt .parquet .gguf</p><p class="fact">TSV, JSON Lines and HAR files open as a table you can sort, up to the first 10,000 rows. Subtitles list every cue, Parquet its schema and GGUF its tensors.</p></div>
         <figure class="gx-pv" data-focus="0.24 0.38"><img src="./assets/formats/jsonl-1000.webp" srcset="./assets/formats/jsonl-1000.webp 1000w, ./assets/formats/jsonl-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A JSON Lines event log shown as a table with one column per key" /></figure>
       </li>
       <li class="gx-obj" id="f-archive">
         <img class="gx-icon" src="./assets/files/zip.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Archives</h3><p class="ext">.zip .tar .gz .bz2 .xz .iso</p><p class="fact">The file tree inside, with sizes and dates, without extracting anything.</p></div>
+        <div class="gx-lbl"><h3>Archives</h3><p class="ext">.zip .tar .gz .bz2 .xz .7z .rar .iso .cbz</p><p class="fact">The file tree inside, with sizes and dates, without extracting anything. Comics open on the cover, and EPUB books show their table of contents.</p></div>
         <figure class="gx-pv" data-focus="0 0" data-zoom="1.6"><img src="./assets/formats/archive-1000.webp" srcset="./assets/formats/archive-1000.webp 1000w, ./assets/formats/archive-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="The file tree inside a zip archive, with sizes and dates, listed without extracting it" /></figure>
       </li>
       <li class="gx-obj" id="f-package">
         <img class="gx-icon" src="./assets/files/jar.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Packages</h3><p class="ext">.jar .apk .whl .nupkg .vsix .xpi</p><p class="fact">Java, Android, Python, NuGet, VS Code and Firefox packages list their files, with the package name and version on top.</p></div>
+        <div class="gx-lbl"><h3>Packages</h3><p class="ext">.jar .apk .whl .nupkg .vsix .xpi .deb .rpm</p><p class="fact">Java, Android, Python, NuGet, VS Code, Firefox, Chrome and Linux packages list their files, with the package name and version on top.</p></div>
         <figure class="gx-pv" data-focus="0 0" data-zoom="1.6"><img src="./assets/formats/package-1000.webp" srcset="./assets/formats/package-1000.webp 1000w, ./assets/formats/package-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A Java .jar with its manifest details, including title and version, above the folders inside it" /></figure>
       </li>
       <li class="gx-obj" id="f-app">
         <img class="gx-icon" src="./assets/files/app.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Apps and installers</h3><p class="ext">.app .ipa .pkg .dmg .framework</p><p class="fact">Version, bundle ID, code signature and entitlements. An .ipa also shows its provisioning profile.</p></div>
+        <div class="gx-lbl"><h3>Apps and installers</h3><p class="ext">.app .ipa .pkg .dmg .framework .xcframework</p><p class="fact">Version, bundle ID, code signature and entitlements. An .ipa also shows its provisioning profile. Xcode archives and dSYMs work too.</p></div>
         <figure class="gx-pv" data-focus="0.42 0.42"><img src="./assets/formats/app-1000.webp" srcset="./assets/formats/app-1000.webp 1000w, ./assets/formats/app-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="Calculator.app&#x27;s details: bundle ID, version, minimum macOS, code signing and entitlements" /></figure>
       </li>
       <li class="gx-obj" id="f-binary">
         <img class="gx-icon" src="./assets/files/exec.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Binaries</h3><p class="ext">Mach-O .dylib .o .a, ELF</p><p class="fact">Architectures, minimum macOS, linked libraries and signing. ELF files get the basics.</p></div>
+        <div class="gx-lbl"><h3>Binaries</h3><p class="ext">Mach-O .dylib .o .a, ELF, .wasm</p><p class="fact">Architectures, minimum macOS, linked libraries and signing. ELF files get the basics, and WebAssembly modules their imports and exports.</p></div>
         <figure class="gx-pv" data-focus="0.31 0.53"><img src="./assets/formats/binary-1000.webp" srcset="./assets/formats/binary-1000.webp 1000w, ./assets/formats/binary-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A universal Mach-O executable with its two architectures, signing, minimum macOS and linked libraries" /></figure>
       </li>
       <li class="gx-obj" id="f-folder">
@@ -286,8 +286,8 @@
   <div class="wrap tune">
     <div class="intro tune__copy" data-sc-in>
       <h2>Make it yours.</h2>
-      <p class="body">Every kind of file has its own switch in Settings. Previews follow your Mac's light or dark appearance, or stay one way, and code gets its own font size.</p>
-      <p class="body">Leave a preview open while you work. It redraws every time you save.</p>
+      <p class="body">Every kind of file has its own switch in Settings, from Markdown and code to MKV and WebM video, Procreate and Figma files, glTF models, and logs and certificate requests. Previews follow your Mac's light or dark appearance, or stay one way, and code gets its own font size.</p>
+      <p class="body">Leave a preview open while you work. It redraws every time you save. In Finder, comics, videos, design files and 3D models get thumbnails of what's inside.</p>
     </div>
     <div class="tune__windows" style="--fa:.93;--ar:1.115;--z:1.25;--fx:.655;--fy:.5" data-sc-in>
       <img class="tune__back" src="./assets/settings/appearance.webp" width="999" height="896" loading="lazy" decoding="async" alt="Spyglass Settings, Appearance pane: the preview theme set to Match System and a code font size slider at 12 pt">
@@ -301,7 +301,7 @@
   <div class="wrap wrap--5">
     <div class="privacy__lead" data-sc-in>
       <h2>Your files never leave your Mac.</h2>
-      <p class="body">Format previews are drawn on your Mac from the file in front of you, plus the images or folder contents they need, and never go online. There's no Spyglass server.</p>
+      <p class="body">Format previews are drawn on your Mac from the file in front of you, plus the images, folder contents or model files they need, and never go online. There's no Spyglass server.</p>
     </div>
   </div>
 </section>
@@ -359,12 +359,16 @@
       <details>
         <summary>How do I activate my Spyglass license?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
-        <p class="body">Polar keeps your license key on your purchases page at <a href="https://polar.sh/magicelklabs/portal">polar.sh/magicelklabs/portal</a>, where you sign in with the email you bought with. Click the Spyglass icon in the menu bar, choose Settings, paste the key under Plan and click Unlock. The same key works on each of your Macs, and keys bought on Gumroad before the move to Polar still work.</p></div></div>
+        <p class="body">Polar keeps your license key on your purchases page at <a href="https://polar.sh/magicelklabs/portal">polar.sh/magicelklabs/portal</a>, where you sign in with the email you bought with. Open Spyglass, paste the key into the window that appears and click Activate. You can also do it later in Settings, under Plan. The same key works on each of your Macs, and keys bought on Gumroad before the move to Polar still work.</p></div></div>
+      </details>
+      <details>
+        <summary>Can I install it with Homebrew?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in"><p>Yes. Run <code>brew install --cask magicelk235/magicelklabs/spyglass</code> in Terminal.</p></div></div>
       </details>
       <details>
         <summary>I bought Spyglass 1.0. What do I get?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
-        <p class="body">Spyglass Drive, free, for life. Your 1.0 key keeps working in 2.0 and unlocks every format preview along with the rendered Google Drive previews. If Spyglass ever asks for it, paste the key from your original receipt.</p></div></div>
+        <p class="body">Spyglass Drive, free, for life. Your 1.0 key still works and unlocks every format preview along with the rendered Google Drive previews. If Spyglass ever asks for it, paste the key from your original receipt.</p></div></div>
       </details>
       <details>
         <summary>What happens if I cancel Spyglass Drive?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>

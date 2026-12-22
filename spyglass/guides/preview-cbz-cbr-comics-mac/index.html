@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="macOS shows only an icon for .cbz and .cbr comics. Page through a comic in Quick Look on a Mac, or list and extract its pages with the tar that ships with macOS.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -148,7 +148,7 @@
 <section>
 <h2>Zip comics open fastest</h2>
 <p>A zip names every file in one directory at the end of the archive, so a .cbz opens with all its pages known and you can go straight to any of them. RAR, 7-Zip and tar files have to be read from the start. For those, Spyglass opens on the pages it found in the first second and the rest arrive while you read. Pages over 64 MB are skipped.</p>
-<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">Extension</th><th scope="col">Archive inside</th><th scope="col">How Spyglass reads it</th><th scope="col">Listed by macOS tar</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="Zip comics open fastest" tabindex="0"><table class="cols-4"><thead><tr><th scope="col">Extension</th><th scope="col">Archive inside</th><th scope="col">How Spyglass reads it</th><th scope="col">Listed by macOS tar</th></tr></thead><tbody>
 <tr><th scope="row">.cbz</th><td>Zip</td><td>Every page known at once</td><td>Yes</td></tr>
 <tr><th scope="row">.cbr</th><td>RAR</td><td>Front to back, pages arrive as they're found</td><td>Yes</td></tr>
 <tr><th scope="row">.cb7</th><td>7-Zip</td><td>Front to back, pages arrive as they're found</td><td>Yes</td></tr>
@@ -173,7 +173,7 @@ tar -xf issue-001.cbr -C ~/Desktop "issue-001/page01.jpg"</code></pre>
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -192,5 +192,6 @@ tar -xf issue-001.cbr -C ~/Desktop "issue-001/page01.jpg"</code></pre>
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

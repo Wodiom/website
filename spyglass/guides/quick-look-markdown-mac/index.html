@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="macOS shows .md files as raw text when you press Space. How to get rendered Markdown with tables, Mermaid, math and local images in Quick Look, free or paid.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/guides/quick-look-markdown-mac/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/guides/quick-look-markdown-mac/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -139,7 +139,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>How to see rendered Markdown in Quick Look on a Mac</h1>
 <div class="answer"><p>Out of the box, Quick Look shows a <code>.md</code> file as raw text with the pound signs and asterisks still in it. To see headings, tables and images you need a Quick Look extension. QLMarkdown is free, notarized and well maintained. Spyglass renders Markdown the way GitHub does, including alerts, math, Mermaid diagrams and images stored next to the file, and also covers code, JSON, notebooks and archives.</p></div>
 </header>
@@ -152,7 +152,7 @@
 </section>
 <section>
 <h2>What Spyglass renders</h2>
-<p>Spyglass handles <code>.md</code>, <code>.markdown</code> and <code>.mdx</code>. A file like this:</p>
+<p>Spyglass handles <code>.md</code>, <code>.markdown</code> and <code>.mdx</code>, plus R Markdown (<code>.rmd</code>), Quarto (<code>.qmd</code>) and TextBundle. A <code>.mermaid</code> file shows as its diagram. A file like this:</p>
 <pre><code>&gt; [!WARNING]
 &gt; Run the migration before deploying.
 
@@ -165,7 +165,7 @@ The distance is $d = r\theta$.
 graph LR
   App --&gt; API --&gt; DB
 ```</code></pre>
-<p>comes out as a yellow warning callout, a checklist with real checkboxes, typeset math and a drawn flowchart. Tables, footnotes and syntax-highlighted code blocks work too, and the preview follows your Mac's light or dark appearance unless you pin one in Settings.</p>
+<p>comes out as a yellow warning callout, a checklist with real checkboxes, typeset math and a drawn flowchart. Tables, footnotes and syntax-highlighted code blocks work too, and the preview follows your Mac's light or dark appearance unless you pin one in Settings. <kbd>⌘F</kbd> searches the preview, and each code block has a copy button.</p>
 </section>
 <section>
 <h2>Images that don't show up</h2>
@@ -193,7 +193,7 @@ graph LR
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -212,5 +212,6 @@ graph LR
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

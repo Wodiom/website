@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Quick Look shows a .log file from the first line in plain text. Open logs at the end on a Mac, with levels colored and a filter for warnings and errors.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -144,7 +144,7 @@
 <h2>.log files in Spyglass</h2>
 <p>The preview opens scrolled to the end. Levels are colored (errors red, warnings orange, info blue), timestamps are dimmed, and a bar on top switches between all entries, warnings and errors, or errors only, with a count for each level. Hide timestamps takes them out of the way, and <kbd>⌘F</kbd> searches. Lines that belong to an entry, like a Java stack trace or a Python traceback under an error, stay with that entry, so the errors filter keeps the whole trace. Terminal color codes are removed.</p>
 <p>It recognizes the level word after the timestamp (DEBUG, INFO, WARN, ERROR, CRITICAL and the like), syslog's <code>&lt;27&gt;</code> priority numbers, and a level key in structured logs, <code>"level":"warn"</code> or <code>level=warn</code>. A level word further into the message is treated as part of the message.</p>
-<div class="table-wrap"><table class="cols-2"><thead><tr><th scope="col">Timestamp style</th><th scope="col">Example</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label=".log files in Spyglass" tabindex="0"><table class="cols-2"><thead><tr><th scope="col">Timestamp style</th><th scope="col">Example</th></tr></thead><tbody>
 <tr><th scope="row">ISO 8601</th><td><code>2026-11-30T18:07:01.123Z</code></td></tr>
 <tr><th scope="row">Common app logs</th><td><code>2026-11-30 18:07:01,123</code></td></tr>
 <tr><th scope="row">syslog</th><td><code>Nov 30 18:07:01</code></td></tr>
@@ -152,7 +152,7 @@
 <tr><th scope="row">Android logcat</th><td><code>11-30 18:07:01.123</code></td></tr>
 <tr><th scope="row">Unix time</th><td><code>1764525421.123</code></td></tr>
 <tr><th scope="row">dmesg</th><td><code>[   12.345678]</code></td></tr>
-</tbody></table></div><p class="note">From the timestamp formats in Spyglass 2.2.0's log reader.</p>
+</tbody></table></div><p class="note">From the timestamp formats in Spyglass's log reader.</p>
 </section>
 <section>
 <h2>Large logs and rotated files</h2>
@@ -177,7 +177,7 @@ grep -n -E 'ERROR|WARN' server.log</code></pre>
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -196,5 +196,6 @@ grep -n -E 'ERROR|WARN' server.log</code></pre>
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

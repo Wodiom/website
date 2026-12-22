@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Make Quick Look show Python, Swift, Go or shell scripts with syntax highlighting and line numbers on a Mac, plus colored previews of .diff and .patch files.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/guides/quick-look-syntax-highlighting-mac/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/guides/quick-look-syntax-highlighting-mac/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -139,7 +139,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Add syntax highlighting to Quick Look on your Mac</h1>
 <div class="answer"><p>Quick Look shows source files that macOS recognizes as text in plain monospaced type, and some, like scripts without an extension, as just an icon. For colors and line numbers, install an extension. Syntax Highlight is free, notarized and covers most languages. Spyglass highlights about 190 languages, recognizes executable scripts by their shebang line, and also shows diffs, JSON, notebooks and archives.</p></div>
 </header>
@@ -152,7 +152,7 @@
 </section>
 <section>
 <h2>What Spyglass does with code</h2>
-<p>Spyglass uses highlight.js for about 190 languages, from Swift, Python, TypeScript, Go and Rust to SQL, Lua and AppleScript, with line numbers down the side. Settings has a code font size slider and a theme setting (light, dark or match the system), which is useful on a big external display where the default size feels small.</p>
+<p>Spyglass uses highlight.js for about 190 languages, from Swift, Python, TypeScript, Go and Rust to SQL, Lua and AppleScript, with line numbers down the side. Settings has a code font size slider and a theme setting (light, dark or match the system), which is useful on a big external display where the default size feels small. <kbd>⌘F</kbd> searches the file, and a button in the top corner copies all of it.</p>
 <p>Two cases most previewers miss:</p>
 <ul>
 <li><strong>Scripts without an extension.</strong> A file named <code>deploy</code> that starts with <code>#!/usr/bin/env python3</code> is highlighted as Python, and one starting with <code>#!/bin/bash</code> as shell. macOS only hands these to an extension when the file is executable, so run <code>chmod +x deploy</code> if it shows an icon instead.</li>
@@ -182,7 +182,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -201,5 +201,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

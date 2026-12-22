@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="QLMarkdown is a free, notarized Markdown extension for Quick Look. When it is the right choice, and when Spyglass is worth $9 for code, JSON, zips and more.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/vs/qlmarkdown/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/vs/qlmarkdown/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -107,7 +107,7 @@
    "name": "Does Spyglass support wikilinks?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Spyglass 2.1.0 renders GitHub-style Markdown. QLMarkdown supports wikilinks."
+    "text": "No. Spyglass renders GitHub-style Markdown, and [[wikilinks]] stay as typed. QLMarkdown supports them."
    }
   },
   {
@@ -139,15 +139,15 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Spyglass vs QLMarkdown</h1>
 <div class="answer"><p>If Markdown is all you want in Quick Look, use QLMarkdown. It's free, notarized, actively maintained and more configurable than Spyglass for Markdown. Spyglass makes sense when you also want code, JSON, notebooks, archives, SQLite, apps and Google Drive files from one extension, for $9 once.</p></div>
 </header>
 
 <section>
 <h2>Side by side</h2>
-<p>QLMarkdown facts are from its GitHub README and Homebrew's cask data. Spyglass is version 2.1.0.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">QLMarkdown</th><th scope="col">Spyglass</th></tr></thead><tbody>
+<p>QLMarkdown facts are from its GitHub README and Homebrew's cask data.</p>
+<div class="table-wrap" role="region" aria-label="Side by side" tabindex="0"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">QLMarkdown</th><th scope="col">Spyglass</th></tr></thead><tbody>
 <tr><th scope="row">Price</th><td>Free, GPL-3.0</td><td>$9 once</td></tr>
 <tr><th scope="row">Requires</th><td>macOS 12 or later</td><td>macOS 14 or later</td></tr>
 <tr><th scope="row">Notarized</th><td>Yes</td><td>Yes</td></tr>
@@ -159,18 +159,18 @@
 <tr><th scope="row">Local images</th><td>Embedded into the preview</td><td>Images next to the file shown</td></tr>
 <tr><th scope="row">Themes and custom CSS</th><td>Yes</td><td>No; light, dark or match system</td></tr>
 <tr><th scope="row">Command line tool</th><td>Yes</td><td>No</td></tr>
-<tr><th scope="row">Other Markdown-like files</th><td>.rmd, .qmd, .mdx, .mdc, .apib, .mermaid, TextBundle</td><td>.md, .markdown, .mdx</td></tr>
-<tr><th scope="row">Other formats</th><td>None</td><td>Code, JSON, plists, notebooks, diffs, archives, SQLite, apps, folders, Google Drive</td></tr>
-</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://github.com/sbarex/QLMarkdown">github.com/sbarex/QLMarkdown</a> and <a href="https://formulae.brew.sh/api/cask/qlmarkdown.json">formulae.brew.sh</a>.</p>
+<tr><th scope="row">Other Markdown-like files</th><td>.rmd, .qmd, .mdx, .mdc, .apib, .mermaid, TextBundle</td><td>.rmd, .qmd, .mdx, .mermaid, TextBundle</td></tr>
+<tr><th scope="row">Other formats</th><td>None</td><td>Code, JSON, plists, notebooks, diffs, archives, SQLite, apps, folders, MKV video, comics, design files, 3D models, Google Drive</td></tr>
+</tbody></table></div><p class="note">QLMarkdown checked December 1, 2026 on <a href="https://github.com/sbarex/QLMarkdown">github.com/sbarex/QLMarkdown</a> and <a href="https://formulae.brew.sh/api/cask/qlmarkdown.json">formulae.brew.sh</a>. Spyglass checked December 22, 2026.</p>
 </section>
 <section>
 <h2>Where QLMarkdown is the better pick</h2>
-<p>For Markdown alone it does more, and it's free. You can pick a theme or write your own CSS, set the base font size, and turn individual extensions on and off. It renders emoji shortcodes, <code>[[wikilinks]]</code> and hashtags, which matters if your notes come from Obsidian or a similar app. It previews R Markdown, Quarto, API Blueprint and TextBundle files, and it has a command line tool that converts Markdown to HTML with the same settings.</p>
+<p>For Markdown alone it does more, and it's free. You can pick a theme or write your own CSS, set the base font size, and turn individual extensions on and off. It renders emoji shortcodes, <code>[[wikilinks]]</code> and hashtags, which matters if your notes come from Obsidian or a similar app. It previews API Blueprint files, which Spyglass doesn't, and it has a command line tool that converts Markdown to HTML with the same settings.</p>
 <p>It's also the safer bet on an older Mac: it runs on macOS 12, and Spyglass needs 14.</p>
 </section>
 <section>
 <h2>Where Spyglass is the better pick</h2>
-<p>Spyglass is worth it when Markdown is one of many file types you press Space on. The same install highlights source code in about 190 languages, formats minified JSON, shows binary plists as XML, renders notebooks with their plots, colors diffs with a tab per file, lists what's inside zips and packages, shows SQLite tables, app signatures and folder sizes, and turns Google Drive <code>.gdoc</code> files into readable cards.</p>
+<p>Spyglass is worth it when Markdown is one of many file types you press Space on. The same install highlights source code in about 190 languages, formats minified JSON, shows binary plists as XML, renders notebooks with their plots, colors diffs with a tab per file, lists what's inside zips and packages, shows SQLite tables, app signatures and folder sizes, plays MKV video, and turns Google Drive <code>.gdoc</code> files into readable cards.</p>
 <p>For Markdown itself the two are close on GitHub-style features. Spyglass draws math and Mermaid without any network access, because its format previews never go online. QLMarkdown can do the same if you choose to embed those libraries rather than load them from a CDN.</p>
 </section>
 <section>
@@ -184,12 +184,12 @@
 <section class="faq">
 <h2>Questions</h2>
 <details><summary>Is QLMarkdown deprecated on Homebrew?</summary><div><p>No. As of December 1, 2026 the <code>qlmarkdown</code> cask is live at version 1.5.7 and not marked deprecated.</p></div></details>
-<details><summary>Does Spyglass support wikilinks?</summary><div><p>No. Spyglass 2.1.0 renders GitHub-style Markdown. QLMarkdown supports wikilinks.</p></div></details>
+<details><summary>Does Spyglass support wikilinks?</summary><div><p>No. Spyglass renders GitHub-style Markdown, and <code>[[wikilinks]]</code> stay as typed. QLMarkdown supports them.</p></div></details>
 <details><summary>Is QLMarkdown safe to install?</summary><div><p>Its precompiled app is signed and notarized, according to its README, and the source is on GitHub under GPL-3.0.</p></div></details>
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -208,5 +208,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

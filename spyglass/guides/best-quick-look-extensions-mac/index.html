@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Which Quick Look extension to install for Markdown, code, archives, apps, notebooks and Google Docs on a Mac, with the free choice named for each file type.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/guides/best-quick-look-extensions-mac/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/guides/best-quick-look-extensions-mac/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -139,30 +139,34 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>The best Quick Look extensions for Mac, by file type</h1>
-<div class="answer"><p>Choose by the files you actually press Space on. QLMarkdown is a good free pick for Markdown, and Syntax Highlight is a good free pick for source code. BetterZip's Quick Look extension lists RAR and 7z archives without a BetterZip license, and Apparency and Suspicious Package from Mothers Ruin show app signatures and installer scripts. Spyglass is for people who want one extension that covers Markdown, code, JSON, notebooks, archives, SQLite, apps, folders and Google Drive files, for $9 once.</p></div>
+<div class="answer"><p>Choose by the files you actually press Space on. QLMarkdown is a good free pick for Markdown, and Syntax Highlight is a good free pick for source code. BetterZip's Quick Look extension lists RAR and 7z archives without a BetterZip license, and Apparency and Suspicious Package from Mothers Ruin show app signatures and installer scripts. Spyglass is for people who want one extension that covers Markdown, code, JSON, notebooks, archives, SQLite, apps, folders, MKV video, design files and Google Drive files, for $9 once.</p></div>
 </header>
 
 <section>
 <h2>Start with what macOS already previews</h2>
-<p>Quick Look already handles images, PDFs, audio, video and most document formats. You don't need anything for those. The gaps are developer and power-user files: Markdown shows as raw text, minified JSON is one long line, and a zip, a SQLite database or an app bundle shows a large icon.</p>
+<p>Quick Look already handles images, PDFs, common audio and video, and most document formats. You don't need anything for those. The gaps are developer and power-user files: Markdown shows as raw text, minified JSON is one long line, and a zip, a SQLite database, an app bundle or an MKV video shows only an icon or a placeholder.</p>
 <p>Two things to know before you install anything. First, the old <code>.qlgenerator</code> plugins don't load on macOS 15 Sequoia and later, so any tool you pick has to ship a modern Quick Look extension (an <code>.appex</code> inside the app). The <a href="/spyglass/guides/quick-look-plugins-not-working-sequoia/">Sequoia guide</a> covers what replaced the common old plugins. Second, macOS keeps <code>.txt</code> and <code>.csv</code> for its own preview, so no extension can change how those look.</p>
 </section>
 <section>
 <h2>The free choice for each file type</h2>
 <p>If one or two file types bother you, a free single-purpose tool is often enough. This is what we'd install for each, and what Spyglass does for the same files.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">File type</th><th scope="col">Free choice</th><th scope="col">Spyglass 2.1.0</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="The free choice for each file type" tabindex="0"><table class="cols-3"><thead><tr><th scope="col">File type</th><th scope="col">Free choice</th><th scope="col">Spyglass</th></tr></thead><tbody>
 <tr><th scope="row">Markdown</th><td><a href="https://github.com/sbarex/QLMarkdown">QLMarkdown</a> (free, notarized, macOS 12+)</td><td>GitHub-style rendering with alerts, math, Mermaid and images next to the file</td></tr>
 <tr><th scope="row">Source code</th><td><a href="https://github.com/sbarex/SourceCodeSyntaxHighlight">Syntax Highlight</a> (free, notarized, macOS 12+)</td><td>About 190 languages, line numbers, executable shebang scripts, Makefiles</td></tr>
 <tr><th scope="row">JSON, YAML, plists</th><td>Built-in text preview, or <code>jq</code> and <code>plutil -p</code> in Terminal</td><td>Minified JSON indented in its original key order; binary plists shown as XML</td></tr>
-<tr><th scope="row">Archives</th><td><a href="https://macitbetter.com/library/betterzip/docs/quick-look-extension/">BetterZip extension</a> (no license needed; includes RAR and 7z)</td><td>zip, tar, gz, bz2, xz and ISO as a file tree; no RAR or 7z</td></tr>
+<tr><th scope="row">Archives</th><td><a href="https://macitbetter.com/library/betterzip/docs/quick-look-extension/">BetterZip extension</a> (no license needed; includes RAR and 7z)</td><td>zip, tar, gz, bz2, xz, 7z, RAR, CAB, ISO and more as a file tree</td></tr>
 <tr><th scope="row">Apps and installers</th><td><a href="https://mothersruin.com/software/Apparency/">Apparency</a> and <a href="https://mothersruin.com/software/SuspiciousPackage/">Suspicious Package</a></td><td>Version, bundle ID, signature and entitlements for .app, .ipa, .pkg, .dmg</td></tr>
 <tr><th scope="row">Jupyter notebooks</th><td>VS Code, or GitHub for notebooks in a repo</td><td>Cells, plots, tables, LaTeX and tracebacks, without running anything</td></tr>
 <tr><th scope="row">SQLite</th><td><code>sqlite3</code> in Terminal (built in)</td><td>Every table and view with column types and the first 500 rows</td></tr>
 <tr><th scope="row">Folders</th><td>Column view or the Finder preview pane</td><td>A Finder-style list with item count and total size</td></tr>
+<tr><th scope="row">MKV, WebM, AVI, FLV</th><td><a href="https://github.com/Oil3/Mkv-Quicklook">Mkv-Quicklook</a> (.mkv only)</td><td><a href="/spyglass/guides/play-mkv-video-quick-look-mac/">Plays the video</a> with the decoders in macOS</td></tr>
+<tr><th scope="row">Comics</th><td><code>tar -tf</code> in Terminal lists the pages</td><td><a href="/spyglass/guides/preview-cbz-cbr-comics-mac/">Opens on the cover</a>, and the arrow keys turn pages</td></tr>
+<tr><th scope="row">Procreate, Sketch, Figma, Krita</th><td><code>unzip -p</code> pulls out the saved preview image</td><td><a href="/spyglass/guides/preview-procreate-sketch-figma-files-mac/">The artwork</a>, with canvas size, layers or pages when the file records them; Affinity and Clip Studio too</td></tr>
+<tr><th scope="row">glTF and GLB models</th><td><a href="https://www.blender.org/">Blender</a> imports both</td><td><a href="/spyglass/guides/preview-gltf-glb-3d-models-mac/">A 3D view</a> you can rotate and zoom</td></tr>
 <tr><th scope="row">Google Drive files</th><td>Double-click to open in the browser</td><td>A card with title and owner on Pro; the Drive plan renders the document</td></tr>
-</tbody></table></div><p class="note">Competitor details checked December 1, 2026 on each linked project page.</p>
+</tbody></table></div><p class="note">Competitor details checked in December 2026 on each linked project page.</p>
 </section>
 <section>
 <h2>Why stacking five extensions causes trouble</h2>
@@ -189,7 +193,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -208,5 +212,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Glance is a free, open-source Quick Look app whose Homebrew cask was disabled in 2026 for failing Gatekeeper. How it compares with Spyglass and when to keep it.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/vs/glance/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/vs/glance/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -139,27 +139,28 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Comparison · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Comparison · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Spyglass vs Glance, the Quick Look plugin</h1>
-<div class="answer"><p>This compares chamburr's Glance, the free, MIT-licensed all-in-one Quick Look app on GitHub, not glance.md, which is a different Markdown app. Glance previews code, Markdown, zip, tar and 7z archives, notebooks and TSV files. It isn't notarized, and Homebrew disabled its official cask on September 1, 2026 because it fails the Gatekeeper check. Spyglass is notarized, covers all of those except 7z, loads local images in Markdown, and adds SQLite, apps, folders and Google Drive files for $9 once.</p></div>
+<div class="answer"><p>This compares chamburr's Glance, the free, MIT-licensed all-in-one Quick Look app on GitHub, not glance.md, which is a different Markdown app. Glance previews code, Markdown, zip, tar and 7z archives, notebooks and TSV files. It isn't notarized, and Homebrew disabled its official cask on September 1, 2026 because it fails the Gatekeeper check. Spyglass is notarized, covers all of those, loads local images in Markdown, and adds SQLite, apps, folders, MKV video, design files and Google Drive files for $9 once.</p></div>
 </header>
 
 <section>
 <h2>Side by side</h2>
-<p>Glance facts are from its GitHub README and Homebrew's cask data. Spyglass is version 2.1.0.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Glance (chamburr)</th><th scope="col">Spyglass</th></tr></thead><tbody>
+<p>Glance facts are from its GitHub README and Homebrew's cask data.</p>
+<div class="table-wrap" role="region" aria-label="Side by side" tabindex="0"><table class="cols-3"><thead><tr><th scope="col"></th><th scope="col">Glance (chamburr)</th><th scope="col">Spyglass</th></tr></thead><tbody>
 <tr><th scope="row">Price</th><td>Free, MIT license</td><td>$9 once</td></tr>
 <tr><th scope="row">Notarized by Apple</th><td>No; the README has you remove the quarantine flag</td><td>Yes, signed with a Developer ID</td></tr>
 <tr><th scope="row">Homebrew</th><td>Official cask disabled September 1, 2026; install from <code>chamburr/tap/glance</code></td><td><code>brew install --cask magicelk235/magicelklabs/spyglass</code></td></tr>
-<tr><th scope="row">Latest version</th><td>1.5.4</td><td>2.1.0, November 8, 2026</td></tr>
-<tr><th scope="row">Markdown</th><td>goldmark, including .Rmd and .qmd; local images not loaded</td><td>GitHub-style with alerts, math, Mermaid; images next to the file shown</td></tr>
+<tr><th scope="row">Last release</th><td>1.5.4</td><td>December 13, 2026</td></tr>
+<tr><th scope="row">Markdown</th><td>goldmark, including .Rmd and .qmd; local images not loaded</td><td>GitHub-style with alerts, math, Mermaid, including .rmd and .qmd; images next to the file shown</td></tr>
 <tr><th scope="row">Code</th><td>Chroma highlighting</td><td>About 190 languages, executable shebang scripts, Makefiles</td></tr>
-<tr><th scope="row">Archives</th><td>.7z, .tar, .tar.gz, .zip</td><td>.zip, .tar, .gz, .bz2, .xz, .iso; no 7z</td></tr>
+<tr><th scope="row">Archives</th><td>.7z, .tar, .tar.gz, .zip</td><td>.7z, .rar, .zip, .tar, .gz, .bz2, .xz, .cab, .iso</td></tr>
 <tr><th scope="row">Notebooks</th><td>Yes</td><td>Yes, with plots, LaTeX and colored tracebacks</td></tr>
 <tr><th scope="row">Tables</th><td>.tsv, .tab</td><td>.tsv, .jsonl, .ndjson, sortable, first 10,000 rows</td></tr>
 <tr><th scope="row">Plists and XML</th><td>README says macOS doesn't allow them</td><td>Yes; binary plists shown as XML</td></tr>
 <tr><th scope="row">SQLite, apps, binaries, folders, torrents, Google Drive</th><td>No</td><td>Yes</td></tr>
-</tbody></table></div><p class="note">Checked December 1, 2026 on <a href="https://github.com/chamburr/glance">github.com/chamburr/glance</a> and <a href="https://formulae.brew.sh/api/cask/glance-chamburr.json">formulae.brew.sh</a>.</p>
+<tr><th scope="row">MKV video, comics, design files, 3D models</th><td>No</td><td>Yes</td></tr>
+</tbody></table></div><p class="note">Glance checked December 1, 2026 on <a href="https://github.com/chamburr/glance">github.com/chamburr/glance</a> and <a href="https://formulae.brew.sh/api/cask/glance-chamburr.json">formulae.brew.sh</a>. Spyglass checked December 22, 2026.</p>
 </section>
 <section>
 <h2>Which Glance?</h2>
@@ -167,11 +168,11 @@
 </section>
 <section>
 <h2>Where Glance is the better pick</h2>
-<p>Glance is free and its source is MIT-licensed, so you can read it, change it and add formats yourself; the README explains how to add a file type. It previews 7z archives, which Spyglass 2.1.0 doesn't, and it renders R Markdown and Quarto files. If you're comfortable removing the quarantine flag and it does what you need on your Mac, there's no reason to pay for a replacement.</p>
+<p>Glance is free and its source is MIT-licensed, so you can read it, change it and add formats yourself; the README explains how to add a file type. It covers the common developer files: code, Markdown, R Markdown, Quarto, notebooks, TSV, and zip, tar and 7z archives. If you're comfortable removing the quarantine flag and it does what you need on your Mac, there's no reason to pay for a replacement.</p>
 </section>
 <section>
 <h2>Where Spyglass is the better pick</h2>
-<p>Spyglass is notarized, so it installs like any other downloaded app, and its Homebrew cask is live. Glance's README notes that Markdown images on your disk aren't loaded; Spyglass shows images that sit next to the file. Spyglass also covers file types outside Glance's list: SQLite databases, app bundles and installers, Mach-O binaries, folders, packages like <code>.whl</code> and <code>.jar</code>, JSON Lines, and Google Drive for desktop files. Its last release was November 2026.</p>
+<p>Spyglass is notarized, so it installs like any other downloaded app, and its Homebrew cask is live. Glance's README notes that Markdown images on your disk aren't loaded; Spyglass shows images that sit next to the file. Spyglass also covers file types outside Glance's list: SQLite databases, app bundles and installers, Mach-O binaries, folders, packages like <code>.whl</code> and <code>.jar</code>, JSON Lines, MKV video, comics, design files, and Google Drive for desktop files. It had a release in December 2026.</p>
 <p>Spyglass's source is public too, but under the PolyForm Shield license, which isn't an open-source license. If an OSI-approved license matters to you, Glance has it.</p>
 </section>
 <section>
@@ -182,7 +183,7 @@
 </section>
 <section>
 <h2>Switching from Glance to Spyglass</h2>
-<p>Both claim Markdown, code, zips and notebooks, and macOS uses one extension per file type. Uninstall Glance or turn its extension off in System Settings, General, Login Items &amp; Extensions, Quick Look, then open Spyglass once. If you still need 7z previews, BetterZip's Quick Look extension handles 7z and RAR without a license. It also claims zip and tar, so for those two only one of the extensions will answer.</p>
+<p>Both claim Markdown, code, zips and notebooks, and macOS uses one extension per file type. Uninstall Glance or turn its extension off in System Settings, General, Login Items &amp; Extensions, Quick Look, then open Spyglass once and paste your license key. Your 7z, R Markdown and Quarto files keep their previews, because Spyglass reads those too.</p>
 </section>
 <section class="faq">
 <h2>Questions</h2>
@@ -192,7 +193,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -211,5 +212,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

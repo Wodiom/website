@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="macOS 15 Sequoia dropped .qlgenerator plugins like QLStephen and QLColorCode. How to find the dead ones, clean them up and what to install in their place.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
  "url": "https://wodiom.com/spyglass/guides/quick-look-plugins-not-working-sequoia/",
  "mainEntityOfPage": "https://wodiom.com/spyglass/guides/quick-look-plugins-not-working-sequoia/",
  "inLanguage": "en",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-22",
  "datePublished": "2026-12-01",
  "image": "https://wodiom.com/spyglass/assets/spyglass-og-3.jpg",
  "author": {
@@ -139,7 +139,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wodiom</a><span>/</span><a href="/spyglass/">Spyglass</a><span>/</span><a href="/spyglass/guides/">Guides</a></nav>
 <article>
 <header class="lead">
-<p class="eyebrow">Guide · Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+<p class="eyebrow">Guide · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
 <h1>Quick Look plugins stopped working on macOS Sequoia</h1>
 <div class="answer"><p>macOS 15 Sequoia removed support for third-party Quick Look generators, the <code>.qlgenerator</code> bundles that plugins like QLStephen, QLColorCode and QuickLookJSON used. They can still sit in <code>~/Library/QuickLook</code>, but macOS ignores them, and Tahoe and later releases kept the change. The fix is to replace each one with an app that ships a modern Quick Look extension, an <code>.appex</code> inside the app bundle.</p></div>
 </header>
@@ -169,7 +169,7 @@
 <section>
 <h2>What to install instead</h2>
 <p>Most popular plugins have a modern replacement. Some are free and do one thing, some cover many formats.</p>
-<div class="table-wrap"><table class="cols-3"><thead><tr><th scope="col">Old plugin</th><th scope="col">It previewed</th><th scope="col">Modern replacement</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="What to install instead" tabindex="0"><table class="cols-3"><thead><tr><th scope="col">Old plugin</th><th scope="col">It previewed</th><th scope="col">Modern replacement</th></tr></thead><tbody>
 <tr><th scope="row">QLStephen</th><td>Plain text files with no extension (README, LICENSE)</td><td><a href="https://github.com/MyCometG3/QLStephenSwift">QLStephenSwift</a>, free</td></tr>
 <tr><th scope="row">QLColorCode</th><td>Source code with highlighting</td><td><a href="https://github.com/sbarex/SourceCodeSyntaxHighlight">Syntax Highlight</a>, free; or Spyglass</td></tr>
 <tr><th scope="row">QuickLookJSON</th><td>Formatted JSON</td><td>Spyglass, which indents minified JSON in its original key order</td></tr>
@@ -178,7 +178,7 @@
 </section>
 <section>
 <h2>Where Spyglass helps, and where it doesn't</h2>
-<p>Spyglass is an extension, so it works on Sequoia, Tahoe and later, and on macOS 14 Sonoma. One install covers Markdown, about 190 programming languages, JSON, YAML, plists, notebooks, diffs, archives, packages, SQLite, apps, folders and Google Drive files.</p>
+<p>Spyglass is an extension, so it works on Sequoia, Tahoe and later, and on macOS 14 Sonoma. One install covers Markdown, about 190 programming languages, JSON, YAML, plists, notebooks, diffs, archives, packages, SQLite, apps, folders, MKV video, comics, design files and Google Drive files.</p>
 <p>It is not a QLStephen replacement. macOS labels a plain text file without an extension as generic data, and Spyglass doesn't claim that type. It does recognize scripts without an extension by their shebang line (<code>#!/usr/bin/env python3</code>, for example), but only when the file is marked executable, because that's when macOS hands it over as a Unix executable. Makefiles work too. For README and LICENSE files with no extension, use QLStephenSwift alongside Spyglass, since Spyglass leaves generic data files alone.</p>
 </section>
 <section>
@@ -193,7 +193,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -212,5 +212,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>

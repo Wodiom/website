@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Quick Look shows a blank placeholder for MKV, WebM, AVI and FLV files. Which codecs Spyglass plays when you press Space, which it can't, and the free options.">
 <meta name="twitter:image" content="https://wodiom.com/spyglass/assets/spyglass-og-3.jpg">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/guides/guides.css?v=2">
+<link rel="stylesheet" href="/assets/guides/guides.css?v=3">
 <style>:root{--canvas:#0F1413;--surface:#151B1A;--elevated:#1B2221;--card:#212827;--ink:#F2F2F0;--body:#A6AFAC;--mute:#87918E;--accent:#B8945F;--on-accent:#17140F}</style>
 <script type="application/ld+json">
 {
@@ -152,7 +152,7 @@
 <h2>MKV, WebM, AVI and FLV in Spyglass</h2>
 <p>Spyglass hands the frames to the decoders built into macOS: H.264, HEVC, VP9, AV1 (on Macs with an AV1 decoder) and MPEG-4 Simple Profile video, and AAC, MP3, AC-3, E-AC-3, FLAC, Opus, Vorbis and PCM audio. The player has play and pause, a scrubber, mute and an info button. The info panel lists every video, audio and subtitle track with its codec, picture size, frame rate, channels and language. Matroska audio files (.mka) get a small audio player with the same details.</p>
 <p>Finder's icon view uses a frame from the video as the file's thumbnail, so a folder of MKV files stops looking like a row of identical icons.</p>
-<div class="table-wrap"><table class="cols-4"><thead><tr><th scope="col">File</th><th scope="col">Video</th><th scope="col">Audio</th><th scope="col">In Spyglass</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="MKV, WebM, AVI and FLV in Spyglass" tabindex="0"><table class="cols-4"><thead><tr><th scope="col">File</th><th scope="col">Video</th><th scope="col">Audio</th><th scope="col">In Spyglass</th></tr></thead><tbody>
 <tr><th scope="row">MKV</th><td>H.264</td><td>AAC</td><td>Plays</td></tr>
 <tr><th scope="row">MKV</th><td>HEVC</td><td>AC-3</td><td>Plays</td></tr>
 <tr><th scope="row">MKV</th><td>H.264</td><td>DTS</td><td>Video plays; a note says DTS audio can't be played</td></tr>
@@ -185,7 +185,7 @@
 </section>
 </article>
 <aside class="product">
-<img src="/spyglass/assets/spyglass-appicon-dark-320.png" width="64" height="64" alt="">
+<img src="/spyglass/assets/spyglass-appicon-dark-160.webp" width="64" height="64" alt="" loading="lazy" decoding="async">
 <div><p class="product-name">Spyglass</p><p>A Quick Look extension for macOS 14 and later. Press Space on Markdown, code, a notebook, a zip, a SQLite file, an app or a Google Doc and see what is inside. $9 once for all your Macs.</p></div>
 <div class="product-actions"><a href="/spyglass/" class="btn btn-ghost">See the app</a><a href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg" class="btn btn-accent">Download</a></div>
 </aside>
@@ -204,5 +204,6 @@
 </noscript>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|/spyglass/privacy.html, Terms|/spyglass/terms.html, Security|/spyglass/security.html, License|/spyglass/license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>
 </body>
 </html>
