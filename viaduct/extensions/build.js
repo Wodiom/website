@@ -102,8 +102,15 @@ const EXTENSIONS = [
     official: { label: 'Refined GitHub (Mac App Store)', url: 'https://apps.apple.com/us/app/refined-github/id1519867270', port: true } },
   { slug: 'zotero-connector', name: 'Zotero Connector', id: 'ekhagklcjbdpajgpjgmbionohlpdbjgc',
     desc: 'the extension that saves references into Zotero from your browser', category: 'Research',
+    // Driven in Safari in the October 2026 round (Viaduct-CLI wiki,
+    // Tested-Extensions and Safari-Quirks A11): it boots and downloads its
+    // translators, but Safari refuses eval in the sandbox page they run in.
     official: { label: 'Zotero desktop app (zotero.org)', url: 'https://www.zotero.org/download/', prompt: true,
-      note: 'It comes with a Safari connector. If you run Zotero anyway, switch that on first.' } },
+      note: "It comes with Zotero's own Safari connector, which does save from Safari. Use that one." },
+    limit: ["Zotero reads each page with small scripts it downloads and runs inside the extension, and Safari doesn't let an extension run code that way.",
+      "Converted by Viaduct, it installs and opens, but it can't recognize pages or save references."],
+    h1: "Zotero Connector in Safari: use Zotero's own instead",
+    summary: "Zotero's desktop app comes with its own Safari connector. The Chrome one installs in Safari, but it can't recognize pages or save references there." },
   { slug: 'ublacklist', name: 'uBlacklist', id: 'pncfbmialoiaghdehhbnbhkkgmjanfhe',
     desc: 'the extension that removes chosen sites from Google results', category: 'Search',
     official: { label: 'uBlacklist for Safari (Mac App Store)', url: 'https://apps.apple.com/us/app/ublacklist-for-safari/id1547912640', port: true } },
@@ -280,6 +287,9 @@ h1,h2,h3 { color:var(--ink); margin:0; font-family:'Cabinet Grotesk',Inter,sans-
 p { margin:0 0 16px; text-wrap:pretty; }
 a { color:var(--teal); text-decoration:none; }
 a:hover { text-decoration:underline; text-underline-offset:3px; }
+/* A link inside a sentence is underlined, so it isn't told apart by colour alone. */
+:is(.lede, .row__body p, .steps p, .ways td) a { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(45,212,191,.5); }
+:is(.lede, .row__body p, .steps p, .ways td) a:hover { text-decoration-color:var(--teal); }
 strong { color:var(--ink); font-weight:600; }
 code { font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace; color:var(--ink); font-size:.86em; padding:1px 5px; border-radius:5px; background:var(--elevated); }
 .wrap { max-width:1152px; margin:0 auto; padding:0 24px; }
@@ -305,17 +315,16 @@ code { font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospac
 
 /* The ledger: each section is a row, its heading held in the left column while
    the body scrolls past on the right. */
-.row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:24px clamp(40px,5vw,72px); padding:64px 0; border-top:1px solid var(--hair); }
+.row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:24px clamp(40px,5vw,72px); padding:clamp(40px,5vw,64px) 0; }
 .row > h2 { position:sticky; top:112px; align-self:start; font-size:clamp(1.55rem,2.5vw,2rem); max-width:13ch; }
 .row__body { min-width:0; }
 .row__body > :last-child { margin-bottom:0; }
 .row__body p { max-width:62ch; }
 
-/* Steps: bare numerals in the accent, hairlines between. In the
+/* Steps: bare numerals in the accent, space between. In the
    demonstration the numbers of the steps the recording shows are buttons. */
-.steps { list-style:none; padding:0; margin:0; }
-.steps li { display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px; padding:18px 0; border-top:1px solid var(--hair); }
-.steps li:last-child { border-bottom:1px solid var(--hair); }
+.steps { list-style:none; padding:0; margin:0; display:grid; gap:24px; }
+.steps li { display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 16px; }
 .steps p { margin:0; padding-top:6px; }
 .step__n { display:block; width:44px; height:44px; margin:0; padding:0; border:0; background:none; text-align:left; font:800 32px/44px 'Cabinet Grotesk',Inter,sans-serif; color:var(--teal); }
 button.step__n { cursor:pointer; border-radius:8px; }
@@ -326,7 +335,7 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
    trail side, capped by the stage height so the whole window stays on screen
    while the act holds. While it tracks, the step the footage is on is lit
    and the rest fall back to the muted ink. */
-.demo { --ar:16 / 9; border-top:1px solid var(--hair); }
+.demo { --ar:16 / 9; }
 .demo__stage {
   display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); grid-template-rows:1fr auto auto 1fr;
   grid-template-areas:". f" "h f" "s f" ". f"; gap:0 clamp(32px,4vw,64px); align-items:center;
@@ -355,7 +364,7 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .frame img { display:block; width:100%; height:auto; border-radius:11px; }
 
 /* Other guides, as icon tiles. */
-.more { border-top:1px solid var(--hair); padding:40px 0; margin:0; }
+.more { padding:40px 0; margin:0; }
 .more h2 { margin:0 0 16px; font-size:15px; font-weight:500; color:var(--mute); letter-spacing:0; }
 .more ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; }
 .more a { display:flex; align-items:center; gap:14px; height:100%; padding:14px 16px; background:var(--surface); border:1px solid var(--hair); border-radius:14px; box-shadow:var(--lip); color:var(--ink); font-weight:500; line-height:1.3; transition:border-color .2s var(--ease), transform .2s var(--ease); }
@@ -363,12 +372,16 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .more img { flex:none; width:40px; height:40px; border-radius:9px; }
 @media (prefers-reduced-motion: reduce) { .more a:hover { transform:none; } }
 
-/* The padding sits on the summary, so the whole row takes the tap. */
-details { border-bottom:1px solid var(--hair); }
-details:first-child { border-top:1px solid var(--hair); }
-details summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; cursor:pointer; font-weight:600; color:var(--ink); list-style:none; }
-details summary::-webkit-details-marker { display:none; }
-details p { margin:0 0 18px; max-width:62ch; }
+/* Questions: one rounded panel of rows, the open one lifted, like the
+   product page's (assets/faq.css). The padding sits on the summary, so the
+   whole row takes the tap. */
+.qs { padding:6px; background:var(--surface); border-radius:22px; }
+.qs details { border-radius:16px; }
+.qs details[open] { background:var(--elevated); }
+.qs summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 18px; border-radius:16px; cursor:pointer; font-weight:600; line-height:1.4; color:var(--ink); list-style:none; }
+.qs summary::-webkit-details-marker { display:none; }
+.qs p { margin:0; padding:0 18px 18px; max-width:66ch; }
+@media (hover:hover) { .qs details:not([open]) summary:hover { background:rgba(255,255,255,.025); } }
 .chev { width:20px; height:20px; flex:none; fill:none; stroke:var(--mute); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease); }
 details[open] .chev { transform:rotate(180deg); }
 
@@ -378,7 +391,7 @@ details[open] .chev { transform:rotate(180deg); }
 .names a { display:block; padding:8px 0; color:var(--ink); }
 .names a:hover { color:var(--teal); text-decoration:none; }
 
-.meta { border-top:1px solid var(--hair); padding:32px 0 0; margin-top:8px; font-size:13px; line-height:1.6; color:var(--mute); }
+.meta { padding:24px 0 0; margin-top:8px; font-size:13px; line-height:1.6; color:var(--mute); }
 .meta p { max-width:70ch; margin:0 0 8px; }
 footer { border-top:1px solid var(--hair); margin-top:72px; padding:32px 0 48px; font-size:13px; color:var(--mute); }
 
@@ -386,22 +399,29 @@ footer { border-top:1px solid var(--hair); margin-top:72px; padding:32px 0 48px;
 .sr { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 /* Side-by-side tables (the general guide's three ways, the developer guide's
-   comparison): phones drop the header row and label each cell instead. */
-.ways { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; line-height:1.55; }
-.ways th, .ways td { text-align:left; vertical-align:baseline; padding:16px 16px 16px 0; border-top:1px solid var(--hair); }
-.ways th:last-child, .ways td:last-child { padding-right:0; }
-.ways thead th { border-top:0; padding-top:0; font-size:13.5px; font-weight:400; color:var(--mute); }
+   comparison): every other row sits on the surface, which keeps the columns
+   readable without rules. Phones drop the header row and label each cell. */
+.ways { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:15px; line-height:1.55; }
+.ways th, .ways td { text-align:left; vertical-align:baseline; padding:15px 16px; }
+.ways thead th { padding-block:0 12px; font-size:13.5px; font-weight:400; color:var(--mute); }
 .ways tbody th { font-weight:600; color:var(--ink); }
-.ways tbody tr:last-child > * { border-bottom:1px solid var(--hair); }
+.ways tbody tr:nth-child(odd) > * { background:var(--surface); }
+.ways tbody tr > :first-child { border-radius:14px 0 0 14px; }
+.ways tbody tr > :last-child { border-radius:0 14px 14px 0; }
 .ways td::before { content:attr(data-label); display:none; }
 
 /* The hub's tables: extension, its official Safari version, its limits. */
-.compat { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; line-height:1.5; }
+.compat { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:15px; line-height:1.5; }
 .compat .c-ext { width:36%; }
 .compat .c-off { width:30%; }
 .compat thead th { padding:0; border:0; }
-.compat tbody th, .compat td { text-align:left; font-weight:400; vertical-align:middle; padding:14px 16px 14px 0; border-top:1px solid var(--hair); }
-.compat td:last-child { padding-right:0; }
+.compat tbody th, .compat td { text-align:left; font-weight:400; vertical-align:middle; padding:12px 16px 12px 0; transition:background-color .2s; }
+.compat tbody th { padding-left:14px; border-radius:14px 0 0 14px; }
+.compat td:last-child { border-radius:0 14px 14px 0; }
+@media (hover:hover) and (min-width:641px) { .compat tbody tr:hover > * { background:var(--surface); } }
+/* The rows start 14px in so their hover shape has room; pull the table back
+   so the icons stay on the column's edge. */
+@media (min-width:641px) { .compat { width:calc(100% + 28px); margin-inline:-14px; } }
 .compat .ext { display:flex; align-items:center; gap:14px; color:var(--ink); }
 .compat .ext img, .compat .ph { width:32px; height:32px; flex:none; }
 .compat .ext b { font-weight:600; transition:color .2s; }
@@ -419,7 +439,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 @media (max-width:860px) {
   .top { padding:124px 0 48px; }
   .crumb { margin-bottom:28px; }
-  .row { grid-template-columns:1fr; padding:48px 0; }
+  .row { grid-template-columns:1fr; padding:36px 0; }
   .row > h2 { position:static; max-width:none; }
 }
 @media (max-width:640px) {
@@ -428,15 +448,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   .demo--still .demo__frame { max-width:360px; }
   .ways thead { display:none; }
   .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display:block; width:auto; }
-  .ways tbody tr { padding:16px 0; border-top:1px solid var(--hair); }
-  .ways tbody tr:last-child { border-bottom:1px solid var(--hair); }
-  .ways tbody th, .ways td, .ways tbody tr:last-child > * { padding:0; border:0; }
+  .ways tbody tr { padding:18px; border-radius:16px; }
+  .ways tbody tr:nth-child(odd) { background:var(--surface); }
+  .ways tbody tr:nth-child(odd) > * { background:none; }
+  .ways tbody th, .ways td { padding:0; }
   .ways td { margin-top:10px; }
   .ways td::before { display:block; font-size:13.5px; color:var(--mute); }
   .compat thead { display:none; }
   .compat, .compat tbody, .compat tr, .compat tbody th, .compat td { display:block; width:auto; }
-  .compat tbody tr { padding:16px 0; border-top:1px solid var(--hair); }
-  .compat tbody th, .compat td { padding:0; border:0; }
+  .compat tbody tr { padding:12px 0; }
+  .compat tbody th, .compat td { padding:0; }
   .compat td { margin:6px 0 0 46px; }
 }
 /* One-line links in tables and lists; widen what catches a tap. */
@@ -472,8 +493,10 @@ const pageTop = ({ crumbs, h1, lede }) => `
 const frame = (src, width, height, alt, lazy = true) =>
   `<figure class="frame"><img src="/viaduct/assets/${src}" width="${width}" height="${height}" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async" /></figure>`;
 
-const faqRow = (faqs) => ledger('Questions', faqs.map(([q, a]) => `    <details><summary>${esc(q)}${CHEV}</summary>
-      <p>${a}</p></details>`).join('\n'));
+const faqRow = (faqs) => ledger('Questions', `    <div class="qs">
+${faqs.map(([q, a]) => `    <details><summary>${esc(q)}${CHEV}</summary>
+      <p>${a}</p></details>`).join('\n')}
+    </div>`);
 
 const namesRow = (h2, links) => ledger(h2, `    <ul class="names">
       ${links.map(([name, href]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('\n      ')}
@@ -487,7 +510,7 @@ const moreLine = (links) => `
   <ul>
     ${links.map(([name, href]) => {
     const m = href.match(/^\/viaduct\/extensions\/([^/]+)\/$/);
-    const src = (m && icon(m[1])) || '/viaduct/assets/viaduct-appicon.png';
+    const src = (m && icon(m[1])) || '/viaduct/assets/viaduct-icon-dark-160.webp';
     return `<li><a href="${href}"><img src="${src}" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>${esc(cap(name))}</span></a></li>`;
   }).join('\n    ')}
   </ul>
@@ -681,7 +704,7 @@ ${ldjson(jsonld)}
 
 // `updated` is the ISO date the page prints at its foot, beside the trademark
 // note; the hub, which has no date, passes none.
-function chrome(inner, updated) {
+function chrome(inner, updated, script) {
   const demo = inner.includes('data-demo');
   return `
 <body>
@@ -728,7 +751,9 @@ ${inner}
   </footer>
 </noscript>
 <script src="/viaduct/assets/nav.js?v=7"></script>
-<script src="/assets/attribution.js"></script>${demo ? `
+<script src="/assets/attribution.js"></script>
+<script src="/assets/handoff.js"></script>${script ? `
+<script src="${script}"></script>` : ''}${demo ? `
 <script src="/viaduct/assets/scrollcraft.js?v=2"></script>
 <script src="/viaduct/assets/guide.js?v=3"></script>` : ''}
 </body>
@@ -1022,8 +1047,8 @@ const GUIDES = [
     slug: 'arc-to-safari',
     h1: 'Moving from Arc to Safari, extensions included',
     crumb: 'Arc to Safari',
-    description: 'Arc stops working on December 22, 2026. Viaduct reads the extensions in your Arc profiles and converts them for Safari, with their settings.',
-    lede: "Arc stops working on December 22, 2026. Viaduct converts its extensions for Safari straight from your Arc profile, settings and all.",
+    description: "Arc shut down on December 22, 2026, but its extensions are still on your Mac. Viaduct reads them from your Arc profiles and converts them for Safari.",
+    lede: "Arc shut down on December 22, 2026, but your extensions and their settings are still on your Mac. Viaduct reads them from your Arc profile and converts them for Safari.",
     demo: ['Bring its extensions over', 'batch', [
       setupStep('When it asks to read your browsers, click Allow Access.'),
       ['<strong>Choose File → Import from Chrome.</strong> Arc is listed with each of its profiles.', null],
@@ -1031,11 +1056,13 @@ const GUIDES = [
       ['<strong>Switch them on.</strong> When the batch finishes, click Open Safari Settings.', BA.on],
     ], BATCH_NOTE],
     sections: [
-      ["What's happening to Arc", `
-    <p>The Browser Company announced on October 22, 2026 that Arc for Mac and Windows stops working on December 22, and it's pointing Arc users to Dia. <a href="https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect" rel="noopener">Arc's own timeline</a> has the dates for exporting your data.</p>`],
+      ['Before you delete Arc', `
+    <p>Import first. Viaduct reads your extensions from Arc's data folder, <code>~/Library/Application Support/Arc</code>, and uninstaller apps often delete that folder along with Arc. Dragging Arc to the Trash on its own leaves it in place.</p>`],
+      ['What happened to Arc', `
+    <p>The Browser Company switched off Arc for Mac and Windows, along with Arc accounts, and points people to its other browser, Dia. Opening Arc now shows a goodbye note, but <a href="https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect" rel="noopener">what it stored on your Mac stays there</a>.</p>`],
     ],
     faqs: [
-      ['Does Arc have to be open?', "No. Viaduct reads Arc's profile folder on your Mac."],
+      ['Does Arc still have to work?', "No. Viaduct reads Arc's data folder on your Mac, so it doesn't matter that Arc no longer opens."],
       ['Will every Arc extension work in Safari?',
         'Most will. Some rely on Chrome features Safari doesn\'t have, and <a href="/viaduct/extensions/">the extension list</a> shows the known ones.'],
       ['What about bookmarks and passwords?',
@@ -1314,6 +1341,19 @@ function hubPage() {
     title,
     description,
     canonical,
+    // The search works through find.js, so without scripts it isn't there. The
+    // categories sit closer than a guide's rows: most hold one extension.
+    css: `.top { padding-bottom:40px; }
+.row { padding:clamp(24px,2.6vw,34px) 0; }
+.find { max-width:26rem; padding-bottom:40px; }
+.find label { display:block; margin-bottom:10px; font-weight:600; color:var(--ink); }
+.find input { display:block; width:100%; height:50px; padding:0 18px; font:400 17px/1 Inter,system-ui,sans-serif; color:var(--ink); background:var(--surface); border:1px solid rgba(255,255,255,.14); border-radius:14px; -webkit-appearance:none; appearance:none; }
+.find input::placeholder { color:var(--mute); opacity:1; }
+.find input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+.find input::-webkit-search-cancel-button { filter:invert(1) grayscale(1); }
+.find__none { margin:18px 0 0; }
+.find__none a { text-decoration:underline; text-underline-offset:3px; }
+@media (scripting:none) { .find { display:none; } }`,
     // The hub is an index, not a guide, so it describes itself as a collection and
     // lists the guides it links to, in the order the page shows them, rather than
     // claiming to be one of them.
@@ -1342,6 +1382,12 @@ function hubPage() {
     h1: 'Chrome extensions, running in Safari',
     lede: `Each extension here has a guide: whether its developer makes a Safari version, what changes once Viaduct converts it, and how to install it. New to this? Start with <a href="/viaduct/extensions/${GENERAL.slug}/">how Chrome extensions get into Safari</a>.`,
   })}
+<div class="find" role="search">
+  <label for="find">Find an extension</label>
+  <input id="find" type="search" placeholder="Dark Reader, Vimium, Keepa" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+  <p class="find__none" id="find-none" hidden>There's no guide for <b></b> here, but Viaduct isn't limited to this list. <a href="/viaduct/">Get Viaduct</a> and try it: your first 2 conversions are free, and it tells you first if an extension can't work in Safari.</p>
+  <p class="sr" id="find-count" role="status"></p>
+</div>
 ${groups.map(([category, xs]) => ledger(esc(category), `    <table class="compat" aria-labelledby="${slugify(category)}-h">
       <colgroup><col class="c-ext" /><col class="c-off" /><col /></colgroup>
       <thead><tr><th scope="col"><span class="sr">Extension</span></th><th scope="col"><span class="sr">Official Safari version</span></th><th scope="col"><span class="sr">Known limits in Safari</span></th></tr></thead>
@@ -1352,7 +1398,7 @@ ${groups.map(([category, xs]) => ledger(esc(category), `    <table class="compat
 ${ledger('Guides', `    <ul class="names">
       ${guideLinks(GUIDES).map(([name, href]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('\n      ')}
     </ul>`, 'guides')}
-${ledger('Not on the list?', `    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. With a license, each one can go to Safari on your iPhone or iPad too. <a href="/viaduct/">See how Viaduct works</a>.</p>`)}`);
+${ledger('Not on the list?', `    <p>Viaduct isn't limited to these. It converts any extension from the Chrome Web Store, a <code>.zip</code>, a <code>.crx</code> or an unpacked folder, and Import from Chrome converts the ones you already have in Chrome, Brave, Edge, Arc and other Chromium browsers. With a license, each one can go to Safari on your iPhone or iPad too. <a href="/viaduct/">See how Viaduct works</a>.</p>`)}`, null, '/viaduct/assets/find.js?v=1');
 }
 
 // ── emit ──
