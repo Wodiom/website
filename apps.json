@@ -1,0 +1,29 @@
+{
+  "apps": [
+    {
+      "name": "Spyglass",
+      "summary": "Quick Look for the files Finder can't show",
+      "slug": "spyglass"
+    },
+    {
+      "name": "Viaduct",
+      "summary": "Chrome extensions in Safari",
+      "slug": "viaduct"
+    },
+    {
+      "name": "Lavaduct",
+      "summary": "Chrome extensions in Firefox",
+      "slug": "lavaduct"
+    },
+    {
+      "name": "Lector",
+      "summary": "Copy or translate any text on your screen",
+      "slug": "lector"
+    },
+    {
+      "name": "Lampblack",
+      "summary": "Dark icons for the apps that don't ship one",
+      "slug": "lampblack"
+    }
+  ]
+}

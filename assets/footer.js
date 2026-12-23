@@ -82,7 +82,8 @@
     }
   ];
 
-  // What the footer's first column shows for each product.
+  // What the footer's first column shows for each product. build.js also writes
+  // apps.json from this, the list the apps show under More from Wodiom.
   var PRODUCTS = {
     "Spyglass": { href: "/spyglass/", icon: "/spyglass/assets/spyglass-appicon-dark-160.webp", tag: "Quick Look for the files Finder can't show." },
     "Viaduct": { href: "/viaduct/", icon: "/viaduct/assets/viaduct-icon-dark-160.webp", tag: "Chrome extensions in Safari." },

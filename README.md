@@ -46,7 +46,7 @@ cd viaduct/extensions
 node build.js
 ```
 
-That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml` and `llms.txt` for the whole site. `llms.txt` is the index for AI agents: each app's line is its product page's meta description, so a new app also needs its folder in `APPS` there. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
+That writes a `<slug>/index.html` for each extension, the general guide, the hub `index.html`, `viaduct/guides/<slug>/index.html` for each topic guide, and `sitemap.xml`, `llms.txt` and `apps.json` for the whole site. `apps.json` is the list the Mac apps load for More from Wodiom in their settings. It comes from `PRODUCTS` in `assets/footer.js`, so adding an app there and running the build puts it in every app. `llms.txt` is the index for AI agents: each app's line is its product page's meta description, so a new app also needs its folder in `APPS` there. The sitemap is generated, so don't edit it by hand: each `lastmod` comes from the last commit that touched the page, which means regenerating the files doesn't tell crawlers the content changed.
 
 ### Product guides and comparisons
 

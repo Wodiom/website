@@ -5,7 +5,7 @@
 // Edit EXTENSIONS, GUIDES or the templates below, then re-run:  node build.js
 // Output: ./<slug>/index.html for each extension, ./<GENERAL.slug>/index.html
 // (the general guide), ./index.html (hub), ../guides/<slug>/index.html for each
-// topic guide, and the site's sitemap.xml.
+// topic guide, and the site's sitemap.xml, llms.txt and apps.json.
 
 'use strict';
 const fs = require('fs');
@@ -1648,4 +1648,14 @@ ${guideUrls().map((u) => `- ${u}`).join('\n')}
 `;
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
 
-console.log(`${count} extension pages, ${GUIDES.length} topic guides, the general guide, the hub, sitemap.xml and llms.txt written.`);
+// apps.json: the list the apps show under More from Wodiom in their settings,
+// read from PRODUCTS in footer.js so a new app is entered once. The CLIs aren't
+// apps, so they stay out. Shipped apps read name, summary and slug: keep those.
+const footer = fs.readFileSync(path.join(ROOT, 'assets', 'footer.js'), 'utf8');
+const products = new Function(`return ${/var PRODUCTS = (\{[\s\S]*?\n  \});/.exec(footer)[1]}`)();
+const apps = Object.entries(products)
+  .filter(([name]) => !name.endsWith(' CLI'))
+  .map(([name, { href, tag }]) => ({ name, summary: tag.replace(/\.$/, ''), slug: href.replace(/\//g, '') }));
+fs.writeFileSync(path.join(ROOT, 'apps.json'), `${JSON.stringify({ apps }, null, 2)}\n`);
+
+console.log(`${count} extension pages, ${GUIDES.length} topic guides, the general guide, the hub, sitemap.xml, llms.txt and apps.json written.`);
