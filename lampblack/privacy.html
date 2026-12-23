@@ -62,7 +62,7 @@ pre{background:var(--surface);border:1px solid var(--hair);box-shadow:var(--lip)
 a{color:var(--wool);text-underline-offset:2px}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Lampblack","description":"How Lampblack handles your data: it makes dark icons on your Mac from each app's own icon, with no analytics, no telemetry and no accounts.","url":"https://wodiom.com/lampblack/privacy.html","inLanguage":"en","dateModified":"2026-12-11","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://wodiom.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — Lampblack","description":"How Lampblack handles your data: it makes dark icons on your Mac from each app's own icon, with no analytics, no telemetry and no accounts.","url":"https://wodiom.com/lampblack/privacy.html","inLanguage":"en","dateModified":"2026-12-23","isPartOf":{"@type":"WebSite","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","name":"Wodiom","url":"https://wodiom.com/"}}
 </script>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -78,12 +78,12 @@ a{color:var(--wool);text-underline-offset:2px}
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 11, 2026</p>
+  <p class="updated">Last updated: December 23, 2026</p>
 
   <p>Lampblack is a Mac app that gives apps without a dark icon one. This policy explains what it does on your Mac, what it keeps, and what it sends.</p>
 
   <h2>The short version</h2>
-  <p>Lampblack has no analytics, no telemetry and no accounts. Every icon is made on your Mac, and nothing about the apps you have is sent to us unless you report a bad icon. Two other things leave it: your license key and your Mac's name go to Polar when you activate, and it asks GitHub for updates if you allow that.</p>
+  <p>Lampblack has no analytics, no telemetry and no accounts. Every icon is made on your Mac, and nothing about the apps you have is sent to us unless you report a bad icon. Your license key and your Mac's name go to Polar when you activate. Lampblack also asks GitHub for updates if you allow that, and gets the list of our other apps from wodiom.com when you open Settings.</p>
 
   <h2>What runs on your Mac</h2>
   <p>Lampblack looks through <code>/Applications</code> and the Applications folder in your home folder, one folder deep, and reads each app's icon to see whether macOS shows it dark. For an app macOS leaves bright, it makes a dark icon: it lifts the logo off the app's light icon and sets it on the plate macOS draws behind dark icons. It does this on your Mac, with no AI and no network connection.</p>
@@ -107,6 +107,7 @@ a{color:var(--wool);text-underline-offset:2px}
   <ul>
     <li><strong>Polar, for your license.</strong> When you enter your key, Lampblack sends it to Polar with this Mac's name and the ID of our store there. The name labels the activation, so you can tell your Macs apart. Polar's reply includes the email address of the purchase, which Lampblack shows in Settings. At each launch Lampblack checks the activation with Polar, using the key and the activation's ID, and Remove License asks Polar to free it.</li>
     <li><strong>GitHub, for updates.</strong> On its second launch, Lampblack asks whether it may check for updates. If you allow it, Lampblack asks GitHub once a day whether there's a new version, then downloads and installs it from there. Lampblack adds nothing about you or your Mac to these requests. You can turn the daily check off in Settings, and Check Now still works when it's off.</li>
+    <li><strong>wodiom.com, for the list of our other apps.</strong> When you open Settings, Lampblack downloads the list it shows under More from Wodiom.</li>
     <li><strong>Polar, when you click Buy.</strong> Buy for $9 opens Polar's checkout in your browser. The link carries nothing from the app.</li>
     <li><strong>Our report server, when you report a bad icon.</strong> Only when you click Send in Report Bad Icon, Lampblack sends the three icons shown in the report window (the app's light icon, Lampblack's dark icon and macOS's dark icon), what you picked as wrong, your note and email if you wrote them, the app's name, bundle ID and version, the versions of Lampblack and macOS, and your icon style. It goes to report.wodiom.com, which keeps the images at unlisted addresses and files the report in a private GitHub repository that only we can read. Your license key, your Mac's name and your files are not sent.</li>
   </ul>
