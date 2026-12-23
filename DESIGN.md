@@ -833,8 +833,10 @@ scripts that make its images.
   `lavaduct.css`, in the capture's pixels). `lavaduct-step-add.webp` and `lavaduct-step-progress.webp`
   (1040×320) are the Add to Firefox button and its progress card, kept for
   the Lavaduct guides.
-- `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, as
-  macOS draws it in the Dark style; `lampblack-mark.png` is the lamp and its
+- `lampblack/assets/lampblack-appicon-dark-320.png` — Lampblack icon, the
+  Dark rendition of the app's `AppIcon.icon`, edge to edge like the other app
+  icons (the Dock renders carry a 10% margin, so it isn't one of those);
+  `lampblack-mark.png` is the lamp and its
   smoke alone (the logo layer the app's own generator lifts), for the nav
   pill.
 - Every Lampblack image is a render or a capture, written by
