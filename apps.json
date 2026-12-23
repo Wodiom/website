@@ -3,27 +3,32 @@
     {
       "name": "Spyglass",
       "summary": "Quick Look for the files Finder can't show",
-      "slug": "spyglass"
+      "slug": "spyglass",
+      "cover": "/assets/spyglass-cover.webp?v=f08fb030"
     },
     {
       "name": "Viaduct",
       "summary": "Chrome extensions in Safari",
-      "slug": "viaduct"
+      "slug": "viaduct",
+      "cover": "/assets/viaduct-cover.webp?v=f221a89b"
     },
     {
       "name": "Lavaduct",
       "summary": "Chrome extensions in Firefox",
-      "slug": "lavaduct"
+      "slug": "lavaduct",
+      "cover": "/assets/lavaduct-cover.webp?v=8bf907b3"
     },
     {
       "name": "Lector",
       "summary": "Copy or translate any text on your screen",
-      "slug": "lector"
+      "slug": "lector",
+      "cover": "/assets/lector-cover.webp?v=5ab2212b"
     },
     {
       "name": "Lampblack",
       "summary": "Dark icons for the apps that don't ship one",
-      "slug": "lampblack"
+      "slug": "lampblack",
+      "cover": "/assets/lampblack-cover.webp?v=ec2bdc10"
     }
   ]
 }

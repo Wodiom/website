@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { createHash } = require('crypto');
 
 const SITE = 'https://wodiom.com';
 const ROOT = path.join(__dirname, '..', '..');
@@ -1648,14 +1649,20 @@ ${guideUrls().map((u) => `- ${u}`).join('\n')}
 `;
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
 
-// apps.json: the list the apps show under More from Wodiom in their settings,
-// read from PRODUCTS in footer.js so a new app is entered once. The CLIs aren't
-// apps, so they stay out. Shipped apps read name, summary and slug: keep those.
+// apps.json: the cards the apps show under More from Wodiom in their settings,
+// read from footer.js so a new app is entered once. The CLIs aren't apps, so
+// they stay out. A cover's address carries a hash of the picture, since the apps
+// keep a downloaded one for good. Shipped apps read these four keys: keep them.
 const footer = fs.readFileSync(path.join(ROOT, 'assets', 'footer.js'), 'utf8');
-const products = new Function(`return ${/var PRODUCTS = (\{[\s\S]*?\n  \});/.exec(footer)[1]}`)();
-const apps = Object.entries(products)
-  .filter(([name]) => !name.endsWith(' CLI'))
-  .map(([name, { href, tag }]) => ({ name, summary: tag.replace(/\.$/, ''), slug: href.replace(/\//g, '') }));
+const footerVar = (pattern) => new Function(`return ${pattern.exec(footer)[1]}`)();
+const covers = footerVar(/var APPS = (\[[\s\S]*?\n  \]);/);
+const products = footerVar(/var PRODUCTS = (\{[\s\S]*?\n  \});/);
+const apps = covers
+  .filter(({ name }) => !name.endsWith(' CLI'))
+  .map(({ name, href, cover }) => {
+    const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, cover))).digest('hex').slice(0, 8);
+    return { name, summary: products[name].tag.replace(/\.$/, ''), slug: href.replace(/\//g, ''), cover: `${cover}?v=${hash}` };
+  });
 fs.writeFileSync(path.join(ROOT, 'apps.json'), `${JSON.stringify({ apps }, null, 2)}\n`);
 
 console.log(`${count} extension pages, ${GUIDES.length} topic guides, the general guide, the hub, sitemap.xml, llms.txt and apps.json written.`);
