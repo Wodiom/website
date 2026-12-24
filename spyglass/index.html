@@ -27,12 +27,17 @@
 <link rel="apple-touch-icon" href="/spyglass/assets/spyglass-appicon-dark-320.png">
 <link rel="manifest" href="/spyglass/assets/spyglass.webmanifest">
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/spyglass-barrel.webp" as="image" imagesrcset="./assets/spyglass-barrel.webp 848w, ./assets/spyglass-barrel-2x.webp 1696w" imagesizes="(orientation: portrait) 118vw, min(59vw, 96vh)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=1">
-<link rel="stylesheet" href="./assets/spyglass.css?v=7">
+<link rel="stylesheet" href="./assets/spyglass.css?v=8">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
-<script>document.documentElement.classList.remove('no-js');</script>
+<script>
+// "live" holds the telescope back until spyglass.js pulls it out (spyglass.css).
+document.documentElement.classList.remove('no-js');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('live');
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +70,7 @@
   ]
 }
 </script>
+<script src="/assets/open.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -107,150 +113,103 @@
 
 <main id="main">
 
-<!-- THE COLLECTION. Static catalogue by default; spyglass.js pins it and
-     runs the lens on any screen tall enough, with motion allowed. -->
-<section id="what" class="gx" data-pin-act="pin" data-pin-span="8.6" aria-labelledby="gx-h">
-  <div class="gx-stage" data-sc-stage>
-    <div class="gx-far" aria-hidden="true">
-      <img class="deep" src="./assets/files/soft/md-deep.webp" alt="" />
-      <img src="./assets/files/soft/json-far.webp" alt="" />
-      <img src="./assets/files/soft/sqlite-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/zip-deep.webp" alt="" />
-      <img src="./assets/files/soft/ipynb-far.webp" alt="" />
-      <img src="./assets/files/soft/diff-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/jar-deep.webp" alt="" />
-      <img src="./assets/files/soft/folder-far.webp" alt="" />
-      <img src="./assets/files/soft/swift-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/torrent-deep.webp" alt="" />
-      <img src="./assets/files/soft/jsonl-far.webp" alt="" />
-      <img src="./assets/files/soft/exec-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/app-deep.webp" alt="" />
-      <img src="./assets/files/soft/gdoc-far.webp" alt="" />
-      <img src="./assets/files/soft/md-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/json-deep.webp" alt="" />
-      <img src="./assets/files/soft/sqlite-far.webp" alt="" />
-      <img src="./assets/files/soft/zip-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/ipynb-deep.webp" alt="" />
-      <img src="./assets/files/soft/diff-far.webp" alt="" />
-      <img src="./assets/files/soft/jar-far.webp" alt="" />
-      <img class="deep" src="./assets/files/soft/folder-deep.webp" alt="" />
-      <img src="./assets/files/soft/swift-far.webp" alt="" />
-      <img src="./assets/files/soft/torrent-far.webp" alt="" />
-    </div>
-
-    <div class="gx-intro">
-      <h1 id="gx-h">See inside<br><em>any file.</em></h1>
-      <p class="lede">Spyglass gives Quick Look real previews for Markdown, code, notebooks, archives, MKV video, design files, apps and Google Drive files.</p>
-      <div class="gx-cta">
-        <a class="btn-ghost btn-lg" href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg">Download</a>
-        <a class="btn-brass btn-lg" href="https://buy.polar.sh/polar_cl_DfMvRZc8P5OMZIzuY8duXI1SfOvQdELriv42m0La9Dm" data-polar-checkout data-polar-checkout-theme="dark">Get Pro</a>
+<!-- HERO: Spyglass's poster, live. The brass telescope is two pictures, the
+     tail and the barrel that slides out over it, with a file open in the glass
+     between them. spyglass.js opens the files the sentence names one after
+     another; pressing one of those words opens that file. -->
+<section class="gx" aria-labelledby="gx-h">
+  <div class="gx-panel" data-poster>
+    <div class="gx-scope" aria-hidden="true">
+      <img class="gx-tail" src="./assets/spyglass-tail.webp" srcset="./assets/spyglass-tail.webp 808w, ./assets/spyglass-tail-2x.webp 1616w" sizes="(orientation: portrait) 110vw, min(56vw, 92vh)" width="1616" height="1634" decoding="async" alt="">
+      <div class="gx-barrel">
+        <div class="gx-glass"><div class="gx-level"><img class="gx-still" style="--z:1.2;--fx:.336;--fy:.395" src="./assets/lens/readme-1x.webp" srcset="./assets/lens/readme-1x.webp 760w, ./assets/lens/readme.webp 1520w" sizes="(orientation: portrait) 72vw, min(36vw, 59vh)" width="1520" height="1520" decoding="async" alt=""></div></div>
+        <img class="gx-tube" src="./assets/spyglass-barrel.webp" srcset="./assets/spyglass-barrel.webp 848w, ./assets/spyglass-barrel-2x.webp 1696w" sizes="(orientation: portrait) 118vw, min(59vw, 96vh)" width="1696" height="1708" fetchpriority="high" decoding="async" alt="">
       </div>
     </div>
-
-    <div class="gx-lens" aria-hidden="true">
-      <div class="gx-lens-back"><img src="./assets/formats/markdown-1000.webp" width="1000" height="625" decoding="async" alt=""></div>
-      <div class="gx-lens-rim"></div>
-      <img class="gx-scope" src="./assets/spyglass-scope.webp" width="2400" height="2392" decoding="async" alt="">
+    <div class="gx-intro">
+      <h1 id="gx-h">See inside <br>any file.</h1>
+      <p class="lede">Quick Look for the files Finder can't show<span class="gx-more">: <a href="#f-markdown" data-lens="markdown">Markdown</a>, <a href="#f-video" data-lens="video">MKV video</a>, <a href="#f-notebook" data-lens="notebook">notebooks</a>, <a href="#f-design" data-lens="design">design files</a>, <a href="#f-code" data-lens="code">code</a>, <a href="#f-archive" data-lens="archive">archives</a> and <a href="#f-drive" data-lens="drive">Google Docs</a></span>.</p>
+      <div class="gx-cta">
+        <a class="btn-ghost btn-lg" href="https://github.com/Wodiom/spyglass/releases/latest/download/Spyglass.dmg">Download</a>
+        <a class="btn-brass btn-lg" href="https://buy.polar.sh/polar_cl_DfMvRZc8P5OMZIzuY8duXI1SfOvQdELriv42m0La9Dm" data-polar-checkout data-polar-checkout-theme="dark">Get Pro for $9</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="gx-lens-back lone" aria-hidden="true"></div>
-    <h2 id="gx-list-h" class="vh">What Spyglass previews in Quick Look</h2>
-    <ol class="gx-objs" aria-labelledby="gx-list-h">
-      <li class="gx-obj" id="f-markdown">
-        <img class="gx-icon" src="./assets/files/md.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Markdown</h3><p class="ext">.md .markdown .mdx .rmd .qmd .mermaid</p><p class="fact">Rendered the way GitHub shows it: tables, task lists, footnotes, alerts, math and Mermaid diagrams. Images next to the file show up too.</p></div>
-        <figure class="gx-pv" data-focus="0.3 0.56"><img src="./assets/formats/markdown-1000.webp" srcset="./assets/formats/markdown-1000.webp 1000w, ./assets/formats/markdown-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" fetchpriority="high" decoding="async" alt="A project README rendered in Quick Look, with a note callout, a formats table, a Mermaid flowchart, a haversine formula and a contents sidebar" /></figure>
+<!-- EVERY FORMAT AT ONCE: sixteen files, as Finder shows them. Pressing one, or
+     Space with the pointer on it, opens its real preview in a Quick Look window
+     (spyglass.js). Without the script each is a link to that picture, with its
+     facts written under it. -->
+<section id="what" class="files section" aria-labelledby="files-h">
+  <div class="wrap">
+    <h2 id="files-h" data-sc-in><span class="files__key">Press <kbd>Space</kbd> on</span><span class="files__tap">Tap</span> any of these.</h2>
+    <ul class="files__grid" data-sc-in>
+      <li id="f-markdown">
+        <a class="file" href="./assets/formats/markdown-2000.webp" data-key="markdown" data-name="README.md" data-alt="A project README rendered in Quick Look, with a note callout, a formats table, a Mermaid flowchart, a haversine formula and a contents sidebar"><img src="./assets/files/md.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Markdown</span></a>
+        <div class="file__about"><h3>Markdown</h3><p class="ext">.md .markdown .mdx .rmd .qmd .mermaid</p><p class="fact">Rendered the way GitHub shows it: tables, task lists, footnotes, alerts, math and Mermaid diagrams. Images next to the file show up too.</p></div>
       </li>
-      <li class="gx-obj" id="f-code">
-        <img class="gx-icon" src="./assets/files/swift.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Source code</h3><p class="ext">.swift .py .js .go .rs and about 190 more</p><p class="fact">Highlighted, with line numbers. Scripts without an extension are recognized by their shebang line, and Makefiles work too.</p></div>
-        <figure class="gx-pv" data-focus="0.24 0.62"><img src="./assets/formats/code-1000.webp" srcset="./assets/formats/code-1000.webp 1000w, ./assets/formats/code-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A Swift source file with syntax highlighting and line numbers" /></figure>
+      <li id="f-code">
+        <a class="file" href="./assets/formats/code-2000.webp" data-key="code" data-name="Geodesic.swift" data-alt="A Swift source file with syntax highlighting and line numbers"><img src="./assets/files/swift.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Code</span></a>
+        <div class="file__about"><h3>Source code</h3><p class="ext">.swift .py .js .go .rs and about 190 more</p><p class="fact">Highlighted, with line numbers. Scripts without an extension are recognized by their shebang line, and Makefiles work too.</p></div>
       </li>
-      <li class="gx-obj" id="f-json">
-        <img class="gx-icon" src="./assets/files/json.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>JSON, XML and plists</h3><p class="ext">.json .xml .plist .yaml .toml .mobileconfig</p><p class="fact">Minified JSON comes out indented with its keys in their original order. Binary plists show as XML, and signed configuration profiles are unwrapped.</p></div>
-        <figure class="gx-pv" data-focus="0.24 0.5"><img src="./assets/formats/json-1000.webp" srcset="./assets/formats/json-1000.webp 1000w, ./assets/formats/json-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A minified API response for an order, laid out as indented, highlighted JSON with line numbers" /></figure>
+      <li id="f-json">
+        <a class="file" href="./assets/formats/json-2000.webp" data-key="json" data-name="order-ord_7Q3KX9W2.json" data-alt="A minified API response for an order, laid out as indented, highlighted JSON with line numbers"><img src="./assets/files/json.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>JSON</span></a>
+        <div class="file__about"><h3>JSON, XML and plists</h3><p class="ext">.json .xml .plist .yaml .toml .mobileconfig</p><p class="fact">Minified JSON comes out indented with its keys in their original order. Binary plists show as XML, and signed configuration profiles are unwrapped.</p></div>
       </li>
-      <li class="gx-obj" id="f-notebook">
-        <img class="gx-icon" src="./assets/files/ipynb.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Notebooks</h3><p class="ext">.ipynb</p><p class="fact">Markdown cells, highlighted code, plots, HTML tables, LaTeX and colored error tracebacks.</p></div>
-        <figure class="gx-pv" data-focus="0.4 0.62"><img src="./assets/formats/notebook-1000.webp" srcset="./assets/formats/notebook-1000.webp 1000w, ./assets/formats/notebook-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A Jupyter notebook on ten years of harbor water temperature, with an equation, Python cells, their output and a chart" /></figure>
+      <li id="f-notebook">
+        <a class="file" href="./assets/formats/notebook-2000.webp" data-key="notebook" data-name="harbor-buoy-temperature.ipynb" data-alt="A Jupyter notebook on ten years of harbor water temperature, with an equation, Python cells, their output and a chart"><img src="./assets/files/ipynb.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Notebooks</span></a>
+        <div class="file__about"><h3>Notebooks</h3><p class="ext">.ipynb</p><p class="fact">Markdown cells, highlighted code, plots, HTML tables, LaTeX and colored error tracebacks.</p></div>
       </li>
-      <li class="gx-obj" id="f-diff">
-        <img class="gx-icon" src="./assets/files/diff.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Diffs</h3><p class="ext">.diff .patch</p><p class="fact">Colored hunks with a tab for each file, and badges for files that were renamed, added or deleted.</p></div>
-        <figure class="gx-pv" data-focus="0.24 0.38"><img src="./assets/formats/diff-1000.webp" srcset="./assets/formats/diff-1000.webp 1000w, ./assets/formats/diff-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A git patch with a tab for each changed file, a Renamed badge, and removed and added lines in red and green" /></figure>
+      <li id="f-video">
+        <a class="file" href="./assets/formats/video-2000.webp" data-key="video" data-name="City lights from orbit.mkv" data-alt="An MKV video playing in Quick Look: the lights of a city at night, filmed from orbit"><img src="./assets/files/mkv.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Video</span></a>
+        <div class="file__about"><h3>Video</h3><p class="ext">.mkv .webm .avi .flv</p><p class="fact">Video macOS can't play, right in Quick Look, with a scrubber and a list of every video, audio and subtitle track.</p></div>
       </li>
-      <li class="gx-obj" id="f-sqlite">
-        <img class="gx-icon" src="./assets/files/sqlite.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>SQLite</h3><p class="ext">.sqlite .db</p><p class="fact">Every table and view with its column types, and the first 500 rows of each.</p></div>
-        <figure class="gx-pv" data-focus="0.24 0.41"><img src="./assets/formats/sqlite-1000.webp" srcset="./assets/formats/sqlite-1000.webp 1000w, ./assets/formats/sqlite-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A SQLite database with its tables and a view listed in a sidebar and the customers table shown as a grid" /></figure>
+      <li id="f-design">
+        <a class="file" href="./assets/formats/design-2000.webp" data-key="design" data-name="Harbor at dusk.procreate" data-alt="A Procreate file in Quick Look: a painting of a lighthouse and a sailboat at dusk, with its size, resolution and layer count beside it"><img src="./assets/files/procreate.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Design files</span></a>
+        <div class="file__about"><h3>Design files</h3><p class="ext">.procreate .afdesign .sketch .clip .kra .ora .fig</p><p class="fact">The flattened artwork, with its canvas size, layers and pages where the file records them. You don't need the app that made it.</p></div>
       </li>
-      <li class="gx-obj" id="f-jsonl">
-        <img class="gx-icon" src="./assets/files/jsonl.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Tables</h3><p class="ext">.tsv .jsonl .ndjson .har .srt .parquet .gguf</p><p class="fact">TSV, JSON Lines and HAR files open as a table you can sort, up to the first 10,000 rows. Subtitles list every cue, Parquet its schema and GGUF its tensors.</p></div>
-        <figure class="gx-pv" data-focus="0.24 0.38"><img src="./assets/formats/jsonl-1000.webp" srcset="./assets/formats/jsonl-1000.webp 1000w, ./assets/formats/jsonl-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A JSON Lines event log shown as a table with one column per key" /></figure>
+      <li id="f-archive">
+        <a class="file" href="./assets/formats/archive-2000.webp" data-key="archive" data-name="sextant-0.9.0.zip" data-alt="The file tree inside a zip archive, with sizes and dates, listed without extracting it"><img src="./assets/files/zip.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Archives</span></a>
+        <div class="file__about"><h3>Archives</h3><p class="ext">.zip .tar .gz .bz2 .xz .7z .rar .iso .cbz</p><p class="fact">The file tree inside, with sizes and dates, without extracting anything. Comics open on the cover, and EPUB books show their table of contents.</p></div>
       </li>
-      <li class="gx-obj" id="f-archive">
-        <img class="gx-icon" src="./assets/files/zip.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Archives</h3><p class="ext">.zip .tar .gz .bz2 .xz .7z .rar .iso .cbz</p><p class="fact">The file tree inside, with sizes and dates, without extracting anything. Comics open on the cover, and EPUB books show their table of contents.</p></div>
-        <figure class="gx-pv" data-focus="0 0" data-zoom="1.6"><img src="./assets/formats/archive-1000.webp" srcset="./assets/formats/archive-1000.webp 1000w, ./assets/formats/archive-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="The file tree inside a zip archive, with sizes and dates, listed without extracting it" /></figure>
+      <li id="f-sqlite">
+        <a class="file" href="./assets/formats/sqlite-2000.webp" data-key="sqlite" data-name="chartroom.sqlite" data-alt="A SQLite database with its tables and a view listed in a sidebar and the customers table shown as a grid"><img src="./assets/files/sqlite.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>SQLite</span></a>
+        <div class="file__about"><h3>SQLite</h3><p class="ext">.sqlite .db</p><p class="fact">Every table and view with its column types, and the first 500 rows of each.</p></div>
       </li>
-      <li class="gx-obj" id="f-package">
-        <img class="gx-icon" src="./assets/files/jar.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Packages</h3><p class="ext">.jar .apk .whl .nupkg .vsix .xpi .deb .rpm</p><p class="fact">Java, Android, Python, NuGet, VS Code, Firefox, Chrome and Linux packages list their files, with the package name and version on top.</p></div>
-        <figure class="gx-pv" data-focus="0 0" data-zoom="1.6"><img src="./assets/formats/package-1000.webp" srcset="./assets/formats/package-1000.webp 1000w, ./assets/formats/package-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A Java .jar with its manifest details, including title and version, above the folders inside it" /></figure>
+      <li id="f-jsonl">
+        <a class="file" href="./assets/formats/jsonl-2000.webp" data-key="jsonl" data-name="shop-events.jsonl" data-alt="A JSON Lines event log shown as a table with one column per key"><img src="./assets/files/jsonl.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Tables</span></a>
+        <div class="file__about"><h3>Tables</h3><p class="ext">.tsv .jsonl .ndjson .har .srt .parquet .gguf</p><p class="fact">TSV, JSON Lines and HAR files open as a table you can sort, up to the first 10,000 rows. Subtitles list every cue, Parquet its schema and GGUF its tensors.</p></div>
       </li>
-      <li class="gx-obj" id="f-app">
-        <img class="gx-icon" src="./assets/files/app.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Apps and installers</h3><p class="ext">.app .ipa .pkg .dmg .framework .xcframework</p><p class="fact">Version, bundle ID, code signature and entitlements. An .ipa also shows its provisioning profile. Xcode archives and dSYMs work too.</p></div>
-        <figure class="gx-pv" data-focus="0.42 0.42"><img src="./assets/formats/app-1000.webp" srcset="./assets/formats/app-1000.webp 1000w, ./assets/formats/app-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="Calculator.app&#x27;s details: bundle ID, version, minimum macOS, code signing and entitlements" /></figure>
+      <li id="f-diff">
+        <a class="file" href="./assets/formats/diff-2000.webp" data-key="diff" data-name="0001-Read-FIT-files-alongside-GPX.patch" data-alt="A git patch with a tab for each changed file, a Renamed badge, and removed and added lines in red and green"><img src="./assets/files/diff.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Diffs</span></a>
+        <div class="file__about"><h3>Diffs</h3><p class="ext">.diff .patch</p><p class="fact">Colored hunks with a tab for each file, and badges for files that were renamed, added or deleted.</p></div>
       </li>
-      <li class="gx-obj" id="f-binary">
-        <img class="gx-icon" src="./assets/files/exec.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Binaries</h3><p class="ext">Mach-O .dylib .o .a, ELF, .wasm</p><p class="fact">Architectures, minimum macOS, linked libraries and signing. ELF files get the basics, and WebAssembly modules their imports and exports.</p></div>
-        <figure class="gx-pv" data-focus="0.31 0.53"><img src="./assets/formats/binary-1000.webp" srcset="./assets/formats/binary-1000.webp 1000w, ./assets/formats/binary-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A universal Mach-O executable with its two architectures, signing, minimum macOS and linked libraries" /></figure>
+      <li id="f-package">
+        <a class="file" href="./assets/formats/package-2000.webp" data-key="package" data-name="sextant-cli-0.9.0-all.jar" data-alt="A Java .jar with its manifest details, including title and version, above the folders inside it"><img src="./assets/files/jar.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Packages</span></a>
+        <div class="file__about"><h3>Packages</h3><p class="ext">.jar .apk .whl .nupkg .vsix .xpi .deb .rpm</p><p class="fact">Java, Android, Python, NuGet, VS Code, Firefox, Chrome and Linux packages list their files, with the package name and version on top.</p></div>
       </li>
-      <li class="gx-obj" id="f-folder">
-        <img class="gx-icon" src="./assets/files/folder.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Folders</h3><p class="ext">any folder</p><p class="fact">A Finder-style list with icons, the number of items inside and their total size.</p></div>
-        <figure class="gx-pv" data-focus="0 0" data-zoom="1.6"><img src="./assets/formats/folder-1000.webp" srcset="./assets/formats/folder-1000.webp 1000w, ./assets/formats/folder-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A project folder as a Finder-style list with icons, its item count and total size" /></figure>
+      <li id="f-app">
+        <a class="file" href="./assets/formats/app-2000.webp" data-key="app" data-name="Calculator.app" data-alt="Calculator.app&#x27;s details: bundle ID, version, minimum macOS, code signing and entitlements"><img src="./assets/files/app.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Apps</span></a>
+        <div class="file__about"><h3>Apps and installers</h3><p class="ext">.app .ipa .pkg .dmg .framework .xcframework</p><p class="fact">Version, bundle ID, code signature and entitlements. An .ipa also shows its provisioning profile. Xcode archives and dSYMs work too.</p></div>
       </li>
-      <li class="gx-obj" id="f-torrent">
-        <img class="gx-icon" src="./assets/files/torrent.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Torrents</h3><p class="ext">.torrent</p><p class="fact">The file list, trackers, piece size and info hash.</p></div>
-        <figure class="gx-pv" data-focus="0.37 0.5"><img src="./assets/formats/torrent-1000.webp" srcset="./assets/formats/torrent-1000.webp 1000w, ./assets/formats/torrent-2000.webp 2000w" sizes="(min-width: 1024px) 80vw, (min-width: 900px) 46vw, 92vw" width="2000" height="1250" loading="lazy" decoding="async" alt="A torrent&#x27;s total size, pieces, info hash, trackers and file list" /></figure>
+      <li id="f-binary">
+        <a class="file" href="./assets/formats/binary-2000.webp" data-key="binary" data-name="sextant" data-alt="A universal Mach-O executable with its two architectures, signing, minimum macOS and linked libraries"><img src="./assets/files/exec.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Binaries</span></a>
+        <div class="file__about"><h3>Binaries</h3><p class="ext">Mach-O .dylib .o .a, ELF, .wasm</p><p class="fact">Architectures, minimum macOS, linked libraries and signing. ELF files get the basics, and WebAssembly modules their imports and exports.</p></div>
       </li>
-      <li class="gx-obj" id="f-drive">
-        <img class="gx-icon" src="./assets/files/gdoc.webp" width="256" height="256" alt="" decoding="async" />
-        <div class="gx-lbl"><h3>Google Drive</h3><p class="ext">.gdoc .gsheet .gslides .gdraw .gform .gsite</p><p class="fact">A card with the title, the owner and a button that opens it. On the Drive plan, Docs, Sheets, Slides and Drawings <a href="#drive">show the document itself</a>.</p></div>
-        <figure class="gx-pv gx-pv--fit" data-focus="0 0.5" data-zoom="1"><img src="./assets/drive/card.webp" width="1200" height="953" loading="lazy" decoding="async" alt="The Spyglass card for a Google Doc: its title, Google Docs, the owner and an Open in Google Docs button" /></figure>
+      <li id="f-folder">
+        <a class="file" href="./assets/formats/folder-2000.webp" data-key="folder" data-name="sextant" data-alt="A project folder as a Finder-style list with icons, its item count and total size"><img src="./assets/files/folder.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Folders</span></a>
+        <div class="file__about"><h3>Folders</h3><p class="ext">any folder</p><p class="fact">A Finder-style list with icons, the number of items inside and their total size.</p></div>
       </li>
-    </ol>
-    <div class="gx-pager" hidden>
-      <p class="gx-count" aria-live="polite"><b>1</b> of 14</p>
-      <button type="button" class="gx-step" data-step="-1" aria-label="Previous format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="gx-step" data-step="1" aria-label="Next format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    <div class="gx-lens-rim lone" aria-hidden="true"></div>
-    <img class="gx-scope lone" src="./assets/spyglass-scope.webp" width="2400" height="2392" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
-
-    <nav class="gx-index" aria-label="Formats">
-      <a href="#f-markdown">Markdown</a>
-      <a href="#f-code">Code</a>
-      <a href="#f-json">JSON</a>
-      <a href="#f-notebook">Notebooks</a>
-      <a href="#f-diff">Diffs</a>
-      <a href="#f-sqlite">SQLite</a>
-      <a href="#f-jsonl">Tables</a>
-      <a href="#f-archive">Archives</a>
-      <a href="#f-package">Packages</a>
-      <a href="#f-app">Apps</a>
-      <a href="#f-binary">Binaries</a>
-      <a href="#f-folder">Folders</a>
-      <a href="#f-torrent">Torrents</a>
-      <a href="#f-drive">Google Drive</a>
-    </nav>
+      <li id="f-torrent">
+        <a class="file" href="./assets/formats/torrent-2000.webp" data-key="torrent" data-name="fernwood-24.10.torrent" data-alt="A torrent&#x27;s total size, pieces, info hash, trackers and file list"><img src="./assets/files/torrent.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Torrents</span></a>
+        <div class="file__about"><h3>Torrents</h3><p class="ext">.torrent</p><p class="fact">The file list, trackers, piece size and info hash.</p></div>
+      </li>
+      <li id="f-drive">
+        <a class="file" href="./assets/formats/drive.webp" data-key="drive" data-name="macOS 26 App Icon Research.gdoc" data-alt="The Spyglass card for a Google Doc: its title, Google Docs, the owner and an Open in Google Docs button"><img src="./assets/files/gdoc.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>Google Drive</span></a>
+        <div class="file__about"><h3>Google Drive</h3><p class="ext">.gdoc .gsheet .gslides .gdraw .gform .gsite</p><p class="fact">A card with the title, the owner and a button that opens it. On the Drive plan, Docs, Sheets, Slides and Drawings <a href="#drive">show the document itself</a>.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -418,7 +377,7 @@
   </footer>
 </noscript>
 <script src="./assets/scrollcraft.js?v=2"></script>
-<script src="./assets/spyglass.js?v=5"></script>
+<script src="./assets/spyglass.js?v=6"></script>
 <script src="/assets/faq.js?v=2"></script>
 <script src="/assets/footer.js" data-product="Spyglass" data-more="1" data-links-only="1" data-links="Guides|/spyglass/guides/, Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/spyglass"></script>
 <script defer data-auto-init src="/assets/polar-checkout-0.6.0.js"></script>

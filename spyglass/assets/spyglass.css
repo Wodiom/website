@@ -6,7 +6,8 @@
 :root {
   color-scheme: dark;
   --canvas: #0F1413;  --surface: #151B1A;  --elevated: #1B2221;  --card: #212827;
-  --glass-top: #1B2422;
+  --glass-top: #25312F; --glass-foot: #0E1312;   /* the poster's glass, top and foot */
+  --cream: #F6EFE2;     /* the big words on it */
   --ink: #F2F2F0;     --body: #A6AFAC;     --mute: #87918E;
   --brass: #B8945F;   --brass-lit: #EDC371; --brass-pale: #FBDEA2; --on-brass: #17140F;
   --hair: rgba(255, 255, 255, .075); --hair-soft: rgba(255, 255, 255, .045); --hair-strong: rgba(255, 255, 255, .14);
@@ -118,152 +119,192 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(15, 20, 19, .58); }
 .nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
+/* The bar sits inside the hero's panel until the page moves. */
+.nav { transform: translateY(10px); transition: transform .5s var(--ease); }
+.nav.scrolled { transform: none; }
 
-/* ─────────────────────────── The collection ───────────────────────────
-   One DOM for both modes. Static: a title block, a lens showing the first
-   preview, then a catalogue of objects. Lens mode (html.lens, set before the
-   engine mounts on screens tall enough to pin, with motion allowed): the
-   section pins, every object is laid over one stage, and spyglass.js moves
-   the icons, the previews and the labels from scroll position. */
+/* ─────────────────────────────── The hero ───────────────────────────────
+   The poster, live: one screen, never pinned.
 
-.gx { position: relative; }
-.gx-stage { background: linear-gradient(180deg, var(--glass-top) 0%, var(--canvas) 78%); }
-/* The engine sticks the stage in lens mode; only the static stage is relative. */
-.gx-stage:not(.sc-stage) { position: relative; }
-.gx-stage::after { /* settle the glass into the canvas below */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--canvas));
+   --u is one unit of the poster's 1440 by 880 layout, so the type, the brass
+   and the gaps keep its proportions at any size. --s is the width of the
+   telescope's square picture; everything on the telescope is a fraction of
+   it. --lx and --ly are where the centre of the glass lands on the panel. */
+.gx {
+  --u: max(.5px, min(100vw / 1440, 100svh / 880));
+  --s: calc(1400 * var(--u));
+  --half: min(50%, 790 * var(--u));   /* the layout stops widening here */
+  --col: calc(50% - var(--half) + 86 * var(--u));
+  --lx: calc(50% + var(--half) - 312 * var(--u));
+  --ly: calc(50% - 42 * var(--u));
+  position: relative;
+}
+.gx-panel {
+  position: relative; margin: 10px 10px 0; height: max(100svh - 20px, 860 * var(--u)); overflow: hidden; border-radius: 22px;
+  background: linear-gradient(180deg, var(--glass-top) 0%, #18211F 44%, var(--glass-foot) 100%);
 }
 
-/* Depth plane. Static: hidden, the catalogue does the work. */
-.gx-far { display: none; }
-
-/* Title block */
-.gx-intro { padding: 132px 24px 0; max-width: 1152px; margin: 0 auto; }
-.gx-intro h1 { font-size: clamp(2.6rem, 7.4vw, 4.2rem); }
-.gx-intro h1 em { font-style: normal; color: var(--brass-lit); }
-.gx-intro .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6; max-width: 34rem; margin-top: 20px; }
-.gx-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
-
-/* The telescope from the cover art, with a preview in its eyepiece. The
-   glass is an ellipse turned to the barrel's angle (44.17deg): the preview
-   sits behind it, turned back level, and the telescope, with that glass cut
-   out of it (spyglass-scope.webp), sits over both. The back holds the
-   preview; the rim over it is the glass itself, darker where it curves away
-   and lit from above. */
-.gx-lens-back, .gx-lens-rim { position: absolute; border-radius: 50%; rotate: 44.17deg; pointer-events: none; }
-.gx-lens-back { overflow: hidden; isolation: isolate; background: #1E1E1E; }
-.gx-lens-rim {
-  box-shadow: inset 0 0 var(--gi) rgba(2, 6, 5, .65);
-  background:
-    radial-gradient(55% 45% at 30% 16%, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03) 55%, transparent 75%),
-    radial-gradient(closest-side, transparent 62%, rgba(2, 6, 5, .38) 100%);
+/* The telescope. The glass is an ellipse across the barrel, turned to its
+   angle, and it clips .gx-level, a square turned back level, where the
+   previews lie. The barrel's picture has the glass cut out of it, with the
+   reflections on it drawn in, and sits over both. */
+.gx-scope { position: absolute; left: calc(var(--lx) - .80566 * var(--s)); top: calc(var(--ly) - .20264 * var(--s)); width: var(--s); aspect-ratio: 4096 / 4084; container-type: inline-size; pointer-events: none; }
+.gx-scope img { position: absolute; max-width: none; height: auto; }
+.gx-tail { left: 9.5%; top: 34.957%; width: 57.714%; }
+.gx-barrel { position: absolute; inset: 0; }
+.gx-tube { left: 39.214%; top: 1.289%; width: 60.571%; }
+.gx-glass { position: absolute; left: 80.566cqw; top: 20.264cqw; width: 24.7cqw; height: 35.4cqw; translate: -50% -50%; rotate: -45.83deg; border-radius: 50%; overflow: hidden; background: #1E1E1E; }
+.gx-level { position: absolute; left: 50%; top: 50%; width: 30.6cqw; height: 30.6cqw; translate: -50% -50%; rotate: 45.83deg; }
+/* A preview is --z times as wide as the glass, and the point (--fx, --fy) of
+   it, as fractions of its width and height, lies at the glass's centre. --ar
+   is its height over its width. */
+.gx-level :is(.gx-pv, .gx-still) {
+  position: absolute; margin: 0; width: calc(var(--z) * 100%); height: auto; aspect-ratio: 1 / var(--ar, 1);
+  left: calc(50% - var(--fx) * var(--z) * 100%); top: calc(50% - var(--fy) * var(--z) * var(--ar, 1) * 100%);
 }
-.gx-scope { position: absolute; left: 0; top: 0; height: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 30px 50px rgba(2, 6, 5, .7)); }
+/* Where a preview starts inside the glass, its own plain ground goes on past
+   its edge, so the one before it never shows beside it. */
+.gx-level .gx-pv { box-shadow: 0 0 0 9cqw var(--ground, #1E1E1E); }
+.gx-level .gx-pv img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* Static: the whole telescope after the title, sized as one piece. Every
-   position is a fraction of the sprite's width: the glass is centred at
-   80.73% across and 20.04% down, with semi-axes of 18.56% and 12.94% (the
-   cut-out plus 3%, tucked under the brass). */
-.gx-lens { position: relative; width: min(88vw, 560px, 90svh); aspect-ratio: 2400 / 2392; margin: 40px auto 0; container-type: inline-size; }
-.gx-lens .gx-scope { width: 100%; }
-.gx-lens .gx-lens-back, .gx-lens .gx-lens-rim { left: 62.17cqw; top: 7.1cqw; width: 37.12cqw; height: 25.88cqw; --gi: 4cqw; }
-.gx-lens .gx-lens-back img { position: absolute; left: 50%; top: 50%; width: 64cqw; height: auto; max-width: none; transform: translate(-50%, -50%) rotate(-44.17deg) translate(12.8cqw, -2.4cqw); }
+/* The words */
+.gx-intro { position: absolute; left: var(--col); top: 50%; translate: 0 calc(-50% + 10 * var(--u)); }
+.gx-intro h1 { font-size: calc(124 * var(--u)); line-height: .93; letter-spacing: -.04em; color: var(--cream); white-space: nowrap; }
+.gx-intro .lede { font-size: max(16px, 20 * var(--u)); line-height: 1.5; max-width: calc(432 * var(--u)); margin-top: calc(28 * var(--u)); color: #C3CBC8; }
+.gx-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(32 * var(--u)); align-items: center; }
+.gx-cta .btn-lg { font-size: max(15px, 15 * var(--u)); padding: max(13px, 13 * var(--u)) max(26px, 26 * var(--u)); }
+.gx-cta .btn-ghost { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .2); box-shadow: none; }
 
-/* Static catalogue */
-.gx-index, .gx-pager { display: none; }
-.gx-objs { list-style: none; margin: 0 auto; padding: 72px 24px 24px; max-width: 1152px; display: grid; gap: 56px 40px; }
-@media (min-width: 900px) { .gx-objs { grid-template-columns: 1fr 1fr; } }
-.gx-obj { display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; align-content: start; scroll-margin-top: 96px; }
-.gx-icon { width: 56px; height: 56px; grid-row: 1; }
-.gx-lbl { grid-column: 2; grid-row: 1; }
-.gx-pv { grid-column: 1 / -1; margin: 14px 0 0; }
-.gx-pv img { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--hair); background: #1E1E1E; }
-.gx-pv--fit img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
-
-.gx-lbl h3 { font: 800 clamp(1.4rem, 2.4vw, 1.75rem)/1.08 var(--display); letter-spacing: -0.02em; }
-.gx-lbl .ext { font: 500 12px/1.6 var(--mono); letter-spacing: .02em; color: var(--mute); margin-top: 6px; }
-.gx-lbl .fact { font-size: 15.5px; line-height: 1.62; margin-top: 10px; max-width: 40ch; }
-.gx-lbl .fact a { color: var(--brass-lit); text-underline-offset: 3px; text-decoration-color: rgba(237, 195, 113, .4); }
-
-/* ── Lens mode ── */
-html.lens .gx-stage { height: 100vh; height: 100svh; overflow: clip; }
-html.lens .gx-intro {
-  position: absolute; z-index: 5; left: var(--col); top: 50%; translate: 0 -46%;
-  width: calc(var(--lx) - var(--r) - var(--col) - 56px); padding: 0; margin: 0; max-width: none;
+/* Upright: the words on top, the telescope under them, as on the upright
+   poster. It takes the room the words leave, and never more than the width
+   can hold. */
+@media (max-width: 1200px) and (orientation: portrait) {
+  .gx {
+    --h1: 15.4vw;
+    --words: calc(238px + 29vw);   /* the height the words and their gaps take */
+    --s: min(196vw, (100svh - var(--words)) / .514);
+    --col: 24px;
+    --lx: 57%;
+    /* On a tall phone the telescope sits a little up from the foot. */
+    --ly: calc(100% - .335 * var(--s) - max(0px, (100svh - var(--words) - .514 * var(--s)) * .36));
+  }
+  .gx-intro { right: 20px; top: 78px; translate: none; }
+  .gx-intro h1 { font-size: var(--h1); }
+  .gx-intro .lede { font-size: clamp(17px, 2.7vw, 24px); line-height: 1.45; max-width: 30em; margin-top: 14px; }
+  .gx-cta { margin-top: 18px; }
 }
-html.lens .gx-intro h1 { font-size: clamp(2.6rem, 4.3vw, 4.1rem); }
-html.lens .gx-lens { display: none; }
+@media (min-width: 641px) and (max-width: 1200px) and (orientation: portrait) { .gx { --words: calc(276px + 29vw); } }
+@media (max-width: 640px) {
+  .gx-panel { margin: 6px 6px 0; height: calc(100svh - 12px); border-radius: 18px; }
+}
+/* Where the room is tight, the sentence stops at its point: the formats are
+   all named right below. */
+@media (max-width: 640px), (max-width: 1023px) and (orientation: landscape) { .gx-more { display: none; } }
+@media (max-width: 1180px) and (orientation: landscape), (max-width: 374px) {
+  .gx-cta { gap: 8px; }
+  .gx-cta .btn-lg { padding: 12px 19px; }
+}
+/* A phone on its side: the words start right under the bar. */
+@media (max-height: 500px) and (orientation: landscape) { .gx-intro { top: 76px; translate: none; } .gx-intro .lede { margin-top: 12px; } .gx-cta { margin-top: 16px; } }
 
-html.lens .gx-far { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-/* The blur is baked into these sprites (assets/files/soft/). A CSS filter on
-   moving layers made Chrome re-filter them every frame and drop ~40% of
-   frames while scrolling. Keep these to transform and opacity only. */
-.gx-far img { position: absolute; left: 0; top: 0; will-change: transform; opacity: .3; }
-.gx-far img.deep { opacity: .18; }
+/* The formats the sentence names, each a way to open that file. */
+.gx-more a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(255, 255, 255, .3); transition: color .25s, text-decoration-color .25s; }
+.gx-more a[aria-pressed="true"] { color: var(--brass-lit); text-decoration-color: currentColor; }
+@media (hover: hover) { .gx-more a:not([aria-pressed="true"]):hover { color: var(--cream); text-decoration-color: currentColor; } }
 
-/* The telescope fills the bottom of the frame, so the index sits under the nav. */
-html.lens .gx-index {
-  display: flex; position: absolute; z-index: 9; left: 0; right: 0; top: 80px;
-  justify-content: center; flex-wrap: wrap; gap: 4px 20px; padding: 0 32px;
-}
-.gx-index a {
-  position: relative; padding: 9px 0; font: 500 13.5px/1 var(--sys); color: var(--mute); text-decoration: none; transition: color .2s;
-}
-.gx-index a:hover, .gx-index a[aria-current="true"] { color: var(--ink); }
-.gx-index a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px;
-  background: var(--brass); transform: scaleX(0); transition: transform .3s var(--ease);
-}
-.gx-index a[aria-current="true"]::after { transform: none; }
+/* The opening. Until spyglass.js has all of the telescope it stays out of
+   sight, pushed together; if the script never comes, it shows by itself. A
+   visitor who came through the poster (open.js) finds it as it was there. */
+@keyframes gx-late { to { opacity: 1; } }
+html.live:not(.from-poster) :is(.gx-scope, .gx-still) { opacity: 0; animation: gx-late 0s 5s forwards; }
+html.live:not(.from-poster) .gx-barrel { transform: translate(-12.2cqw, 12.55cqw); }
+html.live .gx-scope { transition: opacity .3s; }
+html.live .gx-scope.is-here { opacity: 1; animation: none; }
+html.live .gx-barrel.is-out { transform: none; transition: transform 1.15s cubic-bezier(.22, .9, .24, 1); }
+html.live .gx-barrel.is-set { transition: none; }
+.gx-pv { visibility: hidden; will-change: transform, opacity; }
+.gx-pv .gx-still { opacity: 1; animation: none; }
+/* The ribs of the focus ring, drawn over the ones in the barrel's picture so
+   they can turn (spyglass.js). */
+.gx-ring { position: absolute; left: 41.26%; top: 29.873%; width: 30.518%; height: auto; }
 
-/* Pinned: the glass is laid out by spyglass.js around the lens centre
-   (--lx, --ly) with semi-axes --ga and --gb. The previews sit in .gx-level,
-   a square of the preview size turned back level inside it. */
-.gx-lens-back.lone, .gx-lens-rim.lone, .gx-scope.lone { display: none; }
-html.lens .gx-lens-back.lone, html.lens .gx-lens-rim.lone {
-  display: block; left: calc(var(--lx) - var(--ga)); top: calc(var(--ly) - var(--gb));
-  width: calc(var(--ga) * 2); height: calc(var(--gb) * 2);
+/* The file about to go in, with its name under it, as in Finder. */
+.gx-queue { position: absolute; inset: 0; pointer-events: none; }
+.gx-file { position: absolute; left: 0; top: 0; width: var(--ic); height: var(--ic); margin: calc(var(--ic) * -.5) 0 0 calc(var(--ic) * -.5); opacity: 0; visibility: hidden; will-change: transform, opacity; cursor: pointer; pointer-events: auto; }
+.gx-file img { display: block; width: 100%; height: 100%; }
+.gx-file span {
+  position: absolute; left: 50%; top: 100%; translate: -50% 0; width: max-content; max-width: calc(var(--ic) * 1.5); margin-top: 3px;
+  font: 500 max(11.5px, calc(var(--ic) * .1))/1.3 var(--sys); color: var(--ink); text-align: center; overflow-wrap: anywhere;
 }
-html.lens .gx-lens-back.lone { z-index: 2; }
-html.lens .gx-lens-rim.lone { z-index: 6; --gi: calc(var(--gb) * .3); }
-html.lens .gx-scope.lone { display: block; z-index: 7; }
-.gx-level { position: absolute; left: calc(50% - var(--r)); top: calc(50% - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); rotate: -44.17deg; }
 
-html.lens .gx-objs { position: absolute; inset: 0; padding: 0; margin: 0; max-width: none; display: block; z-index: 3; }
-html.lens .gx-obj { position: static; display: block; }
-html.lens .gx-icon { position: absolute; left: 0; top: 0; width: var(--ic, 120px); height: var(--ic, 120px); z-index: 4; will-change: transform, opacity; }
-html.lens .gx-pv {
-  position: absolute; left: 0; top: 0; margin: 0;
-  visibility: hidden; will-change: transform, opacity;
+/* ─────────────────────────────── Every format ───────────────────────────────
+   Files in a Finder window's icon view: the one under the pointer, or in
+   focus, is selected the way Finder selects it. */
+.files { padding-top: clamp(76px, 8.4vw, 124px); }
+.files h2 { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: 1; letter-spacing: -.034em; color: var(--cream); }
+.files__tap { display: none; }
+@media (hover: none) { .files__key { display: none; } .files__tap { display: inline; } }
+kbd {
+  display: inline-block; padding: .1em .42em .16em; margin: 0 .04em; translate: 0 -.06em; border-radius: .24em;
+  font: 700 .72em/1 var(--display); letter-spacing: -.02em; color: var(--cream);
+  background: linear-gradient(180deg, #3E4A47, #2B3432); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 .07em 0 #080C0B, 0 .16em .3em rgba(0, 0, 0, .5);
+  transition: translate .12s, box-shadow .12s;
 }
-html.lens .gx-pv img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border: 0; border-radius: 0; }
-html.lens .gx-pv--fit img { object-fit: cover; object-position: center 30%; aspect-ratio: auto; }
-html.lens .gx-lbl {
-  position: absolute; z-index: 6; left: var(--col); top: 50%; translate: 0 -50%;
-  width: calc(var(--lx) - var(--r) - var(--col) - 56px); max-width: 30rem;
-  opacity: 0; visibility: hidden;
+kbd.is-down { translate: 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 #080C0B; }
+.files__grid { list-style: none; margin: clamp(30px, 3.6vw, 52px) -12px 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px) 4px; }
+.file { display: grid; justify-items: center; gap: 8px; padding: 0; text-decoration: none; color: var(--ink); border-radius: 14px; outline: none; -webkit-user-select: none; user-select: none; }
+.file img { width: min(100%, 118px); height: auto; padding: 9px; border-radius: 14px; }
+.file span { padding: 3px 9px 4px; border-radius: 6px; font: 500 15px/1.25 var(--sys); text-align: center; }
+.file:focus-visible img { background: rgba(255, 255, 255, .1); }
+.file:focus-visible span { background: var(--brass); color: var(--on-brass); }
+@media (hover: hover) {
+  .file:hover img { background: rgba(255, 255, 255, .1); }
+  .file:hover span { background: var(--brass); color: var(--on-brass); }
 }
-html.lens .gx-lbl h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
-html.lens .gx-lbl .fact { font-size: 17px; margin-top: 14px; }
-html.lens .gx-lbl .ext { font-size: 12.5px; margin-top: 10px; }
-/* The barrel climbs through the right of the text column; keep the copy left of it. */
-html.lens:not(.tall) .gx-intro, html.lens:not(.tall) .gx-lbl { width: min(calc(var(--lx) - var(--r) - var(--col) - 56px), 23rem); }
+html:not(.no-js) .file__about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.files__grid > li { position: relative; }
+.no-js .file span { display: none; }
+.no-js .files__grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 24px; }
+.ext { font: 500 12.5px/1.6 var(--mono); letter-spacing: .02em; color: #A3ADAA; }
+.file__about .ext { margin: 6px 0; }
+.fact a { color: var(--brass-lit); text-underline-offset: 3px; text-decoration-color: rgba(237, 195, 113, .4); }
+@media (max-width: 860px) {
+  .files__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: -10px; }
+  .file img { width: min(100%, 96px); padding: 6px; }
+  .file span { font-size: 13px; padding: 2px 5px 3px; }
+}
 
-/* Upright lens (html.tall: phones and tablets held portrait). The headline,
-   then each label, take a band under the nav; spyglass.js sizes the lens to
-   the room left below it and sets --tt, the band's top. */
-html.tall .gx-intro, html.tall .gx-lbl {
-  left: var(--col); right: var(--col); top: var(--tt); translate: none;
-  width: auto; max-width: 34rem;
+/* The Quick Look window it opens. --w and --h are the picture's size; the
+   window takes the room the screen leaves beside the words under it. */
+.ql { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; background: none; color: var(--body); overflow: hidden; overscroll-behavior: contain; }
+.ql[open] { display: grid; align-content: center; justify-content: center; gap: 22px; }
+.ql::backdrop { background: rgba(8, 11, 11, .93); }
+html:has(.ql[open]) { overflow: hidden; }
+.ql__win { --bar: 44px; width: min(100vw - 40px, 1120px, (100svh - 212px) * var(--w) / var(--h)); border-radius: 14px; overflow: hidden; background: #1E1E1E; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 40px 110px rgba(0, 0, 0, .7); }
+.ql__bar { display: flex; align-items: center; gap: 8px; height: var(--bar); padding: 0 16px 0 6px; background: #2C2C2C; }
+.ql__bar p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 14px/1 var(--sys); padding-block: 4px; color: #EDEDED; }
+.ql__win:focus { outline: none; }
+.ql__bar button:focus-visible { outline-offset: -5px; }
+.ql button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: #EDEDED; cursor: pointer; }
+.ql__close svg { width: 20px; height: 20px; }
+.ql__pic { display: block; aspect-ratio: var(--w) / var(--h); background: #1E1E1E; }
+.ql__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ql__foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; width: min(100vw - 40px, 1120px); min-height: 104px; margin-inline: auto; }
+.ql__foot h3 { font: 800 26px/1.1 var(--display); letter-spacing: -.02em; color: var(--cream); }
+.ql__foot .ext { margin-top: 7px; }
+.ql__foot .fact { margin-top: 7px; font-size: 16px; line-height: 1.55; max-width: 74ch; color: #C3CBC8; }
+.ql__step { display: flex; gap: 8px; }
+.ql__step button { background: rgba(255, 255, 255, .09); }
+.ql__step svg { width: 19px; height: 19px; }
+.ql svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .ql button:hover { background: rgba(255, 255, 255, .16); } }
+@media (max-width: 640px) {
+  .ql { padding: 10px; }
+  .ql[open] { gap: 16px; }
+  .ql__win { width: min(100vw - 20px, (100svh - 280px) * var(--w) / var(--h)); }
+  .ql__foot { width: calc(100vw - 28px); min-height: 168px; gap: 14px; }
+  .ql__foot .fact { font-size: 15px; }
 }
-html.tall .gx-intro h1 { font-size: clamp(2.2rem, 9.6vw, 3.6rem); }
-html.tall .gx-intro .lede { font-size: 16px; margin-top: 14px; }
-html.tall .gx-cta { margin-top: 22px; }
-html.tall .gx-lbl h3 { font-size: clamp(1.75rem, 8vw, 2.6rem); }
-html.tall .gx-lbl .ext { margin-top: 8px; }
-html.tall .gx-lbl .fact { font-size: 15.5px; margin-top: 10px; }
-html.tall .gx-index { display: none; }
 
 /* ─────────────────────────── Google Drive ─────────────────────────── */
 .dv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px; }
@@ -376,64 +417,25 @@ html.tall.pin .dv-steps li {
   .nav-download { display: none; }
   .foot { justify-content: center; text-align: center; }
 }
-/* Phones held upright. Every screenshot here sits in a crop frame cut to the
-   part that matters: the Drive windows and the Settings window are cut to
-   their content, and without the lens (reduced motion) the formats become a
-   swipeable row of window cards.
-   A crop frame takes --fa (its own width over height), --ar (the image's
-   width over height), --z (image height over frame height) and --fx/--fy (the
-   point to centre, as fractions of the image, kept inside so the frame is
-   always full). The format cards get theirs from data-focus and data-zoom via
-   spyglass.js, scaled a further --zm, and always start at the top. */
+/* Phones held upright. The Drive windows and the Settings window sit in crop
+   frames cut to their content. A crop frame takes --fa (its own width over
+   height), --ar (the image's width over height), --z (image height over frame
+   height) and --fx/--fy (the point to centre, as fractions of the image, kept
+   inside so the frame is always full). */
 @media (max-width: 640px) {
-  html:not(.lens) .gx-pv, .dv-shot, .tune__windows {
+  .dv-shot, .tune__windows {
     container-type: inline-size; position: relative; overflow: hidden; isolation: isolate;
     aspect-ratio: var(--fa, 1); background: #1E1E1E;
   }
-  html:not(.lens) .gx-pv > img, .dv-shot > img, .tune__windows > .tune__front {
+  .dv-shot > img, .tune__windows > .tune__front {
     --fh: calc(100cqw / var(--fa, 1));
-    --ih: calc(var(--fh) * var(--z, 1.3) * var(--zm, 1));
+    --ih: calc(var(--fh) * var(--z, 1.3));
     --iw: calc(var(--ih) * var(--ar, 1.6));
     position: absolute; max-width: none; margin: 0; border: 0; border-radius: 0; filter: none;
     width: var(--iw); height: var(--ih); aspect-ratio: auto; object-fit: fill;
     left: clamp(calc(100cqw - var(--iw)), calc(50cqw - var(--fx, .5) * var(--iw)), 0px);
     top: clamp(calc(var(--fh) - var(--ih)), calc(var(--fh) / 2 - var(--fy, .5) * var(--ih)), 0px);
   }
-
-  /* The formats: one card per format, swiped sideways, the next one peeking
-     in. The first card is Markdown, so the hero's lens would only repeat it. */
-  .gx-lens { display: none; }
-  /* The hero's settle gradient sits behind the rail, not over its cards. */
-  html:not(.lens) .gx-stage { isolation: isolate; }
-  html:not(.lens) .gx-stage::after { z-index: -1; }
-  html:not(.lens) .gx-objs {
-    display: flex; align-items: stretch; gap: 12px; padding: 40px 24px 0; margin: 0;
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    scroll-padding-inline: 24px; scrollbar-width: none;
-  }
-  html:not(.lens) .gx-objs::-webkit-scrollbar { display: none; }
-  html:not(.lens) .gx-obj {
-    flex: 0 0 calc(100% - 20px); scroll-snap-align: start;
-    grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr; gap: 0 12px;
-    padding: 6px 18px 22px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip);
-  }
-  html:not(.lens) .gx-pv { --fa: 1.3333; --zm: 1.03; grid-row: 1; grid-column: 1 / -1; margin: 0 -12px 18px; border-radius: 12px; }
-  html:not(.lens) .gx-pv > img { --fy: 0; }
-  html:not(.lens) .gx-icon { grid-row: 2; width: 40px; height: 40px; }
-  html:not(.lens) .gx-lbl { grid-row: 2; }
-  html:not(.lens) .gx-lbl h3 { font-size: 1.3rem; }
-  html:not(.lens) .gx-lbl .fact { font-size: 15px; margin-left: -52px; }
-  .gx-pager:not([hidden]) { display: flex; align-items: center; gap: 10px; padding: 18px 24px 0; }
-  .gx-count { margin-right: auto; font: 500 13px/1 var(--mono); letter-spacing: .06em; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .gx-count b { color: var(--ink); font-weight: 500; }
-  .gx-step {
-    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
-    color: var(--ink); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); box-shadow: var(--lip);
-    transition: opacity .2s var(--ease);
-  }
-  .gx-step:disabled { opacity: .35; }
-  .gx-step svg { width: 18px; height: 18px; }
 
   /* Google Drive: each window cut to its point. */
   .dv-steps { gap: 36px; }

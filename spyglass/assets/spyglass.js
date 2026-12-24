@@ -1,14 +1,15 @@
-/* Spyglass page. Decides once whether the pinned acts run, hands the page to
-   the scroll engine, and drives the lens act from scroll position. */
+/* Spyglass page. The hero's telescope, the Quick Look window the files open
+   in, and whether the Google Drive act pins before the page goes to the scroll
+   engine. */
 (function () {
   'use strict';
 
   var html = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The pinned acts run on any screen tall enough to hold them: the wide
+  // The Google Drive act pins on any screen tall enough to hold it: the wide
   // layout from 1024px, and an upright one (html.tall) on phones and tablets
   // held portrait. Landscape phones are too short to pin, and under reduced
-  // motion the same markup reads as a plain catalogue.
+  // motion the same markup reads as three steps, one under the other.
   var wideMQ = matchMedia('(min-width: 1024px) and (min-height: 620px)');
   var tallMQ = matchMedia('(max-width: 1023px) and (orientation: portrait) and (min-height: 500px)');
   var tall = !reduce && tallMQ.matches;
@@ -24,7 +25,7 @@
   }
 
   if (pinned) {
-    html.classList.add('lens', 'pin');
+    html.classList.add('pin');
     if (tall) html.classList.add('tall');
     // Drive captions move out of the steps into one stack beside the windows.
     var caps = document.querySelector('.dv-caps');
@@ -40,53 +41,6 @@
     });
   }
 
-  // Each preview's focus point and zoom, from its data-focus and data-zoom,
-  // also as CSS variables: the scroll lens reads the attributes, the phone
-  // cards (spyglass.css, max-width 640px) read the variables.
-  Array.prototype.forEach.call(document.querySelectorAll('.gx-pv'), function (pv) {
-    var f = (pv.getAttribute('data-focus') || '0.5 0.5').split(' ');
-    var img = pv.querySelector('img');
-    pv.style.setProperty('--fx', f[0]);
-    pv.style.setProperty('--fy', f[1]);
-    pv.style.setProperty('--z', pv.getAttribute('data-zoom') || '1.3');
-    pv.style.setProperty('--ar', (img.getAttribute('width') / img.getAttribute('height')).toFixed(4));
-  });
-
-  // ── Phone rail ──
-  // Without the lens (reduced motion), phones get the formats as a sideways
-  // rail. The pager under it counts the card in view and steps one card at a
-  // time; swiping works without it.
-  (function () {
-    var rail = document.querySelector('.gx-objs');
-    var pager = document.querySelector('.gx-pager');
-    if (pinned || !rail || !pager || !window.IntersectionObserver) return;
-    var cards = rail.children;
-    var count = pager.querySelector('.gx-count b');
-    var prev = pager.querySelector('[data-step="-1"]');
-    var next = pager.querySelector('[data-step="1"]');
-    var at = 0;
-    var show = function () {
-      count.textContent = at + 1;
-      prev.disabled = at === 0;
-      next.disabled = at === cards.length - 1;
-    };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) at = Array.prototype.indexOf.call(cards, e.target);
-      });
-      show();
-    }, { root: rail, threshold: 0.6 });
-    Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
-    pager.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-step]');
-      if (!b) return;
-      var i = Math.max(0, Math.min(cards.length - 1, at + Number(b.getAttribute('data-step'))));
-      rail.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-    });
-    pager.hidden = false;
-    show();
-  })();
-
   var sc = window.ScrollCraft ? ScrollCraft.mount(document.body) : null;
 
   // ── Nav weight ──
@@ -95,248 +49,408 @@
   navTick();
   addEventListener('scroll', navTick, { passive: true });
 
-  // ── The lens ──
-  // Each object has an icon, a preview and a label. Icons queue up to the
-  // right of the lens and fade as they cross its rim; as each one dissolves,
-  // its preview fades in inside the glass over the one before it, settling
-  // from a slight zoom. The previews only drift a little: content that slid
-  // the full width of the lens moved up to 8x faster than the scroll and
-  // strobed. Labels crossfade in the column the headline leaves. Position t
-  // follows the scroll linearly; t = k puts object k under the glass.
+  // ── The telescope ──
+  // The files the hero's sentence names go into the glass one after another:
+  // each waits at the lower right with its name under it, moves up into the
+  // glass, and its preview comes into focus there while the ring turns. It
+  // goes through them once and stops on the first. Pressing one of the words,
+  // or the telescope, opens that file and ends the tour; pointing at the words
+  // or tabbing to them holds it. d is how far a file still has to go: 1 is
+  // waiting, 0 is in the glass.
   (function () {
-    if (!pinned) return;
-    var sec = document.getElementById('what');
-    var stage = sec.querySelector('.gx-stage');
-    var intro = sec.querySelector('.gx-intro');
-    var objs = Array.prototype.map.call(sec.querySelectorAll('.gx-obj'), function (li) {
-      var pv = li.querySelector('.gx-pv');
-      // Where the lens looks on each preview, as fractions of its width and
-      // height, and how much it magnifies (preview height over lens diameter).
-      var f = (pv.getAttribute('data-focus') || '0.5 0.5').split(' ').map(parseFloat);
-      var z = parseFloat(pv.getAttribute('data-zoom')) || 1.3;
-      return { li: li, icon: li.querySelector('.gx-icon'), pv: pv, lbl: li.querySelector('.gx-lbl'), fx: f[0], fy: f[1], zoom: Math.max(z, 1), fit: pv.classList.contains('gx-pv--fit'), shown: null };
+    var panel = document.querySelector('.gx-panel');
+    if (!panel) return;
+    var scope = panel.querySelector('.gx-scope');
+    var barrel = panel.querySelector('.gx-barrel');
+    var glass = panel.querySelector('.gx-glass');
+    var level = panel.querySelector('.gx-level');
+    var words = panel.querySelector('.gx-more');
+    // z is how wide the preview is drawn, in widths of the glass, x and y the
+    // point of it at the middle of the glass, ar its height over its width.
+    var FILES = [
+      { key: 'markdown', icon: 'md', name: 'README.md', pic: 'readme', w: 1520, z: 1.2, x: 0.336, y: 0.395, ar: 1 },
+      { key: 'video', icon: 'mkv', name: 'City lights from orbit.mkv', pic: 'video', w: 1800, z: 1.62, x: 0.5, y: 0.47, ar: 0.6889 },
+      { key: 'notebook', icon: 'ipynb', name: 'harbor-buoy-temperature.ipynb', pic: 'notebook', w: 1240, z: 1.08, x: 0.5, y: 0.632, ar: 1.6774 },
+      { key: 'design', icon: 'procreate', name: 'Harbor at dusk.procreate', pic: 'design', w: 1240, z: 1.53, x: 0.5, y: 0.371, ar: 1 },
+      { key: 'code', icon: 'swift', name: 'Geodesic.swift', pic: 'code', w: 1240, z: 1.28, x: 0.316, y: 0.4, ar: 1 },
+      { key: 'archive', icon: 'zip', name: 'sextant-0.9.0.zip', pic: 'archive', w: 1240, z: 1.25, x: 0.318, y: 0.4, ar: 1 },
+      { key: 'drive', icon: 'gdoc', name: 'macOS 26 App Icon Research.gdoc', pic: 'drive', w: 1182, z: 1.1, x: 0.335, y: 0.496, ar: 0.7496, ground: '#262422' }
+    ];
+    var n = FILES.length;
+    var queue = document.createElement('div');
+    queue.className = 'gx-queue';
+    queue.setAttribute('aria-hidden', 'true');
+    panel.insertBefore(queue, panel.querySelector('.gx-intro'));
+
+    FILES.forEach(function (f, k) {
+      f.word = words.querySelector('[data-lens="' + f.key + '"]');
+      f.file = document.createElement('div');
+      f.file.className = 'gx-file';
+      var icon = new Image();
+      icon.alt = '';
+      icon.src = './assets/files/' + f.icon + '.webp';
+      var name = document.createElement('span');
+      name.textContent = f.name;
+      f.file.appendChild(icon);
+      f.file.appendChild(name);
+      queue.appendChild(f.file);
+      f.file.addEventListener('click', function () { pick(k); });
+
+      f.pv = document.createElement('div');
+      f.pv.className = 'gx-pv';
+      f.pv.style.setProperty('--z', f.z);
+      f.pv.style.setProperty('--fx', f.x);
+      f.pv.style.setProperty('--fy', f.y);
+      f.pv.style.setProperty('--ar', f.ar);
+      if (f.ground) f.pv.style.setProperty('--ground', f.ground);
+      // The picture the page came with is the first file's. The others get
+      // theirs when they are next in line (fetch).
+      f.img = k ? new Image() : level.querySelector('.gx-still');
+      f.img.alt = '';
+      f.img.style.opacity = 0;
+      f.pv.appendChild(f.img);
+      level.appendChild(f.pv);
     });
-    // Every preview lives behind the eyepiece glass, an ellipse at the
-    // barrel's angle that clips them once, statically. Inside it they sit in
-    // .gx-level, turned back level.
-    var glass = sec.querySelector('.gx-lens-back.lone');
-    var level = document.createElement('div');
-    level.className = 'gx-level';
-    glass.appendChild(level);
-    objs.forEach(function (o) { level.appendChild(o.pv); });
-    // In the lens every preview counts as on screen, so loading="lazy" alone
-    // fetched all thirteen at once. Previews further along stay out of
-    // layout, and their lazy images unrequested, until the lens is two
-    // objects away (draw()).
-    objs.forEach(function (o, k) { o.near = k < 2; if (!o.near) o.pv.style.display = 'none'; });
-    var links = Array.prototype.slice.call(sec.querySelectorAll('.gx-index a'));
-    var far = Array.prototype.slice.call(sec.querySelectorAll('.gx-far img'));
-    var n = objs.length;
-    var farBox = sec.querySelector('.gx-far');
-    var index = sec.querySelector('.gx-index');
-    var scope = sec.querySelector('.gx-scope.lone');
-    // Where the glass sits in spyglass-scope.webp: its centre as fractions of
-    // the sprite's width and height, and its semi-axes as fractions of its
-    // width (the cut-out is a touch larger than the glass it replaced).
-    var SCOPE = { cx: 0.8073, cy: 0.2011, a: 0.1802, b: 0.1256, ar: 2392 / 2400 };
-    // t runs from T0 to T1 in step with the scroll, at one speed the whole
-    // way. T0 < 0 so the first scroll already moves the queue while the
-    // headline steps aside; T1 leaves the last object a little settled room.
-    var T0 = -0.6, T1 = n - 1 + 0.25;
-
-    var W, H, r, lx, ly, si, ic, drift, top, travel;
-    var farPos = [];
-    var lastY = -1, dirty = true, current = -1;
-
-    // A fixed scatter, so the field looks the same on every visit.
-    function rand(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-
-    function layout() {
-      W = stage.clientWidth; H = stage.clientHeight;
-      var col, tb = 0;
-      if (tall) {
-        // Upright: the headline and then each label take a band under the
-        // nav, and the telescope fills the space below it, its eyepiece far
-        // enough in that the brass isn't cut by the edge. The icons queue in
-        // from the right.
-        col = 24;
-        var tt = Math.round(nav.getBoundingClientRect().bottom + 20);
-        stage.style.setProperty('--tt', tt + 'px');
-        var th = intro.offsetHeight;
-        objs.forEach(function (o) { th = Math.max(th, o.lbl.offsetHeight); });
-        tb = tt + th;
-        var pad = 24;
-        r = Math.round(Math.max(Math.min(W * 0.37, (H - tb - pad - 20) / 2, 300), W * 0.26));
-        lx = Math.round(col + r * 1.25);
-        ly = Math.round(Math.max(tb + 20 + r, (tb + H - pad) / 2));
-        si = r * 1.1;
-        ic = Math.round(Math.min(Math.max(r * 0.48, 52), 96));
-      } else {
-        r = Math.round(Math.min(H * 0.29, W * 0.2, 300));
-        // Text column on the site's 1152px grid, so the headline lines up with every section below.
-        col = Math.round(Math.max(24, W / 2 - 552));
-        // The eyepiece sits right of the headline at its natural width, so
-        // the headline never wraps onto a third line, and far enough out that
-        // the barrel, which runs down and left from it, clears the copy.
-        var h1 = intro.querySelector('h1');
-        h1.style.width = 'max-content';
-        var textW = Math.max(h1.getBoundingClientRect().width, 360);
-        h1.style.width = '';
-        lx = Math.round(Math.max(W * 0.72, col + textW + 56 + r * 1.2));
-        ly = Math.round(H * 0.43);
-        si = r * 1.25;
-        ic = 120;
+    // The out-of-focus copy under each preview is blurred in the file itself,
+    // so the page only ever fades it.
+    function fetch(k) {
+      var f = FILES[k];
+      if (f.soft) return;
+      f.soft = new Image();
+      f.soft.alt = '';
+      f.soft.src = './assets/lens/' + f.pic + '-soft.webp';
+      f.pv.insertBefore(f.soft, f.img);
+      function done() { f.ready = true; if (!run || run.k !== k) f.img.style.opacity = 1; }
+      if (k) {
+        // The glass is .306 of the telescope's width, and z of that is drawn.
+        f.img.sizes = matchMedia('(orientation: portrait)').matches ? Math.round(60 * f.z) + 'vw' : 'min(' + Math.round(30 * f.z) + 'vw, ' + Math.round(49 * f.z) + 'vh)';
+        if (f.key !== 'drive') f.img.srcset = './assets/lens/' + f.pic + '-1x.webp ' + f.w / 2 + 'w, ./assets/lens/' + f.pic + '.webp ' + f.w + 'w';
+        f.img.src = f.key === 'drive' ? './assets/formats/drive.webp' : './assets/lens/' + f.pic + '-1x.webp';
       }
-      drift = r * 0.3;
-      stage.style.setProperty('--lx', lx + 'px');
-      stage.style.setProperty('--ly', ly + 'px');
-      stage.style.setProperty('--r', r + 'px');
-      stage.style.setProperty('--col', col + 'px');
-      stage.style.setProperty('--ic', ic + 'px');
-      // The glass: the previews are sized for a lens of radius r, and the
-      // eyepiece shows the middle of that. The telescope is scaled so its
-      // cut-out sits just inside the glass, centred on the lens.
-      var ga = r * (tall ? 0.87 : 0.76), gb = ga * SCOPE.b / SCOPE.a;
-      stage.style.setProperty('--ga', (ga * 1.03).toFixed(1) + 'px');
-      stage.style.setProperty('--gb', (gb * 1.03).toFixed(1) + 'px');
-      var sw = ga / SCOPE.a, sh = sw * SCOPE.ar;
-      scope.style.width = sw.toFixed(1) + 'px';
-      scope.style.left = (lx - SCOPE.cx * sw).toFixed(1) + 'px';
-      scope.style.top = (ly - SCOPE.cy * sh).toFixed(1) + 'px';
-      // Size each preview for its zoom, and keep its focus point far enough
-      // inside that the glass is always full. A phone's lens is half the
-      // desktop one, so its screenshots are drawn closer to keep their text
-      // readable; a tablet's lens is near desktop size and needs no boost.
-      var boost = tall ? Math.min(Math.max(240 / r, 1), 1.6) : 1;
-      objs.forEach(function (o) {
-        var ph = Math.round(r * 2 * o.zoom * (o.fit ? 1 : boost)), pw = Math.round(ph * 1.6);
-        var mx = r / pw, my = r / ph;
-        o.cx = Math.min(Math.max(o.fx, mx), 1 - mx) * pw;
-        o.cy = Math.min(Math.max(o.fy, my), 1 - my) * ph;
-        o.pv.style.width = pw + 'px';
-        o.pv.style.height = ph + 'px';
-        o.pv.style.transformOrigin = o.cx.toFixed(1) + 'px ' + o.cy.toFixed(1) + 'px';
-      });
-      // The text stays on plain glass: the far field starts past it.
-      var mask;
-      if (tall) {
-        mask = 'linear-gradient(to bottom, transparent ' + (tb - 10) + 'px, #000 ' + (ly - r + 10) + 'px)';
-      } else {
-        var fade = (lx - r - 40) / W * 100;
-        mask = 'linear-gradient(to right, transparent ' + (fade - 6).toFixed(1) + '%, #000 ' + (fade + 8).toFixed(1) + '%)';
-      }
-      farBox.style.webkitMaskImage = farBox.style.maskImage = mask;
-      farPos = far.map(function (img, i) {
-        var s = Math.round(34 + rand(i) * 40);
-        // Sprites are padded 1.4x around the icon so the baked blur isn't clipped.
-        img.style.width = img.style.height = Math.round(s * 1.4) + 'px';
-        var y = tall ? tb + rand(i + 80) * (H - tb - s - 20) : 90 + rand(i + 80) * (H - 240 - s);
-        return { x: rand(i + 40) * (W + 400), y: y, s: s };
-      });
-      var rect = sec.getBoundingClientRect();
-      top = rect.top + scrollY;
-      travel = Math.max(sec.offsetHeight - H, 1);
-      dirty = true;
+      if (f.img.decode) f.img.decode().then(done, done);
+      else if (f.img.complete) done();
+      else f.img.onload = done;
     }
+
+    // The focus ring's ribs, drawn over the ones in the barrel's picture in the
+    // picture's own units and colours, so they can turn while a preview comes
+    // into focus. A rib is a flat patch from the ring's front edge to its back
+    // one, as wide as the angle it takes; only the rear half shows.
+    var turn = (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      function make(tag, attrs, parent) {
+        var el = document.createElementNS(NS, tag);
+        for (var a in attrs) el.setAttribute(a, attrs[a]);
+        return parent.appendChild(el);
+      }
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'gx-ring');
+      svg.setAttribute('viewBox', '1690 1220 1250 1240');
+      var g = make('g', { transform: 'translate(3300 830) rotate(-45.83)' }, svg);
+      var ramps = {
+        slot: '0#7F561F 0.013#966C2E 0.05#A9803E 0.105#BA8F4B 0.109#BF995E 0.19#CBA66F 0.28#CAA263 0.284#C4984F 0.45#B48740 0.63#9C6F30 0.634#926529 0.775#7F551E 0.91#6F4717 0.965#7D541E 0.988#8E642B 1#7B511C',
+        rib: '0#A87832 0.013#D3A351 0.05#E9BF6C 0.105#F0CA7C 0.109#FBDFA6 0.19#FEE9BF 0.28#FBDEA2 0.284#EFC877 0.45#E6BA64 0.63#CF9D4F 0.634#BB8840 0.775#A87630 0.91#956426 0.965#A4732F 0.988#BF8E48 1#8F5F23',
+        lit: '0#C29C61 0.013#E0BA77 0.05#F0CE8A 0.105#F4D595 0.109#FCE4B3 0.19#FEEBC4 0.28#FCE3B0 0.284#F4D492 0.45#EECA84 0.63#DDB676 0.634#CFA76B 0.775#C29B60 0.91#B58E59 0.965#BF985F 0.988#D2AB71 1#B18A57'
+      };
+      var paths = Object.keys(ramps).map(function (name) {
+        var grad = make('linearGradient', { id: 'ring-' + name, gradientUnits: 'userSpaceOnUse', x1: 0, y1: -796, x2: 0, y2: 796 }, g);
+        ramps[name].split(' ').forEach(function (s) {
+          var at = s.indexOf('#');
+          make('stop', { offset: s.slice(0, at), 'stop-color': s.slice(at) }, grad);
+        });
+        return make('path', { fill: 'url(#ring-' + name + ')' }, g);
+      });
+      var FRONT = -1326, BACK = -1437, R = 796, K = 0.697, N = 58, RAD = Math.PI / 180, STEP = 180 / N;
+      function edge(x, a) {
+        a = Math.max(-90, Math.min(90, a)) * RAD;
+        return (x - K * R * Math.cos(a)).toFixed(1) + ',' + (R * Math.sin(a)).toFixed(1);
+      }
+      function patch(a, b) { return 'M' + edge(FRONT, a) + 'L' + edge(FRONT, b) + 'L' + edge(BACK, b + 1.5) + 'L' + edge(BACK, a + 1.5) + 'Z'; }
+      paths[0].setAttribute('d', 'M' + FRONT + ',-796A554.8,796 0 0 0 ' + FRONT + ',796L' + BACK + ',796A554.8,796 0 0 1 ' + BACK + ',-796Z');
+      barrel.appendChild(svg);
+      var last = null;
+      return function (ribs) {
+        var shift = (ribs % 1 + 1) % 1;
+        if (last !== null && Math.abs(shift - last) < 0.01) return;
+        last = shift;
+        var rib = '', lit = '';
+        for (var i = -2; i <= N; i++) {
+          var a = -90 + (i + shift) * STEP;
+          if (a > 90 || a + STEP < -90) continue;
+          rib += patch(a, a + STEP * 0.7);
+          lit += patch(a, a + STEP * 0.24);
+        }
+        paths[1].setAttribute('d', rib);
+        paths[2].setAttribute('d', lit);
+      };
+    })();
+
+    var S, cx, cy, vx, vy;
+    var cur = -1;         // the file in the glass
+    var next = 0;         // the one waiting
+    var run = null;       // the one on its way: { k, from, at, x }
+    var queued = -1;      // pressed while another was on its way
+    var turned = 0;       // how many have gone in, which is where the ring stands
+    var auto = !reduce;
+    var held = false, seen = true, timer = 0, top = 0;
 
     function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
-    function wrap(x, m) { return ((x % m) + m) % m; }
+    function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
-    // Linear on purpose. An earlier version slowed the scroll at every object
-    // and sped it up between them; under the hand that read as the page
-    // sticking and then jumping. Objects still settle, through the fade timing
-    // in draw(), not by changing how far the page moves per notch.
-    function tOf(p) { return T0 + p * (T1 - T0); }
-    function pOf(k) { return (k - T0) / (T1 - T0); }
-
-    function draw() {
-      var p = clamp01((scrollY - top) / travel);
-      var t = tOf(p);
-
-      // The headline gives way to the first label over the opening scroll.
-      var io0 = smooth((t - T0 - 0.04) / 0.16);
-      intro.style.opacity = (1 - io0).toFixed(3);
-      intro.style.visibility = io0 > 0.99 ? 'hidden' : '';
-      // The first frame is the headline and the telescope alone; the depth
-      // plane, the queue and the index arrive as the act starts moving.
-      var act = smooth((t - T0 - 0.1) / 0.35);
-      farBox.style.opacity = act.toFixed(3);
-      index.style.opacity = act.toFixed(3);
-      index.style.visibility = act < 0.02 ? 'hidden' : '';
-
-      for (var k = 0; k < n; k++) {
-        var o = objs[k];
-        var xi = (k - t) * si;
-        // The first object's preview is already in the glass, so its icon
-        // never queues. The others slide in behind the eyepiece's lip and
-        // fade as they reach the glass.
-        var io = k === 0 || xi <= 0 ? 0 : act * clamp01((xi - r * 0.55) / (r * 0.5)) * clamp01(1 - (xi - (W - lx)) / 160);
-        o.icon.style.opacity = io.toFixed(3);
-        o.icon.style.transform = 'translate3d(' + (lx + xi - ic / 2).toFixed(1) + 'px,' + (ly - ic / 2) + 'px,0)';
-
-        // d < 0: still arriving; it fades in over the previous preview while
-        // its icon crosses the rim. d >= 0: settled, and it stays put under
-        // the next one until that one fully covers it.
-        var d = t - k;
-        if (!o.near && d > -2.2 && d < 1) { o.near = true; o.pv.style.display = ''; }
-        var a = k === 0 && d < 0 ? 1 : d < 0 ? smooth((d + 0.62) / 0.36) : (d < 0.8 ? 1 : 0);
-        var vis = a > 0.001;
-        if (vis !== o.shown) { o.shown = vis; o.pv.style.visibility = vis ? 'visible' : 'hidden'; }
-        if (vis) {
-          // The last preview has nothing coming after it, so it stops where it settles.
-          var dc = d < -1 ? -1 : d > (k === n - 1 ? 0 : 1) ? (k === n - 1 ? 0 : 1) : d;
-          var sc = d < 0 && k > 0 ? 1 + 0.06 * smooth(-d / 0.62) : 1;
-          o.pv.style.opacity = a.toFixed(3);
-          o.pv.style.transform = 'translate3d(' + (r - o.cx - dc * drift).toFixed(1) + 'px,' + (r - o.cy).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
-        }
-
-        // Each label holds while its object is nearest the glass and swaps
-        // quickly halfway between two objects.
-        var lo = smooth((0.5 - Math.abs(d)) / 0.12);
-        if (k === 0) lo = Math.min(lo, smooth((t - T0 - 0.12) / 0.12));
-        if (k === n - 1 && d > 0) lo = 1;
-        o.lbl.style.opacity = lo.toFixed(3);
-        o.lbl.style.visibility = lo > 0.02 ? 'visible' : 'hidden';
-        o.lbl.style.transform = 'translate3d(0,' + ((t - k) * -14).toFixed(1) + 'px,0)';
+    function layout() {
+      // offset* leaves transforms out, so this holds while the barrel moves.
+      var W = panel.clientWidth, H = panel.clientHeight, ic;
+      S = scope.offsetWidth;
+      cx = scope.offsetLeft + S * 0.80566;
+      cy = scope.offsetTop + S * 0.20264;
+      if (matchMedia('(max-width: 1200px) and (orientation: portrait)').matches) {
+        ic = Math.min(Math.max(W * 0.17, 58), 128);
+        vx = W - ic * 0.5 - W * 0.07 - cx;
+        vy = H - ic * 0.5 - 44 - cy;
+      } else {
+        ic = S * 0.092;
+        vx = S * 0.147;
+        vy = S * 0.262;
       }
-
-      var fm = W + 400;
-      for (var i = 0; i < far.length; i++) {
-        var fp = farPos[i];
-        far[i].style.transform = 'translate3d(' + (wrap(fp.x - t * si * 0.22, fm) - 200).toFixed(1) + 'px,' + fp.y.toFixed(1) + 'px,0)';
-      }
-
-      var cur = Math.round(t);
-      if (cur !== current) {
-        current = cur;
-        links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      }
+      queue.style.setProperty('--ic', ic.toFixed(1) + 'px');
+      if (!run) rest();
     }
 
-    var running = false;
-    function frame() {
-      if (!running) return;
-      if (dirty || scrollY !== lastY) { lastY = scrollY; dirty = false; draw(); }
-      requestAnimationFrame(frame);
+    // A file at distance d; it gets smaller on its way in and is gone before
+    // it reaches the middle of the glass.
+    function place(f, d, fade) {
+      var a = smooth((d - 0.2) / 0.2) * smooth((1.9 - d) / 0.4) * fade;
+      f.file.style.opacity = a.toFixed(3);
+      f.file.style.visibility = a > 0.01 ? 'visible' : 'hidden';
+      if (a > 0) f.file.style.transform = 'translate3d(' + (cx + vx * d).toFixed(1) + 'px,' + (cy + vy * d).toFixed(1) + 'px,0) scale(' + (0.42 + 0.58 * smooth(d / 0.95)).toFixed(4) + ')';
     }
-    function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
-    function stop() { running = false; }
-
-    // The index jumps along the collection rather than down the page.
-    links.forEach(function (a, k) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        scrollTo({ top: Math.round(top + pOf(k) * travel), behavior: 'smooth' });
+    // Its preview: out of focus first, over the one before it, then sharp.
+    function focus(f, d) {
+      var on = smooth((0.5 - d) / 0.2);
+      f.pv.style.visibility = on > 0.001 ? 'visible' : 'hidden';
+      f.pv.style.opacity = on.toFixed(3);
+      f.pv.style.transform = 'translate3d(' + (d * S * 0.012).toFixed(1) + 'px,' + (d * S * 0.019).toFixed(1) + 'px,0) scale(' + (1 + 0.07 * smooth(d / 0.5)).toFixed(4) + ')';
+      f.img.style.opacity = f.ready ? smooth((0.33 - d) / 0.33).toFixed(3) : 0;
+    }
+    function rest() {
+      FILES.forEach(function (f, k) {
+        place(f, 1, k === next && !reduce ? 1 : 0);
+        if (k === cur) { focus(f, 0); f.img.style.transition = f.ready ? '' : 'opacity .35s'; }
+        else f.pv.style.visibility = 'hidden';
       });
-    });
+      turn(turned * 6);
+    }
+    function light(k) {
+      FILES.forEach(function (f, i) { if (f.word) f.word.setAttribute('aria-pressed', String(i === k)); });
+    }
 
+    function send(k) {
+      clearTimeout(timer);
+      fetch(k);
+      light(k);
+      if (reduce) { cur = k; FILES[k].pv.style.zIndex = ++top; rest(); return; }
+      var skipped = k === next ? -1 : next;
+      next = (k + 1) % n;
+      fetch(next);
+      FILES[k].pv.style.zIndex = ++top;
+      run = { k: k, skipped: skipped, after: next, from: skipped < 0 ? 1 : 1.6, x: 0, at: 0 };
+      requestAnimationFrame(step);
+    }
+    function step(now) {
+      if (!run) return;
+      if (run.at) run.x += (now - run.at) / (queued < 0 ? 1200 : 420);
+      run.at = now;
+      var x = clamp01(run.x), e = ease(x), d = run.from * (1 - e);
+      place(FILES[run.k], d, 1);
+      focus(FILES[run.k], d);
+      if (run.skipped >= 0 && run.skipped !== run.after) place(FILES[run.skipped], 1, 1 - smooth(x / 0.2));
+      place(FILES[run.after], 1 + 0.95 * (1 - ease(clamp01((x - 0.3) / 0.7))), 1);
+      turn((turned + e) * 6);
+      if (x < 1) { requestAnimationFrame(step); return; }
+      cur = run.k;
+      run = null;
+      turned++;
+      rest();
+      if (queued >= 0) { var q = queued; queued = -1; if (q !== cur) { send(q); return; } }
+      if (auto && turned > n) auto = false;
+      wait();
+    }
+    // The next one goes in after a look at this one, while the hero is in view.
+    function wait() {
+      clearTimeout(timer);
+      if (auto && !held && seen && !run && cur >= 0) timer = setTimeout(function () { if (document.hidden) wait(); else send(next); }, 2500);
+    }
+    function pick(k) {
+      auto = false;
+      clearTimeout(timer);
+      if (run) { if (k !== run.k) { queued = k; light(k); } else queued = -1; } else if (k !== cur) send(k);
+    }
+
+    // Links to the same formats further down until this runs, buttons after.
+    FILES.forEach(function (f, k) {
+      if (!f.word) return;
+      f.word.setAttribute('role', 'button');
+      f.word.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        pick(k);
+      });
+      f.word.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); pick(k); } });
+    });
+    function hold(on) { return function () { held = on; wait(); }; }
+    words.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true)(); });
+    words.addEventListener('pointerleave', hold(false));
+    words.addEventListener('focusin', hold(true));
+    words.addEventListener('focusout', hold(false));
+    glass.style.pointerEvents = 'auto';
+    glass.style.cursor = 'pointer';
+    glass.addEventListener('click', function () { pick(run ? run.after : next); });
+
+    // The telescope is there at once, with the first file in it, for a visitor
+    // who came through the poster, reloaded further down or asked for less
+    // motion. Otherwise the barrel is pulled out and the file goes in, once the
+    // brass and the preview are here, which it doesn't wait for long.
+    var begun = false;
+    function settled() {
+      begun = true;
+      scope.classList.add('is-here');
+      barrel.classList.add('is-out', 'is-set');
+      cur = 0;
+      next = 1;
+      turned = 1;
+      fetch(0);
+      if (!reduce) fetch(1);
+      light(0);
+      rest();
+      wait();
+    }
+    function opening() {
+      if (begun) return;
+      begun = true;
+      scope.classList.add('is-here');
+      barrel.classList.add('is-out');
+      fetch(0);
+      setTimeout(function () { if (cur < 0 && !run) send(0); }, 480);
+    }
     layout();
-    draw();
+    addEventListener('pagereveal', function (e) { if (e.viewTransition && !begun) settled(); });
+    if (reduce || html.classList.contains('from-poster') || scrollY > 40) settled();
+    else {
+      var pics = [barrel.querySelector('.gx-tube'), scope.querySelector('.gx-tail'), FILES[0].img].map(function (img) {
+        return img.decode ? img.decode().catch(function () {}) : null;
+      });
+      Promise.all(pics).then(opening);
+      setTimeout(opening, 1800);
+    }
     addEventListener('resize', layout, { passive: true });
     addEventListener('load', layout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(sec);
+    document.addEventListener('visibilitychange', wait);
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; wait(); }, { threshold: 0.35 }).observe(panel);
+  })();
+
+  // ── Quick Look ──
+  // Finder's own gesture: with the pointer on a file, or the file in focus,
+  // Space opens its preview, and Space closes it again. The arrows go to the
+  // file beside it. A click or a tap opens it too.
+  (function () {
+    var files = Array.prototype.slice.call(document.querySelectorAll('.file'));
+    if (!files.length || !window.HTMLDialogElement) return;
+    var key = document.querySelector('.files kbd');
+    var box = document.createElement('dialog');
+    box.className = 'ql';
+    box.setAttribute('aria-label', 'Quick Look');
+    var ICON = { close: 'M6 6l12 12M18 6L6 18', prev: 'M15 6l-6 6 6 6', next: 'M9 6l6 6-6 6' };
+    function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[name] + '"/></svg>'; }
+    box.innerHTML = '<div class="ql__win"><div class="ql__bar"><button type="button" class="ql__close" aria-label="Close">' + svg('close') + '</button><p></p></div>' +
+      '<picture class="ql__pic"><source media="(max-width: 640px)"><img alt=""></picture></div>' +
+      '<div class="ql__foot"><div class="ql__say" aria-live="polite"></div><div class="ql__step"><button type="button" aria-label="Previous file">' + svg('prev') + '</button><button type="button" aria-label="Next file">' + svg('next') + '</button></div></div>';
+    document.body.appendChild(box);
+    var win = box.querySelector('.ql__win'), title = box.querySelector('.ql__bar p'), say = box.querySelector('.ql__say');
+    win.tabIndex = -1;
+    var img = box.querySelector('img'), source = box.querySelector('source'), step = box.querySelectorAll('.ql__step button');
+    var phone = matchMedia('(max-width: 640px)');
+    var at = 0, over = -1, closing = false;
+    // Phones get a square render of the same file, which stays readable there.
+    var SQUARE = { video: [1800, 1240], notebook: [1240, 2080] };
+
+    function show(k) {
+      at = (k + files.length) % files.length;
+      var f = files[at], id = f.getAttribute('data-key'), drive = id === 'drive';
+      var small = drive ? [1182, 886] : SQUARE[id] || [1240, 1240], size = drive ? small : [2000, 1250];
+      if (phone.matches) size = id === 'notebook' ? [1240, 1500] : small;
+      win.style.setProperty('--w', size[0]);
+      win.style.setProperty('--h', size[1]);
+      box.style.setProperty('--w', size[0]);
+      box.style.setProperty('--h', size[1]);
+      title.textContent = f.getAttribute('data-name');
+      source.srcset = drive ? './assets/formats/drive.webp' : './assets/lens/' + id + '-1x.webp ' + small[0] / 2 + 'w, ./assets/lens/' + id + '.webp ' + small[0] + 'w';
+      source.sizes = '94vw';
+      img.sizes = 'min(1120px, 94vw)';
+      img.srcset = drive ? '' : './assets/formats/' + id + '-1000.webp 1000w, ./assets/formats/' + id + '-2000.webp 2000w';
+      img.src = f.href;
+      img.alt = f.getAttribute('data-alt');
+      say.innerHTML = f.parentElement.querySelector('.file__about').innerHTML;
+    }
+    // The window grows out of the file's icon and goes back into it.
+    function fly(back) {
+      if (reduce || !win.animate) return null;
+      var a = files[at].querySelector('img').getBoundingClientRect(), b = win.getBoundingClientRect();
+      if (!b.width || a.bottom < 0 || a.top > innerHeight) return win.animate([{ opacity: back ? 1 : 0 }, { opacity: back ? 0 : 1 }], { duration: 160, easing: 'ease-out' });
+      var from = 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + (a.width * 0.7 / b.width) + ')';
+      var frames = [{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }];
+      return win.animate(frames, { duration: back ? 220 : 320, easing: back ? 'cubic-bezier(.5,0,.7,.4)' : 'cubic-bezier(.2,.85,.25,1)', direction: back ? 'reverse' : 'normal' });
+    }
+    function open(k) {
+      if (box.open) return;
+      show(k);
+      box.showModal();
+      win.focus();
+      fly(false);
+    }
+    function close() {
+      if (!box.open || closing) return;
+      var a = fly(true);
+      if (!a) { box.close(); return; }
+      closing = true;
+      a.onfinish = a.oncancel = function () { closing = false; box.close(); };
+    }
+
+    files.forEach(function (f, k) {
+      f.setAttribute('role', 'button');
+      f.setAttribute('aria-haspopup', 'dialog');
+      f.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(k);
+      });
+      f.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') over = k; });
+      f.addEventListener('pointerleave', function () { over = -1; });
+    });
+    // The file under the pointer goes first, whatever was clicked before it;
+    // tabbing hands Space back to what is in focus until the pointer moves.
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') over = -1;
+      if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey || box.open) return;
+      var el = document.activeElement, k = over < 0 ? files.indexOf(el) : over;
+      if (k < 0 || el && el.matches('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.repeat) return;
+      if (key) { key.classList.add('is-down'); setTimeout(function () { key.classList.remove('is-down'); }, 180); }
+      open(k);
+    }, true);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(at + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(at - 1); }
+      else if (e.key === ' ') { e.preventDefault(); if (!e.repeat) close(); }
+    });
+    box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    box.querySelector('.ql__close').addEventListener('click', close);
+    step[0].addEventListener('click', function () { show(at - 1); });
+    step[1].addEventListener('click', function () { show(at + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('ql__foot')) close(); else if (e.target.closest('.ql__say a')) box.close(); });
   })();
 
   // ── Glass nav ──
