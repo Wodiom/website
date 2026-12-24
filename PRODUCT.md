@@ -40,9 +40,8 @@ CLI.
 - Viaduct: free GitHub download, and one Polar checkout link that opens in
   Polar's embedded checkout (`data-polar-checkout`, set up as for Lector
   below): Viaduct Pro ($19), with `data-product="Viaduct Pro"`, which
-  `analytics.js` reports as the Buy event's product. Under the cards, one
-  line points Firefox users to Lavaduct at `/lavaduct/`; no license covers
-  both apps. Nav, hero and footer Buy links go to `/viaduct/#pricing`. Keys
+  `analytics.js` reports as the Buy event's product. A question points Firefox
+  users to Lavaduct at `/lavaduct/`; no license covers both apps. Nav, hero and footer Buy links go to `/viaduct/#pricing`. Keys
   sold earlier still work: Gumroad keys and keys that covered both browsers
   unlock Viaduct and Lavaduct, and keys that only covered Firefox unlock
   Lavaduct, not Viaduct. The site never names the old tiers.

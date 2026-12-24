@@ -41,7 +41,10 @@ Individual apps keep their own casing: **Spyglass**, **Viaduct**, **Lavaduct**, 
   its legal pages, and the extension hub and guides
   do, and load nothing from Google Fonts or Fontshare; neither host is in
   their CSP.
-  Lector keeps its own Cabinet Grotesk 700/800 in `lector/assets/fonts/`.
+  Lector keeps its own Cabinet Grotesk 700/800 in `lector/assets/fonts/`, with
+  `noto-sans-jp-900-wall.woff2` beside them: the 75 glyphs of Noto Sans JP
+  Black that its hero and drum are set in, cut from Google Fonts with
+  `&text=`. New Japanese on that page needs a new cut.
   The variable fonts draw any weight a rule asks for, so set weights on
   purpose: `code` on the Viaduct pages is JetBrains Mono 500.
 - **The studio pages** (`/`, `/about/`, 404) use none of the above. Their one
@@ -63,11 +66,16 @@ hairlines at 7% white, and `--lip: inset 0 1px 0 rgba(255,255,255,.05)` on
 every raised edge instead of a cast shadow.
 
 The product pages tint the canvas toward their own accent so it reads as
-lit rather than stuck on: Viaduct `#070908` (green-black) under teal
-`#2DD4BF`, Spyglass `#0F1413` (the green-black of its Quick Look glass) under
+lit rather than stuck on: Viaduct `#0B0F0E` (green-black) under the icon's
+slate teal, `#8DB5B1` for words and marks and `#5E8F8B` under a button's
+label (the pair the app has used since 3 December; the brighter `#2DD4BF`
+it replaced stays on the CLI's pages, which should look like their own
+thing), Spyglass `#0F1413` (the green-black of its Quick Look glass) under
 brass `#B8945F` with `#EDC371` for brass text, Lector
 `#0C0808` (maroon-black) under lectern red `#C0544F`, with `#E58A82` for red
-text (the accent itself is 4.4:1 on the canvas) and vellum `#F8EAD2` ink.
+text (the accent itself is 4.4:1 on the canvas) and vellum `#F8EAD2` ink. Its
+hero panel and its Translate card are the poster's plum, `#451D2A` to
+`#1D080F`, with the frame's rose `#D98C97`.
 Lavaduct `#0F0907` (brown-black, toward the icon's ember tile) under lava
 `#EF7A3B`, the app's own dark-mode primary, with `#1F0A05` text on it.
 Lampblack `#0B0A08` (soot, tinted toward the lamp's bronze) under wool-white
@@ -83,27 +91,25 @@ together. Its pricing band is the arch's gradient, `#AE3D1A` to `#7C1F1A`,
 with a white button in dark lava.
 
 The studio pages (`/`, `/about/`, 404) stand apart from that ladder. Warm
-charcoal paper `#2A2622`, on the walnut side of the mark. Ivory `#F1E8DA`
-for names and headings, `#B5ACA0` for running text, 6.7:1 on the paper. No
-surface steps and no grain. The studio pages add the mark's own woods,
+charcoal paper `#2A2622`. Ivory `#F1E8DA` for the mark, names and headings, `#B5ACA0` for running text, 6.7:1 on the paper. No
+surface steps and no grain. The studio pages add a panel of dark wood,
 chosen by the owner (direction 04, 2026-12-18): each opens on a panel that runs
 from near-black walnut `#140C08` at the top through `#241710`, `#2E1D12`,
 `#3E2717` and `#5A3C22` to `#B8925A` and maple `#DCC086` at the foot, and
-the mark inside it is maple with walnut `#352116` edges.
+the mark on it is flat ivory.
 The light stays in the bottom fifth so the headline (cream `#FFF7EA`) and
 its line (`#D9C9B0`, 6:1 or better) always sit on dark wood. Maple is the
-home page's one accent: the mark, the pillar numbers and the platform
-lines. The covers carry the rest of the colour, so adding an app never
+home page's one accent: the pillar numbers and the platform lines. The covers carry the rest of the colour, so adding an app never
 touches the theme. Tokens: `assets/studio.css`.
 
 **Committed color, not timid accents.** Viaduct's brand surfaces are drenched
-in deep teal (`linear-gradient(168deg,#0F4D48,#093732)`, the `--band-top` /
-`--band-bot` pair in `viaduct/assets/viaduct.css`). It floods the store act
-the moment the install button flips, and fills the license card in pricing. The
-rest of the page stays on the green-black canvas, so the flood is the one
-colour event on the page. On-band text: near-white ink
-`#F2FBF9`, body `#C6E3DE`, dim `#93C2BB`, bright accent `#6EE0D1`; on-band
-primary buttons are white with dark-teal text.
+in the icon's teal: the jigsaw piece (lit `#6BA59D` in its knob, `#42756D`
+where the words start, `#2A504B` at its foot; any lighter under the words and
+the small line falls under 4.5:1), the band that floods the demonstration the moment the
+button turns (`--band-top` `#41756E` to `--band-bot` `#274D48`), and the Pro
+card. The rest of the page stays on the green-black canvas. On teal, the
+headline and the button that sells are cream `#F4F1E8`, Download is
+near-black green (`.btn-dark`), and body text is `#E4EFEB`.
 
 One accent per page. Dark is the only mode the site has: tokens are declared
 once in `:root` with `color-scheme:dark`, there is no light palette to override
@@ -116,8 +122,33 @@ scheme is a bug.
   by space and quiet titles. No hairline between any of them: the owner finds
   them old and choppy. A wide table tints every other row with `--surface`
   instead, and a set of questions sits in one rounded panel. Lines stay only
-  where they belong to something: a frame's edge, the rows inside a pricing
-  card, the footer's top edge, Lector's chisel cut.
+  where they belong to something: a frame's edge, the footer's top edge.
+- **The poster, live.** A product page opens on the poster that stands for the
+  app on the home page, in More from Wodiom and in share cards, and it moves:
+  Spyglass's telescope, Lampblack's Dock, Viaduct's jigsaw piece, Lector's wall
+  of Japanese. The headline is the poster's line. Never a headline over a
+  generic field of light; Viaduct and Lector both had one and looked alike.
+  On Viaduct and Lector the poster is a panel like the studio pages' (10px in
+  from the window, 22px corners), laid out in `--u`, one unit of a 1440px
+  layout, so type, art and gaps scale together and the composition holds at
+  any size.
+- **Posters open into their pages.** Following a cover (home page or More from
+  Wodiom) grows it into that page's first panel, and going back shrinks the
+  panel into the cover. `assets/open.js`, loaded in the `<head>` of the home
+  and product pages without `defer`, names the two boxes; the browser's
+  cross-document view transition does the rest. The panel is the element with
+  `data-poster` (on a page whose hero is pinned, its stage). Browsers without
+  the feature and reduced motion get an ordinary page load. Playwright's WebKit
+  draws the arriving page blank during the move; Safari itself doesn't, so
+  check it in the iOS Simulator.
+- **The nav keeps its buttons.** Download and Buy stay in the bar the whole
+  way down, on the hero's screen too. Hiding them there was tried in December
+  2026 and the owner didn't like them disappearing.
+- **Never scroll through a list.** No pinned act that swaps one item for the
+  next as the reader scrolls: Spyglass's fourteen file types ran that way and
+  the owner called it endless scrolling. Show all of them at once and open one
+  on a press; if something should move by itself, it does so in place while
+  the reader scrolls past.
 - **Bare numerals.** Process steps use large bare Cabinet Grotesk numerals in
   the accent color, and index rows use small mono numbers. Never numbers
   inside circles or chips.
@@ -126,22 +157,16 @@ scheme is a bug.
   Download and Buy) was cut: it repeated the hero's buttons, and the nav pill
   keeps Buy in reach at every scroll position. Do not add one back. The home
   page ends on its contact row.
-- **Ported ambients, not decoration.** WebGL backgrounds are lifted from React
-  Bits onto plain WebGL (no React, no ogl): one fullscreen triangle and one
-  fragment program, recoloured to the page's own palette, parked by an
-  IntersectionObserver whenever the section is off screen or the tab is in the
-  background. Viaduct runs SideRays in the hero; Lector runs LightRays.
-  Neither follows the
-  cursor. The hero is something you read past, so the field drifts on its
-  own clock and ignores the pointer.
-  A WebGL hero asks for its context with `failIfMajorPerformanceCaveat` and
-  also gives up when the renderer is a software rasterizer (SwiftShader,
-  llvmpipe), because headless Chrome, which Lighthouse runs in, still hands
-  out SwiftShader, and a shader on the CPU stalls the page. Without a GPU the
-  hero keeps its static look, as under reduced motion. Viaduct's SideRays
-  and Lector's LightRays both do this. The rays
-  render at 0.75 canvas pixels per CSS pixel because a soft gradient scales up
-  cleanly.
+- **Ported ambients, not decoration.** The one WebGL background left is
+  Lavaduct's lava field: one fullscreen triangle and one fragment program,
+  parked by an IntersectionObserver whenever the section is off screen or the
+  tab is in the background. It drifts on its own clock and ignores the
+  pointer, because the hero is something you read past. It asks for its
+  context with `failIfMajorPerformanceCaveat` and also gives up when the
+  renderer is a software rasterizer (SwiftShader, llvmpipe), because headless
+  Chrome, which Lighthouse runs in, still hands out SwiftShader, and a shader
+  on the CPU stalls the page. Without a GPU it keeps its still, as under
+  reduced motion.
 - **Glass nav pill.** Every product page's nav is the same floating pill with the
   GlassSurface displacement map (`#nav-glass`), Chromium-gated behind
   `html.glassy`, plain `backdrop-filter: blur()` everywhere else. The product
@@ -155,21 +180,26 @@ scheme is a bug.
 - **Buttons.** Every product page uses the same fully rounded pills:
   `.btn-ghost` (lit pane) for Download and the page's accent (`.btn-teal`,
   `.btn-red`, `.btn-brass`) for buying, in three sizes (`.btn-sm` 13.5px in
-  the nav, `.btn-lg` 15px in the hero, `.btn-block` full width in pricing).
+  the nav, `.btn-lg` 16px in the hero, `.btn-block` full width in pricing).
   The nav pill ends with a small ghost Download and a small accent Buy
-  (Download hides under 720px); the hero pairs the same two at large size.
+  (Download hides under 720px); the hero pairs the same two at large size,
+  and its Buy says the price ("Buy for $19", "Buy from $9", "Get Pro for
+  $9"). Its Download says "Download free" where the app has a free plan
+  (Viaduct, Lavaduct, Lector). Spyglass and Lampblack are paid with no trial,
+  so theirs says "Download". The two stay on one row from 360px up; check that
+  after changing either label. On a coloured panel the accent would sink, so there the pair is the
+  page's ink: cream on teal (`.btn-cream`), vellum on plum (`.btn-vellum`).
+  Lampblack's hero has no buttons, on the owner's word.
   On Viaduct both Buy links go to `/viaduct/#pricing`: two cards, Free and
   Pro. Pro is the premium card: the only one on the
-  teal band, with the white on-band button and 12px more height above and
+  teal band, with the cream button and 12px more height above and
   below from 721px up. It has no coloured glow under it; a coloured shadow on
   a dark page reads as generated. Free stays on the plain surface. Both cards
   list the same things in the same order, one line each, so the rows line up:
   conversions, whether extensions are kept, Web Store updates, iPhone and iPad
   installs. What Free leaves out is a crossed row in that slot ("Removed
-  after 7 days", "No Web Store updates", "No iPhone or iPad"). Under the
-  cards, one centred line in body text sends Firefox users to Lavaduct (the
-  Firefox app, on its own page at `/lavaduct/`); it has no price or button,
-  so it can't read as a third offer.
+  after 7 days", "No Web Store updates", "No iPhone or iPad"). Firefox users
+  are sent to Lavaduct from the questions, not from under the cards.
 - **FAQ rows.** The guides end their content on a FAQ of `<details>` rows in
   one rounded `--surface` panel, each with a chevron that turns when it
   opens. The vertical padding sits on the `<summary>`, not on the
@@ -217,10 +247,21 @@ scheme is a bug.
   product nav; Lector's still use a back link with Download and Buy pills. No
   `<hr>` before the footer; footer.js draws its own rule.
 - Studio pages (`/`, `/about/`, 404): see "The studio pages" below.
-- Section headers: left-aligned h2, no rule above.
+- Section headers: left-aligned h2, no rule above. A product page has two or
+  three left edges at most: the hero's, the framed demonstration's and the
+  column's. `--page` on `:root` is that column's width; footer.js reads it, so
+  More from Wodiom and the footer start on the same edge.
 - Viaduct's guides (extension guides, topic guides, the general guide, the
   hub) share one page built by `viaduct/extensions/build.js` on the product
-  page's system. The head holds only the crumb, a large h1 and one sentence.
+  page's system. It opens on the product page's panel, cut for a guide
+  (`pageTop`): the jigsaw piece carries the crumb, a large h1, one sentence and
+  the two buttons, the extension's own icon sits in the notch (Viaduct's on a
+  general guide), and the first frame of the page's recording lies behind. The
+  piece runs off the panel's foot, so the panel is as tall as its words.
+  Phones get a tall cut of it (`.top__piece--tall`, in units of a 390px
+  screen) with the notch above the headline, so the icon never meets the
+  words. On the hub the search field takes the buttons' place. These pages are where people
+  arrive from a search, so the next step is on the first screen.
   Straight after it comes the demonstration, the page's one peak: the
   numbered steps on the lead side and a real recording framed on the trail
   side, a scroll-craft `scrub` act (span 2.4, no dwell) on desktop. The steps
@@ -241,7 +282,7 @@ scheme is a bug.
   each (with a license Viaduct installs it on the device and keeps it current),
   plus what its known limit or an `ios` note says differs there, and a link to
   the iPhone guide. It never says whether the extension was tried on a device.
-  No facts strip, callout cards, icons in the head, category eyebrow, closing
+  No facts strip, callout cards, category eyebrow, closing
   price band or link arrows. The "Updated" date sits at the foot beside the
   trademark note. Only the hub has neither recording nor still; it is a
   catalogue, with each extension's icon in its tables and a search field over
@@ -273,13 +314,12 @@ them; footer.js draws the footer.
     capitals, 44px tall targets.
   - **Hero panel.** The first screen is the wood panel (`.hero`, 22px
     corners, 10px from the window edges, at least the screen's height
-    under the nav). Inside it, centred: the mark in maple with walnut edges
-    (`.slat`, filled so folded legs hide each other), its axis dashed
-    through it in maple, then the `<h1>` "Software that takes the friction
+    under the nav). Inside it, centred: the mark in flat ivory (`.mark`),
+    then the `<h1>` "Software that takes the friction
     out of your work." in weight 420 up to 76px, and one line about the
     studio. A 7px grid of ivory dots at 10% grows toward the light
     (`.hero::before`). Two lines of headline from 360px up. The mark is
-    sized by the smaller of 300px, 56vw and 44svh, so a phone on its side
+    sized by the smaller of 252px, 50vw and 37svh, so a phone on its side
     still shows the headline. No ruler: one was tried along a panel edge,
     drawn in and then static, and the owner had it removed.
   - **Apps** (`#apps`). On the paper under the panel: a quiet capitals
@@ -287,8 +327,8 @@ them; footer.js draws the footer.
     `brand/wodiom/site-concept/modern/apps/`, "with frames like More from
     Wodiom"). Each app is a `--surface` (`#332D28`) frame with 28px
     corners, its cover (`assets/<app>-cover.webp`) inset 10px with 20px
-    corners, then the app's icon at 40px (the one footer.js uses), its name
-    in sentence case at 24px, a maple platform line, and its sentence. The
+    corners, then the app's icon at 40px (the one footer.js uses), its
+    name in sentence case at 24px, a maple platform line, and its sentence. The
     whole frame is the link. Viaduct and Lavaduct lead (`li.lead`, half the
     row), then Spyglass, Lector and Lampblack three across, then Viaduct CLI
     and Lavaduct CLI as leads; leads come in pairs and the rest in threes.
@@ -354,7 +394,9 @@ hover a card lifts 8px with a slight tilt while its cover zooms. Viaduct CLI
 and Lavaduct CLI are in `APPS` and their pages carry the strip, like the app
 pages. Legal pages and the extension guides do not carry it. A new app is
 one entry in `APPS` plus its poster on the home page, and a link in each
-product page's `<noscript>` footer.
+product page's `<noscript>` footer. Every app gets the full-size
+card: a row of small ones was tried in December 2026 and the owner didn't
+like it.
 
 ### Footer
 
@@ -366,22 +408,24 @@ support@wodiom.com), sorted from `data-links`. On the home page
 (see "The studio pages"). Each link fills its row: hover lights the row in the
 accent, dims the column's other links and slides in an arrow. Under the
 columns, "Wodiom" in Satoshi Bold runs the full width at 6% white and off the
-bottom edge, with the icon's folding-rule mark standing in for the W; it
-links home and builds letter by letter when it scrolls in.
+bottom edge; it links home and builds letter by letter when it scrolls in.
+The mark is a symbol, not a letter, so it never stands in for the W.
 
 ## Motion
 
 The studio pages move in CSS only, no script, and nothing loops. About and
-404 share the panel's two load moves (the rule opens, the light lands);
-the scroll-ins are the home page's.
+404 share the light landing on the panel; the drawing and the scroll-ins
+are the home page's.
 
-- **The rule opens.** On load the mark unfolds like the folding rule it
-  is: the inner legs swing out from the top pin (1.1s), the outer legs from
-  their own pins a beat later (1.2s), then the dashed axis fades in. The
-  headline and its line rise 14px with it.
+- **The mark is drawn.** On load its line drawing appears edge by edge from
+  the top (39 edges, 17ms apart), then the three frames fill in one after
+  another from .95s while the lines fade. The solid mark is what stays; the
+  lines are only there for the drawing. The headline and its line rise 14px
+  with it. On About and 404 the mark is too small for the line drawing
+  (under 200px), so it just fades in.
 - **The light lands on the panel.** The panel's wood is 160% of its
   height; it loads showing the dark top part and slides to the bottom part
-  (1.8s), so the maple rises from the foot while the rule opens, and the
+  (1.8s), so the maple rises from the foot while the mark is drawn, and the
   dots fade in after it. Without the animation the wood is simply lit.
 - **Posters and pillar rows come up as they scroll in**, tied to the scroll
   by `animation-timeline: view()` rather than a timer, with the second and
@@ -391,7 +435,7 @@ the scroll-ins are the home page's.
   .8° tilt (the other way on even cards), lightens to `--elevated`
   (`#3B342E`) and zooms its cover 5%; pressing scales it to .97.
 
-Every animation starts from a folded or lower state and sits inside
+Every animation starts from an undrawn or lower state and sits inside
 `prefers-reduced-motion: no-preference`, so under reduced motion, or
 without the animation, the page is simply there.
 
@@ -483,14 +527,51 @@ requirements (Node.js 22.13, Firefox, your extension) beside a recorded
 page loads `assets/cli/cli.css` and overrides it in
 `lavaduct-cli/assets/lavaduct-cli.css`.
 
-Lector: clips scrubbed by the wheel, the pinned example drum, the keycap
-pause. Its hero lamp is React Bits' LightRays ported to plain WebGL, and its
-headline arrives in Japanese and scrambles into English letter by letter.
-The Languages section shows the icon's tablet as a Rosetta stone
-(`lector-slab.webp`): "Read any screen" in six scripts, each line cut in turn
-in its reading direction when the stone comes into view, drawn as live text
-through the page's `#engrave` SVG filter. `.rule-top` is the same chisel cut
-between acts.
+Lector: clips scrubbed by the wheel, the example drum, and the keys pressed
+on the newspaper.
+
+- **Hero:** its poster, live. Rows of Japanese run off both sides of a plum
+  panel; a box is dragged over one line of it, the English is painted across
+  from the left, and the language bar appears, which is what Lector does. CSS
+  only, 2.1s, and the English is the `<h1>` from the first byte: the Japanese
+  over it is decoration that only exists while the animation runs. The rows
+  slide past each other as the panel scrolls away.
+- **The demonstration (`#demo`, scrubbed, span 2.2):** the media kit's game
+  menu under one line, "Press ⌘⇧1 and draw a box." The clip stops on Lector's
+  first pass. A second one in the recording swapped "before dawn" for "before
+  nightfall", which the Japanese doesn't say. A phone shows a 1.78× crop, so
+  the type reads, and moves across to the end of the line once it's in English.
+- **The drum (pinned, span 2.4):** four examples, then the answer, one at a time, each with the same
+  thing in Japanese over it. The faces are 70° apart on an axis
+  (h/2)/tan(35°) behind them, so each meets the next at its edge like a prism
+  and two never overlap; every face holds for 44% of its turn. On phones the
+  drum lies flat: the next lines wait under the one being read, dimmer the
+  further down, and move up in turn, so the screen is full. "Lector reads any
+  of it." stays hidden until it is next.
+- **The keys (the newspaper act, span 2.7):** "Or press ⌘⇧1" stands over the
+  French page from the moment it slides in, and the keys go down as soon as the
+  page stops (p 0.02 to 0.055); then the box is drawn, the English lands by
+  0.58, and the clip holds on Lector's first pass, because the second one left
+  a word over at the end of the quote. They
+  used to have a pinned black screen of their own, and scrolling fast went
+  past it. Once the article is in English the page's sidebar is painted out in
+  the page's own colour and the site's headline is set in that column, on the
+  article headline's line (`.peak__paint`, `.peak__copy`), which is what Lector
+  does to a page. Both are placed in `--cw`, the width the clip is drawn at to
+  cover the stage, so they stay on the column at any window shape. Never put a
+  dark scrim there: it hid the translation as it landed.
+- **Layout:** the German window beside its heading, then eight cells, one fact
+  each, with the text before (dim) and after (ink) drawn large. Each caption
+  says what its example shows.
+- **Languages:** the icon's tablet as a Rosetta stone (`lector-slab.webp`):
+  "Read any screen" in six scripts, each line cut in turn in its reading
+  direction when the stone comes into view, drawn as live text through the
+  page's `#engrave` SVG filter.
+- **Pricing on a phone** puts Translate first and Free last, so a tap on Buy
+  lands on the plan the page is about.
+
+On phones the newspaper runs the full width, cropped to the article, and the
+recipe is a 1.37× crop, so their type can be read.
 Cabinet Grotesk is self-hosted there (`lector/assets/fonts/`). The demo clip
 right under the hero would otherwise download alongside the page, so
 `lector.js` holds its sources in `data-src` and `data-src-mobile`, which the
@@ -501,111 +582,111 @@ starts it; under reduced motion it never loads.
 
 Viaduct follows one real extension, Dark Reader, through the page:
 
-- **Hero:** a centred headline under SideRays (React Bits, plain WebGL, in
-  `viaduct.js`), Download and Buy. No product imagery; a layered
-  two-screenshot hero was tried and rejected.
-- **The store act (`#how`, pinned, the page's peak):** the real Dark Reader
-  listing, captured from headless Chrome, which gets the same "Switch to
-  Chrome?" card, banner and disabled button that Safari does. The capture is
-  cut into planes: header, banner, listing, and the card. The install button
-  is markup over the space the capture left empty. The card is dismissed, the
+- **Hero:** the poster, live. The jigsaw piece (inline SVG) carries "Chrome
+  extensions now fit in Safari.", one sentence and the buttons; a real Safari
+  window with Dark Reader's popup open lies behind it; the app's icon sits in
+  the notch between them. On load the piece and the window come together while
+  the icon waits beside the notch, solid; then it is pushed in, and the piece
+  gives a few units as it lands. Never fade the icon in: the page is about a
+  fit. Transforms only, from a small offset, so the headline is painted on the
+  first frame. Three layouts: beside each other, one over the
+  other on an upright tablet, and the poster's tall version on phones
+  (`.hero__piece--tall`).
+- **The demonstration (`#how`, pinned, span 4.3, the page's peak):** one
+  Safari window from start to finish, under a headline that changes four
+  times. The Dark Reader listing arrives the way Safari gets it, with Google's
+  "Switch to Chrome?" card, the banner and a dead button. The card goes, the
   button lifts out of the page, its word rolls from Chrome to Safari letter by
-  letter, the teal band floods in, the button settles back, and then the
-  banner fades and the listing (with the button) moves up into its place,
-  because with Viaduct installed the page has nothing to nag about. All of it
-  is CSS keyed off `--sc-p`; the timings are listed at the top of the `.flip`
-  block in `viaduct.css`. `viaduct.js` measures where the lifted button
-  travels to and each word's width, so the label stays centred while the
-  cell narrows from "Chrome" to "Safari".
+  letter while the teal floods in behind, and it settles back; the banner
+  fades and the listing moves up. That leaves exactly the first frame of the
+  recording, which takes over at p 0.54: the click (0.62), the build,
+  Installed (0.79), Remove from Safari (0.83), Dark Reader's popup (0.91).
+  The page parts are planes cut from a capture, the button is markup, and the
+  clip holds its first frame until the handover, so the swap can't be seen.
+  The clip is 4.7 MB, so it waits in `data-src` until the reader's first
+  scroll, tap or key press.
+  All of it is CSS keyed off `--sc-p`; `viaduct.js` measures where the lifted
+  button travels to and each word's width. While the fill turns teal under it
+  the label goes light first and dark last (`--t1`, `--t2`), so the two never
+  meet at the same grey. The four headlines swap over .008 of the scroll, so
+  the line is never blank. On phones the view follows the pointer across the
+  window instead of shrinking it, and Dark Reader's icon and name stay above
+  it, because the crop leaves them out.
+- **What converting misses:** four breaks in plain words, each struck out and
+  answered as its row comes into view.
+- **Features (`#features`):** a second piece of the jigsaw as wide as the
+  hero's panel, its knob on top (`.proof`), so the middle of the page has the
+  poster's colour and scale too. Its headline runs across the top; under it
+  one Safari window stands on the piece's foot and plays 21 recordings back to
+  back (`.reel`, twice the recorded speed), each an extension going from the
+  Chrome Web Store into Safari. The icons beside it are the list: the one
+  playing stands on a cream tile whose foot fills as it runs, pressing another
+  jumps to it, and pressing the lit one pauses. Without the script each icon is
+  a link to that extension's guide. Nothing loads until the window is on
+  screen, it stops off screen, and with reduced motion or Save-Data it has
+  controls and never starts by itself. React Developer Tools isn't among them,
+  since its main tabs are unlikely to load, and nothing whose main job fails
+  in Safari may join. Phones play `-small.mp4`. The piece's top edge is one
+  flat colour, so the knob meets it wherever it sits. Then a bento of four
+  borderless `--surface` cells, two by two, at 24px corners: the browsers it
+  reads in display type, the iPhone sheet (`#iphone`), and two cards cut from
+  Viaduct's own Settings. The weekly updates switch is off in that capture, so
+  its copy says to flip it. The three features with nothing to show sit under
+  it as plain text columns. A search over all the guides ("Find your
+  extension") stood here for a day in December 2026; the owner didn't like it.
+- **Claude in Chrome no longer works in Safari** and is on no Viaduct page but
+  its own guide, which says so (`gone` in build.js: no steps, no recording).
+  From 1.0.102 its panel is a claude.ai page that can't sign in inside a
+  Safari extension. Lavaduct's Claude pages are about Firefox and stay.
+- **Press:** one sentence from MacGeneration's hands-on, translated, at
+  headline size, with its source, right above the price.
 
-- **The install (after the store act, scrubbed):** the media kit's
-  `viaduct-install-from-chrome-web-store.mp4`, scrubbed by the wheel: Add to
-  Safari clicked, the build, "Installed", Remove from Safari, Dark Reader's
-  popup. A scrub clip plays across the stage's whole time on screen, so the
-  clip holds its first frame 3.3s and its last 4.4s longer than the
-  recording; with `data-sc-span="3"` that puts the click at the start of the
-  pin (p ≈ 0.05) and the popup near its end (p ≈ 0.89), and the captions are
-  keyed to those moments. Change the span and the holds have to be redone.
-- **Compatibility:** each break is struck through and answered as its row
-  enters the viewport (`data-sc-in`).
-- **Not just Dark Reader (`#extensions`):** one frame plays the recordings of
-  22 more extensions back to back (`viaduct/assets/install/<slug>.mp4`, the
-  same clips their guides scrub; `-small.mp4` on phones), muted, then wraps to
-  the first. An extension whose main job fails in Safari doesn't go in it
-  (Zotero Connector was taken out for that). Under it is
-  a row of their icons: the one playing is lit, with a teal bar that fills as
-  its recording runs, and pressing any icon jumps there. On phones and touch
-  screens the icons keep a 44px tap size and the row scrolls sideways, kept
-  centred on the one playing. Nothing loads until the frame is on screen; it
-  pauses off screen and in a hidden tab, and with reduced motion or Save-Data
-  it shows controls and never starts on its own. Each icon is a link to its
-  guide in the markup; `viaduct.js` turns it into a button, and a click with
-  a modifier key still opens the guide.
-- **iPhone and iPad (`#iphone`):** after the reel, the compat two-column
-  grid again: the copy (license, sent from the Mac, kept current and
-  re-signed, pairing and Developer Mode) centred beside a framed still of
-  Viaduct's "Install on iPhone or iPad" sheet, with a link to the iPhone and
-  iPad guide. Under 960px the shot drops below the copy, capped at 460px.
-- **Features:** a bento of four borderless `--surface` cells at 24px corners.
-  Import from Chrome (four of six columns) shows the browsers' names in
-  display type; the battery cell (two) counts the engines, 2 against 1 in
-  teal; the last two halves each hold a card cut from Viaduct's own Settings.
-  The three features with nothing to show sit under it as plain text columns.
+Xcode is told one way everywhere: you don't need it, and it's free and
+recommended. The hero, the guides' first step and the questions all start from
+"no", and every recording is cut so its card never says "Building the Xcode
+project" under a hero that says "Now without Xcode". The Pro card says "No
+7-day limit" rather than "stay installed", which without Xcode is Viaduct
+adding them back.
 
-Under reduced motion the hero rays are off, the flip still happens as a
-crossfade (colour, band and word change with scroll; nothing travels), the
-listing moves up in one step rather than sliding, and the install clip never
-loads: its still is the last frame, with the popup open.
+Under reduced motion the hero stands together from the start, the button still
+changes with the scroll but nothing travels, and the clip never loads: its
+still is the last frame, with the popup open.
 
 Spyglass: the page's own behaviour is in `spyglass/assets/spyglass.{css,js}`.
 
-- **Background:** the brand's Quick Look glass, obsidian `#0F1413` grading up
-  to `#1B2422` behind the lens, under the film grain. Brass `#B8945F` fills
-  and `#EDC371` text accents, as in the media kit's BRAND.md.
-- **The eyepiece (`#what`, pinned, the page's peak):** the headline sits
-  beside the brass telescope from the cover art, with the Markdown preview in
-  its eyepiece, and the telescope stays put for the whole act. Scrolling
-  moves fourteen objects (thirteen formats, then Google Drive, which ends the
-  act) into the eyepiece: each Finder icon queues to the right, slides in
-  behind the brass lip and fades as it reaches the glass, and as it does its
-  real preview fades in behind the glass over the previous one, settling from
-  a 6% zoom. The glass is an ellipse turned to the barrel's angle (44.17°);
-  the previews sit in `.gx-level`, a square turned back level inside it, and
-  the telescope (`spyglass/assets/spyglass-scope.webp`, the media kit's
-  telescope with its glass cut out) sits over both. Don't swap the eyepiece
-  for a bare circular lens: a brass-ringed circle was the previous design and
-  read as cheap ("it goes back to the circles, they still look bad"). Each
-  `<figure>` says where the glass looks (`data-focus`, fractions of width and
-  height) and how much it magnifies (`data-zoom`, preview height over the
-  lens diameter the previews are sized for, default 1.3). Pick the focus
-  where the glass is full of content: the list previews (Archives, Packages,
-  Folders) keep everything in their top-left corner, so they sit at `0 0`
-  with zoom 1.6, and the Drive card uses zoom 1 so its whole title fits.
-  Markdown sits at `0.3 0.56` so the hero opens on the README's Formats
-  table rather than a cut-off heading. The label beside the telescope
-  follows one schema: name, extensions, one fact, and both it and the
-  headline stay at 23rem or less so the barrel never runs under them. An
-  index of the fourteen names under the nav jumps to each object. The first
-  frame is the headline and the telescope alone: the index, the queue and
-  the depth plane fade in over the first scroll. The scroll moves the act
-  linearly from the first pixel to the last: objects settle through fade
-  timing (each label holds while its object is nearest the glass and swaps
-  halfway to the next), never by slowing the scroll down. Two earlier
-  versions eased the scroll to a stop or near-stop at every object and sped
-  up between them, which felt like the page sticking and then jumping.
-  Blurred Finder icons behind the telescope move at 0.22x the queue's speed
-  for depth, masked off the text column. Their blur is baked into the
-  sprites, never a CSS `filter`: blurring moving layers at runtime made
-  Chrome drop about 40% of frames while scrolling. A near plane of large
-  blurred icons along the top edge was removed: it read as smudges. Anything
-  that moves on this page animates only `transform` and `opacity`.
-
-  Keep everything in the glass moving at about scroll speed or slower. The
-  first draft slid each preview the full width of the lens, which moved it up
-  to 8x faster than the scroll: at Safari's 60Hz animation rate that is a jump
-  of hundreds of pixels per frame, and the text in the screenshots strobed
-  however fast the page rendered. The previews now drift at most 0.3 of the
-  lens radius per object.
+- **The hero is its poster, live:** one screen, never pinned. A rounded panel
+  in the poster's glass (`#25312F` to `#0E1312`, 10px in from the window), the
+  headline in one cream colour, and the brass telescope running off the foot.
+  Laid out in `--u`, one unit of a 1440 by 880 layout; everything on the
+  telescope is a fraction of `--s`, the width of its square picture, and
+  `--lx`/`--ly` are where the centre of the glass lands. The telescope is
+  drawn from `brand/spyglass/telescope.py` (outside this repo): the same
+  parts, angle and brass as the icon, redrawn clean, as two pictures, the tail
+  and the barrel that slides out over it. Never turn, recolour or glow it.
+  - The glass is an ellipse turned to the barrel's angle (45.83°) that clips
+    `.gx-level`, a square turned back level, where the previews lie. Each
+    preview has `z` (its width over the glass's), `x`/`y` (the point of it at
+    the glass's middle) and `ar`; pick them so the text's left edge is inside
+    the glass. At rest it shows the README from the poster, so the poster on
+    the home page opens into the very same picture.
+  - On load the barrel is pulled out and the first file goes in. Then the
+    files the sentence names follow, one every few seconds: each waits at the
+    lower right under its Finder name, moves up into the glass, and its
+    preview comes into focus (a copy blurred in the file itself, then the
+    sharp one) while the focus ring's ribs turn. It goes through the seven
+    once and stops. The words are the controls: pressing one opens that file
+    and ends the tour, and so does pressing the telescope. Pointing at the
+    words holds it. Under reduced motion the words swap the picture at once.
+  - Never a bare circular lens ("it goes back to the circles, they still look
+    bad"), and never one file type per scroll step.
+- **Every format (`#what`):** sixteen files as Finder's icon view shows them,
+  all at once, under "Press Space on any of these." The one under the pointer
+  is selected the way Finder does it, and Space opens its real preview in a
+  Quick Look window that grows out of the icon; Space or Escape closes it, the
+  arrows go to the next file, and a click or tap works too ("Tap any of these"
+  on touch screens). The words under the window are the format's extensions
+  and one fact. They are in the page's markup, hidden from sight until the
+  window shows them, and written out under each file without JavaScript.
 - **Google Drive (`#drive`, pinned):** the same `.gdoc` three ways, as real
   Quick Look windows: the JSON stub, then an upward wipe to the free card,
   then an iris onto the rendered document, each with its caption.
@@ -617,42 +698,25 @@ Spyglass: the page's own behaviour is in `spyglass/assets/spyglass.{css,js}`.
   link carries are in the privacy policy, linked from the footer.
 - Those, pricing and the FAQ enter with `data-sc-in`.
 
-Both pins run wherever the screen can hold them and motion is allowed, touch
-or not: the wide layout at 1024px and up, 620px tall, and an upright one
+The Drive act pins wherever the screen can hold it and motion is allowed,
+touch or not: the wide layout at 1024px and up, 620px tall, and an upright one
 (`html.tall`) below 1024px held portrait, 500px tall or more. `spyglass.js`
-decides once, before the engine mounts: it adds `html.lens.pin` (plus
-`html.tall`) and promotes the page's `data-pin-*` attributes to `data-sc-*`,
-taking `data-tall-*` instead where the upright layout has its own timing. A
-rotation or resize that crosses into another mode reloads the page. Landscape
-phones and reduced motion get the same markup as a static catalogue (icon,
-label, full preview per object, under the telescope with the Markdown preview
-in its eyepiece, sized as one piece from fractions of the sprite) with the
-Drive act as the three windows stacked with their captions.
-
-Upright, the headline and then each label take a band under the nav, and
-`spyglass.js` sizes the telescope to the room left below it (`--tt`, `--r`,
-`--ic` for the icon size), its eyepiece in from the left edge so the brass
-isn't cut, and the icons queue in from the right edge. The far plane is
-masked off the text band, and the index is hidden. A phone's lens is about
-half the desktop one, so non-card previews are drawn up to 1.6x closer
-(scaled to 240px over the lens radius) to keep their text readable; a
-tablet's needs no boost. In the Drive act the heading gives way to the
-captions in that same band (`data-tall-cue`, span 3.2) and the windows share
-one frame below it, centred in the remaining height.
+decides once, before the engine mounts: it adds `html.pin` (plus `html.tall`)
+and promotes the act's `data-pin-*` attributes to `data-sc-*`, taking
+`data-tall-*` instead where the upright layout has its own timing. A rotation
+or resize that crosses into another mode reloads the page. Landscape phones
+and reduced motion get the three windows stacked with their captions. Upright,
+the heading gives way to the captions in one band (`data-tall-cue`, span 3.2)
+and the windows share one frame below it, centred in the remaining height.
 
 At 640px and below, full screenshots would shrink past reading size, so they
-crop. In the static catalogue the hero telescope is hidden and the formats become
-a horizontal scroll-snap rail of window cards (surface panel, 4:3 preview
-inset 6px, icon and label, the next card peeking in), each preview starting
-at the top of the window, at the `data-focus` x, a little closer than the
-full window; a pager under the rail (count plus previous and next) is wired
-by `spyglass.js` and hidden without it. The Drive windows sit in `.dv-shot`
-frames cropped to the stub's JSON line, the card's title and the doc's
-heading; pinned, the card and doc share a 1.25 frame and the stub keeps its
-strip at the top of it. Settings shows only the Formats pane, cropped to its
-switch list. One container-query crop drives all of these: `spyglass.js`
-copies each preview's `data-focus`, `data-zoom` and image size into `--fx`,
-`--fy`, `--z` and `--ar`, and frames set `--fa` (frame aspect) inline.
+crop, and the Quick Look window shows a square render of the file instead. The
+Drive windows sit in `.dv-shot` frames cropped to the stub's JSON line, the
+card's title and the doc's heading; pinned, the card and doc share a 1.25
+frame and the stub keeps its strip at the top of it. Settings shows only the
+Formats pane, cropped to its switch list. One container-query crop
+drives both: each frame sets `--fa` (its aspect), `--z`, `--fx` and `--fy`
+inline.
 
 Lavaduct: the page's own behaviour is in `lavaduct/assets/lavaduct.{css,js}`.
 
@@ -787,15 +851,38 @@ scripts that make its images.
   for every place it is drawn at 40 to 64px (home page, footer, guides). From
   the PNG below: `cwebp -q 90 -alpha_q 100 -resize 160 160`. The PNGs stay
   the favicons, touch icons and manifest icons.
-- `viaduct/assets/viaduct-weekly-updates-dark.webp` and
-  `viaduct-move-mac-dark.webp` — two cards cut from the media kit's
-  `screenshots/viaduct-settings-devices.png` (972px wide, `cwebp -q 90`).
+- `viaduct/assets/viaduct-weekly-updates-dark.webp`,
+  `viaduct-move-mac-dark.webp` and `viaduct-device-sheet.webp` — two cards cut
+  from the media kit's `screenshots/viaduct-settings-devices.png` (972px wide)
+  and the "Install on iPhone or iPad" sheet cut from
+  `viaduct-device-install.png` (840×593, corners cut to alpha). The kit's
+  captures predate the app's slate teal, so their old accent `#21AF9F` was
+  moved to `#5E8F8B` (hue kept, saturation ×.42, brightness ×.82, saturated
+  teal pixels only). `viaduct-device-install-dark.webp` got the same. Replace
+  them when the kit has new captures.
+- `viaduct/assets/viaduct-icon-dark-512.webp` — the app icon for the hero and
+  the notch of the general guides.
+- `viaduct/assets/viaduct-safari-window.webp` (2200 wide) and `-m` (1100): the
+  hero's Safari, from the kit's `viaduct-safari-extension-running.png`, the
+  page dimmed 60% toward `#0F1413` except the toolbar and Dark Reader's popup;
+  the phone cut is `crop=1540:1500:240:0`.
 - `spyglass/assets/spyglass-appicon-dark-320.png` — Spyglass icon.
 - `viaduct/assets/viaduct-icon-dark.png` — Viaduct icon (256px, web).
 - `lector/assets/lector-appicon-dark-320.png` — Lector icon (favicon, touch
   icon, manifest), the Dark rendition of the app's `AppIcon.icon`;
   `lector/assets/lector-mark.png` is the tablet alone, for the nav pill;
-  `lector/assets/lector-slab.webp` is the tablet with its carvings filled in.
+  `lector/assets/lector-slab.webp` (1600×1998) is the tablet with its carvings
+  filled in: the outline is straight edges with round corners fitted to the
+  icon's, lit from the top left, with a rim on the lit side and fine grain.
+- `lector/assets/lector-demo.mp4` (1728×1080, 30fps, crf 21) and `-m.mp4`
+  (1440×900, 24fps, crf 27): the media kit's `videos/lector-translate-game.mp4`,
+  2.3-4.5s at 1.1x, 4.5-6 at 6x, 6-7 at 1.25x, 7-7.4 and 8.6-8.93 at 1x, last
+  frame held 0.8s, a keyframe every 8. `lector-translate.mp4` (1556×1080, 30fps,
+  crf 20) and `-m.mp4` (1080×750, 24fps, crf 24): `videos/lector-translate-news.mp4`,
+  its frame at 3.3s held 1.2s, then 3.3-4.42 at 0.737x, 4.42-5.02 at 0.94x,
+  5.02-5.45 at 2.7x, 5.45-6.2 at 0.67x and 7.66-7.98 at 1x, last frame held to
+  8s. The CSS times on `.peak` are fractions of that. `-poster` and `-done` are
+  each clip's first and last frames.
 - `lavaduct/assets/lavaduct-appicon-dark-320.png` — Lavaduct icon: the Dark
   rendition (charcoal tile) of the app's `AppIcon.icon`, exported at 1024 with
   Icon Composer's `ictool --rendition Dark` and scaled to 320. The Default
@@ -873,42 +960,54 @@ scripts that make its images.
   the one light cover on the site. The card's 40px icon at (64, 56) was
   swapped for the Dark rendition after export; the Figma draft still has the
   Default one.
-- **The mark** is a folding rule opened into a W: four slotted sections on
-  three pins, with a square cap cut off each free end. The brand files (kept
-  outside this repo) are a trace of a bitmap. What ships here is the same W
-  constructed from its measurements, so its lines are clean at any size.
-  - On the home page it is inline SVG, maple with walnut edges, one `<path>` per contour,
-    grouped by leg: `.il`/`.ir` turn on the top pin, `.ol`/`.or` on the pin
-    at the foot of their inner leg, which is what lets it unfold.
-  - The name in the studio nav is inline SVG too: W O D I O M built from the
-    same sections, with a square O. It ships as paths, so there is no font to
-    load.
-  - `assets/favicon.png` (512×512) is the Wodiom app icon (ivory folding
-    rule on a gray `#2D2B25` tile, rounded, transparent corners), resized
-    from the 1024px master `Icon-iOS-Default-1024@1x.png`. For
-    `<link rel="icon">` and the manifest. `assets/apple-touch-icon.png`
-    (180×180) is the same icon flattened onto its gray, since iOS fills
-    transparency with black before applying its own mask. The app icon is
-    used only where the mark sits on a tile; where the W stands alone (the
-    home page drawing, the wordmarks, the social card) it stays a drawing.
-    The icon links carry `?v=N`.
+- **The mark** is three rectangular frames, each passing through the next,
+  drawn flat in one ink (picked by the owner on 2026-12-24; it replaced the
+  folding rule opened into a W). It is a symbol, not a letter. The files and
+  their construction are outside this repo, in `brand/wodiom/mark/`:
+  `build_mark.py`, and `svg/` with the solid mark, a small cut with wider gaps
+  for a bare mark under 40px wide, the line drawing for 200px and up, and the
+  lockups with the name.
+  - One ink: ivory `#F1E8DA` on the paper or the wood. Never redrawn, rotated,
+    mirrored, shaded or outlined, and never placed inside an app icon.
+  - On the home page it is inline SVG: the 39 edges of the line drawing, one
+    `<path>` each so they can be drawn in turn, and the six shapes of the
+    solid mark, grouped by frame (`--f`). About and 404 carry the solid mark
+    alone, as one path.
+  - The name in the studio nav and the footer is "Wodiom" in Satoshi Bold,
+    outlined to paths, so there is no font to load.
+  - `assets/favicon.png` (512×512) is the Wodiom app icon (the ivory mark on a
+    paper tile, rounded, transparent corners), resized from the 1024px master
+    `Icon-iOS-Default-1024@1x.png` after converting it from Display P3 to
+    sRGB. For `<link rel="icon">` and the manifest. `assets/apple-touch-icon.png`
+    (180×180) is the same icon with 22px of the master cropped off each side
+    and flattened onto the tile's own colour, since iOS fills transparency
+    with black before applying its own mask. The app icon is used only where
+    the mark sits on a tile. The icon links carry `?v=N`.
 - `assets/wodiom-appicon-160.png` is the footer icon on the studio pages:
   the same app icon at 160px, drawn at 40px.
 - `assets/og-home.jpg` (1200×630) is the studio pages' social card, in the
-  home page's look: the wood panel with its dots, the mark open in the app
-  icon's ivory `#F1E8DA` with walnut edges, and the headline in cream
-  (2026-12-19, `?v=6`). It is rendered from `assets/studio.css` itself, so
-  the wood matches the home page panel exactly. It names no apps, so a new
-  app does not mean a new card.
+  home page's look: the wood panel with its dots, the ivory mark and the
+  headline in cream (2026-12-24, `?v=7`). It is rendered from
+  `assets/studio.css` itself, so the wood matches the home page panel
+  exactly. It names no apps, so a new app does not mean a new card.
 - Media-kit screenshots (source: Google Drive → "My Drive/media kits", mounted
   locally) converted with `cwebp -q 82 -resize 1800 0`. Every shot is captured
   with the app in dark mode; the `-dark` suffix is history, there is no second
   variant to swap to.
   - `spyglass/assets/formats/<format>-{2000,1000}.webp` (16:10) are the
-    previews in the lens, encoded from the media kit's `mediakit/screenshots/` dark
-    renders (converted from Display P3 to sRGB first) with
-    `cwebp -q 82 -m 6 -sharp_yuv -resize 2000 0` and `-resize 1000 0`; the
-    page serves them through `srcset`.
+    previews in the Quick Look window, encoded from the media kit's
+    `mediakit/screenshots/` dark renders (converted from Display P3 to sRGB
+    first) with `cwebp -q 82 -m 6 -sharp_yuv -resize 2000 0` and
+    `-resize 1000 0`. `design` and `video` were rendered for the site at
+    1000×625, and `drive.webp` is the Drive card without its window.
+  - `spyglass/assets/lens/<format>{,-1x}.webp` are the same files rendered
+    small enough to read in the telescope and on a phone (620×620 points, the
+    notebook 620×1040, the video 900×620, `readme` 760×760), all with
+    Spyglass's own `Tools/PreviewHarness --dark`. `-soft.webp` is the same
+    picture out of focus, 96px wide. `Harbor at dusk.procreate` holds artwork
+    drawn for the site. `City lights from orbit.mkv` is made from NASA photo
+    iss045e176195 by Kjell Lindgren, which is in the public domain; photos by
+    ESA or CSA astronauts are not.
   - `spyglass/assets/drive/{stub,card,doc}.webp` (1200×953, alpha) are full
     Quick Look windows of one `.gdoc` from the media kit: the raw JSON stub,
     the free card and the rendered document. The stub capture was a taller
@@ -919,16 +1018,12 @@ scripts that make its images.
     each format, exported from macOS. Types macOS draws as a blank page get
     the extension stamped on in the system face, the way Finder labels
     SQLite or Swift.
-  - `spyglass/assets/files/soft/<name>-{far,deep}.webp` are those icons
-    pre-blurred for the depth plane, padded so the halo isn't clipped (the
-    icon fills the middle 1/1.4 of a sprite, and `spyglass.js` sizes them to
-    match). Gaussian sigma is 6.5% (far) and 11% (deep) of the icon size.
-  - `spyglass/assets/spyglass-scope.webp` (2400×2392, alpha) is the media
-    kit's `logos/spyglass-telescope-4096.png` with the eyepiece glass cut out
-    (a fitted ellipse, enlarged 2% and feathered), encoded with
-    `cwebp -q 84 -alpha_q 100 -m 6 -sharp_yuv`. The glass is centred at
-    0.8073, 0.2011 of the sprite with semi-axes 0.1802 and 0.1256 of its
-    width; `spyglass.js` and `spyglass.css` carry those numbers.
+  - `spyglass/assets/spyglass-{tail,barrel}{,-2x}.webp` (alpha) are the
+    telescope, rendered from `brand/spyglass/telescope.py` at 2800×2792 and
+    cropped to what they hold: the tail starts at 9.5%, 34.957% of the square
+    and is 57.714% wide, the barrel at 39.214%, 1.289% and 60.571%. The glass
+    is centred at 80.566%, 20.264%. `spyglass.css` carries those numbers, and
+    `spyglass.js` redraws the ring's ribs in the same 4096-unit space.
   - `viaduct/assets/viaduct-{main,developer}-dark.webp` and
     `viaduct-step-{select,convert,succeed}-dark.webp` (1800×1324).
     `viaduct-main-dark.webp` is the exception: re-encoded at 1400×848, cropped
@@ -937,25 +1032,31 @@ scripts that make its images.
   - `viaduct/assets/viaduct-store-install.mp4` (900×614) + poster: the old
     uncut Chrome-Web-Store-to-Safari install capture. Not on the page: the
     store and the app have both changed since it was recorded.
-  - `viaduct/assets/viaduct-install.mp4` (1440×810) and `-m.mp4` (854×480):
-    the media kit's `videos/viaduct-install-from-chrome-web-store.mp4`, padded
-    and encoded for scrubbing at 20fps, no audio:
-    `ffmpeg -i <src> -an -vf "tpad=start_mode=clone:start_duration=3.3:stop_mode=clone:stop_duration=4.4,fps=20,scale=1440:810:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -tune stillimage -crf 25 -g 10 -keyint_min 10 -sc_threshold 0 -movflags +faststart viaduct-install.mp4`
-    (phone: `scale=854:480`, `-crf 27 -g 8 -keyint_min 8`).
-    `viaduct-install-poster.webp` and `viaduct-install-end.webp` are its first
-    and last frames. The poster also illustrates the Viaduct route on the
-    general guide (`/viaduct/extensions/chrome-extensions-in-safari/`).
-  - `viaduct/assets/viaduct-store-{top,banner,body}.webp` (2800 wide),
-    `viaduct-store-listing-m.webp` (1136×362, the title block for phones) and
-    `viaduct-store-nag.webp` (696×437): the Dark Reader listing on the Chrome
-    Web Store, captured at 1440×900 @2x in headless Chrome, which the store
-    treats like Safari, with the card and the install button hidden. `top` and
-    `banner` are rows 0-224 and 224-480 of that shot; `body` is rows 224-1160
-    of a second shot with the banner removed from layout, so the listing in it
-    sits 128 CSS px higher. The card is cut from a third shot at its own box.
-    Every position in the `.flip` CSS (plane offsets, the 128px shift, the
-    button and the card) is in units of that 1400px-wide crop, so a re-capture
-    has to re-measure them.
+  - `viaduct/assets/viaduct-install.mp4` (1440×810): the media kit's
+    `videos/viaduct-install-from-chrome-web-store.mp4`, padded and encoded for
+    scrubbing at 20fps, no audio, for the guides:
+    `ffmpeg -i <src> -an -vf "tpad=start_mode=clone:start_duration=3.3:stop_mode=clone:stop_duration=4.4,fps=20,scale=1440:810:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -tune stillimage -crf 25 -g 10 -keyint_min 10 -sc_threshold 0 -movflags +faststart viaduct-install.mp4`.
+    `viaduct-install-poster.webp` is its first frame, and lies behind the
+    piece on the guides with no recording of their own.
+  - `viaduct/assets/viaduct-demo.mp4` (1920 wide, 24fps, crf 26) and `-m.mp4`
+    (1440, 20fps, crf 28): the product page's cut of the same recording,
+    21.25s. Its first frame is held 11.47s, which is what puts the handover at
+    p 0.54, and its last 0.9s. In between, 2.2-4.9s of the source at 1.5x,
+    4.9-6.9 at 1.2x, 7.84-8.4 at 0.672x (6.9-7.84, where the card names Xcode,
+    is left out), 8.4-11.3 (the build) at 8x, 11.3-13.3 at 1.25x, 13.3-15.4
+    at 1.5x, 15.4-16.5 at 6x and 16.5-17.35 at 0.85x, with a keyframe every
+    0.3s from 11.4s. The store button's old cyan is graded to slate teal in
+    `crop=840:150:1080:212` until 13.28s
+    (`colorchannelmixer=rr=.634:rg=.366:rb=0:gr=.037:gg=.963:gb=0:br=.25:bg=0:bb=.75`).
+    `viaduct-demo-end.webp` is its last frame. Change the span or the holds and
+    every cue in `.demo` moves with them.
+  - `viaduct/assets/viaduct-demo-{top,body,banner,nag}.webp`: the planes the
+    demonstration starts on. `top` and `body` are the clip's own first frame,
+    cut at y 212 with the button and the pointer painted out, so they line up
+    with it to the pixel. The banner and the card are from the live Chrome Web
+    Store in its dark mode, captured in Playwright WebKit at 1472×900 @2x
+    (the store treats it as Safari). Their positions in `.demo` are fractions
+    of the 1920×1080 frame.
   - `viaduct/assets/viaduct-dark-reader-safari.webp` (1400×1071): Dark Reader
     running in Safari, shown on the Dark Reader guide. From the media kit's
     `viaduct-safari-extension-running.png`, converted to sRGB, cropped to its
@@ -963,8 +1064,8 @@ scripts that make its images.
   - `viaduct/assets/viaduct-device-install-dark.webp` (1120×1520) and
     `viaduct-settings-devices-dark.webp` (1360×1898): 2x captures of Viaduct's
     "Install on iPhone or iPad" sheet and of Settings → Extensions with the
-    "Install every extension on" device list. The product page's `#iphone`
-    section and the stills on the iPhone and iPad topic guides.
+    "Install every extension on" device list. The stills on the iPhone and
+    iPad topic guides.
   - `viaduct/assets/viaduct-drop.mp4` (1260×940) + `-poster.webp` (first
     frame): the media kit's `videos/viaduct-drop-and-convert.mp4`, cropped to
     the window below its title bar (`crop=1260:940:330:90`), first frame held
@@ -982,13 +1083,13 @@ scripts that make its images.
     original with the same holds as `viaduct-install.mp4`,
     `crop=1440:1080:230:0`; drop `crop=800:900:230:0`; batch
     `crop=810:850:290:150`), 720 high, `-crf 26 -g 20` since phones play them
-    rather than scrub them. `viaduct-install-m.mp4` stays the product page's.
+    rather than scrub them.
   - The step times each recording is annotated with live in `VIDEOS` in
     build.js; a re-encode that shifts the footage has to re-read them.
   - `viaduct/assets/install/<slug>-small.mp4`: the whole frame at 960×540 for
-    the product page's reel on phones, made from the desktop cut
-    (`-vf scale=960:540:flags=lanczos,fps=24 -crf 30 -g 240`). The `-phone`
-    cut crops the extension's name away, so the reel can't use it.
+    the product page's 21 recordings, made from the desktop cut
+    (`-vf scale=960:540:flags=lanczos,fps=24 -crf 30 -g 240`). The `-phone` cut crops the
+    extension's name away, so it can't stand in for these.
   - `viaduct/assets/install/<slug>{,-phone}.mp4` + `-poster.webp`: each
     extension guide's own install, recorded in Safari by clicking Add to
     Safari on the extension's store listing and letting Viaduct build it.
@@ -1012,13 +1113,18 @@ scripts that make its images.
     times (click and Installed card, or drop and Installed), which build.js
     reads; a guide without an entry plays the Dark Reader install with a line
     saying so. Only Dark Reader's own guide has none, since that recording is
-    its install.
+    its install. The one to four seconds in which the card reads "Building the
+    Xcode project" are cut from every web copy, and from `viaduct-install`,
+    `viaduct-drop` and `viaduct-batch` with their phone cuts; the kit masters
+    keep them. A new recording needs the same cut, and its `on` moved back by
+    as much.
   - `viaduct/assets/icons/<slug>.webp` (128×128, alpha): each extension's own
     icon, the largest one its Chrome Web Store package declares (from the
     project's GitHub repo for uBlock Origin, ClearURLs, xBrowserSync and
     Refined GitHub, whose store packages didn't download), then
     `cwebp -q 90 -alpha_q 100 -m 6 -resize 128 128`. Shown at 32px in the hub's
-    tables.
+    tables and at 84px in the notch of the extension's own guide.
+    Tampermonkey's is black on nothing, so it stands on a light plate.
 - The CLI pages' hero arch (`viaduct-cli/index.html`, `lavaduct-cli/index.html`,
   inline `<svg class="arch">`): the app icon redrawn in JetBrains Mono, 48
   columns by 24 rows of `@ % +`, one `<text>` per row. Each row's left half is
