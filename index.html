@@ -11,8 +11,8 @@
 <title>Wodiom: software and technology</title>
 <meta name="description" content="Wodiom is an independent software and technology studio. It builds tools that take the friction out of your work.">
 <link rel="canonical" href="https://wodiom.com/">
-<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/assets/site.webmanifest">
 <meta name="theme-color" content="#2A2622">
 <meta property="og:title" content="Wodiom">
@@ -21,16 +21,16 @@
 <meta property="og:url" content="https://wodiom.com/">
 <meta property="og:site_name" content="Wodiom">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://wodiom.com/assets/og-home.jpg?v=6">
+<meta property="og:image" content="https://wodiom.com/assets/og-home.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Wodiom mark, an ivory folding rule opened into a W, over the words Software that takes the friction out of your work, on dark wood lit from below">
+<meta property="og:image:alt" content="The Wodiom mark, three frames passing through one another, over the words Software that takes the friction out of your work, on dark wood lit from below">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wodiom">
 <meta name="twitter:description" content="Software that takes the friction out of your work.">
-<meta name="twitter:image" content="https://wodiom.com/assets/og-home.jpg?v=6">
+<meta name="twitter:image" content="https://wodiom.com/assets/og-home.jpg?v=7">
 <link rel="preload" href="/assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/studio.css?v=6">
+<link rel="stylesheet" href="/assets/studio.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,32 +94,58 @@
 
 <main>
   <section class="hero">
-    <!-- The mark is a folding rule: four legs hinged at three pins. On load
-         it opens from a closed stack into the W while the light lands on
-         the panel. -->
-    <svg class="rule" viewBox="40 60 620 520" role="img" aria-label="The Wodiom mark, a folding rule opened into a W">
-      <path class="cl" d="M350,64V586"/>
-      <g class="leg il">
-        <path class="slat" d="M388.9,206.2C398.2,184.4 387.6,160 365.8,151.4C344.1,142.2 319.6,152.7 311.1,174.5L179.7,497.9C171.1,519.7 181.7,544.1 202.8,552.7C224.6,561.9 249,551.4 258.3,529.6L388.9,206.2Z"/>
-        <path class="slat" d="M267.5,416.1C265.5,420.7 260.9,422.7 256.3,420.7C252.3,419.4 250.3,414.1 251.7,410.1L304.5,280.1C306.4,275.5 311.1,273.5 315.7,275.5C319.6,276.8 322.3,282.1 320.3,286.1L267.5,416.1Z"/>
-        <g class="leg ol">
-          <path class="slat" d="M218.7,377.1L137.5,129L57.6,155.4L169.2,498.6L171.1,494.6L218.7,377.1Z"/>
-          <path class="slat" d="M187.6,418.7C183,420 178.4,417.4 177.1,413.4L99.2,174.5C97.2,169.9 99.9,165.3 104.5,164C109.1,162 113.7,164.6 115,169.2L192.9,408.2C194.9,412.1 192.3,417.4 187.6,418.7Z"/>
-          <path class="slat" d="M45.7,120.4L54.3,146.1L134.8,119.7L126.3,94L45.7,120.4Z"/>
-        </g>
-        <path class="slat" d="M218.7,527.6C211.4,527.6 205.5,521.7 205.5,513.8C205.5,506.5 211.4,499.9 218.7,499.9C226.6,499.9 232.5,506.5 232.5,513.8C232.5,521.7 226.6,527.6 218.7,527.6Z"/>
+    <!-- The mark: three frames, each passing through the next. On load its
+         line drawing is drawn edge by edge, then the frames fill in and the
+         lines go. Both come from brand/wodiom/mark/build_mark.py, outside
+         this repo. -->
+    <svg class="mark" viewBox="0 0 627.1 633.6" role="img" aria-label="The Wodiom mark, three frames passing through one another">
+      <g class="lines" aria-hidden="true">
+        <path pathLength="1" style="--i:0" d="M157.7,46.8L235.6,1.8L391.5,91.8"/>
+        <path pathLength="1" style="--i:1" d="M157.7,46.8L157.7,136.8"/>
+        <path pathLength="1" style="--i:2" d="M157.7,46.8L391.5,181.8"/>
+        <path pathLength="1" style="--i:3" d="M547.4,91.8L469.5,46.8L391.5,91.8"/>
+        <path pathLength="1" style="--i:4" d="M391.5,91.8L469.5,136.8"/>
+        <path pathLength="1" style="--i:5" d="M547.4,91.8L469.5,136.8"/>
+        <path pathLength="1" style="--i:6" d="M547.4,91.8L547.4,271.8"/>
+        <path pathLength="1" style="--i:7" d="M157.7,136.8L1.8,226.8"/>
+        <path pathLength="1" style="--i:8" d="M157.7,136.8L157.7,226.8"/>
+        <path pathLength="1" style="--i:9" d="M469.5,136.8L391.5,181.8"/>
+        <path pathLength="1" style="--i:10" d="M469.5,136.8L469.5,226.8"/>
+        <path pathLength="1" style="--i:11" d="M157.7,226.8L235.6,181.8L313.6,226.8"/>
+        <path pathLength="1" style="--i:12" d="M391.5,181.8L391.5,361.8"/>
+        <path pathLength="1" style="--i:13" d="M1.8,226.8L1.8,316.8L79.7,361.8"/>
+        <path pathLength="1" style="--i:14" d="M1.8,226.8L79.7,271.8"/>
+        <path pathLength="1" style="--i:15" d="M157.7,226.8L79.7,271.8"/>
+        <path pathLength="1" style="--i:16" d="M313.6,226.8L157.7,316.8"/>
+        <path pathLength="1" style="--i:17" d="M313.6,226.8L313.6,316.8"/>
+        <path pathLength="1" style="--i:18" d="M469.5,226.8L469.5,316.8L391.5,361.8"/>
+        <path pathLength="1" style="--i:19" d="M469.5,226.8L547.4,271.8"/>
+        <path pathLength="1" style="--i:20" d="M547.4,271.8L625.3,316.8"/>
+        <path pathLength="1" style="--i:21" d="M79.7,271.8L157.7,316.8"/>
+        <path pathLength="1" style="--i:22" d="M79.7,271.8L79.7,361.8"/>
+        <path pathLength="1" style="--i:23" d="M157.7,316.8L157.7,586.8"/>
+        <path pathLength="1" style="--i:24" d="M313.6,316.8L235.6,361.8"/>
+        <path pathLength="1" style="--i:25" d="M313.6,316.8L391.5,361.8"/>
+        <path pathLength="1" style="--i:26" d="M625.3,316.8L391.5,451.8"/>
+        <path pathLength="1" style="--i:27" d="M625.3,316.8L625.3,406.8L469.5,496.8"/>
+        <path pathLength="1" style="--i:28" d="M235.6,361.8L235.6,451.8L313.6,496.8"/>
+        <path pathLength="1" style="--i:29" d="M235.6,361.8L391.5,451.8"/>
+        <path pathLength="1" style="--i:30" d="M79.7,361.8L79.7,541.8L157.7,586.8"/>
+        <path pathLength="1" style="--i:31" d="M391.5,451.8L391.5,541.8"/>
+        <path pathLength="1" style="--i:32" d="M313.6,496.8L235.6,541.8"/>
+        <path pathLength="1" style="--i:33" d="M313.6,496.8L391.5,541.8"/>
+        <path pathLength="1" style="--i:34" d="M469.5,496.8L391.5,541.8"/>
+        <path pathLength="1" style="--i:35" d="M469.5,496.8L469.5,586.8L391.5,631.8"/>
+        <path pathLength="1" style="--i:36" d="M235.6,541.8L157.7,586.8"/>
+        <path pathLength="1" style="--i:37" d="M235.6,541.8L391.5,631.8"/>
+        <path pathLength="1" style="--i:38" d="M391.5,541.8L391.5,631.8"/>
       </g>
-      <g class="leg ir">
-        <path class="slat" d="M355.3,315.1L430.5,501.9C431.2,500.6 431.2,499.2 431.8,497.9L471.4,377.1L400.2,202.2C399.5,204.9 398.8,207.5 398.2,209.5L355.3,315.1Z"/>
-        <path class="slat" d="M395.5,280.1L448.3,410.1C449.7,414.1 447.7,419.4 443.7,420.7C439.1,422.7 434.5,420.7 432.5,416.1L379.7,286.1C377.7,282.1 380.4,276.8 384.3,275.5C388.9,273.5 393.6,275.5 395.5,280.1Z"/>
-        <g class="leg or">
-          <path class="slat" d="M520.9,527L642.4,155.4L562.5,129L441.1,500.6C433.8,523 445.7,546.8 468.1,554C489.9,561.3 514.3,548.7 520.9,527Z"/>
-          <path class="slat" d="M595.5,164C600.1,165.3 602.8,169.9 600.8,174.5L522.9,413.4C521.6,417.4 517,420 512.4,418.7C507.7,417.4 505.1,412.1 507.1,408.2L585,169.2C586.3,164.6 590.9,162 595.5,164Z"/>
-          <path class="slat" d="M565.2,119.7L645.7,146.1L654.3,120.4L573.7,94L565.2,119.7Z"/>
-          <path class="slat" d="M481.3,499.9C488.6,499.9 494.5,506.5 494.5,513.8C494.5,521.7 488.6,527.6 481.3,527.6C473.4,527.6 467.5,521.7 467.5,513.8C467.5,506.5 473.4,499.9 481.3,499.9Z"/>
-        </g>
-      </g>
-      <path class="slat" d="M363.9,190.4C363.9,197.6 357.3,204.2 350,204.2C342.7,204.2 336.1,197.6 336.1,190.4C336.1,182.4 342.7,176.5 350,176.5C357.3,176.5 363.9,182.4 363.9,190.4Z"/>
+      <path class="frame" style="--f:0" d="M487.45,250.18A4.50,4.50 0 0 0 480.70,254.08L480.70,320.70A4.50,4.50 0 0 1 478.45,324.59L393.76,373.49A4.50,4.50 0 0 1 389.26,373.49L315.82,331.09A4.50,4.50 0 0 0 311.32,331.09L249.13,367.00A4.50,4.50 0 0 0 246.88,370.89L246.88,442.71A4.50,4.50 0 0 0 249.13,446.60L389.26,527.51A4.50,4.50 0 0 0 393.76,527.51L611.84,401.60A4.50,4.50 0 0 0 614.09,397.71L614.09,325.89A4.50,4.50 0 0 0 611.84,322.00Z"/>
+      <path class="frame" style="--f:0" d="M144.18,221.60A4.50,4.50 0 0 0 146.43,217.71L146.43,164.08A4.50,4.50 0 0 0 139.68,160.18L15.30,232.00A4.50,4.50 0 0 0 13.05,235.89L13.05,307.71A4.50,4.50 0 0 0 15.30,311.60L61.74,338.42A4.50,4.50 0 0 0 68.49,334.52L68.49,267.90A4.50,4.50 0 0 1 70.74,264.01Z"/>
+      <path class="frame" style="--f:1" d="M478.45,129.01A4.50,4.50 0 0 1 480.70,132.90L480.70,217.71A4.50,4.50 0 0 0 482.95,221.60L529.40,248.42A4.50,4.50 0 0 0 536.15,244.52L536.15,100.89A4.50,4.50 0 0 0 533.90,97.00L471.70,61.09A4.50,4.50 0 0 0 467.20,61.09L420.76,87.90A4.50,4.50 0 0 0 420.76,95.70Z"/>
+      <path class="frame" style="--f:1" d="M90.99,532.71A4.50,4.50 0 0 0 93.24,536.60L155.43,572.51A4.50,4.50 0 0 0 159.93,572.51L284.32,500.70A4.50,4.50 0 0 0 284.32,492.90L226.63,459.59A4.50,4.50 0 0 1 224.38,455.70L224.38,357.90A4.50,4.50 0 0 1 226.63,354.01L300.07,311.60A4.50,4.50 0 0 0 302.32,307.71L302.32,235.89A4.50,4.50 0 0 0 300.07,232.00L237.88,196.09A4.50,4.50 0 0 0 233.38,196.09L93.24,277.00A4.50,4.50 0 0 0 90.99,280.89Z"/>
+      <path class="frame" style="--f:2" d="M389.26,617.51A4.50,4.50 0 0 0 393.76,617.51L455.95,581.60A4.50,4.50 0 0 0 458.20,577.71L458.20,524.08A4.50,4.50 0 0 0 451.45,520.18L393.76,553.49A4.50,4.50 0 0 1 389.26,553.49L315.82,511.09A4.50,4.50 0 0 0 311.32,511.09L264.88,537.90A4.50,4.50 0 0 0 264.88,545.70Z"/>
+      <path class="frame" style="--f:2" d="M237.88,16.09A4.50,4.50 0 0 0 233.38,16.09L171.18,52.00A4.50,4.50 0 0 0 168.93,55.89L168.93,199.52A4.50,4.50 0 0 0 175.68,203.42L233.38,170.11A4.50,4.50 0 0 1 237.88,170.11L322.57,219.01A4.50,4.50 0 0 1 324.82,222.90L324.82,307.71A4.50,4.50 0 0 0 327.07,311.60L389.26,347.51A4.50,4.50 0 0 0 393.76,347.51L455.95,311.60A4.50,4.50 0 0 0 458.20,307.71L458.20,145.89A4.50,4.50 0 0 0 455.95,142.00Z"/>
     </svg>
     <h1>Software that takes the friction out of your work.</h1>
     <p>Wodiom is an independent studio building tools for people who spend their day on a computer.</p>

@@ -93,11 +93,11 @@
     "Lampblack": { href: "/lampblack/", icon: "/lampblack/assets/lampblack-appicon-dark-160.webp", tag: "Dark icons for the apps that don't ship one." }
   };
 
-  // The Wodiom wordmark in Satoshi Bold, outlined, with the W swapped for the
-  // folding-rule mark from the icon. One path per letter so each can move.
+  // The Wodiom wordmark in Satoshi Bold, outlined. One path per letter so each
+  // can move.
   var WORDMARK =
-    '<svg viewBox="-48.03 0 3759.03 757" aria-hidden="true" focusable="false" fill="currentColor">' +
-    '<g class="mel-glyph mel-glyph--mark" style="--i:0"><path transform="translate(-48.03 13) scale(11.32) translate(-21.5 -31.7)" d="M87.9,92.2L104.8,40.3L93.7,36.6L76.7,88.5C75.7,91.7 77.4,95 80.5,96C83.5,97 87,95.2 87.9,92.2ZM69.4,47.4C70.7,44.4 69.3,41 66.2,39.8C63.2,38.5 59.8,39.9 58.6,43L40.2,88.2C39,91.2 40.5,94.6 43.4,95.8C46.5,97.1 49.9,95.6 51.2,92.6L69.4,47.4ZM45.7,71.3L34.3,36.6L23.2,40.3L38.7,88.2L39,87.7L45.7,71.3ZM64.7,62.6L75.2,88.7C75.3,88.5 75.3,88.3 75.4,88.2L81,71.3L71,46.9C70.9,47.2 70.8,47.6 70.7,47.9L64.7,62.6ZM41.3,77.1C40.7,77.3 40,76.9 39.8,76.4L29,43C28.7,42.3 29.1,41.7 29.7,41.5C30.4,41.2 31,41.6 31.2,42.2L42.1,75.6C42.3,76.2 42,76.9 41.3,77.1ZM98.3,41.5C98.9,41.7 99.3,42.3 99,43L88.2,76.4C88,76.9 87.3,77.3 86.7,77.1C86,76.9 85.7,76.2 85.9,75.6L96.8,42.2C97,41.6 97.6,41.2 98.3,41.5ZM52.5,76.7C52.2,77.4 51.6,77.6 50.9,77.4C50.4,77.2 50.1,76.4 50.3,75.9L57.6,57.7C57.9,57.1 58.6,56.8 59.2,57.1C59.8,57.3 60.1,58 59.9,58.6L52.5,76.7ZM70.4,57.7L77.7,75.9C77.9,76.4 77.6,77.2 77.1,77.4C76.4,77.6 75.8,77.4 75.5,76.7L68.1,58.6C67.9,58 68.2,57.3 68.8,57.1C69.4,56.8 70.1,57.1 70.4,57.7ZM21.5,35.4L22.7,39L33.9,35.3L32.8,31.7L21.5,35.4ZM94.1,35.3L105.3,39L106.5,35.4L95.2,31.7L94.1,35.3ZM65.9,45.2C65.9,46.2 65,47.1 64,47.1C63,47.1 62.1,46.2 62.1,45.2C62.1,44.1 63,43.3 64,43.3C65,43.3 65.9,44.1 65.9,45.2ZM45.7,92.3C44.6,92.3 43.8,91.5 43.8,90.4C43.8,89.4 44.6,88.4 45.7,88.4C46.8,88.4 47.6,89.4 47.6,90.4C47.6,91.5 46.8,92.3 45.7,92.3ZM82.3,88.4C83.4,88.4 84.2,89.4 84.2,90.4C84.2,91.5 83.4,92.3 82.3,92.3C81.2,92.3 80.4,91.5 80.4,90.4C80.4,89.4 81.2,88.4 82.3,88.4Z"/></g>' +
+    '<svg viewBox="0 0 3711 757" aria-hidden="true" focusable="false" fill="currentColor">' +
+    '<path class="mel-glyph" style="--i:0" d="M218 744 0 13H133L249 399Q271 477 282 544Q295 473 318 399L433 13H574L687 399Q707 469 722 544Q740 459 757 400L875 13H1005L783 744H659L503 212L344 744Z"/>' +
     '<path class="mel-glyph" style="--i:1" d="M1032.5 683.5Q958 611 958 496Q958 381 1032.5 308.5Q1107 236 1222 236Q1337 236 1411.5 308.5Q1486 381 1486 496Q1486 611 1411.5 683.5Q1337 756 1222 756Q1107 756 1032.5 683.5ZM1119.5 387Q1080 429 1080 496Q1080 563 1119.5 605Q1159 647 1222 647Q1285 647 1324.5 605Q1364 563 1364 496Q1364 429 1324.5 387Q1285 345 1222 345Q1159 345 1119.5 387Z"/>' +
     '<path class="mel-glyph" style="--i:2" d="M1761 757Q1655 757 1592 686Q1529 615 1529 499Q1529 382 1593.5 308.5Q1658 235 1768 235Q1820 235 1863 255.5Q1906 276 1929 313V0H2050V744H1938L1930 667Q1908 709 1863 733Q1818 757 1761 757ZM1688 603.5Q1725 645 1788 645Q1851 645 1889.5 603.5Q1928 562 1928 495Q1928 428 1889.5 386Q1851 344 1788 344Q1725 344 1688 386Q1651 428 1651 495Q1651 562 1688 603.5Z"/>' +
     '<path class="mel-glyph" style="--i:3" d="M2213 151Q2182 151 2160 129.5Q2138 108 2138 77Q2138 46 2159.5 25Q2181 4 2213 4Q2243 4 2264.5 25Q2286 46 2286 77Q2286 108 2264.5 129.5Q2243 151 2213 151Z"/>' +
@@ -192,9 +192,7 @@
       ".mel-rise{opacity:0;transform:translateY(28px) scale(.96)}",
       ".mel-rise.mel-in{opacity:1;transform:none;transition:opacity .5s " + ease + ",transform .8s " + spring + ";transition-delay:calc(var(--mel-i,0) * 65ms)}",
       ".mel-wordmark.mel-wait .mel-glyph{opacity:0}",
-      ".mel-wordmark.mel-in .mel-glyph--mark{animation:mel-mark .9s " + spring + " backwards}",
-      ".mel-wordmark.mel-in .mel-glyph:not(.mel-glyph--mark){animation:mel-glyph 1s cubic-bezier(.25,1.3,.5,1) backwards;animation-delay:calc(120ms + var(--i) * 75ms)}",
-      "@keyframes mel-mark{from{opacity:0;scale:.4;rotate:-25deg}}",
+      ".mel-wordmark.mel-in .mel-glyph{animation:mel-glyph 1s cubic-bezier(.25,1.3,.5,1) backwards;animation-delay:calc(var(--i) * 75ms)}",
       "@keyframes mel-glyph{from{opacity:0;translate:0 75%;rotate:-8deg}}",
       "@media(max-width:760px){",
         ".mel-cols{grid-template-columns:1fr 1fr;gap:32px 20px}",
