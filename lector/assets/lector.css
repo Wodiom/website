@@ -17,6 +17,16 @@
   src: url(fonts/cabinet-grotesk-700.woff2) format("woff2");
 }
 
+/* The Japanese on the hero's wall and the drum: 75 glyphs of Noto Sans JP Black
+   (SIL Open Font License), cut from Google Fonts with &text=. New words there
+   need a new cut. */
+@font-face {
+  font-family: "Noto Sans JP Wall";
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/noto-sans-jp-900-wall.woff2) format("woff2");
+}
+
 :root {
   color-scheme: dark;
   --canvas: #0C0808;  --surface: #140E0D;  --elevated: #1C1413;  --card: #231917;
@@ -24,9 +34,13 @@
   --red: #C0544F;     --red-press: #B04A45; --on-red: #FFFFFF;
   --red-text: #E58A82;
   --lamp: #FFE1C4;
+  /* The poster's plum, the rose of its frame and the ink of its wall. */
+  --plum-top: #451D2A; --plum-mid: #32121D; --plum-foot: #1D080F;
+  --rose: #D98C97; --wall: #67404A;
   --hair: rgba(255, 255, 255, .075); --hair-soft: rgba(255, 255, 255, .045);
   --lip: inset 0 1px 0 rgba(255, 255, 255, .055);
-  --r-card: 12px; --r-inner: 8px; --r-pill: 12px;
+  --page: 1288px;                   /* .wrap--wide, which footer.js lines up with */
+  --r-card: 12px; --r-inner: 8px; --r-pill: 999px;
   --accent: var(--red-text);
 
   /* The engine's tokens, mapped onto the house ones. */
@@ -39,6 +53,8 @@
   --sc-track-tight: -0.025em;
   --sc-shadow-color: 350 40% 2%;
   --sc-r-md: var(--r-card);
+  --font-wall: "Noto Sans JP Wall", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
   --sc-z-chrome: 60;
 }
 
@@ -79,13 +95,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* ---------------------------------------------------------------- layout -- */
 .wrap { max-width: 1152px; margin-inline: auto; padding-inline: 24px; }
 .wrap--5 { max-width: 1024px; }
+.wrap--wide { max-width: var(--page); }
 .wrap--3 { max-width: 768px; }
 .wrap--2 { max-width: 672px; }
 .section { padding-block: clamp(80px, 9vw, 112px); }
 .section--surface { background: var(--surface); }
-/* A chisel cut between acts, like the line across the icon's tablet: a dark
-   groove with lamplight on its lower lip. */
-.rule-top { border-top: 1px solid rgba(0, 0, 0, .7); box-shadow: inset 0 1px 0 rgba(255, 225, 196, .07); }
 .intro { max-width: 42rem; margin-bottom: 40px; }
 .intro p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; }
 
@@ -103,13 +117,13 @@ kbd {
 h2 .keys kbd { font-size: .62em; }
 
 /* -------------------------------------------------------------- buttons -- */
-.btn-red, .btn-ghost {
+.btn-red, .btn-ghost, .btn-vellum {
   display: inline-flex; align-items: center; justify-content: center;
   font-weight: 600; text-decoration: none; white-space: nowrap; border: 0; cursor: pointer;
   font-family: inherit; line-height: 1.2;
 }
 .btn-sm { font-size: 13.5px; padding: 7px 14px; }
-.btn-lg { font-size: 15px; padding: 12px 24px; }
+.btn-lg { font-size: 16px; padding: 14px 26px; }
 .btn-block { width: 100%; font-size: 16px; padding: 14px; margin-top: auto; }
 .btn-red {
   background: var(--red); color: var(--on-red);
@@ -121,12 +135,18 @@ h2 .keys kbd { font-size: .62em; }
   border-radius: var(--r-pill); box-shadow: var(--lip);
   transition: transform .22s cubic-bezier(.2, .8, .2, 1), border-color .2s, background .2s;
 }
+/* On plum the red would sink, so the button that sells is the page's ink. */
+.btn-vellum {
+  background: var(--ink); color: #2E101A; border-radius: var(--r-pill);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), background .2s;
+}
 /* Touch screens keep :hover after a tap, which would leave a button lifted. */
 @media (hover: hover) {
   .btn-red:hover { background: var(--red-press); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 26px -8px rgba(192, 84, 79, .55); }
+  .btn-vellum:hover { background: #FFF6E4; transform: translateY(-1px); }
   .btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .2); transform: translateY(-1px); }
 }
-.btn-red:active, .btn-ghost:active { transform: translateY(0) scale(.99); }
+.btn-red:active, .btn-ghost:active, .btn-vellum:active { transform: translateY(0) scale(.99); }
 
 
 /* ------------------------------------------------------------------- nav -- */
@@ -155,47 +175,109 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
+/* The bar sits inside the hero's panel until the page moves. */
+.nav { transform: translateY(10px); transition: transform .5s var(--ease); }
+.nav.scrolled { transform: none; }
 
 /* ------------------------------------------------------------------ hero --
-   A reading lamp over the lectern: React Bits' LightRays, warm, falling from
-   the top centre. It drifts on its own clock and ignores the pointer. */
+   The poster, live: rows of Japanese on plum, one line of it boxed and
+   painted over in English. --u is one unit of a 1440 by 905 layout, so the
+   type, the rows and the gaps keep the poster's proportions at any size. It
+   follows the window's width, but never lets the buttons run past the foot of
+   a short window. */
 .hero {
-  position: relative; min-height: 100svh; display: flex; align-items: center;
-  padding: 112px 24px 96px; overflow: hidden;
+  --u: min(100vw / 1440, 100svh / 800);
+  --row: calc(132 * var(--u));
+  position: relative; margin: 10px; border-radius: 22px; overflow: clip;
+  height: min(100svh - 20px, 900 * var(--u));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: linear-gradient(180deg, var(--plum-top) 0%, var(--plum-mid) 46%, var(--plum-foot) 100%);
 }
-.rays {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  opacity: 0; transition: opacity 1.4s ease .2s;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 92%);
+.hero > * { flex: none; }
+.tall { display: none; }
+/* Each row is wider than the panel and centred on it, so both its ends run off. */
+.wall {
+  margin-top: calc(var(--row) * -.16); font: 900 var(--row)/1.12 var(--font-wall); color: var(--wall);
+  white-space: nowrap; pointer-events: none; -webkit-user-select: none; user-select: none;
 }
-.rays.lit { opacity: .7; }
-.hero__inner { position: relative; z-index: 1; width: 100%; max-width: 1024px; margin-inline: auto; text-align: center; }
-.hero h1 { font-size: clamp(2.3rem, 6.6vw, 4.9rem); margin-bottom: 24px; }
-.hero__lede { max-width: 36rem; margin: 0 auto 36px; font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.6; text-wrap: balance; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.wall p { margin: 0; text-wrap: nowrap; }
+.wall--foot { margin-top: calc(50 * var(--u)); color: #55323B; }
 
-/* The headline arrives in Japanese and is translated in place. Each line is
-   one box with a fixed height and no wrapping, so the swap between scripts
-   never moves anything below it. Forced LTR keeps the scrambled Hebrew and
-   Arabic glyphs from reordering the letters already resolved. */
-.tl { display: inline-block; height: 1.1em; line-height: 1.1; white-space: nowrap; vertical-align: top; unicode-bidi: bidi-override; direction: ltr; }
-.tl-in { animation: tl-in .7s cubic-bezier(.16, 1, .3, 1) both; }
-/* Comes into focus rather than fading in from nothing: the headline is on
-   screen from the first paint, and that's the moment browsers time. */
-@keyframes tl-in { from { transform: translateY(.18em); filter: blur(6px); } to { transform: none; filter: none; } }
-.tl .s { color: var(--mute); }
-/* Each letter lands in lamplight and settles to its final colour, so the
-   sweep follows the translation across the line. */
-.tl .hit { animation: tl-sweep .9s cubic-bezier(.22, 1, .36, 1) both; }
-.tl-red .hit { animation-name: tl-sweep-red; }
-@keyframes tl-sweep { from { color: var(--lamp); text-shadow: 0 0 .35em rgba(255, 225, 196, .45); } to { color: var(--ink); text-shadow: none; } }
-@keyframes tl-sweep-red { from { color: var(--lamp); text-shadow: 0 0 .35em rgba(255, 225, 196, .45); } to { color: var(--red-text); text-shadow: none; } }
+.pick { position: relative; margin-top: calc(34 * var(--u)); padding: calc(44 * var(--u)) calc(52 * var(--u)) calc(50 * var(--u)); }
+.pick__box { position: absolute; inset: 0; border: max(1.5px, calc(2 * var(--u))) solid var(--rose); }
+.hero h1 { font-size: calc(89 * var(--u)); line-height: 1.04; letter-spacing: -.036em; white-space: nowrap; text-wrap: nowrap; }
+/* Room for the tails of y and g, which the painting mask would cut. */
+.pick__en { display: block; padding-block: .12em; margin-block: -.12em; }
+.pick__ja {
+  position: absolute; inset: 0; display: none; place-items: center; margin: 0;
+  font: 900 calc(73 * var(--u))/1.1 var(--font-wall); color: #8C5B66; white-space: nowrap; text-wrap: nowrap;
+  -webkit-user-select: none; user-select: none;
+}
+.pick__bar {
+  margin: calc(12 * var(--u)) 0 0; padding: .45em .95em; border-radius: 10px;
+  font-size: max(12.5px, calc(15 * var(--u))); font-weight: 600; line-height: 1.3; color: #E3B4B4;
+  background: rgba(24, 7, 12, .5); border: 1px solid rgba(248, 234, 210, .13);
+}
+.hero__lede { margin: calc(34 * var(--u)) 0 0; padding-inline: 24px; font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: #E7D0C5; text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: calc(26 * var(--u)); }
+.hero .btn-ghost { background: rgba(255, 255, 255, .07); border-color: rgba(248, 234, 210, .26); box-shadow: none; }
 
-/* Above-the-fold entrances run at load, after the headline. */
-.rise { animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--rise-delay, 0s); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.no-js .rise { animation: none; }
+/* On load a box is dragged over the line, the English is painted across it from
+   the left, and the language bar appears, the way Lector does it. */
+@media (prefers-reduced-motion: no-preference) {
+  .pick__ja { display: grid; }
+  .pick__en, .pick__ja {
+    -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 230% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 230% 100% no-repeat;
+    animation: paint .65s cubic-bezier(.45, .1, .35, 1) 1.2s both;
+  }
+  .pick__ja {
+    -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 55%);
+    mask-image: linear-gradient(90deg, transparent 45%, #000 55%);
+  }
+  .pick__box { animation: drag .75s cubic-bezier(.5, .05, .2, 1) .35s both; }
+  .pick__box::after {
+    content: ""; position: absolute; right: -15px; bottom: -15px; width: 28px; height: 28px;
+    background: linear-gradient(var(--ink), var(--ink)) 50% / 1.5px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 50% / 100% 1.5px no-repeat;
+    animation: let-go .25s ease 1.1s both;
+  }
+  .pick__bar { animation: bar-in .5s var(--ease) 1.65s both; }
+  .wall p { animation: settle 1.4s var(--ease) both; }
+  .wall p:nth-child(even) { --from: -3vw; }
+  @keyframes paint { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  @keyframes drag { from { right: 100%; bottom: 100%; opacity: 0; } 6% { opacity: 1; } to { right: 0; bottom: 0; } }
+  @keyframes let-go { to { opacity: 0; } }
+  @keyframes bar-in { from { opacity: 0; transform: translateY(-6px); } }
+  @keyframes settle { from { transform: translateX(var(--from, 3vw)); } }
+  /* The rows slide past each other as the panel scrolls away. */
+  @supports (animation-timeline: scroll()) {
+    .wall p { animation: settle 1.4s var(--ease) both, slide linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .wall p:nth-child(even) { --to: 9vw; }
+    @keyframes slide { to { translate: var(--to, -9vw) 0; } }
+  }
+}
+/* Tablets held upright: two lines in the box and another row over it. */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .hero { --u: calc(100vw / 820); --row: calc(118 * var(--u)); height: min(100svh - 20px, 1080 * var(--u)); }
+  .tall { display: revert; }
+}
+/* Phones on their side: one row is enough to say it, and the panel runs a
+   little past the screen so the words stay a readable size. */
+@media (max-height: 500px) and (min-width: 601px) {
+  .hero { --u: max(.5px, 100svh / 700); height: calc(790 * var(--u)); }
+  .wall:not(.wall--foot) p:first-child { display: none; }
+  .hero .btn-lg { padding-block: 12px; }
+}
+/* Phones: the poster's tall layout, in units of a 390px screen. */
+@media (max-width: 600px) {
+  .hero { --u: calc(100vw / 390); --row: calc(60 * var(--u)); margin: 6px; border-radius: 18px; height: calc(834 * var(--u)); }
+  .pick { margin-top: calc(22 * var(--u)); padding: calc(22 * var(--u)) calc(20 * var(--u)) calc(26 * var(--u)); }
+  .hero h1 { font-size: calc(45 * var(--u)); }
+  .pick__ja { font-size: calc(37 * var(--u)); line-height: 1.26; }
+  .hero__lede { margin-top: calc(22 * var(--u)); font-size: 16.5px; }
+  .hero__actions { margin-top: calc(22 * var(--u)); gap: 10px; }
+  .wall--foot { margin-top: calc(36 * var(--u)); }
+}
 
 /* ------------------------------------------------------------ media slots -- */
 .frame { background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); border-radius: var(--r-card); padding: 6px; margin: 0; }
@@ -203,47 +285,56 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .slot > video, .slot > img, .slot > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .slot .en { position: absolute; inset: 0; }
 .slot .en img { width: 100%; height: 100%; object-fit: cover; }
-.compare { aspect-ratio: 1600 / 1000; }
+.compare { aspect-ratio: 1180 / 800; }
 .slot video[data-sc-scrub] { position: absolute; inset: 0; }
+/* The engine drops the still once the clip has loaded. Kept behind it, a Mac
+   too busy to decode shows the first frame instead of a black stage. */
+.sc-has-clip .sc-stage__poster { opacity: 1; }
 
-.demo__stage { display: grid; align-content: center; padding: 84px 24px 24px; }
+.demo__stage { display: grid; align-content: center; justify-items: center; gap: 24px; padding: 88px 24px 24px; }
+.demo__say { text-align: center; font-size: clamp(1.55rem, 2.7vw, 2.4rem); }
 /* On a short screen, such as a phone on its side, the frame narrows to the
    slot's height-capped width so the bezel never runs past the picture. */
 .demo { --demo-ar: 1728 / 1080; }
-.demo__frame { width: min(1024px, 100%, (100svh - 132px) * (var(--demo-ar)) + 14px); margin-inline: auto; }
-.demo__slot { aspect-ratio: var(--demo-ar); max-height: calc(100svh - 132px); }
+.demo__frame { width: min(1240px, 100%, (100svh - 206px) * (var(--demo-ar)) + 14px); }
+.demo__slot { aspect-ratio: var(--demo-ar); }
 
 /* ---------------------------------------------------------------- unease --
-   A drum of examples. Each face's position on the wheel is k, from -1 (still
-   below, face down) through 0 (front, upright) to 1 (gone over the top). k is
-   the act's progress scaled so face 0 is front at p = 0 and the last face is
-   front at p = 1 and holds there. */
-.unease__stage { display: grid; align-content: center; }
-.unease .wrap { padding-left: max(24px, 14vw); }
-.unease__lede { margin: 0 0 56px; max-width: 22ch; font-size: clamp(1.4rem, 2.6vw, 2.1rem); color: var(--body); font-weight: 700; }
+   A drum of examples, one to a face. A face's position on the wheel is k, from
+   -1 (still below) through 0 (front, upright) to 1 (gone over the top). x is
+   the act's progress in faces; k holds at 0 around the front of each face and
+   turns between them. Faces are --h tall and 70 degrees apart on an axis
+   (h/2)/tan(35deg) behind them, so each one meets the next at its edge, like a
+   prism, and two never lie on top of each other. */
+.unease__stage { display: grid; align-content: center; padding-top: 60px; }
+.unease .wrap { width: 100%; }
+.unease__lede { margin: 0 0 clamp(44px, 8.4vw, 124px); font-size: clamp(1.25rem, 2.1vw, 1.75rem); letter-spacing: -.015em; color: var(--body); font-weight: 700; }
 .drum {
+  --h: 2.2em;
   position: relative; list-style: none; margin: 0; padding: 0;
-  height: 3.2em; font-size: clamp(2.4rem, 5.2vw, 4.6rem);
-  perspective: 1100px; perspective-origin: 30% 50%;
+  height: var(--h); font-size: clamp(2.7rem, 8.8vw, 8.2rem);
+  perspective: 1500px; perspective-origin: 30% 50%;
 }
 .drum li {
-  --k: clamp(-1, var(--sc-p, 0) * var(--n) - var(--i), 1);
-  position: absolute; inset-inline: 0; top: 0; margin: 0; max-width: 14ch;
-  line-height: 1.04; letter-spacing: -0.025em; color: var(--ink);
-  transform-origin: 50% 50%;
-  transform: translate3d(0, calc(var(--k) * -1.1em), 0) rotateX(calc(var(--k) * -78deg));
+  --x: calc(var(--sc-p, 0) * var(--n) - var(--i));
+  --k: calc(clamp(0, (var(--x) - .22) / .56, 1) - clamp(0, (-.22 - var(--x)) / .56, 1));
+  position: absolute; inset: 0; margin: 0;
+  line-height: 1; letter-spacing: -.035em; color: var(--ink); white-space: nowrap;
+  transform-origin: 50% 50% calc(var(--h) * -.714);
+  transform: rotateX(calc(var(--k) * 70deg));
   opacity: calc(1 - var(--k) * var(--k));
   backface-visibility: hidden; will-change: transform, opacity;
 }
+.drum li span { display: block; margin-bottom: .1em; font: 900 .94em/1.1 var(--font-wall); letter-spacing: 0; color: #4E2833; white-space: nowrap; }
 .drum li.red { color: var(--red-text); }
 .no-js .drum { height: auto; }
-.no-js .drum li { position: static; transform: none; opacity: 1; }
+.no-js .drum li { position: static; transform: none; opacity: 1; white-space: normal; }
 .no-js .drum li + li { margin-top: 10px; }
 
 /* ------------------------------------------------------------------ grab -- */
 .grab__stage {
-  display: grid; grid-template-columns: 4fr 8fr; align-items: center; gap: 56px;
-  padding: 100px 24px 48px; max-width: 1152px; margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); align-items: center; gap: 56px;
+  padding: 92px 24px 40px; max-width: 1288px; margin-inline: auto;
 }
 .grab__copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .grab__copy p { margin: 20px 0 0; max-width: 30rem; font-size: 16px; line-height: 1.65; }
@@ -251,62 +342,86 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .grab__slot { aspect-ratio: var(--grab-ar); }
 .grab__slot .sc-stage__poster, .demo__slot .sc-stage__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* --------------------------------------------------------------- instead -- */
-.instead__stage { display: grid; place-items: center; padding-inline: 24px; }
-.instead__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; margin: 0; }
-.instead__word { font-size: clamp(1.8rem, 3.6vw, 3rem); color: var(--ink); letter-spacing: -0.02em; }
-.keycaps { display: inline-flex; gap: 12px; }
-.keycap {
-  display: inline-grid; place-items: center;
-  width: clamp(4rem, 9vw, 6.5rem); height: clamp(4rem, 9vw, 6.5rem); padding: 0;
-  border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1); border-bottom-width: 3px;
-  font: 800 clamp(1.8rem, 4vw, 3rem)/1 var(--sc-font-display);
-  color: var(--red-text); background: linear-gradient(180deg, var(--card), var(--surface));
-  box-shadow: var(--lip), var(--sc-e2);
-}
-
 /* ------------------------------------------------------------------ peak -- */
 .peak__media { position: absolute; inset: 0; }
+/* The keys, over the page until they're pressed. They ride in with it, so they
+   have been on screen for a full scroll by the time the page stops, and go
+   down as soon as it does. */
+.peak__keys {
+  --gone: clamp(0, (var(--sc-p, 0) - .08) / .05, 1);
+  position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+  background: rgba(29, 8, 15, .84); opacity: calc(1 - var(--gone)); pointer-events: none;
+}
+.peak__keys p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 40px; margin: 0; color: var(--ink); font-size: clamp(2.2rem, 5.4vw, 5rem); letter-spacing: -.03em; }
+.keycaps { display: inline-flex; gap: 14px; }
+.keycap {
+  --down: clamp(0, (var(--sc-p, 0) - .02) / .035, 1);
+  display: inline-grid; place-items: center;
+  width: clamp(4.2rem, 9.4vw, 8.4rem); height: clamp(4.2rem, 9.4vw, 8.4rem); padding: 0;
+  border-radius: 22%; border: 1px solid rgba(248, 234, 210, .2);
+  font: 800 clamp(1.9rem, 4.3vw, 3.9rem)/1 var(--sc-font-display); letter-spacing: 0;
+  color: var(--ink); background: linear-gradient(180deg, #5E2B3A, #3E1826);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 calc((1 - var(--down)) * 10px) 0 #240C14, 0 calc((1 - var(--down)) * 22px + 4px) 34px rgba(0, 0, 0, .45);
+  transform: translateY(calc(var(--down) * 10px - 5px));
+}
 .peak__media .done { position: absolute; inset: 0; z-index: 1; opacity: 0; }
 .peak__media .done img { width: 100%; height: 100%; object-fit: cover; }
-/* The band only exists once the translation has landed and the copy arrives,
-   so the paint itself is seen unobscured. */
-.peak__scrim {
-  z-index: 3;
-  background: linear-gradient(to top,
-    color-mix(in oklab, var(--canvas) 97%, transparent) 0%,
-    color-mix(in oklab, var(--canvas) 92%, transparent) 30%,
-    color-mix(in oklab, var(--canvas) 60%, transparent) 46%,
-    transparent 62%);
-  opacity: clamp(0, (var(--sc-p, 0) - 0.6) / 0.1, 1);
+/* Once the article is in English the copy arrives the way Lector would put it
+   there: the page's sidebar is painted out in the page's own colour, and the
+   words are set in its column, on the article headline's line. --cw is how
+   wide the clip is drawn to cover the stage, and everything here is placed in
+   it, so it stays on the column at any window shape. */
+.peak__stage { --cw: max(100vw, 100svh * 1555 / 1080); }
+.peak__paint {
+  position: absolute; z-index: 3; left: calc(50% + var(--cw) * .188); right: 0; top: calc(50% - var(--cw) * .2812); bottom: 0;
+  /* Safari draws the clip's paper as #D0CFCB and Chrome as #CAC8C4. */
+  background: linear-gradient(to right, rgba(205, 203, 199, 0), #CDCBC7 calc(var(--cw) * .012));
+  clip-path: inset(0 calc((1 - clamp(0, (var(--sc-p, 0) - .65) / .07, 1)) * 100%) 0 0);
 }
-.peak__copy { position: absolute; z-index: 4; inset-inline: 24px; bottom: clamp(3rem, 10vh, 7rem); max-width: 40rem; margin-inline: auto; left: max(24px, calc(50% - 512px)); }
-.peak__copy h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
-.peak__copy p { margin: 16px 0 0; color: var(--ink); font-size: 16px; line-height: 1.65; }
+.peak__copy {
+  position: absolute; z-index: 4; left: calc(50% + var(--cw) * .2042); width: calc(var(--cw) * .262);
+  top: max(92px, calc(50% - var(--cw) * .2223));
+}
+.peak__copy h2 { font-size: calc(var(--cw) * .031); color: #181613; }
+.peak__copy p { margin: calc(var(--cw) * .016) 0 0; color: #37332E; font-size: clamp(15px, calc(var(--cw) * .0118), 22px); line-height: 1.6; }
+/* Without the engine nothing pins the stage or presses the keys: it is the
+   translated page with its copy beside it. */
+.no-js .peak__stage { --cw: 100vw; position: relative; aspect-ratio: 1555 / 1080; }
+.no-js .peak__media { overflow: hidden; }
+.no-js .peak__keys { display: none; }
+.no-js .peak__media .done { opacity: 1; }
+.no-js .peak__paint { clip-path: none; }
 
 /* ---------------------------------------------------------------- layout -- */
-/* A ledger: the fact on the left, the text before and after on the right. */
-.facts { margin-top: 32px; }
-.fact { display: grid; grid-template-columns: 5fr 6fr; gap: 8px 40px; align-items: center; padding: 18px 0; }
-.fact h3 { margin-bottom: 2px; font-size: 16px; }
-.fact p { margin: 0; font-size: 14.5px; line-height: 1.55; }
-.fact .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 17px; color: var(--body); }
-.ex > :last-child { color: var(--ink); }
-.ex-to { font-style: normal; color: var(--red-text); }
-.ex em { font-style: normal; font-weight: 600; color: var(--red-text); }
-.ex s { text-decoration-color: var(--red-text); color: var(--mute); }
-.ex-h { font-size: 19px; font-weight: 700; }
-.ex-btn { padding: 3px 14px; border-radius: 7px; font-size: 14.5px; font-weight: 500; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+.inplace { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; align-items: center; }
+.inplace .intro { margin-bottom: 0; order: 1; }
+.compare { margin: 0; border-radius: 20px; }
+/* Cropped to the window and its language bar; both layers share the crop. */
+.slot.compare img { position: absolute; max-width: none; width: 135.6%; height: 125%; left: -17.8%; top: -10%; }
+/* One cell per fact: the text before it, dim, and after it, in ink. */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 56px; }
+.fact { display: flex; flex-direction: column; padding: 28px 26px 26px; border-radius: 20px; background: var(--elevated); }
+.fact h3 { margin-bottom: 4px; font: 700 18px/1.25 var(--sc-font-display); letter-spacing: -.01em; }
+.fact .body { margin: 0; font-size: 15px; line-height: 1.5; }
+.ex { display: grid; gap: 5px; align-content: start; justify-items: start; min-height: 96px; margin: 0 0 26px; font-size: 21px; line-height: 1.3; letter-spacing: -.01em; color: #94706F; }
+.ex b { font-weight: 650; color: var(--ink); }
+.ex em { font-style: normal; color: var(--red-text); }
+.ex s { text-decoration-color: var(--red-text); }
+.ex-h { font-weight: 700; font-size: 25px; letter-spacing: -.02em; }
+.ex-h b { font-weight: 750; }
+.ex-btn { gap: 8px; font-size: 16px; }
+.ex-btn > * { padding: 5px 18px; border-radius: 8px; font-weight: 550; background: rgba(255, 255, 255, .06); }
+.ex-btn b { background: rgba(255, 255, 255, .13); }
 /* The right edge the line is set against. */
-.ex-rtl { padding-right: 10px; border-right: 2px solid var(--red-text); }
-.ex rt { font-size: 11px; color: var(--red-text); }
-.ex kbd { font-size: 12px; color: var(--red-text); }
+.ex-rtl { justify-items: end; padding-right: 12px; border-right: 2px solid var(--rose); }
+.ex rt { font-size: 12px; color: var(--red-text); }
+.ex kbd { margin-left: 4px; font-size: 13px; color: var(--red-text); vertical-align: 2px; }
 
 /* ------------------------------------------------------------- languages -- */
 /* overflow-x: clip keeps the slab's lamp glow from widening the page on a
    phone without turning the section into a scroller. */
 #languages { overflow-x: clip; }
-.lang-head { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 56px; align-items: center; margin-bottom: 64px; }
+.lang-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 72px; align-items: center; margin-bottom: 72px; }
 .scripts { display: flex; flex-wrap: wrap; gap: .25em .9em; margin: 0 0 64px; font-size: clamp(1.45rem, 3.2vw, 2.25rem); line-height: 1.35; color: var(--ink); }
 .lang-head .scripts { margin-bottom: 0; }
 .scripts span { white-space: nowrap; }
@@ -337,9 +452,9 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 .slab__face [dir="rtl"] span { clip-path: inset(0 0 0 100%); }
 .slab.cut .slab__face span { animation: carve .7s cubic-bezier(.3, .7, .2, 1) forwards; animation-delay: calc(var(--i) * .32s); }
 @keyframes carve { to { clip-path: inset(0 0 0 0); } }
-.row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 14px 0; }
-.row b { font-family: var(--sc-font-display); font-size: 17px; font-weight: 700; color: var(--ink); }
-.row p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 62ch; }
+.rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); }
+.row b { font-family: var(--sc-font-display); font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.row p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
 
 /* --------------------------------------------------------------- privacy --
    The Mac drawn as a boundary. The four steps happen inside it; the three
@@ -375,20 +490,22 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 
 /* --------------------------------------------------------------- pricing -- */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-.plan { display: flex; flex-direction: column; padding: 28px; border-radius: var(--r-card); background: var(--canvas); border: 1px solid var(--hair); box-shadow: var(--lip); }
-.plan h3 { font-size: 19px; font-weight: 700; margin-bottom: 20px; }
+.plan { display: flex; flex-direction: column; padding: 32px; border-radius: 24px; background: var(--elevated); }
+.plan h3 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
 .price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 24px; }
-.price .mute { font-size: 14px; }
-.price-num { font-family: var(--sc-font-display); font-weight: 800; font-size: 48px; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
-.price-lit {
-  background: linear-gradient(168deg, color-mix(in srgb, var(--red) 14%, var(--surface)), var(--surface) 60%);
-  border-color: color-mix(in srgb, var(--red) 34%, transparent);
-}
+.price .mute { font-size: 17px; }
+.price-num { font-family: var(--sc-font-display); font-weight: 800; font-size: clamp(54px, 5.4vw, 68px); letter-spacing: -.035em; line-height: 1; color: var(--ink); }
+/* The plan that translates is the hero's plum. */
+.price-lit { background: linear-gradient(170deg, #6B3041, #451D2A 52%, #331220); }
+.price-lit .p-row, .price-lit .price .mute { color: #EBD3C8; }
+.price-lit .p-row::before { background: #F0B9B0; }
 .plan__rows { margin-bottom: 28px; flex: 1; }
-.p-row { display: flex; gap: 11px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hair-soft); font-size: 15px; line-height: 1.55; color: var(--body); }
-.p-row:first-child { border-top: none; }
-.p-row::before { content: "✓"; flex: none; font-size: 13px; color: var(--red-text); }
-.p-row.no::before { content: "–"; color: var(--mute); }
+.p-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; font-size: 16px; line-height: 1.5; color: var(--body); }
+.p-row::before {
+  content: ""; flex: none; width: 16px; height: 16px; background: var(--red-text);
+  -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.6l3.2 3.2L13 5'/%3E%3C/svg%3E");
+}
 .p-row b { color: var(--ink); font-weight: 600; }
 .faq details p a { color: var(--red-text); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
@@ -426,7 +543,12 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 }
 @media (max-width: 860px) {
   .plans { grid-template-columns: 1fr; }
-  .unease .wrap { padding-left: 24px; }
+  .inplace { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .inplace .intro { order: 0; }
+  /* Someone who taps Buy lands on the plan that translates, not on $0. */
+  .plans .price-lit { order: -1; }
+  .plans .plan:first-child { order: 1; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
   .lang-head { grid-template-columns: 1fr; gap: 48px; }
   .slab { width: min(100%, 360px); justify-self: center; }
   /* The steps go two by two. */
@@ -446,17 +568,41 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
   .nav { top: 10px; }
   .nav-pill { height: 50px; }
   .nav-download { display: none; }
-  .hero { padding: 96px 20px 72px; }
-  .hero h1 { font-size: clamp(2.2rem, 10vw, 2.9rem); }
   .demo__stage { padding-inline: 16px; }
   .grab__stage { padding-inline: 16px; }
-  /* Crop the settings comparison to the window and its language chip, so the
-     labels stay legible at phone width. Both layers share the crop. */
-  .compare { aspect-ratio: 1120 / 780; }
-  .slot.compare img { position: absolute; max-width: none; width: 142.857%; height: 128.205%; left: -21.429%; top: -11.538%; }
-  .instead__line { gap: 16px; }
-  .row { grid-template-columns: 1fr; gap: 6px; }
-  .fact { grid-template-columns: 1fr; padding: 16px 0; }
+  /* A phone's screen is mostly empty around one line, so here the drum lies
+     flat: the lines wait under the one being read and move up in turn. --t is
+     how many have gone by, holding on each as the faces do on a wider screen,
+     and --o is how far down a line still is. The last line stays hidden until
+     it is next. */
+  .unease__stage { align-content: start; padding-top: max(112px, 17svh); }
+  .unease__lede { margin-bottom: 60px; font-size: 1.6rem; line-height: 1.15; }
+  .drum {
+    --x: calc(var(--sc-p, 0) * var(--n));
+    --t: calc(clamp(0, (var(--x) - .22) / .56, 1) + clamp(0, (var(--x) - 1.22) / .56, 1) + clamp(0, (var(--x) - 2.22) / .56, 1) + clamp(0, (var(--x) - 3.22) / .56, 1));
+    --h: 3.3em; font-size: 13.8vw;
+  }
+  .drum li {
+    --o: calc(var(--i) - var(--t)); --gate: 1;
+    white-space: normal; text-wrap: balance;
+    transform: translateY(calc(var(--o) * 46vw));
+    opacity: calc(clamp(0, 1 + 3 * var(--o), 1) / (1 + 2.6 * max(0, var(--o))) * var(--gate));
+  }
+  .drum li.red { --gate: clamp(0, 2 - var(--o), 1); }
+  .drum li span { margin-bottom: .2em; font-size: .68em; }
+  /* The acts are shorter too; the engine sets their heights inline. */
+  .demo { height: 230svh !important; }
+  .unease { height: 220svh !important; }
+  .grab { height: 230svh !important; }
+  .peak { height: 270svh !important; }
+  .peak__keys p { gap: 16px; }
+  .keycaps { gap: 10px; }
+  .rows { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .facts { gap: 10px; }
+  .fact { padding: 20px 18px; border-radius: 18px; }
+  .fact h3 { font-size: 17px; }
+  .ex { min-height: 84px; margin-bottom: 18px; font-size: 18px; }
+  .ex-h { font-size: 20px; }
   .foot { justify-content: center; text-align: center; }
 }
 /* Full bleed on a screen taller than 4:3, the newspaper would be cropped to a
@@ -464,13 +610,31 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
    Frame it at its own shape instead, with the copy beside or beneath it. */
 @media (max-aspect-ratio: 4 / 3), (max-height: 520px) and (orientation: landscape) {
   .peak__stage { display: grid; align-content: center; gap: 28px; padding: 84px 23px 24px; }
+  .no-js .peak__stage { aspect-ratio: auto; }
   .peak__media {
     position: relative; inset: auto; aspect-ratio: 1556 / 1080;
     border-radius: var(--r-inner); overflow: hidden; background: var(--elevated);
     box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--hair);
   }
-  .peak__scrim { display: none; }
-  .peak__copy { position: static; inset: auto; margin: 0; max-width: none; }
+  .peak__paint { display: none; }
+  .peak__copy { position: static; width: auto; }
+  .peak__copy h2 { font-size: clamp(1.7rem, 2.9vw, 2.9rem); color: var(--ink); }
+  .peak__copy p { margin-top: 16px; color: var(--ink); font-size: 16px; line-height: 1.65; }
+}
+/* On a phone the whole menu is 7px type. The frame shows a taller, closer
+   part of it, and moves to the right end of the line once it's in English. */
+@media (max-width: 600px) {
+  .demo { --pan: clamp(0, (var(--sc-p, 0) - .7) / .22, 1); }
+  .demo__slot { --zoom: 1.78; aspect-ratio: .9; }
+  .demo .demo__slot :is(.sc-stage__poster, video) { width: calc(100% * var(--zoom)); max-width: none; right: auto; transform: translateX(calc(var(--pan) * -100% * (1 - 1 / var(--zoom)))); }
+}
+/* On a phone, only the article, so its type is large enough to read. */
+@media (max-width: 600px) {
+  .peak__media { aspect-ratio: 1; margin-inline: -23px; border-radius: 0; box-shadow: none; }
+  .peak__media :is(img, video) { object-position: 0 0; }
+  /* The recipe is in the middle of its frame; a closer crop loses only the desk. */
+  .grab__slot { --zoom: 1.37; aspect-ratio: 1.05; }
+  .grab .grab__slot :is(.sc-stage__poster, video) { left: -18.5%; width: calc(100% * var(--zoom)); height: auto; max-width: none; right: auto; bottom: auto; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .peak__stage { grid-template-columns: 7fr 5fr; align-items: center; padding: 80px 31px 16px; }
@@ -488,11 +652,11 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(20, 14, 13, .58); }
 
 /* ------------------------------------------------------- reduced motion -- */
 @media (prefers-reduced-motion: reduce) {
-  .rays { display: none; }
-  .rise, .tl-in, .tl .hit { animation: none; }
   .peak__media .done { opacity: 1; }
-  .drum li { transform: none; }
+  .peak__keys { display: none; }
+  /* One line gives way to the next in a single step, half way between them. */
+  .drum li { transform: none; opacity: clamp(0, (.5001 - max(var(--k), -1 * var(--k))) * 10000, 1); }
   .slab .slab__face span, .slab.cut .slab__face span { clip-path: none; animation: none; }
-  .btn-red, .btn-ghost { transition: none; }
+  .btn-red, .btn-ghost, .btn-vellum, .nav, .nav-actions { transition: none; }
   .wires li::before { transition: none; }
 }

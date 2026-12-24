@@ -27,9 +27,10 @@
 <meta name="twitter:description" content="Copy or translate the text in any part of your Mac's screen, from game menus to video subtitles.">
 <meta name="twitter:image" content="https://wodiom.com/lector/assets/lector-og.jpg?v=2">
 <link rel="preload" href="./assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/noto-sans-jp-900-wall.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/lector.css?v=9">
+<link rel="stylesheet" href="./assets/lector.css?v=10">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="/assets/polar-checkout.css?v=1">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -60,6 +61,7 @@
   ]
 }
 </script>
+<script src="/assets/open.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- Opens the Polar checkout links marked data-polar-checkout in an overlay on this page. Without it they open Polar's own page. -->
 <script defer data-auto-init src="/assets/polar-checkout-0.6.0.js"></script>
@@ -127,52 +129,49 @@
 
 <main id="main">
 
-<!-- HERO: a reading lamp over the lectern, the headline translated in place -->
-<section id="top" class="hero">
-  <canvas class="rays" id="hero-rays" aria-hidden="true"></canvas>
-  <div class="hero__inner">
-    <h1 id="hero-h1">
-      <span class="tl" lang="en" data-src="どの画面も読める。" data-src-lang="ja">Read any screen.</span><br>
-      <span class="tl tl-red red" lang="en" data-src="あなたの言語で。" data-src-lang="ja">In your language.</span>
-    </h1>
-    <script>
-      // Runs before first paint, so the headline is drawn in Japanese from the
-      // start and never flashes English first. Without this script, or under
-      // reduced motion, the English stays as written.
-      (function () {
-        try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
-        var h1 = document.getElementById('hero-h1');
-        var lines = h1.querySelectorAll('.tl');
-        h1.setAttribute('aria-label', 'Read any screen. In your language.');
-        for (var i = 0; i < lines.length; i++) {
-          var l = lines[i];
-          l.setAttribute('aria-hidden', 'true');
-          l.dataset.text = l.textContent;
-          l.lang = l.dataset.srcLang;
-          l.textContent = l.dataset.src;
-          l.classList.add('tl-in');
-          l.style.animationDelay = (0.1 + i * 0.12) + 's';
-        }
-        h1.dataset.translate = '1';
-      })();
-    </script>
-    <p class="hero__lede rise" style="--rise-delay: .45s">Lector is a menu-bar app that copies any text on your Mac's screen, or translates it in place.</p>
-    <div class="hero__actions rise" style="--rise-delay: .55s">
-      <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn-ghost btn-lg">Download</a>
-      <a href="#pricing" class="btn-red btn-lg">Buy</a>
-    </div>
+<!-- HERO: Lector's poster, live. A wall of Japanese; a box is dragged around one
+     line of it, and that line is painted over in English. The English is the
+     heading from the first byte: the Japanese on top of it is decoration, only
+     there while the animation runs. The rows are drawn in a 75-glyph subset of
+     Noto Sans JP (see lector.css), so new words here need a new subset. -->
+<section id="top" class="hero" data-poster aria-labelledby="hero-h1">
+  <div class="wall" lang="ja" aria-hidden="true">
+    <p>画面の文字には、選択できないものも多い。</p>
+    <p>ゲームのメニュー、スキャンしたPDF、動画の字幕、画像の中の文字。</p>
+    <p class="tall">ショートカットひとつで、翻訳がその場に現れる。</p>
+  </div>
+  <div class="pick">
+    <h1 id="hero-h1"><span class="pick__en">Read any screen. <br class="tall">In your language.</span></h1>
+    <p class="pick__ja" lang="ja" aria-hidden="true"><span>どの画面も読める。<br class="tall">あなたの言語で。</span></p>
+    <span class="pick__box" aria-hidden="true"></span>
+  </div>
+  <p class="pick__bar" aria-hidden="true">Japanese → English</p>
+  <p class="hero__lede">Lector is a menu-bar app that copies any text on your Mac's screen, or translates it in place.</p>
+  <div class="hero__actions">
+    <a href="https://github.com/Wodiom/Lector/releases/latest/download/Lector.dmg" class="btn-ghost btn-lg">Download free</a>
+    <a href="#pricing" class="btn-vellum btn-lg">Buy from $9</a>
+  </div>
+  <div class="wall wall--foot" lang="ja" aria-hidden="true">
+    <p>ショートカットひとつで、翻訳がその場に現れる。</p>
+    <p>画面の文字には、選択できないものも多い。</p>
+    <p>ゲームのメニュー、スキャンしたPDF、動画の字幕、画像の中の文字。</p>
   </div>
 </section>
 
 <!-- DEMO: the game menu, translated under the hand. The clip ends when the
      pin does and holds its last frame on the way out. Its sources wait in
      data-src until the page has loaded (lector.js), so the clip doesn't
-     download alongside the page. -->
-<section id="demo" class="demo" data-sc-act="scrub" data-sc-span="2.8" data-sc-dwell="0.3" data-sc-clip-map="travel" aria-label="Lector translating a game menu">
+     download alongside the page. On phones the frame is a closer crop, and
+     once the English lands it moves across to the end of the line. -->
+<section id="demo" class="demo" data-sc-act="scrub" data-sc-span="2.2" data-sc-clip-map="travel" aria-labelledby="demo-h">
   <div data-sc-stage class="demo__stage">
+    <h2 id="demo-h" class="demo__say">Press <span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>1</kbd></span> and draw a box.</h2>
     <figure class="frame demo__frame">
       <div class="slot demo__slot">
         <picture>
+          <!-- Reduced motion never loads the clip, so it gets the finished frame. -->
+          <source media="(prefers-reduced-motion: reduce) and (max-width: 720px)" srcset="./assets/lector-demo-done-m.webp">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lector-demo-done.webp">
           <source media="(max-width: 720px)" srcset="./assets/lector-demo-poster-m.webp">
           <img class="sc-stage__poster" src="./assets/lector-demo-poster.webp" width="1728" height="1080" alt="A Japanese RPG menu on a Mac, before Lector translates it.">
         </picture>
@@ -182,27 +181,27 @@
   </div>
 </section>
 
-<!-- The text that will not select -->
-<section class="unease rule-top" data-sc-act="pin" data-sc-span="3.6">
+<!-- The text that will not select. One example at a time: scroll rolls the
+     drum, each face driven from the act's progress in CSS, so the hand is the
+     only clock. Over each example is the same thing in Japanese, from the
+     hero's wall. -->
+<section class="unease" data-sc-act="pin" data-sc-span="2.4">
   <div data-sc-stage class="unease__stage">
-    <div class="wrap">
+    <div class="wrap wrap--wide">
       <p class="unease__lede sc-display">A lot of the text on your screen can't be selected.</p>
-      <!-- One example at a time. Scroll rolls the drum; each face is driven
-           from the act's progress in CSS, so the hand is the only clock. -->
-      <ul class="drum" style="--n: 5" aria-label="What Lector reads">
-        <li class="sc-display" style="--i: 0">Game menus.</li>
-        <li class="sc-display" style="--i: 1">Scanned PDFs.</li>
-        <li class="sc-display" style="--i: 2">Video subtitles.</li>
-        <li class="sc-display" style="--i: 3">Text inside images.</li>
-        <li class="sc-display" style="--i: 4">Every app in a language you don't read.</li>
-        <li class="sc-display red" style="--i: 5">Lector reads any of it.</li>
+      <ul class="drum" style="--n: 4" aria-label="What Lector reads">
+        <li class="sc-display" style="--i: 0"><span lang="ja" aria-hidden="true">ゲームのメニュー。</span>Game menus.</li>
+        <li class="sc-display" style="--i: 1"><span lang="ja" aria-hidden="true">スキャンしたPDF。</span>Scanned PDFs.</li>
+        <li class="sc-display" style="--i: 2"><span lang="ja" aria-hidden="true">動画の字幕。</span>Video subtitles.</li>
+        <li class="sc-display" style="--i: 3"><span lang="ja" aria-hidden="true">画像の中の文字。</span>Text inside images.</li>
+        <li class="sc-display red" style="--i: 4"><span lang="ja" aria-hidden="true">どの画面も読める。</span>Lector reads any of it.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <!-- HOW: ⌘⇧2 under the hand -->
-<section id="how" class="grab rule-top" data-sc-act="scrub" data-sc-span="2.8" data-sc-dwell="0.3" data-sc-clip-map="travel">
+<section id="how" class="grab" data-sc-act="scrub" data-sc-span="2.6" data-sc-dwell="0.3" data-sc-clip-map="travel">
   <div data-sc-stage class="grab__stage">
     <div class="grab__copy" data-sc-cue="0 1 0 0">
       <h2><span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>2</kbd></span> copies it.</h2>
@@ -211,6 +210,8 @@
     <figure class="frame grab__frame">
       <div class="slot grab__slot">
         <picture>
+          <source media="(prefers-reduced-motion: reduce) and (max-width: 720px)" srcset="./assets/lector-grab-done-m.webp">
+          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lector-grab-done.webp">
           <source media="(max-width: 720px)" srcset="./assets/lector-grab-poster-m.webp">
           <img class="sc-stage__poster" src="./assets/lector-grab-poster.webp" width="1555" height="1080" alt="A scanned cookbook page on a Mac, before Lector copies from it.">
         </picture>
@@ -220,22 +221,10 @@
   </div>
 </section>
 
-<!-- A breath, then the keys. The line holds until the newspaper slides over it. -->
-<section class="instead" data-sc-act="pin" data-sc-span="2.2">
-  <div data-sc-stage class="instead__stage">
-    <p class="instead__line">
-      <span class="sc-display instead__word" data-sc-cue="0.08">Or press</span>
-      <span class="keycaps">
-        <kbd class="keycap" data-sc-cue="0.12">⌘</kbd>
-        <kbd class="keycap" data-sc-cue="0.16">⇧</kbd>
-        <kbd class="keycap" data-sc-cue="0.2">1</kbd>
-      </span>
-    </p>
-  </div>
-</section>
-
-<!-- The peak: a French front page becomes English under the hand -->
-<section class="peak" data-sc-act="scrub" data-sc-span="3.6" data-sc-dwell="0.45" data-sc-clip-map="travel">
+<!-- The peak: a French front page becomes English under the hand. The keys
+     stand over the page as it arrives and go down at the moment the clip's
+     crosshair appears, which is what pressing them does. -->
+<section class="peak" data-sc-act="scrub" data-sc-span="2.7" data-sc-clip-map="travel">
   <div data-sc-stage class="peak__stage">
     <div class="peak__media">
       <picture>
@@ -248,65 +237,70 @@
         <source media="(max-width: 720px)" srcset="./assets/lector-translate-done-m.webp">
         <img src="./assets/lector-translate-done.webp" width="1555" height="1080" alt="" aria-hidden="true" loading="lazy">
       </picture>
+      <div class="peak__keys">
+        <p>
+          <span class="sc-display">Or press</span>
+          <span class="keycaps"><kbd class="keycap">⌘</kbd><kbd class="keycap">⇧</kbd><kbd class="keycap">1</kbd></span>
+        </p>
+      </div>
     </div>
-    <div class="sc-scrim peak__scrim" aria-hidden="true"></div>
-    <div class="peak__copy" data-sc-cue="0.66">
-      <h2><span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>1</kbd></span> paints the translation over the page.</h2>
-      <p class="body">Each paragraph is rewritten in place, at the size and weight of the original. Copy from it like any other text.</p>
+    <div class="peak__paint" aria-hidden="true"></div>
+    <div class="peak__copy" data-sc-cue="0.72">
+      <h2>It paints the translation over the page.</h2>
+      <p class="body">Each paragraph is rewritten in place. Copy from it like any other text.</p>
     </div>
   </div>
 </section>
 
-<!-- LAYOUT: looks like the original -->
-<section id="layout" class="section section--surface" data-sc-act="flow">
-  <div class="wrap wrap--5">
-    <div class="intro" data-sc-in data-sc-stagger="70">
-      <h2>The translation sits where the text was.</h2>
-      <p class="body">It works the same in a native window as on a web page: each paragraph is covered in its own background color and rewritten in a matching text color.</p>
-    </div>
-
-    <figure class="frame" data-sc-in>
-      <div class="slot compare">
+<!-- LAYOUT: looks like the original. The window translates beside the heading,
+     then one cell per fact, with the text before and after drawn large. -->
+<section id="layout" class="section" data-sc-act="flow">
+  <div class="wrap wrap--wide">
+    <div class="inplace">
+      <div class="intro" data-sc-in data-sc-stagger="70">
+        <h2>In app windows too, label by label.</h2>
+        <p class="body">Each one is covered in its own background color and rewritten in a matching text color, so the window still looks like itself.</p>
+      </div>
+      <figure class="slot compare" data-sc-in>
         <img src="./assets/lector-settings-de.webp" width="1600" height="1000" alt="macOS Archive Utility's settings window in German." loading="lazy" decoding="async">
-        <div class="en" data-sc-reveal="left" data-sc-reveal-at="0.22 0.5">
+        <div class="en" data-sc-reveal="left" data-sc-reveal-at="0.16 0.36">
           <img src="./assets/lector-settings-en.webp" width="1600" height="1000" alt="The same window with every label translated to English, in place." loading="lazy" decoding="async">
         </div>
-      </div>
-    </figure>
+      </figure>
+    </div>
 
-    <!-- One row per fact: the title, one line, and the text before and after. -->
     <div class="facts" data-sc-in data-sc-stagger="50">
       <div class="fact">
-        <div><h3>Headings stay headings</h3><p class="body">Same size, same weight, same order.</p></div>
-        <p class="ex" aria-hidden="true"><b class="ex-h" lang="de">Einstellungen</b><i class="ex-to">→</i><b class="ex-h">Settings</b></p>
+        <p class="ex ex-h" aria-hidden="true"><span lang="de">Einstellungen</span><b>Settings</b></p>
+        <h3>Headings stay headings</h3><p class="body">Same size, same weight, same order.</p>
       </div>
       <div class="fact">
-        <div><h3>Buttons stay buttons</h3><p class="body">"Save" comes out as the button, not the verb "rescue".</p></div>
-        <p class="ex" aria-hidden="true"><span class="ex-btn" lang="it">Salva</span><i class="ex-to">→</i><span class="ex-btn">Save</span></p>
+        <p class="ex ex-btn" aria-hidden="true"><span lang="it">Salva</span><b>Save</b></p>
+        <h3>Buttons stay buttons</h3><p class="body">"Save" comes out as the button, not the verb "rescue".</p>
       </div>
       <div class="fact">
-        <div><h3>Right-to-left reads right</h3><p class="body">Hebrew and Arabic lines share one right edge.</p></div>
-        <p class="ex" aria-hidden="true"><span>Move to Trash</span><i class="ex-to">→</i><span class="ex-rtl" lang="he" dir="rtl">העבר לפח</span></p>
+        <p class="ex ex-rtl" aria-hidden="true"><span>Move to Trash</span><b lang="he" dir="rtl">העבר לפח</b></p>
+        <h3>Right-to-left reads right</h3><p class="body">Hebrew and Arabic lines share one right edge.</p>
       </div>
       <div class="fact">
-        <div><h3>Some things are left alone</h3><p class="body">Times, prices, shortcuts, code and links.</p></div>
-        <p class="ex" aria-hidden="true"><span lang="fr">Prix <em>12,50 €</em></span><i class="ex-to">→</i><span>Price <em>12,50 €</em></span></p>
+        <p class="ex" aria-hidden="true"><span lang="fr">Prix <em>12,50 €</em></span><b>Price <em>12,50 €</em></b></p>
+        <h3>Some things are left alone</h3><p class="body">Times, prices, shortcuts, code and links.</p>
       </div>
       <div class="fact">
-        <div><h3>A language per paragraph</h3><p class="body">A chat in three languages comes out as three translations.</p></div>
-        <p class="ex" aria-hidden="true"><span><span lang="ja">今どこ？</span> <span lang="fr">J'arrive.</span></span><i class="ex-to">→</i><span>Where are you? On my way.</span></p>
+        <p class="ex" aria-hidden="true"><span><span lang="ja">今どこ？</span> <span lang="fr">J'arrive.</span></span><b>Where are you? On my way.</b></p>
+        <h3>A language per paragraph</h3><p class="body">A chat in Japanese and French is translated from both.</p>
       </div>
       <div class="fact">
-        <div><h3>Wrong guess? Press Tab</h3><p class="body">Lector tries the next language and remembers it for that app.</p></div>
-        <p class="ex" aria-hidden="true"><span><span lang="ja">手紙</span> toilet paper</span><kbd>Tab</kbd><span>letter</span></p>
+        <p class="ex" aria-hidden="true"><span><span lang="ja">手紙</span> <s>toilet paper</s></span><b>letter <kbd>Tab</kbd></b></p>
+        <h3>Wrong guess? Press Tab</h3><p class="body">Lector tries the next language and remembers it for that app.</p>
       </div>
       <div class="fact">
-        <div><h3>A glossary per app</h3><p class="body">Names stay as written.</p></div>
-        <p class="ex" aria-hidden="true"><span><em>Cloud</em></span><i class="ex-to">→</i><span><em>Cloud</em>, not <s lang="de">Wolke</s></span></p>
+        <p class="ex" aria-hidden="true"><span>Cloud</span><b><em>Cloud</em>, not <s lang="de">Wolke</s></b></p>
+        <h3>A glossary per app</h3><p class="body">The names in it stay as written.</p>
       </div>
       <div class="fact">
-        <div><h3>Look up a word</h3><p class="body">Right-click for its reading, meaning and dictionary entry.</p></div>
-        <p class="ex" aria-hidden="true"><span lang="ja"><ruby>読<rt>よ</rt></ruby>む</span><i class="ex-to">→</i><span>to read</span></p>
+        <p class="ex" aria-hidden="true"><span lang="ja"><ruby>読<rt>よ</rt></ruby>む</span><b>to read</b></p>
+        <h3>Look up a word</h3><p class="body">Right-click for its reading, meaning and dictionary entry.</p>
       </div>
     </div>
   </div>
@@ -314,7 +308,7 @@
 
 <!-- LANGUAGES -->
 <section id="languages" class="section" data-sc-act="flow">
-  <div class="wrap wrap--5">
+  <div class="wrap wrap--wide">
     <div class="lang-head">
       <div>
         <div class="intro" data-sc-in data-sc-stagger="70">
@@ -330,7 +324,7 @@
       <!-- The icon's tablet as a Rosetta stone: one line in six scripts, cut
            in turn as it comes into view. -->
       <div class="slab" id="slab" role="img" aria-label="A stone tablet carved with “Read any screen” in English, Hebrew, Arabic, Greek, Japanese and Thai.">
-        <img src="./assets/lector-slab.webp" width="800" height="999" alt="">
+        <img src="./assets/lector-slab.webp" width="1600" height="1998" alt="">
         <div class="slab__face">
           <p lang="en" style="--i: 0"><span>Read any screen.</span></p>
           <p lang="he" dir="rtl" style="--i: 1"><span>קרא כל מסך.</span></p>
@@ -361,7 +355,7 @@
 
 <!-- PRICING -->
 <section id="pricing" class="section section--surface" data-sc-act="flow">
-  <div class="wrap wrap--5">
+  <div class="wrap wrap--wide">
     <div class="intro" data-sc-in>
       <h2>Pay once for what you use.</h2>
     </div>
@@ -393,7 +387,7 @@
           <div class="p-row"><span><b>Unlimited</b> translations</span></div>
           <div class="p-row"><span><b>Live translation</b> with <span class="keys"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>9</kbd></span>, in beta</span></div>
         </div>
-        <a class="btn-red btn-block" href="https://buy.polar.sh/polar_cl_DRiORzR9dAEomeWXX9oMsMB5YfOMM0lEn58xm0dzoKs" data-polar-checkout data-polar-checkout-theme="dark">Buy Translate</a>
+        <a class="btn-vellum btn-block" href="https://buy.polar.sh/polar_cl_DRiORzR9dAEomeWXX9oMsMB5YfOMM0lEn58xm0dzoKs" data-polar-checkout data-polar-checkout-theme="dark">Buy Translate</a>
       </div>
     </div>
   </div>
@@ -401,7 +395,7 @@
 
 <!-- PRIVACY -->
 <section id="privacy" class="section" data-sc-act="flow">
-  <div class="wrap wrap--5">
+  <div class="wrap wrap--wide">
     <div class="intro" data-sc-in data-sc-stagger="70">
       <h2>Your text never leaves the Mac.</h2>
       <p class="body">Reading and translating both happen on your Mac. There are no analytics.</p>
@@ -504,7 +498,7 @@
 </noscript>
 
 <script src="./assets/scrollcraft.js?v=2"></script>
-<script src="./assets/lector.js?v=6"></script>
+<script src="./assets/lector.js?v=7"></script>
 <script src="/assets/faq.js?v=2"></script>
 <script src="/assets/footer.js" data-product="Lector" data-more="1" data-links-only="1" data-links="Guides|/lector/guides/, Privacy|./privacy.html, Terms|./terms.html, Security|./security.html, License|./license.html, Contact|mailto:support@wodiom.com, Source|https://github.com/Wodiom/Lector"></script>
 <script src="/assets/attribution.js"></script>
