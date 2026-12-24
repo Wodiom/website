@@ -36,7 +36,10 @@ const STORE = (id) => `https://chromewebstore.google.com/detail/${id}`;
 //            the hub's table; without a limit the table says "no known limits".
 // h1       = the honest headline when the extension's main job fails in Safari;
 //            the title and the JSON-LD headline follow it.
-// faq      = a question about this extension, from the media kit.
+// gone     = it used to work and doesn't any more: the page says why and where
+//            else it runs, with no steps and no recording.
+// faq      = a question about this extension, from the media kit; html instead
+//            of a when the answer has a link.
 // fix      = a Safari breakage Viaduct patches in this extension (media kit).
 // shot     = a screenshot of it running in Safari, encoded from the media kit.
 //            Either one gets the page a row of its own.
@@ -45,13 +48,9 @@ const STORE = (id) => `https://chromewebstore.google.com/detail/${id}`;
 // summary  = the meta description, where the composed one would leave out the
 //            fact that matters.
 // The page's icon is viaduct/assets/icons/<slug>.webp (128px, from the
-// extension's own package) when that file exists.
+// extension's own package) when that file exists. An icon that is black on
+// nothing disappears on these pages, so Tampermonkey's stands on a light plate.
 const EXTENSIONS = [
-  { slug: 'claude-in-chrome', name: 'Claude in Chrome', id: 'fcoeoabgfenejglbffodgkkbkcdhcgfn',
-    desc: "Anthropic's AI assistant that works right in your browser", category: 'AI assistants',
-    faq: { q: 'Does sign-in work?',
-      a: 'Yes. So do the agent working in its own tab group and the Cowork connection from the Claude desktop app.' },
-    summary: 'Claude in Chrome has no official Safari version. Converted by Viaduct, its sign-in, agent tab group and Cowork connection all work in Safari.' },
   { slug: 'ublock-origin', name: 'uBlock Origin', id: 'cjpalhdlnbpafiamejdnhcphjbkeiagm',
     desc: 'the wide-spectrum content blocker', category: 'Privacy & ad blocking',
     official: { label: 'uBlock Origin Lite (Mac App Store)', url: 'https://apps.apple.com/us/app/ublock-origin-lite/id6745342698',
@@ -190,6 +189,16 @@ const EXTENSIONS = [
     desc: "Google's extension for translating the text you select", category: 'Language',
     faq: { q: "Doesn't Safari translate already?",
       a: "It does, with Apple's own translation, from the Translate button in the address bar. The extension gives you Google's translation of the text you select instead." } },
+  { slug: 'claude-in-chrome', name: 'Claude in Chrome', id: 'fcoeoabgfenejglbffodgkkbkcdhcgfn',
+    desc: "Anthropic's AI assistant that works right in your browser", category: 'AI assistants', gone: true,
+    // Up to 1.0.94 it could still open a chat panel of its own; 1.0.102 always
+    // loads claude.ai's (Viaduct-CLI wiki, Tested-Extensions and Safari-Quirks E11).
+    limit: ["Its panel is now a page from claude.ai, and Safari doesn't share your claude.ai sign-in with a page inside an extension. Older versions had a chat panel of their own, and that one worked.",
+      'Converted by Viaduct, it installs, but its panel never gets past “Sign\u00a0in\u00a0to\u00a0Claude”.'],
+    h1: 'Claude in Chrome no longer works in Safari',
+    faq: { q: 'Where can I use it instead?',
+      html: 'In Chrome, or in Firefox through Lavaduct. In Lavaduct\'s tests it opened in Firefox\'s sidebar, signed in and answered. <a href="/lavaduct/guides/claude-in-chrome-on-firefox/">What was tested in Firefox</a>.' },
+    summary: "Claude in Chrome no longer works in Safari: its panel is now a claude.ai page that can't sign in inside a Safari extension. It does run in Firefox." },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -228,7 +237,7 @@ function categories() {
 // guide after it, so no guide goes without a link from another.
 function related(x) {
   const i = EXTENSIONS.indexOf(x);
-  const after = [...EXTENSIONS.slice(i + 1), ...EXTENSIONS.slice(0, i)];
+  const after = [...EXTENSIONS.slice(i + 1), ...EXTENSIONS.slice(0, i)].filter((y) => !y.gone);
   const same = after.filter((y) => y.category === x.category).slice(0, 2);
   return [...same, ...after.filter((y) => !same.includes(y))].slice(0, 3);
 }
@@ -258,13 +267,15 @@ const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('
 // sections use, the framed screenshots and the bare teal step numerals. Tokens
 // are lifted from ../index.html (the Theme.swift palette).
 const CSS = `
-/* The pages only ship dark. The canvas is a near-black with a trace of green in
-   it, so the teal accent sits on it like something lit, not a sticker on grey. */
+/* The pages only ship dark. The colours are the product page's
+   (assets/viaduct.css): the icon's slate teal, --teal for words and marks and
+   --teal-fill under a button's label. */
 :root {
   color-scheme:dark;
-  --canvas:#070908; --surface:#0E1211; --elevated:#151A19; --card:#1B211F;
-  --ink:#ECF2F0; --body:#A3B0AD; --mute:#85938F;
-  --teal:#2DD4BF; --teal-press:#5FE3D2; --on-teal:#04211D;
+  --canvas:#0B0F0E; --surface:#141A19; --elevated:#1C2423; --card:#232C2B;
+  --ink:#ECF2F0; --body:#A9B6B3; --mute:#8A9894;
+  --teal:#8DB5B1; --teal-press:#A9C9C5; --teal-fill:#5E8F8B; --on-teal:#0A1A1E;
+  --cream:#F4F1E8; --on-cream:#0F2623;
   --hair:rgba(255,255,255,.075); --hair-soft:rgba(255,255,255,.045);
   --lip:inset 0 1px 0 rgba(255,255,255,.055);
   --ease:cubic-bezier(.16,1,.3,1);
@@ -288,30 +299,88 @@ p { margin:0 0 16px; text-wrap:pretty; }
 a { color:var(--teal); text-decoration:none; }
 a:hover { text-decoration:underline; text-underline-offset:3px; }
 /* A link inside a sentence is underlined, so it isn't told apart by colour alone. */
-:is(.lede, .row__body p, .steps p, .ways td) a { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(45,212,191,.5); }
+:is(.lede, .row__body p, .steps p, .ways td) a { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(141,181,177,.55); }
 :is(.lede, .row__body p, .steps p, .ways td) a:hover { text-decoration-color:var(--teal); }
 strong { color:var(--ink); font-weight:600; }
 code { font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace; color:var(--ink); font-size:.86em; padding:1px 5px; border-radius:5px; background:var(--elevated); }
 .wrap { max-width:1152px; margin:0 auto; padding:0 24px; }
-.btn-teal, .btn-ghost {
+.btn-teal, .btn-ghost, .btn-dark, .btn-cream {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font-size:15px; padding:11px 22px; text-decoration:none; border-radius:999px;
 }
 .btn-sm { font-size:13.5px; padding:7px 14px; }
-.btn-teal:hover, .btn-ghost:hover { text-decoration:none; }
-.btn-teal { background:var(--teal); color:var(--on-teal); font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); transition:transform .22s var(--ease), background .2s; }
-.btn-teal:hover { background:var(--teal-press); transform:translateY(-1px); }
+.btn-lg { font-size:16px; font-weight:600; padding:13px 26px; }
+:is(.btn-teal, .btn-ghost, .btn-dark, .btn-cream):hover { text-decoration:none; }
+.btn-teal { background:var(--teal-fill); color:var(--on-teal); font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); transition:transform .22s var(--ease), background .2s; }
+.btn-teal:hover { background:#6D9F9B; transform:translateY(-1px); }
+.btn-dark, .btn-cream { transition:transform .22s var(--ease), background .2s; }
+.btn-dark { background:#0F2623; color:var(--cream); }
+.btn-cream { background:var(--cream); color:var(--on-cream); }
+@media (hover:hover) {
+  .btn-dark:hover { background:#17342F; transform:translateY(-1px); }
+  .btn-cream:hover { background:#fff; transform:translateY(-1px); }
+}
 .btn-ghost { background:rgba(255,255,255,.05); color:var(--ink); border:1px solid rgba(255,255,255,.12); box-shadow:var(--lip); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); transition:transform .22s var(--ease), border-color .2s, background .2s; }
 .btn-ghost:hover { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2); transform:translateY(-1px); }
 
-/* Page head: crumb, the extension's own icon when there is one, a big
-   headline and one paragraph. */
-.top { padding:148px 0 72px; }
-.crumb { font-size:13.5px; color:var(--mute); margin:0 0 40px; }
-.crumb a { color:var(--mute); }
-.crumb a:hover { color:var(--ink); }
-.top h1 { font-size:clamp(2.5rem,5.4vw,4.25rem); line-height:1.02; max-width:17ch; margin-bottom:24px; }
-.lede { font-size:clamp(1.08rem,1.9vw,1.25rem); line-height:1.6; max-width:40rem; margin:0; }
+/* Page head: the product page's panel, cut for a guide. The jigsaw piece
+   carries the words, the icon of what the page is about sits in its notch, and
+   that thing itself lies behind. Laid out in --u, a unit of a 1440px window,
+   like the product page's hero. The piece runs off the panel's foot, so the
+   panel can be as tall as the words need. Phones get a tall cut of it, in
+   units of a 390px screen, with the notch above the headline. */
+.top {
+  --u:clamp(.72px, 100vw / 1440, 1.3px);
+  position:relative; margin:10px; border-radius:22px; overflow:clip;
+  background:radial-gradient(62% 70% at 74% 20%, #235049 0%, rgba(35,80,73,0) 100%), linear-gradient(180deg, #14322E 0%, #0D1F1D 58%, #091412 100%);
+}
+.top__piece { position:absolute; left:0; top:0; width:calc(900 * var(--u)); height:calc(1400 * var(--u)); max-width:none; overflow:visible; filter:drop-shadow(calc(12 * var(--u)) calc(14 * var(--u)) calc(26 * var(--u)) rgba(3,14,12,.5)); }
+.top__art { position:absolute; left:calc(822 * var(--u)); top:calc(126 * var(--u)); width:calc(960 * var(--u)); height:auto; border-radius:calc(11 * var(--u)); opacity:.5; box-shadow:0 0 0 1px rgba(255,255,255,.12); }
+.top__art--tall { width:calc(520 * var(--u)); left:calc(900 * var(--u)); }
+.top__piece--tall { display:none; }
+.top__seat { position:absolute; left:calc(702 * var(--u)); top:calc(278 * var(--u)); width:calc(128 * var(--u)); height:calc(128 * var(--u)); display:grid; place-items:center; border-radius:27%; background:linear-gradient(180deg, #1E2725, #0D1312); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(2,10,9,.5); }
+.top__seat img { display:block; width:66%; height:auto; border-radius:18%; }
+.top__seat--app { background:none; box-shadow:none; }
+.top__seat--app img { width:100%; border-radius:0; filter:drop-shadow(0 calc(8 * var(--u)) calc(14 * var(--u)) rgba(2,10,9,.5)); }
+.top__copy { position:relative; margin-left:calc(96 * var(--u)); width:calc(664 * var(--u)); padding:calc(214 * var(--u)) 0 calc(58 * var(--u)); }
+.crumb { font-size:14px; color:#F0F6F3; margin:0 0 calc(22 * var(--u)); }
+.crumb a { color:inherit; }
+.crumb a:hover { color:var(--cream); }
+.top h1 { font-size:max(2.1rem, calc(70 * var(--u))); line-height:1; letter-spacing:-.032em; color:var(--cream); margin-bottom:calc(22 * var(--u)); }
+.top--long h1 { font-size:max(2rem, calc(54 * var(--u))); line-height:1.03; }
+.lede { font-size:max(17px, calc(19 * var(--u))); line-height:1.55; color:#E4EFEB; margin:0; }
+.lede a { color:var(--cream); text-decoration-color:rgba(244,241,232,.6); }
+.top__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:calc(30 * var(--u)); }
+@media (prefers-reduced-motion:no-preference) {
+  .top__piece, .top__copy { animation:fit-piece .9s var(--ease) both, fit-give .5s var(--ease) .7s; }
+  .top__art { animation:fit-art .9s var(--ease) both; }
+  .top__seat { animation:fit-seat .78s linear both; }
+  @keyframes fit-piece { from { transform:translateX(calc(-44 * var(--u))); } }
+  @keyframes fit-art { from { transform:translateX(calc(54 * var(--u))); } }
+  @keyframes fit-seat {
+    0%, 56% { transform:translateX(calc(var(--push, 82) * var(--u))); animation-timing-function:cubic-bezier(.55,0,.35,1); }
+    91% { transform:translateX(calc(-4 * var(--u))); animation-timing-function:ease-out; }
+    100% { transform:none; }
+  }
+  @keyframes fit-give { 22% { translate:calc(-5 * var(--u)) 0; } }
+}
+/* The bar sits inside the panel until the page moves. */
+.nav { transform:translateY(10px); transition:transform .5s var(--ease); }
+.nav.scrolled { transform:none; }
+@media (max-width:1100px) { .top { --u:calc(100vw / 1040); } }
+@media (max-width:600px) {
+  .top { --u:calc(100vw / 390); --push:34; margin:6px; border-radius:18px; }
+  .top__piece, .top__art { display:none; }
+  .top__piece--tall { display:block; width:calc(378 * var(--u)); }
+  .top__seat { left:calc(290 * var(--u)); top:calc(154 * var(--u)); width:calc(84 * var(--u)); height:calc(84 * var(--u)); }
+  .top__copy { width:auto; margin:0; padding:calc(130 * var(--u)) calc(54 * var(--u)) 30px calc(22 * var(--u)); }
+  .crumb { width:calc(246 * var(--u)); min-height:calc(112 * var(--u)); margin-bottom:calc(14 * var(--u)); }
+  .top h1 { font-size:clamp(2.1rem, 10.2vw, 2.9rem); margin-bottom:16px; }
+  .top--long h1 { font-size:clamp(1.85rem, 8.6vw, 2.35rem); }
+  .top__actions { margin:24px calc(-14 * var(--u)) 0 0; gap:10px; }
+  .top__actions .btn-lg { padding-inline:20px; }
+}
+@media (max-width:350px) { .top__actions .btn-lg { padding-inline:18px; } }
 
 /* The ledger: each section is a row, its heading held in the left column while
    the body scrolls past on the right. */
@@ -346,6 +415,8 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo__frame { grid-area:f; justify-self:end; margin:0; width:min(100%, (100svh - 230px) * (var(--ar)) + 14px); }
 .demo__slot { position:relative; aspect-ratio:var(--ar); border-radius:11px; overflow:hidden; background:var(--elevated); }
 .demo__slot > img, .demo__slot > video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+/* The still stays behind the clip, for a Mac too busy to decode it. */
+.demo__slot > .sc-stage__poster { opacity:1; }
 .demo--plain .demo__slot > img { display:none; }
 .demo__frame figcaption { padding:10px 6px 4px; font-size:13.5px; color:var(--mute); }
 .demo--plain .demo__stage { padding-top:64px; padding-bottom:64px; }
@@ -437,8 +508,6 @@ pre .nw { white-space:nowrap; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; border-radius:6px; }
 
 @media (max-width:860px) {
-  .top { padding:124px 0 48px; }
-  .crumb { margin-bottom:28px; }
   .row { grid-template-columns:1fr; padding:36px 0; }
   .row > h2 { position:static; max-width:none; }
 }
@@ -466,7 +535,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   .compat td a::after { content:""; position:absolute; inset:-13px -6px; }
   .names a { padding:11px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .btn-teal, .btn-ghost, .chev, .compat .ext b { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .btn-teal, .btn-ghost, .btn-dark, .btn-cream, .chev, .compat .ext b { transition:none; } }
 `;
 
 // A ledger row: the heading on the left, everything else on the right.
@@ -481,14 +550,52 @@ ${body}
 </section>`;
 };
 
-// The head every page opens with, and all it holds: crumb, headline, one
-// sentence. The demonstration comes straight after it.
-const pageTop = ({ crumbs, h1, lede }) => `
-<div class="top">
-  <nav class="crumb" aria-label="Breadcrumb">${crumbs}</nav>
-  <h1>${h1}</h1>
-  <p class="lede">${lede}</p>
+const DMG = 'https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg';
+
+// The head every page opens with: crumb, headline, one sentence and the next
+// step, on the jigsaw piece. The demonstration comes straight after it.
+// seat   = the icon in the notch; Viaduct's own when there is none.
+// art    = what lies behind the piece, [src, width, height].
+// action = what goes under the sentence instead of the two buttons.
+const pageTop = ({ crumbs, h1, lede, seat, art, action }) => `
+<div class="top${h1.replace(/<br>/, '').length > 42 ? ' top--long' : ''}">${art ? `
+  <img class="top__art${art[2] > art[1] ? ' top__art--tall' : ''}" src="${art[0]}" width="${art[1]}" height="${art[2]}" alt="" decoding="async" />` : ''}
+  <svg class="top__piece" viewBox="0 0 900 1400" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="piece-face" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="640" y2="760">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".08" stop-color="#548A82"/><stop offset=".17" stop-color="#42756D"/><stop offset=".45" stop-color="#396861"/><stop offset=".75" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge" gradientUnits="userSpaceOnUse" x1="100" y1="60" x2="860" y2="640">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1400L-80,168L210.4,168A10.1,10.1 0 0 0 219.7,153.9A46,46 0 1 1 304.3,153.9A10.1,10.1 0 0 0 313.6,168L856,168A16,16 0 0 1 872,184L872,257.6A12.4,12.4 0 0 1 859.6,270L824.9,270A34.9,34.9 0 0 0 790,304.9L790,379.1A34.9,34.9 0 0 0 824.9,414L859.6,414A12.4,12.4 0 0 1 872,426.4L872,1400" fill="url(#piece-face)" stroke="url(#piece-edge)" stroke-width="1.6"/>
+  </svg>
+  <svg class="top__piece top__piece--tall" viewBox="0 0 378 1400" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="piece-face-t" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="300" y2="640">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".045" stop-color="#548A82"/><stop offset=".09" stop-color="#42756D"/><stop offset=".45" stop-color="#396861"/><stop offset=".75" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge-t" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="340" y2="560">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1400L-80,108L62.8,108A5.7,5.7 0 0 0 68.1,100A26,26 0 1 1 115.9,100A5.7,5.7 0 0 0 121.2,108L326,108A12,12 0 0 1 338,120L338,139.9A8.1,8.1 0 0 1 329.9,148L306.9,148A22.9,22.9 0 0 0 284,170.9L284,221.1A22.9,22.9 0 0 0 306.9,244L329.9,244A8.1,8.1 0 0 1 338,252.1L338,1400" fill="url(#piece-face-t)" stroke="url(#piece-edge-t)" stroke-width="1"/>
+  </svg>
+  <div class="top__copy">
+    <nav class="crumb" aria-label="Breadcrumb">${crumbs}</nav>
+    <span class="top__seat${seat ? '' : ' top__seat--app'}"><img src="${seat || '/viaduct/assets/viaduct-icon-dark-512.webp'}" width="128" height="128" alt="" /></span>
+    <h1>${h1}</h1>
+    <p class="lede">${lede}</p>
+    ${action || `<div class="top__actions">
+      <a href="${DMG}" class="btn-dark btn-lg">Download free</a>
+      <a href="/viaduct/#pricing" class="btn-cream btn-lg">Buy for $19</a>
+    </div>`}
+  </div>
 </div>`;
+
+// A recording's first frame, as the picture behind the piece.
+const still = (v) => [`/viaduct/assets/${v.file}-poster.webp`, v.w, v.h];
 
 const frame = (src, width, height, alt, lazy = true) =>
   `<figure class="frame"><img src="/viaduct/assets/${src}" width="${width}" height="${height}" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async" /></figure>`;
@@ -511,7 +618,7 @@ const moreLine = (links) => `
     ${links.map(([name, href]) => {
     const m = href.match(/^\/viaduct\/extensions\/([^/]+)\/$/);
     const src = (m && icon(m[1])) || '/viaduct/assets/viaduct-icon-dark-160.webp';
-    return `<li><a href="${href}"><img src="${src}" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>${esc(cap(name))}</span></a></li>`;
+    return `<li><a href="${href}"><img src="${src}" width="40" height="40" alt="" loading="lazy" decoding="async" /><span>${esc(m ? name : cap(name))}</span></a></li>`;
   }).join('\n    ')}
   </ul>
 </nav>`;
@@ -534,11 +641,11 @@ const VS_CSS = '.ways.vs thead th { width:37%; } .ways.vs thead th:first-child {
 // `phone`: the size of the -phone cut, cropped in on the action so it reads at
 // phone width; phones play it rather than scrub it.
 const VIDEOS = {
-  store: { file: 'viaduct-install', w: 1440, h: 810, phone: [960, 720], at: { open: 0, click: 6.2, on: 14 },
+  store: { file: 'viaduct-install', w: 1440, h: 810, phone: [960, 720], at: { open: 0, click: 6.2, on: 13.0 },
     label: "Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar." },
-  drop: { file: 'viaduct-drop', w: 1260, h: 940, phone: [640, 720], at: { drop: 2.5, convert: 5.2, on: 12 },
+  drop: { file: 'viaduct-drop', w: 1260, h: 940, phone: [640, 720], at: { drop: 2.5, convert: 5.2, on: 10.2 },
     label: "Screen recording of Viaduct: Dark Reader's .crx is dropped on the window, Convert & Install is clicked, and Viaduct builds, signs and installs it." },
-  batch: { file: 'viaduct-batch', w: 1388, h: 1016, phone: [686, 720], at: { convert: 0, on: 9 },
+  batch: { file: 'viaduct-batch', w: 1388, h: 1016, phone: [686, 720], at: { convert: 0, on: 6.8 },
     label: 'Screen recording of Viaduct converting TWP - Translate Web Pages: it builds and signs the extension, then shows Installed in Safari.' },
 };
 
@@ -617,6 +724,9 @@ const stillAct = (heading, shot, steps, note) => {
 
 // The first step of every demonstration, which the recordings don't show.
 const setupStep = (rest) => [`<strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> ${rest}`, null];
+// What setup asks for. Its own button says "Continue Without Xcode", and what
+// Xcode adds is answered on the product page (#faq-xcode).
+const XCODE = "You don't need Xcode, but it's free and recommended.";
 
 // The price, said once, in the one place on each page a reader looks for it.
 const PRICE_FAQ = ['What does Viaduct cost?',
@@ -673,7 +783,7 @@ function head({ title, description, canonical, jsonld, css = '', demo = false })
 <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png" />
 <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png" />
 <link rel="manifest" href="/viaduct/assets/viaduct.webmanifest" />
-<meta name="theme-color" content="#070908" />
+<meta name="theme-color" content="#0B0F0E" />
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${canonical}" />
 <meta property="og:site_name" content="Wodiom" />
@@ -692,7 +802,7 @@ function head({ title, description, canonical, jsonld, css = '', demo = false })
 <meta name="twitter:image" content="${OG_IMAGE}" />
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=1" />
-<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7" />${demo ? `
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=8" />${demo ? `
 <link rel="stylesheet" href="/viaduct/assets/scrollcraft.css?v=2" />` : ''}
 <style>${CSS}${css}</style>
 <script type="application/ld+json">
@@ -702,9 +812,10 @@ ${ldjson(jsonld)}
 </head>`;
 }
 
-// `updated` is the ISO date the page prints at its foot, beside the trademark
-// note; the hub, which has no date, passes none.
-function chrome(inner, updated, script) {
+// `top` is the head (pageTop), which spans the window; `inner` is the rest, in
+// the page's column. `updated` is the ISO date the page prints at its foot,
+// beside the trademark note; the hub, which has no date, passes none.
+function chrome(top, inner, updated, script) {
   const demo = inner.includes('data-demo');
   return `
 <body>
@@ -722,16 +833,18 @@ function chrome(inner, updated, script) {
       <a href="/viaduct-cli/">CLI</a>
     </div>
     <div class="nav-actions">
-      <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-sm nav-download">Download</a>
+      <a href="${DMG}" class="btn-ghost btn-sm nav-download">Download</a>
       <a href="/viaduct/#pricing" class="btn-teal btn-sm">Buy</a>
     </div>
   </nav>
 </header>
-<main class="wrap">
+<main>${top}
+<div class="wrap">
 ${inner}
 <div class="meta">${updated ? `
   <p>Updated <time datetime="${updated}">${longDate(updated)}</time></p>` : ''}
   <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple or Google. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>
+</div>
 </div>
 </main>
 <div id="site-footer"></div>
@@ -750,7 +863,7 @@ ${inner}
     </div>
   </footer>
 </noscript>
-<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/viaduct/assets/nav.js?v=8"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>${script ? `
 <script src="${script}"></script>` : ''}${demo ? `
@@ -821,12 +934,12 @@ function extensionPage(x) {
   const own = ownRecording(x);
   const rec = own || VIDEOS[x.offStore ? 'drop' : 'store'];
   const steps = x.offStore ? [
-    setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
+    setupStep(XCODE),
     [`<strong>Download the .zip from <a href="${store}" rel="noopener">${esc(x.offStore.label)}</a>.</strong> It's no longer on the Chrome Web Store.`, null],
     ['<strong>Drop the .zip on Viaduct and click Convert &amp; Install.</strong> Building and signing takes a minute or two.', rec.at.drop],
     ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', rec.at.on],
   ] : [
-    setupStep('It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.'),
+    setupStep(`It turns on the Add to Safari button. ${XCODE}`),
     [`<strong>Open <a href="${store}" rel="noopener">${esc(x.name)} on the Chrome Web Store</a> in Safari.</strong>`, rec.at.open],
     [`<strong>Click Add to Safari${prompt ? ', then Convert Anyway' : ''}.</strong> ${prompt ? 'Viaduct first offers the official Safari version, then ' : 'Viaduct '}downloads, converts and signs it.`, rec.at.click],
     ["<strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.", rec.at.on],
@@ -837,11 +950,24 @@ function extensionPage(x) {
     ? 'The Chrome version is free; buying the Safari one supports its developer.'
     : esc(x.official.note || (prompt ? 'Viaduct offers it before converting the Chrome one.' : ''))}`.trim();
 
-  return head({ title, description, canonical, jsonld, demo: true }) + chrome(`${pageTop({
+  return head({ title, description, canonical, jsonld, demo: !x.gone }) + chrome(pageTop({
     crumbs: `<a href="/viaduct/">Viaduct</a> / <a href="/viaduct/extensions/">Extensions</a> / ${esc(x.name)}`,
-    h1: esc(h1),
+    // The name keeps a line to itself.
+    h1: esc(h1).replace(/ in Safari$/, ' <br>in Safari'),
     lede,
-  })}
+    seat: icon(x.slug),
+    ...(x.gone ? { action: `<div class="top__actions">
+      <a href="/viaduct/extensions/" class="btn-cream btn-lg">Extensions that do work</a>
+    </div>` } : { art: still(own || VIDEOS[x.offStore ? 'drop' : 'store']) }),
+  }), x.gone ? `
+${faqRow([
+    ['Why did it stop?', esc(x.limit[0])],
+    [x.faq.q, x.faq.html],
+  ])}
+${moreLine([
+    ...related(x).map((y) => [y.name, `/viaduct/extensions/${y.slug}/`]),
+    ['Every extension', '/viaduct/extensions/'],
+  ])}` : `
 ${demoAct('Install it', rec, steps, own || x.slug === 'dark-reader' ? ''
     : x.offStore ? "Recorded with Dark Reader's .crx. A .zip goes the same way." : 'Recorded with Dark Reader. Every store install goes the same way.')}${x.fix || x.shot ? `
 ${ledger(`${esc(x.name)} in Safari`, `${x.fix ? `    <p>${esc(x.fix)}</p>` : ''}${x.shot ? `
@@ -850,7 +976,7 @@ ${phoneRow(x)}
 ${faqRow([
     ...(x.official ? [['Does its developer make one for Safari?', officialAnswer]] : []),
     ...(x.limit ? [["Why doesn't all of it work?", esc(x.limit[0])]] : []),
-    ...(x.faq ? [[x.faq.q, esc(x.faq.a)]] : []),
+    ...(x.faq ? [[x.faq.q, x.faq.html || esc(x.faq.a)]] : []),
     ['Is it the real extension, or a clone?', x.offStore
       ? 'The real one. Viaduct converts the package its developers publish and adds fixes where Safari behaves differently.'
       : 'The real one. Viaduct downloads the same package Chrome installs from the Web Store and adds fixes where Safari behaves differently.'],
@@ -937,7 +1063,7 @@ const GUIDES = [
     description: 'Viaduct turns a Chrome extension from the Web Store, a file or your Chrome profile into a signed Safari extension and installs it. The steps, recorded.',
     lede: 'Viaduct is a Mac app that converts a Chrome extension and installs it in Safari. With Xcode, it also builds and signs it, so it stays installed.',
     demo: ['Convert one', 'drop', [
-      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
+      setupStep(XCODE),
       ['<strong>Drop the extension on Viaduct.</strong> A .zip, a .crx or an unpacked folder. Viaduct checks it before converting.', DR.drop],
       ['<strong>Click Convert &amp; Install.</strong> Building and signing takes a minute or two.', DR.convert],
       ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', DR.on],
@@ -950,7 +1076,7 @@ const GUIDES = [
     ],
     faqs: [
       ['Do I need Xcode?',
-        "It's recommended. Xcode is free, and Viaduct drives it for you, so you never build anything in it yourself. With it, your extensions stay installed, Safari never asks for your password, and they can go to your iPhone or iPad. Without it, Viaduct adds your extensions back each time Safari opens, and extensions that save files or talk to an app on your Mac lose those parts."],
+        "No. Without it, Viaduct adds your extensions back each time Safari opens, and extensions that save files or talk to an app on your Mac lose those parts. It's free and recommended, though: with it, your extensions stay installed, Safari never asks for your password, and they can go to your iPhone or iPad. Viaduct runs Xcode for you, so you never build anything in it yourself."],
       ['Does Viaduct upload my extension anywhere?',
         'No. It downloads from the Chrome Web Store when you install from there, and converts on your Mac.'],
       PRICE_FAQ,
@@ -988,7 +1114,7 @@ const GUIDES = [
     description: "Safari can't open a .crx file. Viaduct converts a .crx, a .zip or an unpacked extension folder into a Safari extension on your Mac and installs it.",
     lede: "Safari can't open a .crx. Viaduct converts it into a Safari extension and installs it, and does the same for a .zip or an unpacked folder.",
     demo: ['Install it', 'drop', [
-      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
+      setupStep(XCODE),
       ['<strong>Drop the .crx, .zip or folder on Viaduct.</strong> Any folder with a <code>manifest.json</code> in it works.', DR.drop],
       ['<strong>Click Convert &amp; Install.</strong> Building and signing takes a minute or two.', DR.convert],
       ['<strong>Switch it on</strong> in Safari → Settings → Extensions.', DR.on],
@@ -1016,7 +1142,7 @@ const GUIDES = [
     lede: "Apple's tool, now called safari-web-extension-packager, wraps an extension in an Xcode project. Building it, signing it and fixing what Safari runs differently is left to you.",
     css: VS_CSS,
     demo: ['Viaduct does all of it', 'drop', [
-      setupStep('It walks you through installing Xcode (free and recommended) and signing in to it with any Apple ID.'),
+      setupStep(XCODE),
       ["<strong>Drop the extension's folder on Viaduct.</strong> Or its .zip or .crx.", DR.drop],
       ["<strong>Click Convert &amp; Install.</strong> Viaduct runs Apple's packager, patches what Safari handles differently, then builds and signs the app.", DR.convert],
       ["<strong>Switch it on.</strong> It's installed in Safari, with no Xcode project to keep.", DR.on],
@@ -1236,11 +1362,12 @@ function guidePage(g) {
     jsonld,
     css: g.css,
     demo: !!g.demo,
-  }) + chrome(`${pageTop({
+  }) + chrome(pageTop({
     crumbs: `<a href="/viaduct/">Viaduct</a> / ${esc(g.crumb)}`,
     h1: esc(g.h1),
     lede: esc(g.lede),
-  })}
+    art: g.demo ? still(VIDEOS[g.demo[1]]) : [`/viaduct/assets/${SHOTS[g.still[1]].src}`, SHOTS[g.still[1]].w, SHOTS[g.still[1]].h],
+  }), `
 ${g.demo ? demoAct(...g.demo) : stillAct(...g.still)}
 ${g.sections.map(([h, body]) => ledger(esc(h), body)).join('\n')}
 ${faqRow(g.faqs)}
@@ -1289,8 +1416,9 @@ function generalPage() {
       'The Chrome extension itself, converted, signed and installed, with fixes where Safari behaves differently'],
   ];
 
-  const limited = andList(EXTENSIONS.filter((x) => x.limit)
-    .map((x) => `<a href="/viaduct/extensions/${x.slug}/">${esc(x.name)}</a>`));
+  const linked = (xs) => andList(xs.map((x) => `<a href="/viaduct/extensions/${x.slug}/">${esc(x.name)}</a>`));
+  const limited = linked(EXTENSIONS.filter((x) => x.limit && !x.gone));
+  const gone = linked(EXTENSIONS.filter((x) => x.gone));
 
   return head({
     title,
@@ -1299,13 +1427,14 @@ function generalPage() {
     jsonld,
     css: '.ways.three thead th { width:22%; } .ways.three thead th:nth-child(3) { width:24%; } .ways.three thead th:last-child { width:32%; }',
     demo: true,
-  }) + chrome(`${pageTop({
+  }) + chrome(pageTop({
     crumbs: `<a href="/viaduct/">Viaduct</a> / <a href="/viaduct/extensions/">Extensions</a> / ${esc(GENERAL.crumb)}`,
     h1: esc(GENERAL.h1),
     lede: "Safari can't install from the Chrome Web Store, but most Chrome extensions still run in it once they're packaged inside a Mac app. Viaduct does that from the store page.",
-  })}
+    art: still(VIDEOS.store),
+  }), `
 ${demoAct('With Viaduct', 'store', [
-    setupStep('It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.'),
+    setupStep(`It turns on the Add to Safari button. ${XCODE}`),
     ['<strong>Open the extension\'s page on the <a href="https://chromewebstore.google.com/" rel="noopener">Chrome Web Store</a> in Safari.</strong>', ST.open],
     ['<strong>Click Add to Safari.</strong> Viaduct downloads, converts and signs it.', ST.click],
     ["<strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.", ST.on],
@@ -1314,7 +1443,7 @@ ${ledger('Three ways', `${waysTable('three', 'Way', cols, ways.map((row) => row.
     <p style="margin-top:20px">Check for an official version first: <a href="/viaduct/extensions/">the extension list</a> shows which popular extensions have one. For Apple's packager, <a href="/viaduct/guides/safari-web-extension-converter-alternative/">the comparison</a> has the command.</p>`)}
 ${faqRow([
     ["What won't work in Safari?",
-      `Features built on an API Safari doesn't have, such as some sign-in flows or blocking network requests. Viaduct patches many differences, but that's why ${limited} only partly work.`],
+      `Features built on an API Safari doesn't have, such as some sign-in flows or blocking network requests. Viaduct patches many differences, but that's why ${limited} only partly work and ${gone} has stopped working.`],
     ['Can Safari load an extension without an app?',
       "Yes, as a temporary extension. With Safari's developer features turned on, Settings → Developer → Add Temporary Extension loads a folder or .zip, and Safari removes it after 24 hours or when you quit. Viaduct installs extensions this way when Xcode isn't there, and adds them back each time Safari opens."],
     ['Does this work on iPhone or iPad?',
@@ -1341,15 +1470,15 @@ function hubPage() {
     title,
     description,
     canonical,
-    // The search works through find.js, so without scripts it isn't there. The
-    // categories sit closer than a guide's rows: most hold one extension.
-    css: `.top { padding-bottom:40px; }
+    // The search works through find.js, so without scripts it isn't there. It
+    // is what this page is for, so it stands where the buttons do on a guide.
+    // The categories sit closer than a guide's rows: most hold one extension.
+    css: `.top + .wrap { padding-top:40px; }
 .row { padding:clamp(24px,2.6vw,34px) 0; }
-.find { max-width:26rem; padding-bottom:40px; }
-.find label { display:block; margin-bottom:10px; font-weight:600; color:var(--ink); }
-.find input { display:block; width:100%; height:50px; padding:0 18px; font:400 17px/1 Inter,system-ui,sans-serif; color:var(--ink); background:var(--surface); border:1px solid rgba(255,255,255,.14); border-radius:14px; -webkit-appearance:none; appearance:none; }
-.find input::placeholder { color:var(--mute); opacity:1; }
-.find input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+.find { max-width:27rem; margin-top:calc(28 * var(--u)); }
+.find input { display:block; width:100%; height:54px; padding:0 22px; font:400 17px/1 Inter,system-ui,sans-serif; color:var(--cream); background:rgba(9,24,21,.5); border:1px solid rgba(244,241,232,.28); border-radius:999px; -webkit-appearance:none; appearance:none; }
+.find input::placeholder { color:#BFDAD5; opacity:1; }
+.find input:focus-visible { outline:2px solid var(--cream); outline-offset:2px; }
 .find input::-webkit-search-cancel-button { filter:invert(1) grayscale(1); }
 .find__none { margin:18px 0 0; }
 .find__none a { text-decoration:underline; text-underline-offset:3px; }
@@ -1377,17 +1506,18 @@ function hubPage() {
         breadcrumbs([['Viaduct', `${SITE}/viaduct/`], ['Extensions']]),
       ],
     },
-  }) + chrome(`${pageTop({
+  }) + chrome(pageTop({
     crumbs: '<a href="/viaduct/">Viaduct</a> / Extensions',
     h1: 'Chrome extensions, running in Safari',
     lede: `Each extension here has a guide: whether its developer makes a Safari version, what changes once Viaduct converts it, and how to install it. New to this? Start with <a href="/viaduct/extensions/${GENERAL.slug}/">how Chrome extensions get into Safari</a>.`,
-  })}
-<div class="find" role="search">
-  <label for="find">Find an extension</label>
+    art: still(VIDEOS.store),
+    action: `<div class="find" role="search">
+  <label for="find" class="sr">Find an extension</label>
   <input id="find" type="search" placeholder="Dark Reader, Vimium, Keepa" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
   <p class="find__none" id="find-none" hidden>There's no guide for <b></b> here, but Viaduct isn't limited to this list. <a href="/viaduct/">Get Viaduct</a> and try it: your first 2 conversions are free, and it tells you first if an extension can't work in Safari.</p>
   <p class="sr" id="find-count" role="status"></p>
-</div>
+</div>`,
+  }), `
 ${groups.map(([category, xs]) => ledger(esc(category), `    <table class="compat" aria-labelledby="${slugify(category)}-h">
       <colgroup><col class="c-ext" /><col class="c-off" /><col /></colgroup>
       <thead><tr><th scope="col"><span class="sr">Extension</span></th><th scope="col"><span class="sr">Official Safari version</span></th><th scope="col"><span class="sr">Known limits in Safari</span></th></tr></thead>
@@ -1510,7 +1640,7 @@ ${GUIDES.map((g) => `- [${g.h1}](${SITE}/viaduct/guides/${g.slug}/): ${g.descrip
 
 ## Optional
 
-${EXTENSIONS.map((x) => `- [Run ${x.name} in Safari](${SITE}/viaduct/extensions/${x.slug}/)`).join('\n')}
+${EXTENSIONS.map((x) => `- [${x.h1 || `Run ${x.name} in Safari`}](${SITE}/viaduct/extensions/${x.slug}/)`).join('\n')}
 ${guideUrls().map((u) => `- ${u}`).join('\n')}
 - [About Wodiom](${SITE}/about/)
 - [Sitemap](${SITE}/sitemap.xml)

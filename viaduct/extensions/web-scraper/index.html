@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png" />
 <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png" />
 <link rel="manifest" href="/viaduct/assets/viaduct.webmanifest" />
-<meta name="theme-color" content="#070908" />
+<meta name="theme-color" content="#0B0F0E" />
 <meta name="description" content="Web Scraper, the point-and-click tool for pulling data out of web pages, has no official Safari version. Viaduct converts the Chrome version for Safari." />
 <link rel="canonical" href="https://wodiom.com/viaduct/extensions/web-scraper/" />
 <meta property="og:site_name" content="Wodiom" />
@@ -27,16 +27,18 @@
 <meta name="twitter:image" content="https://wodiom.com/viaduct/assets/viaduct-og.jpg" />
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css?v=1" />
-<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7" />
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=8" />
 <link rel="stylesheet" href="/viaduct/assets/scrollcraft.css?v=2" />
 <style>
-/* The pages only ship dark. The canvas is a near-black with a trace of green in
-   it, so the teal accent sits on it like something lit, not a sticker on grey. */
+/* The pages only ship dark. The colours are the product page's
+   (assets/viaduct.css): the icon's slate teal, --teal for words and marks and
+   --teal-fill under a button's label. */
 :root {
   color-scheme:dark;
-  --canvas:#070908; --surface:#0E1211; --elevated:#151A19; --card:#1B211F;
-  --ink:#ECF2F0; --body:#A3B0AD; --mute:#85938F;
-  --teal:#2DD4BF; --teal-press:#5FE3D2; --on-teal:#04211D;
+  --canvas:#0B0F0E; --surface:#141A19; --elevated:#1C2423; --card:#232C2B;
+  --ink:#ECF2F0; --body:#A9B6B3; --mute:#8A9894;
+  --teal:#8DB5B1; --teal-press:#A9C9C5; --teal-fill:#5E8F8B; --on-teal:#0A1A1E;
+  --cream:#F4F1E8; --on-cream:#0F2623;
   --hair:rgba(255,255,255,.075); --hair-soft:rgba(255,255,255,.045);
   --lip:inset 0 1px 0 rgba(255,255,255,.055);
   --ease:cubic-bezier(.16,1,.3,1);
@@ -60,30 +62,88 @@ p { margin:0 0 16px; text-wrap:pretty; }
 a { color:var(--teal); text-decoration:none; }
 a:hover { text-decoration:underline; text-underline-offset:3px; }
 /* A link inside a sentence is underlined, so it isn't told apart by colour alone. */
-:is(.lede, .row__body p, .steps p, .ways td) a { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(45,212,191,.5); }
+:is(.lede, .row__body p, .steps p, .ways td) a { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(141,181,177,.55); }
 :is(.lede, .row__body p, .steps p, .ways td) a:hover { text-decoration-color:var(--teal); }
 strong { color:var(--ink); font-weight:600; }
 code { font-family:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace; color:var(--ink); font-size:.86em; padding:1px 5px; border-radius:5px; background:var(--elevated); }
 .wrap { max-width:1152px; margin:0 auto; padding:0 24px; }
-.btn-teal, .btn-ghost {
+.btn-teal, .btn-ghost, .btn-dark, .btn-cream {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font-size:15px; padding:11px 22px; text-decoration:none; border-radius:999px;
 }
 .btn-sm { font-size:13.5px; padding:7px 14px; }
-.btn-teal:hover, .btn-ghost:hover { text-decoration:none; }
-.btn-teal { background:var(--teal); color:var(--on-teal); font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); transition:transform .22s var(--ease), background .2s; }
-.btn-teal:hover { background:var(--teal-press); transform:translateY(-1px); }
+.btn-lg { font-size:16px; font-weight:600; padding:13px 26px; }
+:is(.btn-teal, .btn-ghost, .btn-dark, .btn-cream):hover { text-decoration:none; }
+.btn-teal { background:var(--teal-fill); color:var(--on-teal); font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); transition:transform .22s var(--ease), background .2s; }
+.btn-teal:hover { background:#6D9F9B; transform:translateY(-1px); }
+.btn-dark, .btn-cream { transition:transform .22s var(--ease), background .2s; }
+.btn-dark { background:#0F2623; color:var(--cream); }
+.btn-cream { background:var(--cream); color:var(--on-cream); }
+@media (hover:hover) {
+  .btn-dark:hover { background:#17342F; transform:translateY(-1px); }
+  .btn-cream:hover { background:#fff; transform:translateY(-1px); }
+}
 .btn-ghost { background:rgba(255,255,255,.05); color:var(--ink); border:1px solid rgba(255,255,255,.12); box-shadow:var(--lip); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); transition:transform .22s var(--ease), border-color .2s, background .2s; }
 .btn-ghost:hover { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2); transform:translateY(-1px); }
 
-/* Page head: crumb, the extension's own icon when there is one, a big
-   headline and one paragraph. */
-.top { padding:148px 0 72px; }
-.crumb { font-size:13.5px; color:var(--mute); margin:0 0 40px; }
-.crumb a { color:var(--mute); }
-.crumb a:hover { color:var(--ink); }
-.top h1 { font-size:clamp(2.5rem,5.4vw,4.25rem); line-height:1.02; max-width:17ch; margin-bottom:24px; }
-.lede { font-size:clamp(1.08rem,1.9vw,1.25rem); line-height:1.6; max-width:40rem; margin:0; }
+/* Page head: the product page's panel, cut for a guide. The jigsaw piece
+   carries the words, the icon of what the page is about sits in its notch, and
+   that thing itself lies behind. Laid out in --u, a unit of a 1440px window,
+   like the product page's hero. The piece runs off the panel's foot, so the
+   panel can be as tall as the words need. Phones get a tall cut of it, in
+   units of a 390px screen, with the notch above the headline. */
+.top {
+  --u:clamp(.72px, 100vw / 1440, 1.3px);
+  position:relative; margin:10px; border-radius:22px; overflow:clip;
+  background:radial-gradient(62% 70% at 74% 20%, #235049 0%, rgba(35,80,73,0) 100%), linear-gradient(180deg, #14322E 0%, #0D1F1D 58%, #091412 100%);
+}
+.top__piece { position:absolute; left:0; top:0; width:calc(900 * var(--u)); height:calc(1400 * var(--u)); max-width:none; overflow:visible; filter:drop-shadow(calc(12 * var(--u)) calc(14 * var(--u)) calc(26 * var(--u)) rgba(3,14,12,.5)); }
+.top__art { position:absolute; left:calc(822 * var(--u)); top:calc(126 * var(--u)); width:calc(960 * var(--u)); height:auto; border-radius:calc(11 * var(--u)); opacity:.5; box-shadow:0 0 0 1px rgba(255,255,255,.12); }
+.top__art--tall { width:calc(520 * var(--u)); left:calc(900 * var(--u)); }
+.top__piece--tall { display:none; }
+.top__seat { position:absolute; left:calc(702 * var(--u)); top:calc(278 * var(--u)); width:calc(128 * var(--u)); height:calc(128 * var(--u)); display:grid; place-items:center; border-radius:27%; background:linear-gradient(180deg, #1E2725, #0D1312); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 calc(8 * var(--u)) calc(18 * var(--u)) rgba(2,10,9,.5); }
+.top__seat img { display:block; width:66%; height:auto; border-radius:18%; }
+.top__seat--app { background:none; box-shadow:none; }
+.top__seat--app img { width:100%; border-radius:0; filter:drop-shadow(0 calc(8 * var(--u)) calc(14 * var(--u)) rgba(2,10,9,.5)); }
+.top__copy { position:relative; margin-left:calc(96 * var(--u)); width:calc(664 * var(--u)); padding:calc(214 * var(--u)) 0 calc(58 * var(--u)); }
+.crumb { font-size:14px; color:#F0F6F3; margin:0 0 calc(22 * var(--u)); }
+.crumb a { color:inherit; }
+.crumb a:hover { color:var(--cream); }
+.top h1 { font-size:max(2.1rem, calc(70 * var(--u))); line-height:1; letter-spacing:-.032em; color:var(--cream); margin-bottom:calc(22 * var(--u)); }
+.top--long h1 { font-size:max(2rem, calc(54 * var(--u))); line-height:1.03; }
+.lede { font-size:max(17px, calc(19 * var(--u))); line-height:1.55; color:#E4EFEB; margin:0; }
+.lede a { color:var(--cream); text-decoration-color:rgba(244,241,232,.6); }
+.top__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:calc(30 * var(--u)); }
+@media (prefers-reduced-motion:no-preference) {
+  .top__piece, .top__copy { animation:fit-piece .9s var(--ease) both, fit-give .5s var(--ease) .7s; }
+  .top__art { animation:fit-art .9s var(--ease) both; }
+  .top__seat { animation:fit-seat .78s linear both; }
+  @keyframes fit-piece { from { transform:translateX(calc(-44 * var(--u))); } }
+  @keyframes fit-art { from { transform:translateX(calc(54 * var(--u))); } }
+  @keyframes fit-seat {
+    0%, 56% { transform:translateX(calc(var(--push, 82) * var(--u))); animation-timing-function:cubic-bezier(.55,0,.35,1); }
+    91% { transform:translateX(calc(-4 * var(--u))); animation-timing-function:ease-out; }
+    100% { transform:none; }
+  }
+  @keyframes fit-give { 22% { translate:calc(-5 * var(--u)) 0; } }
+}
+/* The bar sits inside the panel until the page moves. */
+.nav { transform:translateY(10px); transition:transform .5s var(--ease); }
+.nav.scrolled { transform:none; }
+@media (max-width:1100px) { .top { --u:calc(100vw / 1040); } }
+@media (max-width:600px) {
+  .top { --u:calc(100vw / 390); --push:34; margin:6px; border-radius:18px; }
+  .top__piece, .top__art { display:none; }
+  .top__piece--tall { display:block; width:calc(378 * var(--u)); }
+  .top__seat { left:calc(290 * var(--u)); top:calc(154 * var(--u)); width:calc(84 * var(--u)); height:calc(84 * var(--u)); }
+  .top__copy { width:auto; margin:0; padding:calc(130 * var(--u)) calc(54 * var(--u)) 30px calc(22 * var(--u)); }
+  .crumb { width:calc(246 * var(--u)); min-height:calc(112 * var(--u)); margin-bottom:calc(14 * var(--u)); }
+  .top h1 { font-size:clamp(2.1rem, 10.2vw, 2.9rem); margin-bottom:16px; }
+  .top--long h1 { font-size:clamp(1.85rem, 8.6vw, 2.35rem); }
+  .top__actions { margin:24px calc(-14 * var(--u)) 0 0; gap:10px; }
+  .top__actions .btn-lg { padding-inline:20px; }
+}
+@media (max-width:350px) { .top__actions .btn-lg { padding-inline:18px; } }
 
 /* The ledger: each section is a row, its heading held in the left column while
    the body scrolls past on the right. */
@@ -118,6 +178,8 @@ button.step__n:focus-visible { outline:2px solid var(--teal); outline-offset:2px
 .demo__frame { grid-area:f; justify-self:end; margin:0; width:min(100%, (100svh - 230px) * (var(--ar)) + 14px); }
 .demo__slot { position:relative; aspect-ratio:var(--ar); border-radius:11px; overflow:hidden; background:var(--elevated); }
 .demo__slot > img, .demo__slot > video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+/* The still stays behind the clip, for a Mac too busy to decode it. */
+.demo__slot > .sc-stage__poster { opacity:1; }
 .demo--plain .demo__slot > img { display:none; }
 .demo__frame figcaption { padding:10px 6px 4px; font-size:13.5px; color:var(--mute); }
 .demo--plain .demo__stage { padding-top:64px; padding-bottom:64px; }
@@ -209,8 +271,6 @@ pre .nw { white-space:nowrap; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; border-radius:6px; }
 
 @media (max-width:860px) {
-  .top { padding:124px 0 48px; }
-  .crumb { margin-bottom:28px; }
   .row { grid-template-columns:1fr; padding:36px 0; }
   .row > h2 { position:static; max-width:none; }
 }
@@ -238,7 +298,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   .compat td a::after { content:""; position:absolute; inset:-13px -6px; }
   .names a { padding:11px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .btn-teal, .btn-ghost, .chev, .compat .ext b { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .btn-teal, .btn-ghost, .btn-dark, .btn-cream, .chev, .compat .ext b { transition:none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -319,22 +379,53 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     </div>
   </nav>
 </header>
-<main class="wrap">
-
+<main>
 <div class="top">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="/viaduct/">Viaduct</a> / <a href="/viaduct/extensions/">Extensions</a> / Web Scraper</nav>
-  <h1>Run Web Scraper in Safari</h1>
-  <p class="lede">It has no Safari version. Viaduct converts the Chrome one into a Safari extension on your Mac.</p>
+  <img class="top__art" src="/viaduct/assets/viaduct-install-poster.webp" width="1440" height="810" alt="" decoding="async" />
+  <svg class="top__piece" viewBox="0 0 900 1400" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="piece-face" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="640" y2="760">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".08" stop-color="#548A82"/><stop offset=".17" stop-color="#42756D"/><stop offset=".45" stop-color="#396861"/><stop offset=".75" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge" gradientUnits="userSpaceOnUse" x1="100" y1="60" x2="860" y2="640">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1400L-80,168L210.4,168A10.1,10.1 0 0 0 219.7,153.9A46,46 0 1 1 304.3,153.9A10.1,10.1 0 0 0 313.6,168L856,168A16,16 0 0 1 872,184L872,257.6A12.4,12.4 0 0 1 859.6,270L824.9,270A34.9,34.9 0 0 0 790,304.9L790,379.1A34.9,34.9 0 0 0 824.9,414L859.6,414A12.4,12.4 0 0 1 872,426.4L872,1400" fill="url(#piece-face)" stroke="url(#piece-edge)" stroke-width="1.6"/>
+  </svg>
+  <svg class="top__piece top__piece--tall" viewBox="0 0 378 1400" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="piece-face-t" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="300" y2="640">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".045" stop-color="#548A82"/><stop offset=".09" stop-color="#42756D"/><stop offset=".45" stop-color="#396861"/><stop offset=".75" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge-t" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="340" y2="560">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1400L-80,108L62.8,108A5.7,5.7 0 0 0 68.1,100A26,26 0 1 1 115.9,100A5.7,5.7 0 0 0 121.2,108L326,108A12,12 0 0 1 338,120L338,139.9A8.1,8.1 0 0 1 329.9,148L306.9,148A22.9,22.9 0 0 0 284,170.9L284,221.1A22.9,22.9 0 0 0 306.9,244L329.9,244A8.1,8.1 0 0 1 338,252.1L338,1400" fill="url(#piece-face-t)" stroke="url(#piece-edge-t)" stroke-width="1"/>
+  </svg>
+  <div class="top__copy">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/viaduct/">Viaduct</a> / <a href="/viaduct/extensions/">Extensions</a> / Web Scraper</nav>
+    <span class="top__seat"><img src="/viaduct/assets/icons/web-scraper.webp" width="128" height="128" alt="" /></span>
+    <h1>Run Web Scraper <br>in Safari</h1>
+    <p class="lede">It has no Safari version. Viaduct converts the Chrome one into a Safari extension on your Mac.</p>
+    <div class="top__actions">
+      <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-dark btn-lg">Download free</a>
+      <a href="/viaduct/#pricing" class="btn-cream btn-lg">Buy for $19</a>
+    </div>
+  </div>
 </div>
+<div class="wrap">
+
 
 <section class="demo" data-demo data-sc-act="scrub" data-sc-span="2.4" data-phone-ar="960 / 720" aria-labelledby="demo-h" style="--ar:1440 / 810">
   <div class="demo__stage" data-sc-stage>
     <h2 id="demo-h">Install it</h2>
     <ol class="steps">
-      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It walks you through installing Xcode (free and recommended), signing in to it with any Apple ID and turning on the Add to Safari button.</p></li>
+      <li><span class="step__n" aria-hidden="true">1</span><p><strong><a href="/viaduct/">Get Viaduct</a> and run its setup.</strong> It turns on the Add to Safari button. You don't need Xcode, but it's free and recommended.</p></li>
       <li data-t="0"><button type="button" class="step__n" aria-label="Show step 2 in the recording">2</button><p><strong>Open <a href="https://chromewebstore.google.com/detail/jnhgnonknehpejjnehehllkliplmbmhn" rel="noopener">Web Scraper on the Chrome Web Store</a> in Safari.</strong></p></li>
       <li data-t="6.2"><button type="button" class="step__n" aria-label="Show step 3 in the recording">3</button><p><strong>Click Add to Safari.</strong> Viaduct downloads, converts and signs it.</p></li>
-      <li data-t="14"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.</p></li>
+      <li data-t="13"><button type="button" class="step__n" aria-label="Show step 4 in the recording">4</button><p><strong>Switch it on</strong> in Safari → Settings → Extensions, and it's in your toolbar.</p></li>
     </ol>
     <figure class="frame demo__frame"><div class="demo__slot">
       <img class="sc-stage__poster" src="/viaduct/assets/viaduct-install-poster.webp" width="1440" height="810" alt="" />
@@ -381,6 +472,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
   <p>Updated <time datetime="2026-12-22">December 22, 2026</time></p>
   <p>All extension names are trademarks of their respective owners. Viaduct is not affiliated with or endorsed by the developers of the extensions listed here, nor by Apple or Google. Viaduct converts extensions locally on your Mac; nothing is redistributed.</p>
 </div>
+</div>
 </main>
 <div id="site-footer"></div>
 <script src="/assets/footer.js" data-product="Viaduct" data-links-only="1" data-links="Viaduct|/viaduct/, All extensions|/viaduct/extensions/, How it works|/viaduct/#how, Privacy|/viaduct/privacy.html, Terms|/viaduct/terms.html"></script>
@@ -398,7 +490,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
     </div>
   </footer>
 </noscript>
-<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/viaduct/assets/nav.js?v=8"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 <script src="/viaduct/assets/scrollcraft.js?v=2"></script>

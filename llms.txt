@@ -66,7 +66,6 @@
 
 ## Optional
 
-- [Run Claude in Chrome in Safari](https://wodiom.com/viaduct/extensions/claude-in-chrome/)
 - [Run uBlock Origin in Safari](https://wodiom.com/viaduct/extensions/ublock-origin/)
 - [Run Tampermonkey in Safari](https://wodiom.com/viaduct/extensions/tampermonkey/)
 - [Run Violentmonkey in Safari](https://wodiom.com/viaduct/extensions/violentmonkey/)
@@ -75,18 +74,18 @@
 - [Run SponsorBlock in Safari](https://wodiom.com/viaduct/extensions/sponsorblock/)
 - [Run Stylus in Safari](https://wodiom.com/viaduct/extensions/stylus/)
 - [Run Dark Reader in Safari](https://wodiom.com/viaduct/extensions/dark-reader/)
-- [Run ClearURLs in Safari](https://wodiom.com/viaduct/extensions/clearurls/)
+- [ClearURLs in Safari: it opens, but most links stay uncleaned](https://wodiom.com/viaduct/extensions/clearurls/)
 - [Run Decentraleyes in Safari](https://wodiom.com/viaduct/extensions/decentraleyes/)
 - [Run I still don't care about cookies in Safari](https://wodiom.com/viaduct/extensions/i-still-dont-care-about-cookies/)
 - [Run Video Speed Controller in Safari](https://wodiom.com/viaduct/extensions/video-speed-controller/)
 - [Run Augmented Steam in Safari](https://wodiom.com/viaduct/extensions/augmented-steam/)
 - [Run Reddit Enhancement Suite in Safari](https://wodiom.com/viaduct/extensions/reddit-enhancement-suite/)
 - [Run Refined GitHub in Safari](https://wodiom.com/viaduct/extensions/refined-github/)
-- [Run Zotero Connector in Safari](https://wodiom.com/viaduct/extensions/zotero-connector/)
+- [Zotero Connector in Safari: use Zotero's own instead](https://wodiom.com/viaduct/extensions/zotero-connector/)
 - [Run uBlacklist in Safari](https://wodiom.com/viaduct/extensions/ublacklist/)
 - [Run Web Archives in Safari](https://wodiom.com/viaduct/extensions/web-archives/)
 - [Run User-Agent Switcher and Manager in Safari](https://wodiom.com/viaduct/extensions/user-agent-switcher/)
-- [Run xBrowserSync in Safari](https://wodiom.com/viaduct/extensions/xbrowsersync/)
+- [xBrowserSync in Safari: it opens, but can't sync bookmarks](https://wodiom.com/viaduct/extensions/xbrowsersync/)
 - [Run Vimium in Safari](https://wodiom.com/viaduct/extensions/vimium/)
 - [Run Enhancer for YouTube in Safari](https://wodiom.com/viaduct/extensions/enhancer-for-youtube/)
 - [Run OneTab in Safari](https://wodiom.com/viaduct/extensions/onetab/)
@@ -99,6 +98,7 @@
 - [Run Redux DevTools in Safari](https://wodiom.com/viaduct/extensions/redux-devtools/)
 - [Run ColorZilla in Safari](https://wodiom.com/viaduct/extensions/colorzilla/)
 - [Run Google Translate in Safari](https://wodiom.com/viaduct/extensions/google-translate/)
+- [Claude in Chrome no longer works in Safari](https://wodiom.com/viaduct/extensions/claude-in-chrome/)
 - https://wodiom.com/lampblack/guides/mac-app-icons-not-dark/
 - https://wodiom.com/lampblack/guides/make-app-icons-dark-mac/
 - https://wodiom.com/lampblack/guides/custom-app-icon-light-dark-mac/
