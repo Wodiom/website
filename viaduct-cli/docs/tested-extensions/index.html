@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
 <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/viaduct/assets/nav.css?v=7">
+<link rel="stylesheet" href="/viaduct/assets/nav.css?v=8">
 <link rel="stylesheet" href="/assets/cli/cli.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tested Extensions · Viaduct CLI docs","description":"Which extensions have actually been converted with viaduct and driven in Safari, and what happened. Nothing here comes from a clean --analyze run or a…","url":"https://wodiom.com/viaduct-cli/docs/tested-extensions/","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wodiom.com/#website","name":"Wodiom","url":"https://wodiom.com/"},"publisher":{"@type":"Organization","@id":"https://wodiom.com/#organization","name":"Wodiom","url":"https://wodiom.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Viaduct CLI","item":"https://wodiom.com/viaduct-cli/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://wodiom.com/viaduct-cli/docs/"},{"@type":"ListItem","position":3,"name":"Tested Extensions","item":"https://wodiom.com/viaduct-cli/docs/tested-extensions/"}]}]}
@@ -133,17 +133,24 @@
 </tr>
 <tr>
 <td><strong>Claude in Chrome</strong></td>
+<td>current (1.0.123)</td>
+<td>3</td>
+<td>❌ Blocked</td>
+<td>No longer works in Safari, December 2026. The panel stays on <em>&quot;Sign in to Claude&quot;</em>: it only shows the page it embeds from <code>claude.ai</code>, and that page can&#39;t sign in from a Safari extension (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> E11). The page script that brought back the classic chat in 1.0.102 and 1.0.104 doesn&#39;t help any more. The rows below are kept as a record of older versions. Firefox is the other route: <a href="/lavaduct/guides/claude-in-chrome-on-firefox/">what was tested there</a> with Lavaduct.</td>
+</tr>
+<tr>
+<td><strong>Claude in Chrome</strong></td>
 <td>1.0.104</td>
 <td>3</td>
-<td>✅ Working</td>
-<td>Converted from the store with no flags (the classic-panel script is picked up from <code>~/.viaduct/page-scripts/fcoeoabgfenejglbffodgkkbkcdhcgfn.js</code>), installed into a hidden Safari Technology Preview 27 and driven through the <code>--debug</code> RPC bridge, signed in with a real account. The popover signs in over the OAuth bridge, the sign-in survives a reinstall and a browser restart (session mirror), the first-run consent and onboarding complete, and the classic chat renders with its composer and model selector. A prompt reached <code>api.anthropic.com</code> and was authenticated: the browser&#39;s own request answers 401 (the org allows only the Chrome extension origin), the native proxy retry carries that origin and got 429 (the account&#39;s usage limit was spent that day), and the desktop-bridge WebSocket tunnel answers pings. Neither worked before the Xcode 27 project fix (<a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>): the appex had no network entitlement, so the proxy and the tunnel could not resolve any host. One harness lesson: claude.ai&#39;s consent page enables <strong>Authorize</strong> only after the tab has held focus for 2 s, so a hidden window never gets past it on its own; a few seconds of focus and it completes.</td>
+<td>❌ Blocked</td>
+<td>Worked when it was tested, and doesn&#39;t any more (see the row above). Converted from the store with no flags (the classic-panel script is picked up from <code>~/.viaduct/page-scripts/fcoeoabgfenejglbffodgkkbkcdhcgfn.js</code>), installed into a hidden Safari Technology Preview 27 and driven through the <code>--debug</code> RPC bridge, signed in with a real account. The popover signs in over the OAuth bridge, the sign-in survives a reinstall and a browser restart (session mirror), the first-run consent and onboarding complete, and the classic chat renders with its composer and model selector. A prompt reached <code>api.anthropic.com</code> and was authenticated: the browser&#39;s own request answers 401 (the org allows only the Chrome extension origin), the native proxy retry carries that origin and got 429 (the account&#39;s usage limit was spent that day), and the desktop-bridge WebSocket tunnel answers pings. Neither worked before the Xcode 27 project fix (<a href="/viaduct-cli/docs/build-and-install/">Build and Install</a>): the appex had no network entitlement, so the proxy and the tunnel could not resolve any host. One harness lesson: claude.ai&#39;s consent page enables <strong>Authorize</strong> only after the tab has held focus for 2 s, so a hidden window never gets past it on its own; a few seconds of focus and it completes.</td>
 </tr>
 <tr>
 <td><strong>Claude in Chrome</strong></td>
 <td>1.0.102</td>
 <td>3</td>
-<td>✅ Working</td>
-<td>The popover first refused to run at all (<em>&quot;Claude isn&#39;t available on this page&quot;</em>), because Safari answered <code>tabs.getCurrent</code> with the web page in front and the panel took that for one of its own task windows (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C17, <code>8c5dbf7</code>). Past that, a signed-in panel stops at <em>&quot;Sign in to Claude&quot;</em>: 1.0.102 removed the <code>mode=window</code> classic panel that made 1.0.94 usable, and with the account&#39;s cowork flag on it always embeds <code>claude.ai/cic/new</code>, which cannot authenticate in Safari (E11). The panel falls back to its classic chat when the embed posts <code>cic_sidepanel_cowork_unavailable</code>, so a page script passed with <code>--page-script</code> (<a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>) posts that message whenever a <code>claude.ai/cic/</code> frame mounts. The script is kept outside viaduct because nothing in it applies to another extension. Confirmed in regular Safari with a signed-in account: the popover opens the classic chat instead of <em>&quot;Sign in to Claude&quot;</em>. The script is <code>claude-classic-panel.js</code>; it only posts the message the embed itself sends when cowork is unavailable. Headless testing can&#39;t reach this step, because claude.ai&#39;s consent page keeps <em>Authorize</em> disabled while its window is hidden. The rerun-guard and <em>&quot;Tab not found&quot;</em> lines in Safari&#39;s error list are expected noise (E20, E10).</td>
+<td>❌ Blocked</td>
+<td>Worked when it was tested, and doesn&#39;t any more. The popover first refused to run at all (<em>&quot;Claude isn&#39;t available on this page&quot;</em>), because Safari answered <code>tabs.getCurrent</code> with the web page in front and the panel took that for one of its own task windows (<a href="/viaduct-cli/docs/safari-quirks/">Safari Quirks</a> C17, <code>8c5dbf7</code>). Past that, a signed-in panel stops at <em>&quot;Sign in to Claude&quot;</em>: 1.0.102 removed the <code>mode=window</code> classic panel that made 1.0.94 usable, and with the account&#39;s cowork flag on it always embeds <code>claude.ai/cic/new</code>, which cannot authenticate in Safari (E11). The panel falls back to its classic chat when the embed posts <code>cic_sidepanel_cowork_unavailable</code>, so a page script passed with <code>--page-script</code> (<a href="/viaduct-cli/docs/cli-reference/">CLI Reference</a>) posts that message whenever a <code>claude.ai/cic/</code> frame mounts. The script is kept outside viaduct because nothing in it applies to another extension. Confirmed in regular Safari with a signed-in account: the popover opens the classic chat instead of <em>&quot;Sign in to Claude&quot;</em>. The script is <code>claude-classic-panel.js</code>; it only posts the message the embed itself sends when cowork is unavailable. Headless testing can&#39;t reach this step, because claude.ai&#39;s consent page keeps <em>Authorize</em> disabled while its window is hidden. The rerun-guard and <em>&quot;Tab not found&quot;</em> lines in Safari&#39;s error list are expected noise (E20, E10).</td>
 </tr>
 <tr>
 <td><strong>Claude in Chrome</strong></td>
@@ -605,7 +612,7 @@
     </nav>
   </footer>
 </noscript>
-<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/viaduct/assets/nav.js?v=8"></script>
 <script src="/assets/cli/cli.js?v=2"></script>
 <script src="/assets/attribution.js"></script>
 </body>

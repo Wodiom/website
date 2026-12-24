@@ -34,8 +34,8 @@ const SITE = 'https://wodiom.com';
 const STUDIO = 'Wodiom';
 const CSS = '/assets/cli/cli.css?v=2';
 const JS = '/assets/cli/cli.js?v=2';
-const NAV_CSS = '/viaduct/assets/nav.css?v=7';
-const NAV_JS = '/viaduct/assets/nav.js?v=7';
+const NAV_CSS = '/viaduct/assets/nav.css?v=8';
+const NAV_JS = '/viaduct/assets/nav.js?v=8';
 
 const CSP = "default-src 'self'; script-src 'self' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net";
 
