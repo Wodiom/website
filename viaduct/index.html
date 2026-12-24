@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Viaduct: run Chrome extensions in Safari">
 <meta name="twitter:description" content="Drop in a .zip, a .crx, or an unpacked folder. Viaduct converts, signs, and installs it into Safari on your Mac, and on your iPhone or iPad.">
 <meta name="twitter:image" content="https://wodiom.com/viaduct/assets/viaduct-og.jpg">
-<meta name="theme-color" content="#070908">
+<meta name="theme-color" content="#0B0F0E">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/viaduct/assets/viaduct-icon-dark.png">
 <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png">
@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=33">
+<link rel="stylesheet" href="./assets/viaduct.css?v=34">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
-<link rel="stylesheet" href="./assets/nav.css?v=7">
+<link rel="stylesheet" href="./assets/nav.css?v=8">
 <script>document.documentElement.classList.remove('no-js');</script>
 <script type="application/ld+json">
 {
@@ -60,6 +60,7 @@
   ]
 }
 </script>
+<script src="/assets/open.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- Opens the Polar checkout links marked data-polar-checkout in an overlay on this page. Without it they open Polar's own page. -->
 <script defer data-auto-init src="/assets/polar-checkout-0.6.0.js"></script>
@@ -91,219 +92,206 @@
 
 <main id="main">
 
-<!-- HERO: the headline under a floodlight raking in from the top-right
-     (React Bits' SideRays on plain WebGL). Ambient only: the hero carries no
-     illustration of its own. -->
-<section id="top" class="hero">
-  <canvas class="rays" id="hero-rays" aria-hidden="true"></canvas>
-  <div class="hero__inner">
-    <a class="hero__note rise" href="#faq-xcode">Now without Xcode</a>
-    <h1 class="rise" style="--rise-delay:.06s">Run Chrome extensions<br class="br-wide"> <span class="nowrap">in <span class="teal">Safari.</span></span></h1>
-    <p class="hero__lede rise" style="--rise-delay:.12s">Viaduct converts any Chrome extension into a native Safari Web Extension on your Mac, and with Xcode on your iPhone and iPad.</p>
-    <div class="hero__actions rise" style="--rise-delay:.2s">
-      <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-ghost btn-lg">Download</a>
-      <a href="#pricing" class="btn-teal btn-lg">Buy</a>
+<!-- HERO: Viaduct's poster, live. The jigsaw piece carries the headline and
+     plugs into a real Safari window, with the app's icon seated in the notch
+     between them. The art is laid out in --u, a hundredth-and-a-bit of the
+     poster (see viaduct.css), so it keeps its composition at any size. -->
+<section id="top" class="hero" data-poster aria-labelledby="hero-h">
+  <picture class="hero__window">
+    <source media="(max-width: 600px)" srcset="./assets/viaduct-safari-window-m.webp" width="1100" height="1269">
+    <img src="./assets/viaduct-safari-window.webp" width="2200" height="1238" alt="Dark Reader, a Chrome extension, open from Safari's toolbar." fetchpriority="high">
+  </picture>
+  <svg class="hero__piece" viewBox="0 0 1440 1240" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- The light stays up in the knob: under the words the face is dark
+           enough for the small line to read at 4.5:1. -->
+      <linearGradient id="piece-face" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="860" y2="940">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".09" stop-color="#548A82"/><stop offset=".18" stop-color="#42756D"/><stop offset=".45" stop-color="#396861"/><stop offset=".75" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge" gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="900" y2="860">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1240L-80,226L230.5,226A17.2,17.2 0 0 0 246.3,202.1A78,78 0 1 1 389.7,202.1A17.2,17.2 0 0 0 405.5,226L884,226A18,18 0 0 1 902,244L902,450.9A17.1,17.1 0 0 1 884.9,468L838,468A48,48 0 0 0 790,516L790,616A48,48 0 0 0 838,664L884.9,664A17.1,17.1 0 0 1 902,681.1L902,1240" fill="url(#piece-face)" stroke="url(#piece-edge)" stroke-width="1.6"/>
+  </svg>
+  <svg class="hero__piece hero__piece--tall" viewBox="0 0 378 1000" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="piece-face-t" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="330" y2="860">
+        <stop offset="0" stop-color="#6BA59D"/><stop offset=".055" stop-color="#548A82"/><stop offset=".12" stop-color="#42756D"/><stop offset=".4" stop-color="#396861"/><stop offset=".72" stop-color="#315B55"/><stop offset="1" stop-color="#2A504B"/>
+      </linearGradient>
+      <linearGradient id="piece-edge-t" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="340" y2="620">
+        <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      </linearGradient>
+    </defs>
+    <path d="M-80,1000L-80,148L56.5,148A8.1,8.1 0 0 0 64,136.7A37,37 0 1 1 132,136.7A8.1,8.1 0 0 0 139.5,148L326,148A12,12 0 0 1 338,160L338,265.9A8.1,8.1 0 0 1 329.9,274L306.9,274A22.9,22.9 0 0 0 284,296.9L284,347.1A22.9,22.9 0 0 0 306.9,370L329.9,370A8.1,8.1 0 0 1 338,378.1L338,1000" fill="url(#piece-face-t)" stroke="url(#piece-edge-t)" stroke-width="1"/>
+  </svg>
+  <img class="hero__icon" src="./assets/viaduct-icon-dark-512.webp" width="512" height="512" alt="">
+  <div class="hero__copy">
+    <a class="hero__note" href="#faq-xcode">Now without Xcode</a>
+    <h1 id="hero-h">Chrome <br class="br-tall">extensions<br> now fit <br class="br-tall">in Safari.</h1>
+    <p class="hero__lede">Click Add to Safari on any Chrome Web Store page. Viaduct converts the extension and installs it for you.</p>
+    <div class="hero__actions">
+      <a href="https://github.com/Wodiom/viaduct-app/releases/latest/download/Viaduct.dmg" class="btn-dark btn-lg">Download free</a>
+      <a href="#pricing" class="btn-cream btn-lg">Buy for $19</a>
     </div>
   </div>
 </section>
 
-<!-- THE PEAK: the real Web Store listing as Safari gets it. The nag is
-     dismissed, the install button lifts out of the page, its word rolls from
-     Chrome to Safari while the teal band floods in behind it, and it settles
-     back into its slot. Then the "Switch to Chrome" banner goes and the
-     listing moves up into its place, the way the page lays out without it.
-     The button is drawn in markup over the space the capture left empty, so
-     it can change; everything else is the capture, cut into planes. -->
-<section id="how" class="flip" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="flip-h">
-  <div data-sc-stage class="flip__stage">
-    <div class="flip__band" aria-hidden="true"></div>
-    <div class="flip__layout">
-      <figure class="flip__shot" id="flip-shot">
-        <div class="flip__page" role="img" aria-label="The Dark Reader listing on the Chrome Web Store, opened in Safari. A banner across it reads: Switch to Chrome to install extensions and themes.">
-          <img class="flip__body" src="./assets/viaduct-store-body.webp" width="2800" height="936" alt="">
-          <img class="flip__top" src="./assets/viaduct-store-top.webp" width="2800" height="224" alt="">
-          <img class="flip__banner" src="./assets/viaduct-store-banner.webp" width="2800" height="256" alt="">
-          <img class="flip__mobile" src="./assets/viaduct-store-listing-m.webp" width="1136" height="362" alt="">
+<!-- THE DEMO, the page's peak: one Safari window from start to finish. The
+     Dark Reader listing arrives the way Safari gets it, with Google's pop-up,
+     its banner and a dead button. The button lifts out, its word rolls from
+     Chrome to Safari while the teal floods in, and it settles back; the banner
+     goes and the listing moves up. That leaves exactly the first frame of the
+     recording, which takes over: the click, the build, Dark Reader's popup.
+     The page parts are a real capture cut into planes, the button is markup,
+     and the clip holds its first frame until the handover (see DESIGN.md). -->
+<section id="how" class="demo" data-sc-act="scrub" data-sc-span="4.3" data-sc-clip-map="travel" aria-labelledby="demo-h">
+  <div data-sc-stage class="demo__stage">
+    <div class="demo__band" aria-hidden="true"></div>
+    <div class="demo__layout">
+      <div class="demo__words">
+        <h2 id="demo-h" data-sc-cue="0 0.19 0 0.008">Safari can't install from the Chrome Web Store.</h2>
+        <p data-sc-cue="0.19 0.58 0.008 0.008">Viaduct changes the button.</p>
+        <p data-sc-cue="0.58 0.912 0.008 0.008">One click, and a minute or two later it's installed.</p>
+        <p data-sc-cue="0.912 1 0.008 0">Dark Reader, running in Safari.</p>
+      </div>
+      <p class="demo__who" aria-hidden="true"><img src="/viaduct/assets/icons/dark-reader.webp" width="28" height="28" alt="">Dark Reader</p>
+      <figure class="demo__frame">
+        <div class="demo__cam">
+          <img class="demo__body" src="./assets/viaduct-demo-body.webp" width="1920" height="868" alt="Dark Reader's page on the Chrome Web Store, open in Safari.">
+          <img class="demo__top" src="./assets/viaduct-demo-top.webp" width="1920" height="212" alt="">
+          <img class="demo__banner" src="./assets/viaduct-demo-banner.webp" width="2144" height="112" alt="A banner on the page: Switch to Chrome to install extensions and themes.">
+          <img class="demo__nag" src="./assets/viaduct-demo-nag.webp" width="780" height="348" alt="A pop-up over it: Switch to Chrome? Google recommends using Chrome when using extensions and themes.">
+          <span class="demo__btn" aria-hidden="true"><span class="demo__btn-in">Add to <span class="roll"><span class="roll__from">Chrome</span><span class="roll__to">Safari</span></span></span></span>
+          <video class="demo__clip" data-sc-scrub data-src="./assets/viaduct-demo.mp4" data-src-mobile="./assets/viaduct-demo-m.mp4" muted playsinline preload="none" width="1920" height="1080" aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing, Viaduct converts and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar."></video>
+          <!-- With reduced motion the clip never loads; this still is its last frame. -->
+          <img class="demo__end" src="./assets/viaduct-demo-end.webp" width="1920" height="1080" alt="" loading="lazy">
         </div>
-        <img class="flip__nag" src="./assets/viaduct-store-nag.webp" width="696" height="437" alt="A pop-up on the same page: Switch to Chrome? Google recommends using Chrome when using extensions and themes.">
-        <span class="flip__btn" id="flip-btn" aria-hidden="true">
-          <span class="flip__btn-in">Add to <span class="roll"><span class="roll__from">Chrome</span><span class="roll__to">Safari</span></span></span>
-        </span>
       </figure>
-      <div class="flip__words">
-        <p class="flip__lede" data-sc-cue="0 0.3 0">In Safari, every listing in the Chrome Web Store ends in a button you can't press.</p>
-        <div class="flip__copy" data-sc-cue="0.58 1 0.1 0.03">
-          <h2 id="flip-h" data-sc-kinetic="lines">“Add to Chrome” becomes “Add to Safari.”</h2>
-          <p>With Viaduct's Safari extension on, the button points at Safari instead. Click it once and Viaduct does the rest.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- The same button, clicked: the media kit's recording of installing Dark
-     Reader from the store in Safari, scrubbed by the wheel. The clip holds
-     its first and last frames a little longer (see DESIGN.md) so the click
-     lands as the stage pins and the popup opens just before it lets go. -->
-<section class="install" data-sc-act="scrub" data-sc-span="3" aria-labelledby="install-h">
-  <div data-sc-stage class="install__stage">
-    <div class="install__copy">
-      <h2 id="install-h">One click, and it's in Safari.</h2>
-      <div class="install__caps">
-        <p data-sc-cue="0 0.58 0 0.06">Viaduct fetches the extension, converts it and signs it, right there on the store page.</p>
-        <p data-sc-cue="0.54 0.88 0.06 0.06">Switch it on once in Safari's settings, like any other extension.</p>
-        <p data-sc-cue="0.85 1 0.05 0.03">Dark Reader is in the toolbar, running inside Safari.</p>
-      </div>
-    </div>
-    <figure class="frame install__frame">
-      <div class="slot install__slot">
-        <!-- With reduced motion the clip never loads, so the still is the outcome rather than the click. -->
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="./assets/viaduct-install-end.webp" width="1440" height="810">
-          <img class="sc-stage__poster" src="./assets/viaduct-install-poster.webp" width="1440" height="810" alt="">
-        </picture>
-        <video data-sc-scrub data-sc-src="./assets/viaduct-install.mp4" data-sc-src-mobile="./assets/viaduct-install-m.mp4" muted playsinline preload="none" width="1440" height="810" aria-label="Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar."></video>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- COMPATIBILITY: each way a converted extension breaks, struck out and
-     answered as its row comes into view. Dark Reader, the same extension the
-     page has followed so far, is the first row. -->
+<!-- WORKING: what goes wrong in Safari when an extension is only converted,
+     struck out and answered as each row comes into view. -->
 <section class="compat section" aria-labelledby="compat-h">
   <div class="wrap compat__grid">
     <div class="compat__head">
       <div class="compat__sticky" data-sc-in data-sc-stagger="70">
         <h2 id="compat-h">Converting isn't the hard part. Working is.</h2>
-        <p>Safari implements dozens of <code>chrome.*</code> APIs differently, or not at all, so a converted extension installs fine and then quietly stops working. Viaduct ships a runtime layer that patches the gaps.</p>
-        <p class="stat"><span class="stat__num" data-sc-count="0 60" data-sc-count-ms="1300">60</span><span class="stat__plus">+</span></p>
-        <p class="stat__cap"><code>chrome.*</code> namespaces the runtime layer normalizes, so your extension keeps working after the move.</p>
+        <p>Apple's own converter leaves an extension's code as it is, so many of them install and then quietly stop working. Viaduct patches what Safari does differently while the extension runs.</p>
+        <p class="stat"><span class="stat__num" data-sc-count="40 60" data-sc-count-ms="1300">60</span><span class="stat__plus">+</span></p>
+        <p class="stat__cap">Chrome extension APIs patched for Safari.</p>
       </div>
     </div>
-    <div class="fixes">
+    <dl class="fixes">
       <div class="fix" data-sc-in>
-        <b>Dark Reader</b>
-        <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Popup buttons go dead. Background ports route by an extension id that Safari reports differently.</span></p>
-        <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct rewrites the id so the popup reaches the background.</p>
+        <dt><img src="/viaduct/assets/icons/dark-reader.webp" width="36" height="36" alt="" loading="lazy">Dark Reader</dt>
+        <dd><s class="fix__txt">The buttons in its popup do nothing.</s><span class="fix__fix">Viaduct reconnects them, and they work.</span></dd>
       </div>
       <div class="fix" data-sc-in>
-        <b>Grammarly</b>
-        <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Its own bundled resources fail to load. Safari's resource server is case sensitive.</span></p>
-        <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct normalizes the casing.</p>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Missing files</dt>
+        <dd><s class="fix__txt">Safari can't find some that came with the extension.</s><span class="fix__fix">Viaduct matches their names, and they load.</span></dd>
       </div>
       <div class="fix" data-sc-in>
-        <b>Service workers</b>
-        <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Safari omits <code>onInstalled</code> and parts of <code>self.registration</code>, so the worker throws at load.</span></p>
-        <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct backfills what's missing.</p>
+        <dt><img src="/viaduct/assets/icons/tab-session-manager.webp" width="36" height="36" alt="" loading="lazy">Tab Session Manager</dt>
+        <dd><s class="fix__txt">It saves a pinned tab once for every window.</s><span class="fix__fix">Viaduct reports each tab once.</span></dd>
       </div>
       <div class="fix" data-sc-in>
-        <b>Frozen namespaces</b>
-        <p class="fix__break"><span class="fix__lbl">Breaks</span><span class="fix__txt">Safari exposes <code>chrome.*</code> as immutable native objects, so extensions that patch them crash at startup.</span></p>
-        <p class="fix__fix"><span class="fix__lbl">Fixed</span>Viaduct makes them writable again.</p>
+        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>Background scripts</dt>
+        <dd><s class="fix__txt">Many crash as they start.</s><span class="fix__fix">Viaduct fills in the parts Safari leaves out.</span></dd>
       </div>
-    </div>
+    </dl>
   </div>
 </section>
 
-<!-- THE REEL: Dark Reader was one extension; these are 22 more, each
-     recorded going from the Chrome Web Store into Safari (the clips their
-     guides play). The frame plays them back to back; the icons under it mark
-     the one playing and jump to any other. Without the script each icon is a
-     link to its guide. -->
-<section id="extensions" class="reel section" aria-labelledby="reel-h">
-  <div class="wrap wrap--4">
-    <div class="reel__head" data-sc-in data-sc-stagger="70">
-      <h2 id="reel-h">Not just Dark Reader.</h2>
-      <p>Twenty-two more, each recorded going from the Chrome Web Store into Safari.</p>
-    </div>
-    <figure class="frame reel__frame" data-sc-in>
-      <div class="slot reel__slot">
-        <video id="reel-video" muted playsinline preload="none" width="1440" height="810" poster="./assets/install/tampermonkey-poster.webp" aria-label="Screen recording in Safari: Add to Safari is clicked on the Tampermonkey listing in the Chrome Web Store, and Viaduct builds, signs and installs it."></video>
+<!-- FEATURES: what having them in Safari is worth. It opens on a second piece
+     of the poster's jigsaw, where one Safari window plays 21 recordings, each
+     an extension going from the Chrome Web Store into Safari (the clips their
+     guides play). The icons beside it mark the one playing and jump to any
+     other; without the script each is a link to its guide. Then four framed
+     cells that show something (the browsers it reads, the iPhone sheet, two
+     cards cut from Viaduct's Settings), and three facts that need no
+     picture. -->
+<section id="features" class="features" aria-labelledby="features-h">
+  <div class="proof" id="extensions">
+    <svg class="proof__knob" viewBox="-90 -134 180 137" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="knob-face" gradientUnits="userSpaceOnUse" x1="-40" y1="-132" x2="20" y2="2">
+          <stop offset="0" stop-color="#6FAAA2"/><stop offset=".6" stop-color="#528880"/><stop offset="1" stop-color="#467B73"/>
+        </linearGradient>
+        <linearGradient id="knob-edge" gradientUnits="userSpaceOnUse" x1="0" y1="-132" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+        </linearGradient>
+      </defs>
+      <path d="M-87.5,3V0A17.2,17.2 0 0 0 -71.7,-23.9A78,78 0 1 1 71.7,-23.9A17.2,17.2 0 0 0 87.5,0V3Z" fill="url(#knob-face)"/>
+      <path d="M-87.5,.8A17.2,17.2 0 0 0 -71.7,-23.9A78,78 0 1 1 71.7,-23.9A17.2,17.2 0 0 0 87.5,.8" fill="none" stroke="url(#knob-edge)" stroke-width="1.6"/>
+    </svg>
+    <div class="proof__in">
+      <h2 id="features-h" data-sc-in>Now Chrome can stay closed.</h2>
+      <div class="proof__side">
+        <p class="proof__say" data-sc-in>Converted extensions run in Safari's own engine, so you keep its battery life, with no second browser in the background.</p>
+        <div class="reel__pick" data-sc-in>
+          <p>Each of these was recorded going from the Chrome Web Store into Safari.</p>
+          <div class="reel__icons" role="group" aria-label="Recordings">
+            <a class="reel__icon" href="/viaduct/extensions/google-translate/" data-ext="google-translate" title="Google Translate"><img src="./assets/icons/google-translate.webp" width="32" height="32" alt="Google Translate" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/enhancer-for-youtube/" data-ext="enhancer-for-youtube" title="Enhancer for YouTube"><img src="./assets/icons/enhancer-for-youtube.webp" width="32" height="32" alt="Enhancer for YouTube" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/reddit-enhancement-suite/" data-ext="reddit-enhancement-suite" title="Reddit Enhancement Suite"><img src="./assets/icons/reddit-enhancement-suite.webp" width="32" height="32" alt="Reddit Enhancement Suite" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/return-youtube-dislike/" data-ext="return-youtube-dislike" title="Return YouTube Dislike"><img src="./assets/icons/return-youtube-dislike.webp" width="32" height="32" alt="Return YouTube Dislike" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/violentmonkey/" data-ext="violentmonkey" title="Violentmonkey"><img src="./assets/icons/violentmonkey.webp" width="32" height="32" alt="Violentmonkey" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/video-speed-controller/" data-ext="video-speed-controller" title="Video Speed Controller"><img src="./assets/icons/video-speed-controller.webp" width="32" height="32" alt="Video Speed Controller" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/stylus/" data-ext="stylus" title="Stylus"><img src="./assets/icons/stylus.webp" width="32" height="32" alt="Stylus" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/vimium/" data-ext="vimium" title="Vimium"><img src="./assets/icons/vimium.webp" width="32" height="32" alt="Vimium" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/tampermonkey/" data-ext="tampermonkey" title="Tampermonkey"><img src="./assets/icons/tampermonkey.webp" width="32" height="32" alt="Tampermonkey" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/onetab/" data-ext="onetab" title="OneTab"><img src="./assets/icons/onetab.webp" width="32" height="32" alt="OneTab" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/sponsorblock/" data-ext="sponsorblock" title="SponsorBlock"><img src="./assets/icons/sponsorblock.webp" width="32" height="32" alt="SponsorBlock" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/i-still-dont-care-about-cookies/" data-ext="i-still-dont-care-about-cookies" title="I still don&rsquo;t care about cookies"><img src="./assets/icons/i-still-dont-care-about-cookies.webp" width="32" height="32" alt="I still don&rsquo;t care about cookies" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/colorzilla/" data-ext="colorzilla" title="ColorZilla"><img src="./assets/icons/colorzilla.webp" width="32" height="32" alt="ColorZilla" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/augmented-steam/" data-ext="augmented-steam" title="Augmented Steam"><img src="./assets/icons/augmented-steam.webp" width="32" height="32" alt="Augmented Steam" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/refined-github/" data-ext="refined-github" title="Refined GitHub"><img src="./assets/icons/refined-github.webp" width="32" height="32" alt="Refined GitHub" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/vue-devtools/" data-ext="vue-devtools" title="Vue.js devtools"><img src="./assets/icons/vue-devtools.webp" width="32" height="32" alt="Vue.js devtools" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/redux-devtools/" data-ext="redux-devtools" title="Redux DevTools"><img src="./assets/icons/redux-devtools.webp" width="32" height="32" alt="Redux DevTools" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/decentraleyes/" data-ext="decentraleyes" title="Decentraleyes"><img src="./assets/icons/decentraleyes.webp" width="32" height="32" alt="Decentraleyes" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/ublacklist/" data-ext="ublacklist" title="uBlacklist"><img src="./assets/icons/ublacklist.webp" width="32" height="32" alt="uBlacklist" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/user-agent-switcher/" data-ext="user-agent-switcher" title="User-Agent Switcher and Manager"><img src="./assets/icons/user-agent-switcher.webp" width="32" height="32" alt="User-Agent Switcher and Manager" loading="lazy"></a>
+            <a class="reel__icon" href="/viaduct/extensions/web-archives/" data-ext="web-archives" title="Web Archives"><img src="./assets/icons/web-archives.webp" width="32" height="32" alt="Web Archives" loading="lazy"></a>
+          </div>
+        </div>
       </div>
-    </figure>
-    <div class="reel__strip" data-sc-in>
-      <div class="reel__icons" role="group" aria-label="Recordings">
-        <a class="reel__icon" href="/viaduct/extensions/tampermonkey/" data-ext="tampermonkey" title="Tampermonkey"><img src="./assets/icons/tampermonkey.webp" width="28" height="28" alt="Tampermonkey" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/sponsorblock/" data-ext="sponsorblock" title="SponsorBlock"><img src="./assets/icons/sponsorblock.webp" width="28" height="28" alt="SponsorBlock" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/vimium/" data-ext="vimium" title="Vimium"><img src="./assets/icons/vimium.webp" width="28" height="28" alt="Vimium" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/google-translate/" data-ext="google-translate" title="Google Translate"><img src="./assets/icons/google-translate.webp" width="28" height="28" alt="Google Translate" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/video-speed-controller/" data-ext="video-speed-controller" title="Video Speed Controller"><img src="./assets/icons/video-speed-controller.webp" width="28" height="28" alt="Video Speed Controller" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/stylus/" data-ext="stylus" title="Stylus"><img src="./assets/icons/stylus.webp" width="28" height="28" alt="Stylus" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/refined-github/" data-ext="refined-github" title="Refined GitHub"><img src="./assets/icons/refined-github.webp" width="28" height="28" alt="Refined GitHub" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/react-developer-tools/" data-ext="react-developer-tools" title="React Developer Tools"><img src="./assets/icons/react-developer-tools.webp" width="28" height="28" alt="React Developer Tools" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/return-youtube-dislike/" data-ext="return-youtube-dislike" title="Return YouTube Dislike"><img src="./assets/icons/return-youtube-dislike.webp" width="28" height="28" alt="Return YouTube Dislike" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/onetab/" data-ext="onetab" title="OneTab"><img src="./assets/icons/onetab.webp" width="28" height="28" alt="OneTab" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/violentmonkey/" data-ext="violentmonkey" title="Violentmonkey"><img src="./assets/icons/violentmonkey.webp" width="28" height="28" alt="Violentmonkey" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/enhancer-for-youtube/" data-ext="enhancer-for-youtube" title="Enhancer for YouTube"><img src="./assets/icons/enhancer-for-youtube.webp" width="28" height="28" alt="Enhancer for YouTube" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/reddit-enhancement-suite/" data-ext="reddit-enhancement-suite" title="Reddit Enhancement Suite"><img src="./assets/icons/reddit-enhancement-suite.webp" width="28" height="28" alt="Reddit Enhancement Suite" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/colorzilla/" data-ext="colorzilla" title="ColorZilla"><img src="./assets/icons/colorzilla.webp" width="28" height="28" alt="ColorZilla" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/redux-devtools/" data-ext="redux-devtools" title="Redux DevTools"><img src="./assets/icons/redux-devtools.webp" width="28" height="28" alt="Redux DevTools" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/vue-devtools/" data-ext="vue-devtools" title="Vue.js devtools"><img src="./assets/icons/vue-devtools.webp" width="28" height="28" alt="Vue.js devtools" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/i-still-dont-care-about-cookies/" data-ext="i-still-dont-care-about-cookies" title="I still don&rsquo;t care about cookies"><img src="./assets/icons/i-still-dont-care-about-cookies.webp" width="28" height="28" alt="I still don&rsquo;t care about cookies" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/decentraleyes/" data-ext="decentraleyes" title="Decentraleyes"><img src="./assets/icons/decentraleyes.webp" width="28" height="28" alt="Decentraleyes" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/ublacklist/" data-ext="ublacklist" title="uBlacklist"><img src="./assets/icons/ublacklist.webp" width="28" height="28" alt="uBlacklist" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/user-agent-switcher/" data-ext="user-agent-switcher" title="User-Agent Switcher and Manager"><img src="./assets/icons/user-agent-switcher.webp" width="28" height="28" alt="User-Agent Switcher and Manager" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/web-archives/" data-ext="web-archives" title="Web Archives"><img src="./assets/icons/web-archives.webp" width="28" height="28" alt="Web Archives" loading="lazy"></a>
-        <a class="reel__icon" href="/viaduct/extensions/augmented-steam/" data-ext="augmented-steam" title="Augmented Steam"><img src="./assets/icons/augmented-steam.webp" width="28" height="28" alt="Augmented Steam" loading="lazy"></a>
-      </div>
+      <figure class="reel" data-sc-in>
+        <video id="reel-video" muted playsinline preload="none" width="1440" height="810" poster="./assets/install/google-translate-poster.webp" aria-label="Screen recording in Safari: Google Translate goes from the Chrome Web Store into Safari."></video>
+      </figure>
     </div>
   </div>
-</section>
-
-<!-- IPHONE AND IPAD: the same converted extensions, sent from the Mac to
-     Safari on a paired device. The shot is Viaduct's install sheet. -->
-<section id="iphone" class="devices section" aria-labelledby="devices-h">
-  <div class="wrap devices__grid">
-    <div class="devices__copy" data-sc-in data-sc-stagger="70">
-      <h2 id="devices-h">And in Safari on your iPhone and iPad.</h2>
-      <p>Viaduct installs your converted extensions in Safari on an iPhone or iPad. Send one, or tick a device and every extension you convert goes there too.</p>
-    </div>
-    <figure class="frame devices__frame" data-sc-in>
-      <div class="slot devices__slot">
-        <img src="./assets/viaduct-device-install-dark.webp" width="1120" height="1520" loading="lazy" alt="Viaduct's sheet titled Install Raindrop.io on iPhone or iPad, listing iPhone 15 Pro (Connected), Work iPhone (Connected over Wi-Fi) and a locked iPad Air, with Cancel and Install buttons.">
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- FEATURES: four framed cells that show something (the browsers it reads,
-     the engine count, two cards cut from Viaduct's Settings), then three
-     facts that need no picture. -->
-<section id="features" class="section" aria-labelledby="features-h">
   <div class="wrap">
-    <h2 id="features-h" data-sc-in>Native conversion, done properly.</h2>
     <div class="bento">
-      <div class="cell cell--import" data-sc-in>
-        <h3>Import from Chrome</h3>
-        <p>Viaduct lists the extensions you already have in other browsers. Pick the ones you want and it converts them in one batch, saved settings included. <a href="/viaduct/guides/arc-to-safari/">Moving from Arc</a> works too, even though Arc has shut down.</p>
+      <div class="cell" data-sc-in>
+        <h3>Bring over the ones you have</h3>
+        <p>Viaduct lists the extensions in your other browsers. Pick the ones you want and it converts them in one batch, saved settings included. <a href="/viaduct/guides/arc-to-safari/">Moving from Arc</a> works too, even though Arc has shut down.</p>
         <ul class="browsers" aria-label="Browsers Viaduct imports from">
           <li>Chrome</li><li>Brave</li><li>Edge</li><li>Arc</li><li>Vivaldi</li><li>Opera</li><li>Chromium</li>
         </ul>
       </div>
-      <div class="cell cell--engine" data-sc-in>
-        <h3>Keeps Safari's battery life</h3>
-        <p>Converted extensions run inside Safari's own engine, with no second browser open in the background.</p>
-        <div class="eng" role="img" aria-label="Browser engines running: two if you keep Chrome for the extension, one with Viaduct">
-          <div><p class="eng__num">2</p><p class="eng__cap">engines with Chrome open</p></div>
-          <div><p class="eng__num teal">1</p><p class="eng__cap">with Viaduct</p></div>
-        </div>
+      <div class="cell cell--phone" id="iphone" data-sc-in>
+        <h3>Your iPhone and iPad too</h3>
+        <p>Send one to Safari on your iPhone or iPad, or tick a device once and every extension you convert goes there too. This part needs Xcode, which is free.</p>
+        <img src="./assets/viaduct-device-sheet.webp" width="840" height="593" loading="lazy" decoding="async" alt="Viaduct's sheet titled Install Raindrop.io on iPhone or iPad, listing iPhone 15 Pro (Connected), Work iPhone (Connected over Wi-Fi) and a locked iPad Air, with Cancel and Install buttons.">
       </div>
       <div class="cell cell--shot" data-sc-in>
-        <h3>Auto-updating extensions</h3>
-        <p>Installed one from the Chrome Web Store? With a license, Viaduct checks weekly and rebuilds it when a new version ships.</p>
+        <h3>Weekly updates</h3>
+        <p>Flip one switch, and Viaduct checks the Chrome Web Store every week and rebuilds an extension when a new version ships.</p>
         <img src="./assets/viaduct-weekly-updates-dark.webp" width="972" height="324" alt="Viaduct's Chrome Web Store setting, with a switch for Update Chrome Web Store extensions weekly." loading="lazy" decoding="async">
       </div>
       <div class="cell cell--shot" data-sc-in>
-        <h3>Moves to a new Mac</h3>
+        <h3>They move to a new Mac</h3>
         <p>Export your converted extensions, import the file on the new Mac, and Viaduct converts them again there.</p>
         <img src="./assets/viaduct-move-mac-dark.webp" width="972" height="227" alt="Viaduct's Move to another Mac setting, with Export and Import buttons." loading="lazy" decoding="async">
       </div>
     </div>
     <div class="facts" data-sc-in data-sc-stagger="70">
       <div>
-        <h3>MV2 &amp; MV3 aware</h3>
-        <p>Converts Manifest V2 and V3. If one can't work in Safari, Viaduct says so first. If its maker has a Safari version, it points you there.</p>
+        <h3>It tells you first</h3>
+        <p>If an extension can't work in Safari, Viaduct says so before converting it. If its maker has a Safari version, it points you there.</p>
       </div>
       <div>
         <h3>Works with Shortcuts</h3>
@@ -317,9 +305,21 @@
   </div>
 </section>
 
+<!-- PRESS: MacGeneration's hands-on (29 September 2026), translated. The
+     original: "L'extension était déjà présente dans Safari et il ne me restait
+     plus qu'à l'activer". -->
+<section class="press section" aria-label="Press">
+  <div class="wrap">
+    <figure data-sc-in>
+      <blockquote cite="https://www.macg.co/logiciels/2026/09/viaduct-porte-les-extensions-chrome-dans-safari-en-un-seul-clic-311321"><p>“The extension was already in Safari, and all I had left to do was turn it on.”</p></blockquote>
+      <figcaption>Nicolas Furno tried Viaduct with Enhancer for YouTube for <a href="https://www.macg.co/logiciels/2026/09/viaduct-porte-les-extensions-chrome-dans-safari-en-un-seul-clic-311321" hreflang="fr" rel="noopener">MacGeneration</a>. Translated from French.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- PRICING: the free plan and Viaduct Pro, the one card drenched in teal. -->
 <section id="get" class="section" aria-labelledby="pricing-h">
-  <div id="pricing" class="wrap wrap--4">
+  <div id="pricing" class="wrap">
     <h2 id="pricing-h" class="pricing__title" data-sc-in>Start free. Pay once when it sticks.</h2>
     <div class="plans" data-sc-in data-sc-stagger="80">
       <div class="plan">
@@ -335,15 +335,15 @@
       </div>
       <div class="plan plan--pro">
         <h3>Pro</h3>
-        <p class="price"><span class="price-num">$19</span><span class="price-note">one time</span></p>
+        <p class="price"><span class="price-num">$19</span><span class="price-note">once</span></p>
         <ul class="plan__rows">
           <li class="p-row"><span><b>Unlimited</b> conversions</span></li>
-          <li class="p-row">Extensions stay installed</li>
+          <li class="p-row">No 7-day limit</li>
           <li class="p-row">Weekly Web Store updates</li>
           <li class="p-row">Installs on iPhone and iPad</li>
           <li class="p-row">Works on 3 Macs</li>
         </ul>
-        <a href="https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" data-product="Viaduct Pro" class="btn-teal btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Viaduct</a>
+        <a href="https://buy.polar.sh/polar_cl_Ns3uKKSVeiB34PlvHjqM864ytr9YRigIvqc1j1Yy2cF" data-product="Viaduct Pro" class="btn-cream btn-block" data-polar-checkout data-polar-checkout-theme="dark">Buy Viaduct Pro</a>
       </div>
     </div>
   </div>
@@ -359,15 +359,26 @@
         <div class="qa-a"><div class="qa-in">
         <p>Most do. Before converting, Viaduct checks the extension and tells you if it can't work in Safari, for example when a file it needs is missing. Features built on Chrome-only APIs, like some OAuth sign-in flows, still won't work after conversion. If the maker ships an official Safari version, Viaduct points you to it.</p></div></div>
       </details>
+      <details>
+        <summary>Is it a subscription?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>No. Viaduct Pro is $19 once. It works on 3 Macs, and app updates are included.</p></div></div>
+      </details>
+      <details>
+        <summary>What happens after the 2 free conversions?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Each one works for 7 days, then Viaduct removes it. Pro has no 7-day limit, you can convert as many as you like, and you don't lose the ones you have.</p></div></div>
+      </details>
       <details id="faq-xcode">
         <summary>What do I need to run Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
-        <p>A Mac on macOS 13 or later. Xcode is recommended: it's free from Apple, and Viaduct's setup walks you through signing in to it once with your Apple ID (a free one works). With Xcode, your extensions stay installed, Safari never asks for your password, and they can go to an iPhone or iPad (that needs Xcode 15 or later). Without it, Viaduct adds your extensions back each time Safari opens and can enter your Mac password when Safari asks, but extensions that save files or talk to an app on your Mac lose those parts.</p></div></div>
+        <p>A Mac on macOS 13 or later, and nothing else. Without Xcode, Viaduct adds your extensions back each time Safari opens and can enter your Mac password when Safari asks, but extensions that save files or talk to an app on your Mac lose those parts.</p>
+        <p>Adding Xcode is free and recommended. With it, your extensions stay installed, Safari never asks for your password, and they can go to an iPhone or iPad (that needs Xcode 15 or later). Viaduct's setup walks you through signing in to it once with your Apple ID, and a free one works.</p></div></div>
       </details>
       <details>
-        <summary>Do I need to know how to code to use Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <summary>Does anything leave my Mac?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
-        <p>No. Drop an extension in and get it in Safari. Viaduct does the rest.</p></div></div>
+        <p>No. Everything is converted on your Mac, and Viaduct collects no personal data. The only things it can send are anonymous usage counts with a purchase you start in the app, and a problem report if you choose to file one. The <a href="/viaduct/privacy.html">privacy policy</a> has the details.</p></div></div>
       </details>
       <details>
         <summary>Does it work on iPhone and iPad?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
@@ -435,8 +446,8 @@
 </noscript>
 
 <script src="./assets/scrollcraft.js?v=2"></script>
-<script src="./assets/nav.js?v=7"></script>
-<script src="./assets/viaduct.js?v=16"></script>
+<script src="./assets/nav.js?v=8"></script>
+<script src="./assets/viaduct.js?v=17"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 </body>

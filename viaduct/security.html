@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://wodiom.com/viaduct/security.html" />
   <link rel="apple-touch-icon" href="/viaduct/assets/viaduct-icon-dark.png" />
   <link rel="manifest" href="/viaduct/assets/viaduct.webmanifest" />
-  <meta name="theme-color" content="#070908" />
+  <meta name="theme-color" content="#0B0F0E" />
   <meta property="og:title" content="Security Policy — Viaduct" />
   <meta property="og:description" content="Viaduct security policy. How to report a vulnerability in the Viaduct app or its CLI engine, and what to expect." />
   <meta property="og:type" content="article" />
@@ -27,15 +27,15 @@
   <meta name="twitter:image" content="https://wodiom.com/viaduct/assets/viaduct-og.jpg" />
   <link rel="preload" href="/assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts.css?v=1" />
-  <link rel="stylesheet" href="/viaduct/assets/nav.css?v=7" />
+  <link rel="stylesheet" href="/viaduct/assets/nav.css?v=8" />
   <style>
     /* Viaduct's tokens, as in assets/viaduct.css. footer.js styles itself with
        --hair/--mute/--ink and hovers in --accent. */
     :root {
       color-scheme: dark;
-      --canvas: #070908; --surface: #0E1211;
-      --ink: #ECF2F0; --body: #A3B0AD; --mute: #85938F;
-      --teal: #2DD4BF; --teal-press: #5FE3D2; --on-teal: #04211D;
+      --canvas: #0B0F0E; --surface: #141A19;
+      --ink: #ECF2F0; --body: #A9B6B3; --mute: #8A9894;
+      --teal: #8DB5B1; --teal-fill: #5E8F8B; --on-teal: #0A1A1E;
       --hair: rgba(255, 255, 255, .075);
       --lip: inset 0 1px 0 rgba(255, 255, 255, .055);
       --accent: var(--teal);
@@ -53,12 +53,14 @@
     .wrap { max-width: 680px; margin: 0 auto; padding: 112px 24px clamp(48px, 8vh, 96px); }
     a { color: var(--teal); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    /* The links are close to the text in tone, so they carry a line. */
+    main :is(p, li, td) a:not([class]) { text-decoration: underline; text-decoration-color: rgba(141, 181, 177, .6); text-underline-offset: 3px; }
     a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
     .btn-teal, .btn-ghost { display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 600; line-height: 1.4; padding: 7px 14px; border-radius: 999px; transition: transform .22s cubic-bezier(.2, .8, .2, 1), background .2s, border-color .2s; }
     .btn-teal:hover, .btn-ghost:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-teal:active, .btn-ghost:active { transform: translateY(0) scale(.99); }
-    .btn-teal { background: var(--teal); color: var(--on-teal); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3); }
-    .btn-teal:hover { background: var(--teal-press); }
+    .btn-teal { background: var(--teal-fill); color: var(--on-teal); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
+    .btn-teal:hover { background: #6D9F9B; }
     .btn-ghost { background: rgba(255, 255, 255, .05); color: var(--ink); border: 1px solid rgba(255, 255, 255, .12); box-shadow: var(--lip); }
     .btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .2); }
     h1 { color: var(--ink); font-family: "Cabinet Grotesk", sans-serif; font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; }
@@ -175,7 +177,7 @@
   </footer>
 </noscript>
   </main>
-<script src="/viaduct/assets/nav.js?v=7"></script>
+<script src="/viaduct/assets/nav.js?v=8"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 </body>

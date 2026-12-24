@@ -5,8 +5,8 @@
   "start_url": "/viaduct/",
   "scope": "/viaduct/",
   "display": "browser",
-  "theme_color": "#070908",
-  "background_color": "#070908",
+  "theme_color": "#0B0F0E",
+  "background_color": "#0B0F0E",
   "icons": [
     {
       "src": "/viaduct/assets/viaduct-icon-dark.png",

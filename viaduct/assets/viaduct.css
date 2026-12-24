@@ -6,16 +6,20 @@
 
 :root {
   color-scheme: dark;
-  --canvas: #070908;  --surface: #0E1211;  --elevated: #151A19;  --card: #1B211F;
-  --ink: #ECF2F0;     --body: #A3B0AD;     --mute: #85938F;
-  --teal: #2DD4BF;    --teal-press: #5FE3D2; --on-teal: #04211D;
+  --canvas: #0B0F0E;  --surface: #141A19;  --elevated: #1C2423;  --card: #232C2B;
+  --ink: #F1F1EA;     --body: #ABB7B4;     --mute: #8C9996;
+  /* The brand's slate teal: the pale step for words and marks on dark, the
+     full one for fills. Cream is the poster's lettering. */
+  --teal: #8DB5B1;    --teal-fill: #5E8F8B; --teal-press: #74A5A0; --on-teal: #0A1A1E;
+  --cream: #F4F1E8;   --cream-press: #FFFDF6; --on-cream: #0F2623;
   /* The drenched band from DESIGN.md, and the text that sits on it. */
-  --band-top: #0F4D48; --band-bot: #093732;
-  --band-ink: #F2FBF9; --band-body: #C6E3DE; --band-bright: #6EE0D1;
+  --band-top: #41756E; --band-bot: #274D48;
+  --band-ink: #F4F1E8; --band-body: #D5E5E1; --band-bright: #B9DAD4;
   --ok: #30D158; --bad: #FF7A7F;
   --hair: rgba(255, 255, 255, .075); --hair-soft: rgba(255, 255, 255, .045);
   --lip: inset 0 1px 0 rgba(255, 255, 255, .055);
-  --r-card: 14px; --r-inner: 9px;
+  --r-card: 14px;
+  --page: 1152px;                   /* .wrap, which footer.js lines up with */
   --ease: cubic-bezier(.16, 1, .3, 1);
   --accent: var(--teal);
 
@@ -67,13 +71,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ---------------------------------------------------------------- layout -- */
-.wrap { max-width: 1152px; margin-inline: auto; padding-inline: 24px; }
-.wrap--4 { max-width: 896px; }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: 24px; }
 .wrap--2 { max-width: 672px; }
 .section { padding-block: clamp(80px, 9vw, 120px); }
 
 /* -------------------------------------------------------------- buttons -- */
-.btn-teal, .btn-ghost {
+.btn-teal, .btn-ghost, .btn-cream, .btn-dark {
   display: inline-flex; align-items: center; justify-content: center;
   font: 600 15px/1.2 var(--sc-font-text); text-decoration: none; white-space: nowrap;
   border: 0; cursor: pointer; border-radius: 999px;
@@ -82,13 +85,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .btn-sm { font-size: 13.5px; padding: 7px 14px; }
 .btn-lg { font-size: 15px; padding: 13px 26px; }
 .btn-block { width: 100%; font-size: 16px; padding: 14px; margin-top: auto; }
-.btn-teal { background: var(--teal); color: var(--on-teal); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3); }
+.btn-teal { background: var(--teal-fill); color: var(--on-teal); }
+.btn-cream { background: var(--cream); color: var(--on-cream); }
+.btn-dark { background: #0F2623; color: var(--cream); }
 .btn-ghost { background: rgba(255, 255, 255, .05); color: var(--ink); border: 1px solid rgba(255, 255, 255, .12); box-shadow: var(--lip); }
 @media (hover: hover) {
   .btn-teal:hover { background: var(--teal-press); transform: translateY(-1px); }
+  .btn-cream:hover { background: var(--cream-press); transform: translateY(-1px); }
+  .btn-dark:hover { background: #0A1B19; transform: translateY(-1px); }
   .btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .2); transform: translateY(-1px); }
 }
-.btn-teal:active, .btn-ghost:active { transform: translateY(0) scale(.98); }
+.btn-teal:active, .btn-ghost:active, .btn-cream:active, .btn-dark:active { transform: translateY(0) scale(.98); }
 
 /* Above-the-fold entrances run at load. */
 .rise { animation: rise .9s var(--ease) both; animation-delay: var(--rise-delay, 0s); }
@@ -96,115 +103,184 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .no-js .rise { animation: none; }
 
 /* ------------------------------------------------------------------ hero --
-   Floodlight raking in from off the top-right, over a centred headline.
-   Ambient only: the hero carries no illustration of its own. */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 112px 24px 96px; overflow: clip; }
-.hero__inner { position: relative; z-index: 1; width: 100%; max-width: 1024px; margin-inline: auto; text-align: center; }
-.hero h1 { font-size: clamp(2.6rem, 6.6vw, 4.9rem); line-height: 1.02; margin-bottom: 24px; }
-.hero__lede { max-width: 36rem; margin: 0 auto 36px; font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.62; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-/* The news over the headline: one line of small teal type, nothing around it. */
+   The poster, live: a panel like the studio page's, holding the jigsaw piece,
+   Safari behind it and the app's icon in the notch between them.
+   --u is one unit of the poster's 1440 by 900 layout, and everything in the
+   panel is placed in it, type included, so the poster keeps its composition
+   at any size. It follows the window's width, but never lets the copy run
+   past the foot of a short window. */
+.hero {
+  --u: min(100vw / 1440, 100svh / 760);
+  position: relative; margin: 10px; border-radius: 22px; overflow: clip;
+  height: min(100svh - 20px, 905 * var(--u));
+  background:
+    radial-gradient(62% 58% at 74% 26%, #235049 0%, rgba(35, 80, 73, 0) 100%),
+    linear-gradient(180deg, #14322E 0%, #0D1F1D 58%, #091412 100%);
+}
+.hero > * { position: absolute; }
+.hero__piece { left: 0; top: 0; width: calc(1440 * var(--u)); max-width: none; height: calc(1240 * var(--u)); overflow: visible; filter: drop-shadow(calc(14 * var(--u)) calc(18 * var(--u)) calc(30 * var(--u)) rgba(3, 14, 12, .55)); }
+.hero__window { display: block; left: calc(852 * var(--u)); top: calc(168 * var(--u)); width: calc(1330 * var(--u)); border-radius: calc(13 * var(--u)); overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(2, 10, 9, .55); }
+.hero__window img { display: block; width: 100%; height: auto; }
+.hero__piece--tall, .br-tall { display: none; }
+.hero__icon { left: calc(800 * var(--u)); top: calc(478 * var(--u)); width: calc(176 * var(--u)); height: auto; filter: drop-shadow(0 calc(8 * var(--u)) calc(16 * var(--u)) rgba(2, 10, 9, .5)); }
+.hero__copy { left: calc(96 * var(--u)); top: calc(332 * var(--u)); width: calc(690 * var(--u)); }
+.hero h1 { font-size: calc(83 * var(--u)); line-height: .98; letter-spacing: -.032em; color: var(--cream); white-space: nowrap; }
+.hero__lede { margin: calc(24 * var(--u)) 0 0; max-width: calc(520 * var(--u)); font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: #E4EFEB; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(32 * var(--u)); }
+/* The news over the headline: one line of small type, nothing around it. */
 .hero__note {
-  display: inline-block; margin-bottom: 18px;
-  font: 500 14px/1.4 var(--sc-font-mono); letter-spacing: .06em; text-transform: uppercase;
-  color: var(--teal); text-decoration: none; text-underline-offset: 4px;
+  display: inline-block; margin-bottom: calc(16 * var(--u));
+  font: 500 max(13px, calc(14 * var(--u)))/1.4 var(--sc-font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: #F0F6F3; text-decoration: none; text-underline-offset: 4px;
 }
 .hero__note:hover { text-decoration: underline; }
-.nowrap { white-space: nowrap; }
-.rays {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  opacity: 0; transition: opacity 1.2s ease .3s;
-  /* The hero clips at its bottom edge; fade the light out well before it so
-     there is no seam against the section below. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0, 0, 0, .5) 78%, transparent 97%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0, 0, 0, .5) 78%, transparent 97%);
-}
-.rays.lit { opacity: .82; }
 
-/* ---------------------------------------------------------------- flip --
+/* The fit: the piece comes in from the left and Safari from the right. The
+   icon waits beside the notch, then is pushed in, and the piece gives a
+   little as it lands. Only transforms, from a displaced start, so everything
+   is painted on the first frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__piece, .hero__copy { animation: fit-piece .95s var(--ease) both, fit-give .5s var(--ease) .74s; }
+  .hero__window { animation: fit-window .95s var(--ease) both; }
+  .hero__icon { animation: fit-icon .82s linear both; }
+  @keyframes fit-piece { from { transform: translateX(calc(-64 * var(--u))); } }
+  @keyframes fit-window { from { transform: translateX(calc(72 * var(--u))); } }
+  @keyframes fit-icon {
+    0%, 58% { transform: translateX(calc(112 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+    91% { transform: translateX(calc(-5 * var(--u))); animation-timing-function: ease-out; }
+    100% { transform: none; }
+  }
+  @keyframes fit-give { 22% { translate: calc(-6 * var(--u)) 0; } }
+}
+/* Tablets held upright: the same piece at nearly full width, with Safari
+   lying across its foot instead of behind its edge. */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .hero { --u: calc(100vw / 1010); height: min(100svh - 20px, 1230 * var(--u)); }
+  .hero__window { left: calc(118 * var(--u)); top: calc(782 * var(--u)); width: calc(1240 * var(--u)); z-index: 1; }
+}
+/* Phones on their side: the panel runs a little past the screen, so the words
+   stay a readable size and the buttons keep their place on the piece. */
+@media (max-height: 500px) and (min-width: 601px) {
+  .hero { --u: max(.5px, 100svh / 760); height: calc(870 * var(--u)); }
+  .hero__copy { top: calc(300 * var(--u)); }
+  .hero__lede { max-width: calc(610 * var(--u)); font-size: 16px; }
+}
+/* Phones: the poster's tall layout, in units of a 390px screen. */
+@media (max-width: 600px) {
+  .hero { --u: calc(100vw / 390); margin: 6px; border-radius: 18px; height: calc(834 * var(--u)); }
+  .hero__piece { display: none; }
+  .hero__piece--tall { display: block; width: calc(378 * var(--u)); height: calc(1000 * var(--u)); }
+  .hero__icon { left: calc(290 * var(--u)); top: calc(280 * var(--u)); width: calc(84 * var(--u)); }
+  .hero__copy { left: calc(22 * var(--u)); top: calc(172 * var(--u)); width: calc(306 * var(--u)); }
+  .hero h1 { font-size: calc(51 * var(--u)); line-height: .96; }
+  .br-tall { display: inline; }
+  .hero__note { margin-bottom: 12px; }
+  .hero__lede { margin-top: calc(18 * var(--u)); max-width: none; font-size: 16.5px; }
+  .hero__actions { margin: calc(22 * var(--u)) calc(-14 * var(--u)) 0 0; gap: 10px; }
+  .hero__actions .btn-lg { padding-inline: 22px; }
+  .hero__window { left: calc(22 * var(--u)); top: calc(612 * var(--u)); width: calc(420 * var(--u)); border-radius: calc(11 * var(--u)); z-index: 1; }
+  @keyframes fit-icon {
+    0%, 58% { transform: translateX(calc(34 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+    91% { transform: translateX(calc(-3 * var(--u))); animation-timing-function: ease-out; }
+    100% { transform: none; }
+  }
+}
+/* The smallest phones: the text stops shrinking with the art, so Safari makes room. */
+@media (max-width: 350px) {
+  .hero { height: calc(880 * var(--u)); }
+  .hero__copy { width: calc(326 * var(--u)); }
+  .hero__lede { font-size: 15.5px; }
+  .hero__actions .btn-lg { padding-inline: 20px; }
+  .hero__window { top: calc(662 * var(--u)); }
+}
+/* The bar sits inside the panel until the page moves. */
+.nav { transform: translateY(10px); transition: transform .5s var(--ease); }
+.nav.scrolled { transform: none; }
+.nowrap { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- demo --
    The peak. Everything is keyed off the act's --sc-p:
-     nag    0.10 to 0.22  the Switch to Chrome card is dismissed
-     lift   0.14 to 0.28  the button lifts out of the page, toward the reader
-     roll   0.28 to 0.48  Chrome rolls into Safari, letter by letter
-     c      0.30 to 0.44  disabled grey becomes teal
-     band   0.30 to 0.52  the teal band floods in behind the page
-     lift   0.60 to 0.74  the button settles back into its slot
-     bn     0.72 to 0.78  the "Switch to Chrome" banner fades out
-     gone   0.76 to 0.88  the listing moves up into the banner's place, and
-                          the button with it
-     band   0.88 to 1     the band drains back to the canvas, so the stage
-                          leaves on the same ground the next act arrives on */
-.flip {
+     nag    0.07 to 0.14  the Switch to Chrome pop-up is dismissed
+     lift   0.12 to 0.23  the button lifts out of the page, toward the reader
+     roll   0.22 to 0.36  Chrome rolls into Safari, letter by letter
+     c      0.24 to 0.34  disabled grey becomes teal
+     band   0.23 to 0.37  the teal floods in behind the window
+     lift   0.41 to 0.50  the button settles back into its slot
+     bn     0.47 to 0.50  the "Switch to Chrome" banner fades out
+     gone   0.49 to 0.54  the listing moves up into its place, button and all
+     clip   0.54 to 0.55  the recording takes over from the same picture
+     cx     0.83 to 0.91  on phones, the view follows the pointer to the popup
+     band   0.95 to 1     the teal drains, so the act leaves on the canvas */
+.demo {
   --p: var(--sc-p, 0);
-  --nag: clamp(0, (var(--p) - .10) / .12, 1);
-  --up: clamp(0, (var(--p) - .14) / .14, 1);
-  --down: clamp(0, (var(--p) - .60) / .14, 1);
+  --nag: clamp(0, (var(--p) - .07) / .07, 1);
+  --up: clamp(0, (var(--p) - .12) / .11, 1);
+  --down: clamp(0, (var(--p) - .41) / .09, 1);
   --lin: calc(var(--up) - var(--down));
   --lift: calc(var(--lin) * var(--lin) * (3 - 2 * var(--lin)));
-  --roll: clamp(0, (var(--p) - .28) / .20, 1);
-  --c: clamp(0, (var(--p) - .30) / .14, 1);
-  --bn: clamp(0, (var(--p) - .72) / .06, 1);
-  --gl: clamp(0, (var(--p) - .76) / .12, 1);
+  --roll: clamp(0, (var(--p) - .22) / .14, 1);
+  --c: clamp(0, (var(--p) - .24) / .1, 1);
+  --bn: clamp(0, (var(--p) - .47) / .03, 1);
+  --gl: clamp(0, (var(--p) - .49) / .05, 1);
   --gone: calc(var(--gl) * var(--gl) * (3 - 2 * var(--gl)));
-  --band: calc(clamp(0, (var(--p) - .30) / .22, 1) - clamp(0, (var(--p) - .88) / .12, 1));
+  --clip: clamp(0, (var(--p) - .54) / .01, 1);
+  --band: calc(clamp(0, (var(--p) - .23) / .14, 1) - clamp(0, (var(--p) - .95) / .05, 1));
 }
-.flip__stage { display: grid; place-items: center; padding: 96px clamp(20px, 4vw, 56px) 40px; }
-.flip__band {
+.demo__stage { display: grid; place-items: center; padding: 88px clamp(20px, 4vw, 56px) 32px; }
+.demo__band {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(168deg, var(--band-top), var(--band-bot));
+  background: radial-gradient(90% 80% at 50% 0%, #5C9089 0%, rgba(92, 144, 137, 0) 70%), linear-gradient(168deg, var(--band-top), var(--band-bot));
   opacity: var(--band);
 }
-.flip__layout { position: relative; width: min(1180px, 100%, (100svh - 330px) * 2800 / 920); display: grid; gap: clamp(24px, 4vh, 40px); }
-/* Planes are placed in container units of the 1400px-wide capture, so they
-   line up at any size: 1cqw is 14 capture px. The banner block (banner plus
-   its margins) is 128px tall; that is how far the listing moves up when the
-   page lays out without it (--shift). */
-.flip__shot { position: relative; margin: 0; container-type: inline-size; --shift: calc(128 / 1400 * 100cqw); }
-.flip__page {
-  position: relative; border-radius: var(--r-card); overflow: hidden; isolation: isolate;
-  aspect-ratio: 2800 / 920; background: #fff;
-  border: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: 0 4px 10px hsl(var(--sc-shadow-color) / .3), 0 30px 70px -20px hsl(var(--sc-shadow-color) / .6);
+.demo__layout { position: relative; width: min(1200px, 100%, (100svh - 236px) * 16 / 9); display: grid; gap: clamp(20px, 3.4vh, 32px); }
+/* The four lines share one cell, so the headline changes in place. */
+.demo__words { display: grid; }
+.demo__words > * {
+  grid-area: 1 / 1; margin: 0; white-space: nowrap; color: var(--cream);
+  font: 800 clamp(1.7rem, min(3.35vw, 5.4svh), 3rem)/1.08 var(--sc-font-display); letter-spacing: -.028em;
 }
-.flip__page img { position: absolute; left: 0; display: block; width: 100%; height: auto; }
-.flip__top { top: 0; z-index: 1; }
-.flip__banner { top: calc(112 / 1400 * 100cqw); z-index: 1; opacity: calc(1 - var(--bn)); }
-.flip__body { top: calc(112 / 1400 * 100cqw); transform: translateY(calc((1 - var(--gone)) * var(--shift))); }
-.flip__page .flip__mobile { display: none; }
-/* While the button is lifted, the page falls back so the button is the
-   only bright thing on the stage. */
-.flip__page::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: #04110F; opacity: calc(var(--lift) * .62);
+.demo__who { display: none; }
+.demo__frame {
+  position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate;
+  border-radius: clamp(10px, 1.1vw, 15px); background: #131313;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .11), 0 34px 80px -24px rgba(2, 10, 9, .8);
 }
-/* The nag card, cut from the capture at its own box, so it can be dismissed. */
-.flip__nag {
-  position: absolute; left: 74.714%; top: 2.174%; width: 24.857%; height: auto;
-  border-radius: 8.05% / 12.81%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .14), 0 14px 36px -8px rgba(0, 0, 0, .32);
-  transform: translateY(calc(var(--nag) * -18%)) scale(calc(1 - var(--nag) * .05));
-  opacity: calc(1 - var(--nag));
+/* Everything inside is placed in units of the 1440 by 810 recording. */
+.demo__cam { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; --shift: calc(122.3 / 1440 * 100cqw); }
+.demo__cam > img, .demo__clip { position: absolute; max-width: none; height: auto; }
+.demo__top, .demo__body { left: 0; width: 100%; }
+.demo__top { top: 0; }
+.demo__body { top: calc(159 / 810 * 100%); transform: translateY(calc((1 - var(--gone)) * var(--shift))); }
+.demo__banner { left: calc(195 / 1440 * 100%); top: calc(193.2 / 810 * 100%); width: calc(1045.2 / 1440 * 100%); opacity: calc(1 - var(--bn)); }
+.demo__nag {
+  left: calc(1038.4 / 1440 * 100%); top: calc(120.1 / 810 * 100%); width: calc(380.3 / 1440 * 100%);
+  border-radius: 7% / 15.6%; box-shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 16px 40px -8px rgba(0, 0, 0, .7);
+  transform: translateY(calc(var(--nag) * -18%)) scale(calc(1 - var(--nag) * .05)); opacity: calc(1 - var(--nag));
 }
-
-/* The install button in the store act. --roll moves each letter (staggered
-   by --i), --c moves the colour. */
-.flip__btn {
+/* While the button is lifted the page falls back, so the button is the only
+   bright thing on the stage. */
+.demo__cam::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: #050F0D; opacity: calc(var(--lift) * .72); }
+/* --roll moves each letter (staggered by --i), --c moves the colour. Lifted,
+   the button travels to the middle of the window (--dx, --dy, in recording
+   units) and grows by --ls. */
+.demo__btn {
+  --dx: -459; --dy: 203.6; --ls: 4.1;
   position: absolute; z-index: 2;
-  left: 76.644%; top: 56.957%; width: 10.499%; height: 8.696%;
+  left: calc(1114.5 / 1440 * 100%); top: calc(183 / 810 * 100%); width: calc(129 / 1440 * 100%); height: calc(36.8 / 810 * 100%);
   display: grid; place-items: center; border-radius: 999px;
-  font: 500 calc(14 / 1400 * 100cqw) / 1 var(--sc-font-text); letter-spacing: .01em;
-  color: color-mix(in srgb, var(--on-teal) calc(var(--c) * 100%), #B9B9B9);
-  background: color-mix(in srgb, var(--teal) calc(var(--c) * 100%), #E1E1E1);
-  box-shadow: 0 calc(var(--lift, 0) * 10px) calc(var(--lift, 0) * 30px) calc(var(--lift, 0) * -6px) rgba(0, 0, 0, .55);
-  /* Lifted, it travels to the middle of the stage. At rest it sits in its
-     slot, which moves up with the listing once the banner has gone. */
+  font: 500 calc(13.4 / 1440 * 100cqw) / 1 var(--sc-font-text); white-space: nowrap;
+  /* The label goes light first and turns dark only once the fill is most of
+     the way to teal, so the two never meet at the same grey. */
+  --t1: clamp(0, var(--c) * 2.4, 1); --t2: clamp(0, (var(--c) - .72) / .08, 1);
+  color: color-mix(in srgb, var(--on-teal) calc(var(--t2) * 100%), color-mix(in srgb, #EAF1EF calc(var(--t1) * 100%), #717172));
+  background: color-mix(in srgb, var(--teal-fill) calc(var(--c) * 100%), #2C2C2D);
+  box-shadow: 0 calc(var(--lift) * 3cqw / 14) calc(var(--lift) * 7cqw / 14) calc(var(--lift) * -1cqw / 14) rgba(0, 0, 0, .7);
   transform:
-    translate(calc(var(--lx, 0px) * var(--lift, 0)),
-              calc(var(--ly, 0px) * var(--lift, 0) - var(--shift, 0px) * var(--gone, 0) * (1 - var(--lift, 0))))
-    scale(calc(1 + (var(--ls, 1) - 1) * var(--lift, 0)));
-  text-decoration: none; white-space: nowrap;
+    translate(calc(var(--dx) / 1440 * 100cqw * var(--lift)),
+              calc(var(--dy) / 1440 * 100cqw * var(--lift) + var(--shift) * (1 - var(--gone)) * (1 - var(--lift))))
+    scale(calc(1 + (var(--ls) - 1) * var(--lift)));
 }
-.flip__btn-in { display: inline-flex; align-items: baseline; }
+.demo__btn-in { display: inline-flex; align-items: baseline; }
 /* The two words share one cell. Once their widths are measured (--wf, --wt,
    in em), the cell narrows from "Chrome" to "Safari" as the word rolls, so
    the label stays centred in the button at every step. */
@@ -214,34 +290,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .roll .ch { display: inline-block; --r: clamp(0, var(--roll) * 1.6 - var(--i) * .12, 1); }
 .roll__from .ch { transform: translateY(calc(var(--r) * -115%)); }
 .roll__to .ch { transform: translateY(calc((1 - var(--r)) * 115%)); }
+.demo .demo__clip { z-index: 3; inset: 0; width: 100%; height: 100%; opacity: 0; transition: none; }
+.demo .demo__clip.sc-has-clip { opacity: var(--clip); }
+.demo__end { inset: 0; width: 100%; z-index: 4; display: none; }
+/* Without the script the window shows the outcome under all four lines. */
+.no-js .demo__words { gap: 10px; }
+.no-js .demo__words > * { grid-area: auto; white-space: normal; font-size: 1.5rem; }
+.no-js .demo__end { display: block; }
 
-.flip__words { display: grid; }
-.flip__words > * { grid-area: 1 / 1; }
-.flip__lede { margin: 0; max-width: 34ch; font: 700 clamp(1.25rem, 2.2vw, 1.75rem)/1.3 var(--sc-font-display); letter-spacing: -0.015em; color: var(--ink); }
-.flip__copy { max-width: 40rem; }
-.flip__copy h2 { color: var(--band-ink); font-size: clamp(1.9rem, 3.8vw, 3rem); }
-.flip__copy p { margin: 16px 0 0; color: var(--band-body); font-size: 17px; line-height: 1.6; max-width: 34rem; }
-.no-js .flip__words > * { grid-area: auto; }
-.no-js .flip { --roll: 1; --c: 1; --band: 1; --nag: 1; --bn: 1; --gone: 1; }
-
-/* -------------------------------------------------------------- install --
-   The click, recorded, scrubbed by the wheel. Copy on the lead side, the
-   frame on the trail side; the frame is capped by the stage height so the
-   whole window stays on screen while it is pinned. */
-.install { --ar: 16 / 9; }
-.install__stage {
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: center; gap: clamp(28px, 3.5vw, 48px);
-  max-width: 1440px; margin-inline: auto; padding: 100px clamp(24px, 4vw, 56px) 40px;
-}
-.install__copy h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 24px; }
-.install__caps { display: grid; }
-.install__caps p { grid-area: 1 / 1; margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 30ch; }
-.no-js .install__caps p { grid-area: auto; margin-bottom: 12px; }
-.frame { background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip), var(--sc-e2); border-radius: var(--r-card); padding: 6px; margin: 0; }
-.slot { position: relative; background: var(--elevated); border-radius: var(--r-inner); overflow: hidden; }
-.install__frame { width: min(100%, (100svh - 160px) * (var(--ar)) + 14px); justify-self: end; }
-.install__slot { aspect-ratio: var(--ar); }
-.install__slot video[data-sc-scrub], .install__slot .sc-stage__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* --------------------------------------------------------------- compat --
    Each row arrives with its break stated plainly; a beat later the break is
@@ -253,128 +309,115 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .compat__sticky p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; }
 .compat__sticky .stat { margin-top: 36px; display: flex; align-items: baseline; font: 800 clamp(3.4rem, 6vw, 4.5rem)/1 var(--sc-font-display); letter-spacing: -.035em; color: var(--teal); }
 .compat__sticky .stat__cap { margin-top: 8px; font-size: 15px; max-width: 28ch; }
-.fixes { display: grid; gap: clamp(36px, 4.5vw, 56px); align-content: start; }
-.fix { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 28px; }
-.fix b { grid-row: span 2; font: 700 19px/1.3 var(--sc-font-display); letter-spacing: -.01em; }
-.fix p { margin: 0; font-size: 15.5px; line-height: 1.6; }
-.fix p + p { margin-top: 10px; }
-.fix__lbl {
-  display: inline-block; min-width: 4.6rem; margin-right: 10px;
-  font: 500 11px/1 var(--sc-font-mono); letter-spacing: .12em; text-transform: uppercase; vertical-align: .14em;
-}
-.fix__break .fix__lbl { color: var(--bad); }
-.fix__fix .fix__lbl { color: var(--teal); }
-.fix__fix { color: var(--ink); }
-.fix__txt {
-  background: linear-gradient(currentColor, currentColor) 0 58% / 0% 1.5px no-repeat;
-  transition: background-size .8s var(--ease) .45s, color .5s ease .45s;
-}
+.fixes { display: grid; gap: clamp(30px, 3.6vw, 44px); align-content: start; margin: 0; }
+.fix { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.fix dt { display: flex; align-items: center; gap: 12px; min-height: 40px; font: 700 20px/1.25 var(--sc-font-display); letter-spacing: -.012em; color: var(--ink); }
+.fix dt img, .fix dt svg { flex: none; width: 36px; height: 36px; border-radius: 9px; }
+.fix dt svg { padding: 7px; background: var(--card); fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fix dd { margin: 0; padding-top: 6px; font-size: 19px; line-height: 1.45; }
+.fix__txt { text-decoration: none; color: var(--body); background: linear-gradient(currentColor, currentColor) 0 56% / 0% 1.5px no-repeat; transition: background-size .8s var(--ease) .45s, color .5s ease .45s; }
 .fix.sc-in .fix__txt { background-size: 100% 1.5px; color: var(--mute); }
-.fix .fix__fix { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) 1.05s, transform .6s var(--ease) 1.05s; }
+.fix__fix { display: block; margin-top: 4px; color: var(--ink); opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) 1.05s, transform .6s var(--ease) 1.05s; }
 .fix.sc-in .fix__fix { opacity: 1; transform: none; }
-.no-js .fix .fix__fix { opacity: 1; transform: none; }
+.no-js .fix__fix { opacity: 1; transform: none; }
 
-/* ----------------------------------------------------------------- reel --
-   Twenty-two more extensions, each with its own recorded install, played back
-   to back in one frame. The icons under it are the playlist: the one playing
-   is lit and its bar fills as the recording runs (--p, set by viaduct.js),
-   and pressing any other jumps to it. On phones and touch screens the icons
-   keep a full tap size and the row scrolls sideways. */
-.reel__head p { margin: 18px 0 0; font-size: 17px; line-height: 1.65; max-width: 40ch; }
-.reel__frame { margin-top: 32px; }
-.reel__slot { aspect-ratio: 16 / 9; }
-.reel__slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel__strip { position: relative; margin-top: 14px; }
-.reel__icons { display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 4px; }
-.reel__icon {
-  position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px;
-  opacity: .5; transition: opacity .2s, background-color .2s;
-}
-.reel__icon img { width: 66%; max-width: 28px; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 5px; }
-.reel__icon::after {
-  content: ""; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2px; border-radius: 1px;
-  background: var(--teal); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0;
-}
-@media (hover: hover) { .reel__icon:hover { opacity: 1; } }
-.reel__icon[aria-pressed="true"] { opacity: 1; background: var(--elevated); box-shadow: inset 0 0 0 1px var(--hair), var(--lip); }
-.reel__icon[aria-pressed="true"]::after { opacity: 1; transition: transform .25s linear; }
-.reel__icon:focus-visible { opacity: 1; outline-offset: 2px; }
-.no-js .reel__icon { opacity: 1; }
-@media (max-width: 720px), (pointer: coarse) {
-  .reel__strip { margin-inline: -24px; padding-inline: 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .reel__strip::-webkit-scrollbar { display: none; }
-  .reel__icons { grid-template-columns: repeat(22, 44px); width: max-content; }
-}
-
-/* -------------------------------------------------------------- devices --
-   iPhone and iPad: the compat two-column grid, copy on the lead side and
-   Viaduct's install sheet on the trail side. The shot is about one screen
-   tall, so the copy sits centred beside it instead of sticking. */
-.devices__grid { display: grid; grid-template-columns: minmax(0, 1fr) min(480px, 45%); align-items: center; gap: clamp(40px, 5vw, 72px); }
-.devices__copy p { margin: 18px 0 0; font-size: 16px; line-height: 1.65; max-width: 48ch; }
-.devices__slot img { display: block; width: 100%; height: auto; }
+/* --------------------------------------------------------------- press ---
+   Someone else's words, at the size of a headline. */
+.press { padding-block: clamp(56px, 7vw, 96px); }
+.press figure { margin: 0; display: grid; gap: 26px; }
+.press blockquote { margin: 0; font: 800 clamp(2rem, 4.8vw, 4.3rem)/1.06 var(--sc-font-display); letter-spacing: -.034em; color: var(--ink); }
+.press blockquote p { margin: 0; text-wrap: balance; }
+.press figcaption { font-size: 17px; line-height: 1.6; max-width: 52ch; }
+.press figcaption a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(141, 181, 177, .6); }
 
 /* ------------------------------------------------------------- features --
-   A bento of four frames: the import cell and the engine count share the
-   first row 4 to 2, the two Settings cards split the second. Each cell's
-   picture sits on its foot. The three facts under it have no frame. */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-.cell { display: flex; flex-direction: column; grid-column: span 3; padding: 30px; border-radius: 24px; background: var(--surface); }
-.cell--import { grid-column: span 4; }
-.cell--engine { grid-column: span 2; }
-.cell h3, .facts h3 { font: 700 21px/1.25 var(--sc-font-display); letter-spacing: -.012em; margin-bottom: 10px; }
-.cell p, .facts p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 52ch; }
-.cell p a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(45, 212, 191, .55); }
+   A second piece of the jigsaw, as wide as the hero's panel, with its knob on
+   top and Safari standing on its foot. The piece's top edge is one colour all
+   the way across, so the knob meets it wherever it sits. */
+.features { padding: clamp(96px, 11vw, 158px) 0 clamp(80px, 9vw, 120px); }
+.proof { position: relative; margin-inline: 10px; }
+.proof__knob { position: absolute; right: clamp(120px, 15.5vw, 224px); bottom: calc(100% - 3px); width: clamp(104px, 12.5vw, 180px); height: auto; overflow: visible; }
+.proof__in {
+  display: grid; grid-template: "head head" auto "reel side" auto / minmax(0, 66fr) minmax(0, 34fr); column-gap: clamp(32px, 4vw, 60px); row-gap: clamp(30px, 3.2vw, 46px);
+  padding: clamp(44px, 5vw, 76px) max(32px, 50% - var(--page) / 2 + 24px) 0 max(32px, 50% - var(--page) / 2 - 24px);
+  border-radius: 22px; overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 100% 100%, rgba(12, 34, 31, .5) 0%, rgba(12, 34, 31, 0) 100%),
+    linear-gradient(180deg, #467B73 0%, #396861 30%, #2C534E 100%);
+}
+.proof__in h2 { grid-area: head; font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.034em; color: var(--cream); }
+.proof__side { grid-area: side; padding-bottom: clamp(40px, 4.4vw, 64px); }
+.proof__side p { margin: 0; font-size: 18px; line-height: 1.6; color: #E4EFEB; }
+.reel__pick { margin-top: 22px; }
+/* One window plays every recording. Each icon is its place in the list: the
+   one playing stands on a cream tile whose foot fills as it runs (--p, set
+   by viaduct.js). */
+.reel { grid-area: reel; align-self: end; position: relative; aspect-ratio: 16 / 9; margin: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #131313; box-shadow: 0 0 0 1px rgba(255, 255, 255, .13), 0 30px 80px rgba(2, 10, 9, .5); }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel__icons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.reel__icon { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; background: rgba(8, 26, 24, .44); overflow: hidden; transition: background-color .2s; }
+.reel__icon img { width: 58%; max-width: 32px; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
+.reel__icon::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--teal-fill); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; }
+@media (hover: hover) { .reel__icon:not(.is-on):hover { background: rgba(8, 26, 24, .72); } }
+.reel__icon.is-on { background: var(--cream); }
+.reel__icon.is-on::after { opacity: 1; transition: transform .25s linear; }
+.reel__icon:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+/* A bento of four frames, two by two. Each cell's picture sits on its foot.
+   The three facts under it have no frame. */
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
+.cell { display: flex; flex-direction: column; padding: 32px; border-radius: 24px; background: var(--surface); overflow: hidden; }
+.cell h3, .facts h3 { font: 700 23px/1.22 var(--sc-font-display); letter-spacing: -.016em; margin-bottom: 10px; }
+.cell p, .facts p { margin: 0; font-size: 16.5px; line-height: 1.6; max-width: 48ch; }
+.cell p a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(141, 181, 177, .6); }
 @media (hover: hover) { .cell p a:hover { text-decoration-color: var(--teal); } }
 .browsers {
-  display: flex; flex-wrap: wrap; gap: .1em .5em; list-style: none; margin: auto 0 0; padding: 44px 0 0;
-  font: 800 clamp(2rem, 4.1vw, 3.1rem)/1.12 var(--sc-font-display); letter-spacing: -.03em; color: var(--ink);
+  display: flex; flex-wrap: wrap; gap: .06em .42em; list-style: none; margin: auto 0 0; padding: 40px 0 0;
+  font: 800 clamp(2.1rem, 4.5vw, 3.4rem)/1.08 var(--sc-font-display); letter-spacing: -.034em; color: var(--ink);
 }
+.cell--phone img { display: block; width: min(100%, 420px); height: auto; margin: auto auto 0; border-radius: 4.1% / 5.8%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 26px 50px -18px rgba(0, 0, 0, .75); }
+.cell--phone p { margin-bottom: 32px; }
 .cell--shot img { display: block; width: 100%; height: auto; margin-top: auto; border-radius: 1.8% / 5.5%; }
 .cell--shot p { margin-bottom: 28px; }
-.eng { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: auto; padding-top: 36px; }
-.eng__num { font: 800 clamp(4.2rem, 7.4vw, 6rem)/.9 var(--sc-font-display) !important; letter-spacing: -.045em; color: var(--mute); }
-.eng__num.teal { color: var(--teal); }
-.eng__cap { margin-top: 10px !important; font-size: 14.5px !important; line-height: 1.4 !important; color: var(--body); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: 48px; padding-inline: 30px; }
-.facts h3 { font-size: 18px; margin-bottom: 8px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: 52px; padding-inline: 32px; }
+.facts h3 { font-size: 19px; margin-bottom: 8px; }
 
 /* -------------------------------------------------------------- pricing --
-   The free plan and Viaduct Pro side by side. Under them, on no card, one
-   line for Firefox users that points to Lavaduct. */
+   The free plan and Viaduct Pro side by side. */
 .pricing__title { margin-bottom: 40px; }
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.plan { display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); }
+.plan { display: flex; flex-direction: column; padding: 32px; border-radius: 24px; background: var(--surface); border: 1px solid var(--hair); box-shadow: var(--lip); }
 .plan h3 { font-size: 20px; font-weight: 700; }
 .price { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 18px; }
-.price-num { font: 800 clamp(46px, 4.4vw, 54px)/1 var(--sc-font-display); letter-spacing: -.035em; color: var(--ink); }
-.price-note { font-size: 14px; color: #7FA39D; }
+.price-num { font: 800 clamp(54px, 5.4vw, 68px)/1 var(--sc-font-display); letter-spacing: -.035em; color: var(--ink); }
+.price-note { font-size: 17px; color: var(--mute); }
 .plan__rows { list-style: none; margin: 0 0 28px; padding: 0; flex: 1; }
-.p-row { display: flex; gap: 11px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hair-soft); font-size: 15px; line-height: 1.55; }
-.p-row:first-child { border-top: 0; }
-.p-row::before { content: "✓"; flex: none; font-size: 13px; color: var(--teal); }
-.p-row--no::before { content: "✕"; color: var(--mute); }
+.p-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; font-size: 16px; line-height: 1.5; }
+.p-row::before {
+  content: ""; flex: none; width: 16px; height: 16px; background: var(--teal);
+  -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.6l3.2 3.2L13 5'/%3E%3C/svg%3E");
+}
+.p-row--no { color: var(--mute); }
+.p-row--no::before { background: var(--mute); --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.4 4.4l7.2 7.2M11.6 4.4l-7.2 7.2'/%3E%3C/svg%3E"); }
 /* The license is the one card drenched in the brand's teal, the same band
-   that floods the store act. It carries the page's white on-band button and
-   stands 12px proud of the row; the free card stays on the plain surface. */
+   that floods the demo. It carries the cream button and stands 12px proud of
+   the row; the free card stays on the plain surface. */
 .plan--pro {
   position: relative;
   background: linear-gradient(168deg, var(--band-top), var(--band-bot));
-  border-color: rgba(110, 224, 209, .34);
+  border-color: rgba(185, 218, 212, .3);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 .plan--pro::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(120% 60% at 50% -10%, rgba(110, 224, 209, .3), transparent 64%);
+  background: radial-gradient(120% 60% at 50% -10%, rgba(185, 218, 212, .28), transparent 64%);
 }
 .plan--pro > * { position: relative; }
 .plan--pro :is(h3, .price-num, b) { color: var(--band-ink); }
 .plan--pro .price-note { color: var(--band-body); }
-.plan--pro .p-row { color: var(--band-body); border-top-color: rgba(255, 255, 255, .12); }
-.plan--pro .p-row::before { color: var(--band-bright); }
-.plan--pro .btn-teal { background: var(--band-ink); color: var(--band-bot); box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .55); }
-@media (hover: hover) { .plan--pro .btn-teal:hover { background: #fff; } }
-@media (min-width: 721px) { .plan--pro { margin-block: -12px; padding-block: 40px; } }
+.plan--pro .p-row { color: var(--band-ink); }
+.plan--pro .p-row::before { background: var(--band-bright); }
+@media (min-width: 721px) { .plan--pro { margin-block: -12px; padding-block: 44px; } }
 
 /* ------------------------------------------------------------------- faq -- */
 .section--faq { padding-bottom: 40px; }
@@ -389,7 +432,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .chev { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
 .faq details[open] .chev { transform: rotate(180deg); }
 .faq details p { margin: 0 0 20px; font-size: 15px; line-height: 1.65; }
-.faq details p a { color: var(--ink); text-decoration-color: rgba(45, 212, 191, .55); }
+.faq details p a { color: var(--ink); text-decoration-color: rgba(141, 181, 177, .6); }
 @media (hover: hover) { .faq details p a:hover { text-decoration-color: var(--teal); } }
 
 /* ---------------------------------------------------------------- footer -- */
@@ -400,61 +443,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* ------------------------------------------------------------ responsive -- */
 @media (max-width: 960px) {
-  .compat__grid, .devices__grid { grid-template-columns: 1fr; }
-  .cell, .cell--import, .cell--engine { grid-column: span 6; }
+  .compat__grid, .bento { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: 1fr; }
-  .install__stage { grid-template-columns: 1fr; align-content: center; gap: 24px; padding-top: 88px; }
-  .install__frame { width: min(100%, (100svh - 330px) * (var(--ar)) + 14px); justify-self: center; order: -1; }
-  .install__copy h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 14px; }
   .compat__sticky { position: static; }
-  .devices__frame { width: min(100%, 460px); justify-self: center; }
+  .proof__in { grid-template: "head" auto "say" auto "reel" auto "pick" auto / minmax(0, 1fr); row-gap: 30px; padding-inline: 32px; padding-bottom: 32px; }
+  .proof__side { display: contents; }
+  .proof__side p { max-width: 52ch; }
+  .proof__side .proof__say { grid-area: say; margin-top: -10px; }
+  .reel { border-radius: 12px; }
+  .reel__pick { grid-area: pick; margin: 0; }
+  .reel__icons { max-width: 480px; }
 }
-/* On a phone the store act uses a tighter crop of the same capture (the
-   title block, which has no banner), with the nag card above it and the
-   button below it in markup, so every part is still legible at phone width.
-   A phone held sideways keeps the full capture instead (see below), so this
-   query leaves out short landscape screens; viaduct.js measures the lifted
-   button with the same query. */
+/* A phone looks at the window's right side, where the button is, at a size
+   that can be read, and follows the pointer left when the popup opens. */
 @media (max-width: 720px) and (orientation: portrait), (max-width: 720px) and (min-height: 501px) {
-  .flip__stage { padding: 76px 20px 24px; }
-  .flip__layout { width: 100%; gap: 22px; }
-  .flip__shot { display: flex; flex-direction: column; align-items: center; container-type: normal; --shift: 0px; }
-  .flip__page { width: 100%; padding: 14px 10px; aspect-ratio: auto; }
-  .flip__page .flip__top, .flip__page .flip__banner, .flip__page .flip__body { display: none; }
-  .flip__page .flip__mobile { display: block; position: static; }
-  /* The card overlaps the listing's top edge rather than sitting in the
-     column, so dismissing it doesn't leave a hole above the listing. */
-  .flip__nag { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% - 40px); width: min(78%, 280px); z-index: 1; }
-  .flip__btn { position: relative; left: auto; top: auto; width: auto; height: 46px; padding: 0 26px; margin-top: 18px; font-size: 15px; }
-  .flip__lede { font-size: 1.2rem; }
-  .flip__copy h2 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
-  .flip__copy p { font-size: 16px; margin-top: 12px; }
+  .demo { --pan: clamp(0, (var(--p) - .83) / .08, 1); --cx: calc(800 - 700 * var(--pan) * var(--pan) * (3 - 2 * var(--pan))); }
+  .demo__stage { padding: 82px 16px 20px; align-content: center; }
+  .demo__layout { width: 100%; gap: 14px; }
+  .demo__words { align-items: end; }
+  /* The window is cropped in on its button, so its name is kept above it. */
+  .demo__who { display: flex; align-items: center; gap: 9px; margin: 0; font: 600 16px/1 var(--sc-font-text); color: var(--cream); }
+  .demo__who img { width: 26px; height: 26px; }
+  .demo__words > * { white-space: normal; text-wrap: balance; font-size: clamp(1.75rem, 8.2vw, 2.2rem); }
+  .demo__frame { aspect-ratio: auto; height: min(125vw - 40px, 100svh - 270px); border-radius: 14px; }
+  .demo__cam { width: auto; height: 100%; aspect-ratio: 16 / 9; transform: translateX(calc(var(--cx) / 1440 * -100%)); }
+  .demo__btn { --dx: -64; --dy: 180; --ls: 3.1; }
 }
 @media (max-width: 720px) {
-  .hero { padding: 96px 20px 72px; }
-  .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
-  .br-wide { display: none; }
-  .install__caps p { font-size: 16px; max-width: none; }
-  .fix { grid-template-columns: 1fr; }
-  .fix b { grid-row: auto; margin-bottom: 6px; }
+  .proof { margin-inline: 6px; }
+  .proof__in { border-radius: 18px; padding-inline: 18px; padding-bottom: 24px; row-gap: 26px; }
+  .proof__knob { right: 34px; }
+  .proof__in h2 { font-size: clamp(2.2rem, 10.6vw, 2.9rem); }
+  .proof__side p { font-size: 17px; }
+  .fix { grid-template-columns: 1fr; gap: 6px; }
+  .fix dd { font-size: 17.5px; }
   .plans { grid-template-columns: 1fr; }
   .cell { padding: 24px 22px; }
   .facts { padding-inline: 22px; }
   .foot { justify-content: center; text-align: center; }
 }
-/* A phone held sideways has well under 500px of height, so the store act and
-   the install clip sit beside their copy instead of above it. Stacked, both
-   had to shrink to a sliver to fit the pinned stage. */
+/* A phone held sideways has well under 500px of height, so the headline sits
+   beside the window instead of above it. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .flip__stage { padding: 68px 24px 16px; }
-  .flip__layout { width: min(1180px, 100%); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 24px; }
-  .flip__lede { font-size: 1.1rem; }
-  .flip__copy h2 { font-size: 1.35rem; }
-  .flip__copy p { font-size: 14px; line-height: 1.5; margin-top: 8px; }
-  .install__stage { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-content: center; gap: 24px; padding: 68px 24px 16px; }
-  .install__frame { width: min(100%, (100svh - 96px) * (var(--ar)) + 14px); justify-self: end; order: 0; }
-  .install__copy h2 { font-size: 1.35rem; margin-bottom: 10px; }
-  .install__caps p { font-size: 14px; line-height: 1.5; }
+  .demo__stage { padding: 70px 24px 14px; }
+  .demo__layout { width: 100%; grid-template-columns: minmax(0, 2fr) auto; align-items: center; gap: 24px; }
+  .demo__words > * { white-space: normal; font-size: 1.5rem; }
+  .demo__frame { height: calc(100svh - 88px); }
 }
 
 /* ------------------------------------------------------- reduced motion --
@@ -463,13 +497,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
    step once the banner has faded, instead of sliding. */
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; }
-  .rays { display: none; }
-  .flip { --lift: 0; --gone: clamp(0, (var(--p) - .8) * 1000, 1); }
+  .demo { --lift: 0; --gone: clamp(0, (var(--p) - .5) * 1000, 1); }
   .roll .ch { transform: none !important; }
   .roll__from { opacity: calc(1 - var(--roll)); }
   .roll__to { opacity: var(--roll); }
-  .flip__nag { transform: none; }
-  .fix__txt, .fix .fix__fix { transition: none; }
-  .reel__icon[aria-pressed="true"]::after { transition: none; }
+  .demo__nag { transform: none; }
+  .demo__end { display: block; opacity: clamp(0, (var(--p) - .62) / .06, 1); }
+  .fix__txt, .fix__fix { transition: none; }
+  .reel__icon.is-on::after { transition: none; }
   .btn-teal, .btn-ghost, .chev { transition: none; }
 }

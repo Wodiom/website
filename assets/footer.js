@@ -42,7 +42,7 @@
       name: "Viaduct",
       href: "/viaduct/",
       cover: "/assets/viaduct-cover.webp",
-      alt: "The Viaduct cover: Chrome extensions, in every Safari, beside the Add to Safari button and the Install on iPhone or iPad sheet",
+      alt: "The Viaduct cover: Chrome extensions now fit in Safari, on a teal jigsaw piece with Viaduct's icon set into its side",
       line: "Get Chrome extensions into Safari straight from the Chrome Web Store, or drop one in, without opening a terminal."
     },
     {
@@ -146,7 +146,9 @@
     css.textContent = [
       // Footer: columns, then the wordmark bleeding off the bottom edge.
       ".mel-footer{border-top:1px solid var(--hair);margin-top:clamp(32px,6vh,64px);overflow:hidden;font-size:14.5px;color:var(--body,var(--mute))}",
-      ".mel-footer .mel-wrap{max-width:1080px;margin:0 auto;padding:0 24px}",
+      // --page is the page's own column, so the strip and the footer start on
+      // the same edge as the sections above them.
+      ".mel-footer .mel-wrap{max-width:var(--page,1080px);margin:0 auto;padding:0 24px}",
       ".mel-cols{display:grid;grid-template-columns:1.4fr repeat(var(--mel-n),1fr);gap:32px;padding:56px 0 64px}",
       ".mel-brand{display:inline-flex;align-items:center;gap:12px;font:700 19px " + display + ";color:var(--ink);text-decoration:none}",
       ".mel-brand img{width:40px;height:40px;border-radius:10px;transition:rotate .6s " + spring + ",scale .6s " + spring + "}",
@@ -173,7 +175,7 @@
       ".mel-glyph{transform-box:fill-box;transform-origin:50% 100%}",
       // More from Wodiom: big cover cards, two to a row.
       ".mel-more{padding:clamp(64px,10vh,112px) 0 clamp(56px,8vh,88px)}",
-      ".mel-more .mel-wrap{max-width:1080px;margin:0 auto;padding:0 24px}",
+      ".mel-more .mel-wrap{max-width:var(--page,1080px);margin:0 auto;padding:0 24px}",
       ".mel-more h2{font-family:" + display + ";font-size:clamp(2rem,4.4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:var(--ink);margin:0 0 36px;text-align:center}",
       ".mel-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}",
       ".mel-app{display:block;padding:10px 10px 26px;border-radius:28px;background:var(--surface);color:inherit;text-decoration:none;transition:background-color .25s,translate .55s " + spring + ",rotate .55s " + spring + ",scale .3s " + spring + "}",
