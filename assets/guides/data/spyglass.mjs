@@ -380,7 +380,7 @@ export default {
   theme: { canvas: '#0F1413', surface: '#151B1A', elevated: '#1B2221', card: '#212827', ink: '#F2F2F0', body: '#A6AFAC', mute: '#87918E', accent: '#B8945F', onAccent: '#17140F' },
   mark: { src: '/spyglass/assets/spyglass-mark.png', w: 21, h: 21 },
   icon: '/spyglass/assets/spyglass-appicon-dark-320.png',
-  og: '/spyglass/assets/spyglass-og-3.jpg',
+  og: '/spyglass/assets/spyglass-og-3.jpg?v=2',
   ogAlt: 'See inside any file: a brass spyglass with a rendered Markdown file in its lens',
   primary: { label: 'Download', href: DMG },
   secondary: { label: 'Pricing', href: '/spyglass/#pricing' },
