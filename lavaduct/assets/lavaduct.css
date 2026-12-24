@@ -139,6 +139,9 @@ html.glassy .nav.scrolled .nav-pill { background: rgba(23, 15, 12, .58); }
 .nav-links a { color: var(--body); text-decoration: none; transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
+/* The engine drops the still once the clip has loaded. Kept behind it, a
+   computer too busy to decode shows the first frame, not an empty window. */
+.sc-has-clip .sc-stage__poster { opacity: 1; }
 
 /* ------------------------------------------------------------------ hero --
    Without the engine, or with reduced motion, the hero is a plain stack: the
