@@ -322,12 +322,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .no-js .fix__fix { opacity: 1; transform: none; }
 
 /* --------------------------------------------------------------- press ---
-   Someone else's words, at the size of a headline. */
+   Someone else's words, so they get a voice of their own: an italic nothing
+   else on the page uses, with the opening mark hung in the margin. Sizes are
+   in the quote's own em, so the mark stays on the first line's capitals. */
+@font-face {
+  font-family: "Gambetta";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/gambetta-400-italic.woff2) format("woff2");
+}
 .press { padding-block: clamp(56px, 7vw, 96px); }
-.press figure { margin: 0; display: grid; gap: 26px; }
-.press blockquote { margin: 0; font: 800 clamp(2rem, 4.8vw, 4.3rem)/1.06 var(--sc-font-display); letter-spacing: -.034em; color: var(--ink); }
+.press figure { --q: clamp(2.1rem, 4.6vw, 4rem); margin: 0; padding-left: calc(var(--q) * 1.75); }
+.press blockquote { position: relative; margin: 0; font: italic 400 var(--q)/1.18 Gambetta, Georgia, serif; letter-spacing: -.015em; color: var(--ink); }
+.press blockquote::before { content: "\201C"; content: "\201C" / ""; position: absolute; left: -.615em; top: -.035em; font-size: 3.5em; line-height: 1; color: var(--teal); }
 .press blockquote p { margin: 0; text-wrap: balance; }
-.press figcaption { font-size: 17px; line-height: 1.6; max-width: 52ch; }
+.press figcaption { margin-top: 28px; font-size: 17px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .press figure { padding-left: 0; }
+  .press blockquote { padding-top: 1.55em; }
+  .press blockquote::before { left: -.115em; }
+}
 .press figcaption a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(141, 181, 177, .6); }
 
 /* ------------------------------------------------------------- features --

@@ -234,7 +234,8 @@ scheme is a bug.
 - Floating/looping decorative animation. One exception, ambient lighting
   rather than a moving object: the ported WebGL hero fields.
 - Em dashes in visible copy (titles/og tags exempt).
-- Italic display type; serif display type.
+- Italic display type; serif display type. A quotation from someone else is
+  the one exception (see Press under the Viaduct page).
 
 ## Layout
 
@@ -659,7 +660,12 @@ Viaduct follows one real extension, Dark Reader, through the page:
   From 1.0.102 its panel is a claude.ai page that can't sign in inside a
   Safari extension. Lavaduct's Claude pages are about Firefox and stay.
 - **Press:** one sentence from MacGeneration's hands-on, translated, at
-  headline size, with its source, right above the price.
+  headline size, with its source, right above the price. It is set in
+  Gambetta italic (Fontshare, `assets/fonts/gambetta-400-italic.woff2`,
+  declared in `viaduct.css`) with a large teal opening mark hung in the
+  margin, or above the words on phones. In the headline face it read as one
+  more headline of ours. This is the only serif and the only italic on the
+  site, and it is for quoting someone else.
 
 Xcode is told one way everywhere: you don't need it, and it's free and
 recommended. The hero, the guides' first step and the questions all start from
