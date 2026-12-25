@@ -338,7 +338,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .proof { position: relative; margin-inline: 10px; }
 .proof__knob { position: absolute; right: clamp(120px, 15.5vw, 224px); bottom: calc(100% - 3px); width: clamp(104px, 12.5vw, 180px); height: auto; overflow: visible; }
 .proof__in {
-  display: grid; grid-template: "head head" auto "reel side" auto / minmax(0, 66fr) minmax(0, 34fr); column-gap: clamp(32px, 4vw, 60px); row-gap: clamp(30px, 3.2vw, 46px);
+  display: grid; grid-template: "head head" auto "win side" auto / minmax(0, 66fr) minmax(0, 34fr); column-gap: clamp(32px, 4vw, 60px); row-gap: clamp(30px, 3.2vw, 46px);
   padding: clamp(44px, 5vw, 76px) max(32px, 50% - var(--page) / 2 + 24px) 0 max(32px, 50% - var(--page) / 2 - 24px);
   border-radius: 22px; overflow: hidden;
   background:
@@ -348,20 +348,98 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .proof__in h2 { grid-area: head; font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.034em; color: var(--cream); }
 .proof__side { grid-area: side; padding-bottom: clamp(40px, 4.4vw, 64px); }
 .proof__side p { margin: 0; font-size: 18px; line-height: 1.6; color: #E4EFEB; }
-.reel__pick { margin-top: 22px; }
-/* One window plays every recording. Each icon is its place in the list: the
-   one playing stands on a cream tile whose foot fills as it runs (--p, set
-   by viaduct.js). */
-.reel { grid-area: reel; align-self: end; position: relative; aspect-ratio: 16 / 9; margin: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #131313; box-shadow: 0 0 0 1px rgba(255, 255, 255, .13), 0 30px 80px rgba(2, 10, 9, .5); }
-.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reel__icons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
-.reel__icon { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 26%; background: rgba(8, 26, 24, .44); overflow: hidden; transition: background-color .2s; }
-.reel__icon img { width: 58%; max-width: 32px; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
-.reel__icon::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--teal-fill); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; }
-@media (hover: hover) { .reel__icon:not(.is-on):hover { background: rgba(8, 26, 24, .72); } }
-.reel__icon.is-on { background: var(--cream); }
-.reel__icon.is-on::after { opacity: 1; transition: transform .25s linear; }
-.reel__icon:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+/* Four names, each saying what it does. The one on show has a tint that fills
+   as its turn runs; the fill ending is what moves the list on (viaduct.js). */
+.work__list { list-style: none; display: grid; gap: 2px; margin: 22px -14px 0; padding: 0; }
+.work__row { position: relative; isolation: isolate; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 11px 14px; border-radius: 18px; overflow: hidden; color: #DDEAE6; text-decoration: none; }
+.work__row > img { box-sizing: border-box; width: 52px; height: 52px; padding: 9px; object-fit: contain; border-radius: 14px; background: rgba(8, 26, 24, .44); }
+.work__row span { font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.work__row b { display: block; font-size: 17px; line-height: 1.35; color: var(--cream); }
+.work__row::before, .work__row::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgba(244, 241, 232, .09); opacity: 0; transition: opacity .3s; }
+.work__row::after { border-radius: 0; transform: scaleX(0); transform-origin: left; }
+@media (hover: hover) { .work__row:hover::before { opacity: 1; } }
+.work__row.is-on::before { opacity: 1; }
+.work.is-live:not(.is-held) .work__row.is-on::after { opacity: 1; animation: work-turn 5.4s linear both; }
+.work__row:focus-visible, .work__more a:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.proof__side .work__more { margin-top: 20px; font-size: 15.5px; }
+.work__more a { color: var(--cream); text-underline-offset: 3px; text-decoration-color: rgba(244, 241, 232, .5); }
+@media (hover: hover) { .work__more a:hover { text-decoration-color: currentColor; } }
+
+/* Safari, drawn after the one in the hero so its address can change with the
+   page. It stands on the foot of the piece. */
+.work__win { grid-area: win; container-type: inline-size; display: flex; flex-direction: column; min-width: 0; margin: 0; border-radius: 12px 12px 0 0; overflow: hidden; background: #131313; box-shadow: 0 0 0 1px rgba(255, 255, 255, .13), 0 30px 80px rgba(2, 10, 9, .5); }
+.work__bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%) minmax(0, 1fr); align-items: center; height: 42px; padding: 0 9px 0 14px; background: linear-gradient(180deg, #2D2D2D 0%, #212121 18%); font: 500 12px/1 -apple-system, BlinkMacSystemFont, Inter, sans-serif; color: #EDEDED; }
+.work__bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.work__left { display: flex; align-items: center; }
+.work__dots { display: flex; gap: 7px; margin-right: 13px; }
+.work__dots i { width: 11px; height: 11px; border-radius: 50%; background: #F4544E; }
+.work__dots i:nth-child(2) { background: #FFB400; }
+.work__dots i:nth-child(3) { background: #14BC10; }
+.work__pill { display: flex; align-items: center; height: 28px; border-radius: 14px; background: #2B2D2C; box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), inset 0 -1px 0 rgba(255, 255, 255, .06); }
+.work__nav { gap: 8px; padding: 0 9px; }
+.work__nav .is-off { opacity: .35; }
+.work__ext { justify-content: center; width: 28px; margin-left: auto; margin-right: 10px; }
+.work__ext img { width: 17px; height: 17px; object-fit: contain; border-radius: 4px; }
+.work__url { justify-content: space-between; gap: 8px; min-width: 0; padding: 0 10px; }
+.work__url svg { flex: none; width: 13px; height: 13px; color: #BDBDBD; }
+.work__url b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: #F2F2F2; }
+.work__tools { justify-self: end; gap: 14px; padding: 0 11px; }
+/* A narrow one has room for the address and the extension. */
+@container (max-width: 480px) {
+  .work__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; padding: 0 8px 0 12px; }
+  .work__left { display: contents; }
+  .work__dots { grid-area: 1 / 1; margin: 0; }
+  .work__url { grid-area: 1 / 2; }
+  .work__ext { grid-area: 1 / 3; margin: 0; }
+  .work__nav, .work__tools { display: none; }
+}
+
+/* One page at a time. The camera is the page at its own size, moved so that
+   the point --fx, --fy of it ends up as near the middle of the window as its
+   edges allow, --z times as large. A small part also lifts off it, --up
+   times as large, growing from --from so it covers nothing beside it. */
+.work__page { position: relative; flex: 1; min-height: 468px; overflow: hidden; container-type: size; }
+.shot { --z0: 1; --from: 50%; --w: max(100cqw, 100cqh * 1.40625); position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; }
+.shot.is-on { visibility: visible; opacity: 1; transition: opacity .4s; }
+.shot__cam { position: absolute; left: 0; top: 0; width: var(--w); aspect-ratio: 1.40625; transform-origin: 0 0; transform: var(--cam1); will-change: transform; }
+.shot {
+  --cam0: translate(clamp(100cqw - var(--w) * var(--z0), 50cqw - var(--fx) * var(--w) * var(--z0), 0px), clamp(100cqh - var(--w) / 1.40625 * var(--z0), 50cqh - var(--fy) * var(--w) / 1.40625 * var(--z0), 0px)) scale(var(--z0));
+  --cam1: translate(clamp(100cqw - var(--w) * var(--z), 50cqw - var(--fx) * var(--w) * var(--z), 0px), clamp(100cqh - var(--w) / 1.40625 * var(--z), 50cqh - var(--fy) * var(--w) / 1.40625 * var(--z), 0px)) scale(var(--z));
+}
+.shot img { display: block; }
+.shot__with, .shot__without { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shot__without { opacity: 0; }
+.shot__dim { position: absolute; inset: 0; background: rgba(4, 12, 11, var(--dim, .55)); }
+.shot__part { position: absolute; left: var(--l); top: var(--t); width: var(--pw); height: auto; transform: scale(var(--up, 1)); transform-origin: var(--from) 50%; border-radius: calc(var(--w) * .011); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 calc(var(--w) * .014) calc(var(--w) * .05) rgba(0, 0, 0, .55); }
+.shot--vimium .shot__part { border-radius: 0; box-shadow: none; }
+/* Where each page's part is, and how close the camera comes to it. */
+.shot--return-youtube-dislike { --fx: 0.444; --fy: 0.464; --z: 1; --l: 61.22%; --t: 74.38%; --pw: 21.89%; --up: 1.6; --from: 103%; }
+.shot--google-translate { --fx: 0.375; --fy: 0.510; --z: 1; --l: 3.44%; --t: 30.32%; --pw: 54.12%; }
+.shot--augmented-steam { --fx: 0.286; --fy: 0.618; --z: 1.534; --l: 1.22%; --t: 47.35%; --pw: 62.81%; }
+.shot--vimium { --fx: 0.395; --fy: 0.464; --z: 1; --l: 0.00%; --t: 0.00%; --pw: 100.00%; --dim: 0.4; }
+/* In a squarer window (a phone, or beside the list on a small screen) the
+   camera starts closer in, or the page would be too small to read. */
+@container (max-aspect-ratio: 138/100) {
+  .shot--return-youtube-dislike { --fx: 0.642; --fy: 0.528; --z0: 1.12; --z: 1.36; }
+  .shot--google-translate { --fx: 0.305; --fy: 0.608; --z0: 1.02; --z: 1.3; }
+  .shot--augmented-steam { --fx: 0.168; --fy: 0.581; --z0: 1.6; --z: 2.1; }
+  .shot--vimium { --fx: 0.158; --fy: 0.481; --z0: 1.5; --z: 1.85; }
+}
+/* Before its turn a page is as Safari has it. Then the extension's part slides
+   in, the way a piece goes into the jigsaw, and the camera moves up to it. */
+html:not(.no-js) .work:not(.is-live) .shot__without { opacity: 1; }
+html:not(.no-js) .work:not(.is-live) :is(.shot__dim, .shot__part) { opacity: 0; }
+html:not(.no-js) .work:not(.is-live) .shot__cam { transform: var(--cam0); }
+.work.is-live .shot.is-on .shot__without { animation: work-out .4s ease-out .95s both; }
+.work.is-live .shot.is-on .shot__dim { animation: work-in .6s ease-out 1.05s both; }
+.work.is-live .shot.is-on .shot__part { animation: work-fit .75s var(--ease) .95s both; }
+.work.is-live .shot.is-on .shot__cam { animation: work-cam 1.5s cubic-bezier(.5, 0, .1, 1) .95s both; }
+.work.is-paused .work__row::after { animation-play-state: paused !important; }
+@keyframes work-turn { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes work-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes work-in { from { opacity: 0; } }
+@keyframes work-fit { from { opacity: 0; transform: translateX(calc(var(--w) * .05)); } 45% { opacity: 1; } }
+@keyframes work-cam { from { transform: var(--cam0); } }
 /* A bento of four frames, two by two. Each cell's picture sits on its foot.
    The three facts under it have no frame. */
 .bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
@@ -446,13 +524,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .compat__grid, .bento { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: 1fr; }
   .compat__sticky { position: static; }
-  .proof__in { grid-template: "head" auto "say" auto "reel" auto "pick" auto / minmax(0, 1fr); row-gap: 30px; padding-inline: 32px; padding-bottom: 32px; }
+  .proof__in { grid-template: "head" auto "say" auto "win" auto "list" auto "more" auto / minmax(0, 1fr); row-gap: 30px; padding-inline: 32px; padding-bottom: 32px; }
   .proof__side { display: contents; }
   .proof__side p { max-width: 52ch; }
   .proof__side .proof__say { grid-area: say; margin-top: -10px; }
-  .reel { border-radius: 12px; }
-  .reel__pick { grid-area: pick; margin: 0; }
-  .reel__icons { max-width: 480px; }
+  /* Here the window keeps one shape, and stays short enough for the screen. */
+  .work__win { --ar: 1.514; border-radius: 12px; width: 100%; max-width: calc((100svh - 130px) * var(--ar)); }
+  .work__page { flex: none; min-height: 0; aspect-ratio: var(--ar); }
+  .work__list { grid-area: list; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-block: -8px 0; }
+  .proof__side .work__more { grid-area: more; margin-top: -14px; }
 }
 /* A phone looks at the window's right side, where the button is, at a size
    that can be read, and follows the pointer left when the popup opens. */
@@ -475,6 +555,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .proof__knob { right: 34px; }
   .proof__in h2 { font-size: clamp(2.2rem, 10.6vw, 2.9rem); }
   .proof__side p { font-size: 17px; }
+  .work__win { --ar: 1.045; }
   .fix { grid-template-columns: 1fr; gap: 6px; }
   .fix dd { font-size: 17.5px; }
   .plans { grid-template-columns: 1fr; }
@@ -489,6 +570,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .demo__layout { width: 100%; grid-template-columns: minmax(0, 2fr) auto; align-items: center; gap: 24px; }
   .demo__words > * { white-space: normal; font-size: 1.5rem; }
   .demo__frame { height: calc(100svh - 88px); }
+  /* The names stand beside the window too, so both fit on the screen. */
+  .proof__in { grid-template: "head head" auto "say say" auto "win list" auto "more more" auto / auto minmax(0, 1fr); }
+  .work__win { --ar: 1.045; width: calc(max(100svh - 110px, 240px) * var(--ar)); max-width: none; }
+  .work__list { align-self: center; margin-block: 0; }
 }
 
 /* ------------------------------------------------------- reduced motion --
@@ -504,6 +589,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .demo__nag { transform: none; }
   .demo__end { display: block; opacity: clamp(0, (var(--p) - .62) / .06, 1); }
   .fix__txt, .fix__fix { transition: none; }
-  .reel__icon.is-on::after { transition: none; }
+  .shot, .shot.is-on { transition: none; }
+  .work :is(.shot__without, .shot__dim, .shot__part, .shot__cam), .work__row::after { animation: none !important; }
   .btn-teal, .btn-ghost, .chev { transition: none; }
 }

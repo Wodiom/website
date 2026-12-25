@@ -617,16 +617,25 @@ Viaduct follows one real extension, Dark Reader, through the page:
 - **Features (`#features`):** a second piece of the jigsaw as wide as the
   hero's panel, its knob on top (`.proof`), so the middle of the page has the
   poster's colour and scale too. Its headline runs across the top; under it
-  one Safari window stands on the piece's foot and plays 21 recordings back to
-  back (`.reel`, twice the recorded speed), each an extension going from the
-  Chrome Web Store into Safari. The icons beside it are the list: the one
-  playing stands on a cream tile whose foot fills as it runs, pressing another
-  jumps to it, and pressing the lit one pauses. Without the script each icon is
-  a link to that extension's guide. Nothing loads until the window is on
-  screen, it stops off screen, and with reduced motion or Save-Data it has
-  controls and never starts by itself. React Developer Tools isn't among them,
-  since its main tabs are unlikely to load, and nothing whose main job fails
-  in Safari may join. Phones play `-small.mp4`. The piece's top edge is one
+  one Safari window stands on the piece's foot and shows four extensions doing
+  their job (`.work`), and the list beside it names them with one line each.
+  A page appears as Safari has it; then the part the extension adds slides in,
+  the way a piece goes into the jigsaw, and the rest of the page goes dark:
+  YouTube's dislike count, a translation, a Steam game's lowest price ever, a
+  key on every link. Each page shows whole, cut only between its own rows and
+  columns; the camera moves closer where the part would be too small to read
+  (Steam, and all four once the window is nearly square, as on a phone), and
+  the dislike count lifts off its page. On a tablet the names go under the
+  window two by two; on a phone held sideways they stand beside it.
+  They take turns while the window is on screen (5.4s each, the row's tint
+  filling as it runs), wait while the pointer or the keyboard is on the list,
+  and stop for good once a name is pressed. Without the script each name is a
+  link to that extension's guide; with reduced motion each page is simply
+  there. It shows results and never an install: 21 recordings of extensions
+  being added stood here for a day in December 2026, and the owner's answer
+  was that nobody cares about the install and nobody watches twenty clips.
+  Only an extension seen working in Safari may join, and one that disappoints
+  comes off. The piece's top edge is one
   flat colour, so the knob meets it wherever it sits. Then a bento of four
   borderless `--surface` cells, two by two, at 24px corners: the browsers it
   reads in display type, the iPhone sheet (`#iphone`), and two cards cut from
@@ -1086,10 +1095,23 @@ scripts that make its images.
     rather than scrub them.
   - The step times each recording is annotated with live in `VIDEOS` in
     build.js; a re-encode that shifts the footage has to re-read them.
-  - `viaduct/assets/install/<slug>-small.mp4`: the whole frame at 960×540 for
-    the product page's 21 recordings, made from the desktop cut
-    (`-vf scale=960:540:flags=lanczos,fps=24 -crf 30 -g 240`). The `-phone` cut crops the
-    extension's name away, so it can't stand in for these.
+  - `viaduct/assets/work/<slug>{,-without,-part}.webp`: the four pages in the
+    features panel, 1800×1280 (a 900×640 page at 2x), and the part each
+    extension adds, cut out of its own capture (Vimium's is only its tags,
+    with alpha). Real captures of Safari Technology Preview 27 with the
+    extension converted by Viaduct CLI 3.2.0, taken with and without it on
+    the same page. `safaridriver` opens the page in a clean window with no
+    logins, and loads the converted extension's `Resources` folder through
+    `POST /session/<id>/webextension` (Safari asks for access to each site;
+    the window has to be on an unlocked screen to be drawn). YouTube's
+    recommendations are hidden, so nobody else's videos show, and both
+    YouTube pages have the film at 0:18. The film is Blender Studio's Charge
+    (CC BY 4.0) and Wikipedia's text is CC BY-SA 4.0 (`viaduct/license.html`
+    credits both); Wikipedia's photos are in the public domain. The Steam
+    page carries Hollow Knight's own store art, which has no such licence.
+    Amazon asks a driven browser to prove it's human, so Keepa has to be
+    taken by hand. Where each part sits and how close the camera comes are
+    the `.shot--<slug>` lines in viaduct.css.
   - `viaduct/assets/install/<slug>{,-phone}.mp4` + `-poster.webp`: each
     extension guide's own install, recorded in Safari by clicking Add to
     Safari on the extension's store listing and letting Viaduct build it.

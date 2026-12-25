@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=34">
+<link rel="stylesheet" href="./assets/viaduct.css?v=35">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -206,15 +206,17 @@
 </section>
 
 <!-- FEATURES: what having them in Safari is worth. It opens on a second piece
-     of the poster's jigsaw, where one Safari window plays 21 recordings, each
-     an extension going from the Chrome Web Store into Safari (the clips their
-     guides play). The icons beside it mark the one playing and jump to any
-     other; without the script each is a link to its guide. Then four framed
-     cells that show something (the browsers it reads, the iPhone sheet, two
-     cards cut from Viaduct's Settings), and three facts that need no
-     picture. -->
+     of the poster's jigsaw, where one Safari window shows four extensions
+     doing their job. Each page appears as Safari has it, then the part the
+     extension adds slides in and the rest of the page goes dark around it.
+     The list beside it names the four and what each one does; it moves on by
+     itself until a name is pressed, and without the script each name is a
+     link to its guide. The pages are captures of Safari with the converted
+     extension running (DESIGN.md, Viaduct). Then four framed cells that show
+     something (the browsers it reads, the iPhone sheet, two cards cut from
+     Viaduct's Settings), and three facts that need no picture. -->
 <section id="features" class="features" aria-labelledby="features-h">
-  <div class="proof" id="extensions">
+  <div class="proof work" id="extensions">
     <svg class="proof__knob" viewBox="-90 -134 180 137" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="knob-face" gradientUnits="userSpaceOnUse" x1="-40" y1="-132" x2="20" y2="2">
@@ -231,35 +233,58 @@
       <h2 id="features-h" data-sc-in>Now Chrome can stay closed.</h2>
       <div class="proof__side">
         <p class="proof__say" data-sc-in>Converted extensions run in Safari's own engine, so you keep its battery life, with no second browser in the background.</p>
-        <div class="reel__pick" data-sc-in>
-          <p>Each of these was recorded going from the Chrome Web Store into Safari.</p>
-          <div class="reel__icons" role="group" aria-label="Recordings">
-            <a class="reel__icon" href="/viaduct/extensions/google-translate/" data-ext="google-translate" title="Google Translate"><img src="./assets/icons/google-translate.webp" width="32" height="32" alt="Google Translate" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/enhancer-for-youtube/" data-ext="enhancer-for-youtube" title="Enhancer for YouTube"><img src="./assets/icons/enhancer-for-youtube.webp" width="32" height="32" alt="Enhancer for YouTube" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/reddit-enhancement-suite/" data-ext="reddit-enhancement-suite" title="Reddit Enhancement Suite"><img src="./assets/icons/reddit-enhancement-suite.webp" width="32" height="32" alt="Reddit Enhancement Suite" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/return-youtube-dislike/" data-ext="return-youtube-dislike" title="Return YouTube Dislike"><img src="./assets/icons/return-youtube-dislike.webp" width="32" height="32" alt="Return YouTube Dislike" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/violentmonkey/" data-ext="violentmonkey" title="Violentmonkey"><img src="./assets/icons/violentmonkey.webp" width="32" height="32" alt="Violentmonkey" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/video-speed-controller/" data-ext="video-speed-controller" title="Video Speed Controller"><img src="./assets/icons/video-speed-controller.webp" width="32" height="32" alt="Video Speed Controller" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/stylus/" data-ext="stylus" title="Stylus"><img src="./assets/icons/stylus.webp" width="32" height="32" alt="Stylus" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/vimium/" data-ext="vimium" title="Vimium"><img src="./assets/icons/vimium.webp" width="32" height="32" alt="Vimium" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/tampermonkey/" data-ext="tampermonkey" title="Tampermonkey"><img src="./assets/icons/tampermonkey.webp" width="32" height="32" alt="Tampermonkey" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/onetab/" data-ext="onetab" title="OneTab"><img src="./assets/icons/onetab.webp" width="32" height="32" alt="OneTab" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/sponsorblock/" data-ext="sponsorblock" title="SponsorBlock"><img src="./assets/icons/sponsorblock.webp" width="32" height="32" alt="SponsorBlock" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/i-still-dont-care-about-cookies/" data-ext="i-still-dont-care-about-cookies" title="I still don&rsquo;t care about cookies"><img src="./assets/icons/i-still-dont-care-about-cookies.webp" width="32" height="32" alt="I still don&rsquo;t care about cookies" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/colorzilla/" data-ext="colorzilla" title="ColorZilla"><img src="./assets/icons/colorzilla.webp" width="32" height="32" alt="ColorZilla" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/augmented-steam/" data-ext="augmented-steam" title="Augmented Steam"><img src="./assets/icons/augmented-steam.webp" width="32" height="32" alt="Augmented Steam" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/refined-github/" data-ext="refined-github" title="Refined GitHub"><img src="./assets/icons/refined-github.webp" width="32" height="32" alt="Refined GitHub" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/vue-devtools/" data-ext="vue-devtools" title="Vue.js devtools"><img src="./assets/icons/vue-devtools.webp" width="32" height="32" alt="Vue.js devtools" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/redux-devtools/" data-ext="redux-devtools" title="Redux DevTools"><img src="./assets/icons/redux-devtools.webp" width="32" height="32" alt="Redux DevTools" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/decentraleyes/" data-ext="decentraleyes" title="Decentraleyes"><img src="./assets/icons/decentraleyes.webp" width="32" height="32" alt="Decentraleyes" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/ublacklist/" data-ext="ublacklist" title="uBlacklist"><img src="./assets/icons/ublacklist.webp" width="32" height="32" alt="uBlacklist" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/user-agent-switcher/" data-ext="user-agent-switcher" title="User-Agent Switcher and Manager"><img src="./assets/icons/user-agent-switcher.webp" width="32" height="32" alt="User-Agent Switcher and Manager" loading="lazy"></a>
-            <a class="reel__icon" href="/viaduct/extensions/web-archives/" data-ext="web-archives" title="Web Archives"><img src="./assets/icons/web-archives.webp" width="32" height="32" alt="Web Archives" loading="lazy"></a>
+        <ul class="work__list" data-sc-in>
+          <li><a class="work__row is-on" href="/viaduct/extensions/return-youtube-dislike/" data-ext="return-youtube-dislike"><img src="./assets/icons/return-youtube-dislike.webp" width="30" height="30" alt="" loading="lazy"><span><b>Return YouTube Dislike</b> Brings back the dislike count.</span></a></li>
+          <li><a class="work__row" href="/viaduct/extensions/google-translate/" data-ext="google-translate"><img src="./assets/icons/google-translate.webp" width="30" height="30" alt="" loading="lazy"><span><b>Google Translate</b> Translates the words you select.</span></a></li>
+          <li><a class="work__row" href="/viaduct/extensions/augmented-steam/" data-ext="augmented-steam"><img src="./assets/icons/augmented-steam.webp" width="30" height="30" alt="" loading="lazy"><span><b>Augmented Steam</b> Shows a game's lowest price ever.</span></a></li>
+          <li><a class="work__row" href="/viaduct/extensions/vimium/" data-ext="vimium"><img src="./assets/icons/vimium.webp" width="30" height="30" alt="" loading="lazy"><span><b>Vimium</b> Gives every link a key to press.</span></a></li>
+        </ul>
+        <p class="work__more" data-sc-in><a href="/viaduct/extensions/">See more extensions we've tested</a></p>
+      </div>
+      <figure class="work__win" data-sc-in>
+        <div class="work__bar" aria-hidden="true">
+          <span class="work__left">
+            <span class="work__dots"><i></i><i></i><i></i></span>
+            <span class="work__pill work__nav"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><svg viewBox="0 0 24 24" class="is-off"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+            <span class="work__pill work__ext"><img src="./assets/icons/return-youtube-dislike.webp" width="18" height="18" alt=""></span>
+          </span>
+          <span class="work__pill work__url"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>youtube.com</b><svg viewBox="0 0 24 24"><path d="M18.5 12.5a6.5 6.5 0 1 1-2.2-4.9M12.2 3.4l4.4 3.9-4.2 4"/></svg></span>
+          <span class="work__pill work__tools"><svg viewBox="0 0 24 24"><path d="M8.5 9.5H7a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5M12 15V3.5M8.8 6.5L12 3.3l3.200 3.200"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 5.7A2.6 2.6 0 0 0 13 4H6.6A2.6 2.6 0 0 0 4 6.6V13a2.6 2.6 0 0 0 1.7 2.5"/></svg></span>
+        </div>
+        <div class="work__page">
+          <div class="shot shot--return-youtube-dislike is-on" data-host="youtube.com">
+            <div class="shot__cam">
+              <img class="shot__with" src="./assets/work/return-youtube-dislike.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="A video on YouTube in Safari. Its like button says 108K, and its dislike button says 896.">
+              <img class="shot__without" src="./assets/work/return-youtube-dislike-without.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="">
+              <span class="shot__dim"></span>
+              <img class="shot__part" src="./assets/work/return-youtube-dislike-part.webp" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="shot shot--google-translate" data-host="fr.wikipedia.org">
+            <div class="shot__cam">
+              <img class="shot__with" src="./assets/work/google-translate.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="A French Wikipedia article about a viaduct, in Safari. A selected paragraph has its English translation in a bubble under it.">
+              <img class="shot__without" src="./assets/work/google-translate-without.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="">
+              <span class="shot__dim"></span>
+              <img class="shot__part" src="./assets/work/google-translate-part.webp" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="shot shot--augmented-steam" data-host="store.steampowered.com">
+            <div class="shot__cam">
+              <img class="shot__with" src="./assets/work/augmented-steam.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="Hollow Knight on Steam in Safari, on sale for $7.49. Above the price it says the lowest it has ever been is $5.09.">
+              <img class="shot__without" src="./assets/work/augmented-steam-without.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="">
+              <span class="shot__dim"></span>
+              <img class="shot__part" src="./assets/work/augmented-steam-part.webp" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+          <div class="shot shot--vimium" data-host="en.wikipedia.org">
+            <div class="shot__cam">
+              <img class="shot__with" src="./assets/work/vimium.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="Wikipedia's article on viaducts in Safari, with a small yellow tag of one or two letters on every link.">
+              <img class="shot__without" src="./assets/work/vimium-without.webp" width="1800" height="1280" loading="lazy" decoding="async" alt="">
+              <span class="shot__dim"></span>
+              <img class="shot__part" src="./assets/work/vimium-part.webp" loading="lazy" decoding="async" alt="">
+            </div>
           </div>
         </div>
-      </div>
-      <figure class="reel" data-sc-in>
-        <video id="reel-video" muted playsinline preload="none" width="1440" height="810" poster="./assets/install/google-translate-poster.webp" aria-label="Screen recording in Safari: Google Translate goes from the Chrome Web Store into Safari."></video>
       </figure>
     </div>
   </div>
@@ -447,7 +472,7 @@
 
 <script src="./assets/scrollcraft.js?v=2"></script>
 <script src="./assets/nav.js?v=8"></script>
-<script src="./assets/viaduct.js?v=17"></script>
+<script src="./assets/viaduct.js?v=18"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 </body>

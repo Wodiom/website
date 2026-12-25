@@ -1,7 +1,8 @@
 /* Viaduct page behaviour on top of the scrollcraft engine. The engine owns
    scroll and publishes each act's progress as --sc-p; the demo's choreography
    is CSS reading that value. This file owns the letter split and word widths
-   for the rolling button, and the recordings. The nav is nav.js. */
+   for the rolling button, the demo's recording and the extensions at work.
+   The nav is nav.js. */
 (function () {
   'use strict';
 
@@ -74,97 +75,83 @@
     else MOVES.forEach(function (t) { addEventListener(t, release, { passive: true }); });
   })();
 
-  /* ---- The recordings --------------------------------------------------------------
-     One window plays the 21 recordings back to back. Each icon beside it is a
-     link to that extension's guide, which is what it stays without this
-     script; here it becomes a button that plays its recording and, pressed
-     while that one plays, pauses it. A click with a modifier key still opens
-     the guide. Nothing is fetched until the window is on screen, and it plays
-     muted only while it is and the tab is visible. With reduced motion or
-     Save-Data it gets controls and never starts on its own; when a recording
-     ends the next one is loaded. */
+  /* ---- Extensions at work ----------------------------------------------------------
+     One window, four pages. Each name beside it is a link to that extension's
+     guide, which is what it stays without this script; here it becomes a button
+     that shows its page. They take turns while the window is on screen: the CSS
+     fills the name's tint, and the fill ending brings on the next one. It waits
+     while the pointer or the keyboard is on the list, and stops for good once a
+     name is pressed. With reduced motion each page is simply there, and only a
+     press changes it. */
   (function () {
-    var video = document.getElementById('reel-video');
-    var icons = document.querySelectorAll('.reel__icon');
-    if (!video || !icons.length) return;
-    var still = reduce || !!(navigator.connection && navigator.connection.saveData);
-    // Phones get each recording at 960px. The guides' -phone cuts won't do
-    // here: they crop in on the button and lose the extension's name.
-    var small = matchMedia('(max-width: 720px)');
-    var index = 0;
-    var loaded = false;
-    var held = false;
-    var onScreen = !window.IntersectionObserver;
-    if (still) video.controls = true;
-    // Twice the recorded speed: most of each recording is the wait while
-    // Viaduct converts. A new src resets playbackRate to the default, so the
-    // default is what's set. With controls on, the reader gets it as made.
-    else video.defaultPlaybackRate = video.playbackRate = 2;
+    var work = document.getElementById('extensions');
+    var win = work.querySelector('.work__win');
+    var rows = work.querySelectorAll('.work__row');
+    var shots = work.querySelectorAll('.shot');
+    var host = work.querySelector('.work__url b');
+    var icon = work.querySelector('.work__ext img');
+    var turn = 0;
 
-    function mark() {
-      for (var k = 0; k < icons.length; k++) {
-        icons[k].classList.toggle('is-on', k === index);
-        icons[k].setAttribute('aria-pressed', String(k === index && !held));
-      }
+    // A page is shown once its pictures are in, so it never starts half drawn.
+    function ready(shot) {
+      return Promise.all(Array.prototype.map.call(shot.querySelectorAll('img'), function (img) {
+        img.loading = 'eager';
+        return img.decode ? img.decode().catch(function () {}) : null;
+      }));
     }
     function show(i) {
-      icons[index].style.removeProperty('--p');
-      index = i;
-      loaded = true;
-      var slug = icons[i].getAttribute('data-ext');
-      video.poster = './assets/install/' + slug + '-poster.webp';
-      video.src = './assets/install/' + slug + (small.matches ? '-small' : '') + '.mp4';
-      video.setAttribute('aria-label', 'Screen recording in Safari: ' + icons[i].querySelector('img').alt +
-        ' goes from the Chrome Web Store into Safari.');
-      mark();
-    }
-    function play() {
-      if (still || held || !onScreen || document.hidden) return;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-    function press(i) {
-      if (i === index && loaded && !still) {
-        held = !held;
-        mark();
-        if (held) video.pause();
-      } else {
-        held = false;
-        show(i);
+      var mine = ++turn;
+      for (var k = 0; k < rows.length; k++) {
+        rows[k].classList.toggle('is-on', k === i);
+        rows[k].setAttribute('aria-pressed', String(k === i));
       }
-      play();
+      ready(shots[i]).then(function () {
+        if (mine !== turn) return;
+        for (var k = 0; k < shots.length; k++) shots[k].classList.toggle('is-on', k === i);
+        host.textContent = shots[i].getAttribute('data-host');
+        icon.src = rows[i].querySelector('img').src;
+        ready(shots[(i + 1) % shots.length]);
+      });
     }
-
-    video.addEventListener('timeupdate', function () {
-      if (video.duration) icons[index].style.setProperty('--p', (video.currentTime / video.duration).toFixed(3));
-    });
-    video.addEventListener('ended', function () {
-      show((index + 1) % icons.length);
-      play();
-    });
-    Array.prototype.forEach.call(icons, function (t, i) {
-      t.setAttribute('role', 'button');
-      t.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(rows, function (row, i) {
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-pressed', String(i === 0));
+      function press() {
+        work.classList.add('is-held', 'is-live');
+        show(i);
+        // On a phone the list is under the window, which may have scrolled off.
+        win.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      row.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        press(i);
+        press();
       });
       // A link answers Enter on its own; a button also answers Space.
-      t.addEventListener('keydown', function (e) { if (e.key === ' ') e.preventDefault(); });
-      t.addEventListener('keyup', function (e) { if (e.key === ' ') press(i); });
+      row.addEventListener('keydown', function (e) { if (e.key === ' ') e.preventDefault(); });
+      row.addEventListener('keyup', function (e) { if (e.key === ' ') press(); });
+      row.addEventListener('animationend', function (e) {
+        if (e.animationName === 'work-turn') show((i + 1) % rows.length);
+      });
     });
-    mark();
 
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) video.pause();
-      else play();
-    });
-    if (!window.IntersectionObserver) return;
+    var list = work.querySelector('.work__list');
+    var over = false, focused = false, away = true;
+    function pause() { work.classList.toggle('is-paused', over || focused || away); }
+    list.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; pause(); });
+    list.addEventListener('pointerleave', function () { over = false; pause(); });
+    list.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); pause(); });
+    list.addEventListener('focusout', function () { focused = false; pause(); });
+
+    // The first page plays when the window comes into view.
+    function start() {
+      ready(shots[0]).then(function () { work.classList.add('is-live'); });
+    }
+    if (reduce || !window.IntersectionObserver) { away = false; start(); return; }
     new IntersectionObserver(function (entries) {
-      onScreen = entries[entries.length - 1].isIntersecting;
-      if (!onScreen) { video.pause(); return; }
-      if (!loaded) show(index);
-      play();
-    }, { threshold: 0.35 }).observe(video);
+      away = !entries[entries.length - 1].isIntersecting;
+      pause();
+      if (!away) start();
+    }, { threshold: 0.45 }).observe(win);
   })();
 })();
