@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/assets/fonts.css?v=1">
 <!-- Bump ?v= when these files change; Pages lets browsers cache them for ten minutes. -->
 <link rel="stylesheet" href="./assets/scrollcraft.css?v=2">
-<link rel="stylesheet" href="./assets/viaduct.css?v=35">
+<link rel="stylesheet" href="./assets/viaduct.css?v=36">
 <link rel="stylesheet" href="/assets/faq.css?v=1">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
 <script>document.documentElement.classList.remove('no-js');</script>
@@ -212,9 +212,9 @@
      The list beside it names the four and what each one does; it moves on by
      itself until a name is pressed, and without the script each name is a
      link to its guide. The pages are captures of Safari with the converted
-     extension running (DESIGN.md, Viaduct). Then four framed cells that show
-     something (the browsers it reads, the iPhone sheet, two cards cut from
-     Viaduct's Settings), and three facts that need no picture. -->
+     extension running (DESIGN.md, Viaduct). Then four pieces of the
+     same jigsaw, cut and fitted by viaduct.js: importing, iPhone and iPad,
+     weekly updates, and a new Mac. -->
 <section id="features" class="features" aria-labelledby="features-h">
   <div class="proof work" id="extensions">
     <svg class="proof__knob" viewBox="-90 -134 180 137" aria-hidden="true" focusable="false">
@@ -288,45 +288,49 @@
       </figure>
     </div>
   </div>
-  <div class="wrap">
-    <div class="bento">
-      <div class="cell" data-sc-in>
-        <h3>Bring over the ones you have</h3>
-        <p>Viaduct lists the extensions in your other browsers. Pick the ones you want and it converts them in one batch, saved settings included. <a href="/viaduct/guides/arc-to-safari/">Moving from Arc</a> works too, even though Arc has shut down.</p>
-        <ul class="browsers" aria-label="Browsers Viaduct imports from">
-          <li>Chrome</li><li>Brave</li><li>Edge</li><li>Arc</li><li>Vivaldi</li><li>Opera</li><li>Chromium</li>
-        </ul>
+  <div class="jig">
+    <article class="pc pc--import">
+      <div class="pc__in">
+        <h3 class="pc__list">
+          <span class="is-safari">Safari imports your</span>
+          <span class="is-safari"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.8l4.600 4.600L19 7.600"/></svg></span>bookmarks<span class="sr-only">,</span></span>
+          <span class="is-safari"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.8l4.600 4.600L19 7.600"/></svg></span>history<span class="sr-only">,</span></span>
+          <span class="is-safari"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.8l4.600 4.600L19 7.600"/></svg></span>passwords<span class="sr-only">.</span></span>
+          <span><img class="tick" src="./assets/viaduct-icon-dark-160.webp" width="160" height="160" alt="" loading="lazy">Viaduct, your extensions</span>
+        </h3>
+        <p>From Chrome, Brave, Edge, <a href="/viaduct/guides/arc-to-safari/">Arc</a>, Vivaldi, Opera and Chromium, with their saved settings.</p>
       </div>
-      <div class="cell cell--phone" id="iphone" data-sc-in>
-        <h3>Your iPhone and iPad too</h3>
-        <p>Send one to Safari on your iPhone or iPad, or tick a device once and every extension you convert goes there too. This part needs Xcode, which is free.</p>
-        <img src="./assets/viaduct-device-sheet.webp" width="840" height="593" loading="lazy" decoding="async" alt="Viaduct's sheet titled Install Raindrop.io on iPhone or iPad, listing iPhone 15 Pro (Connected), Work iPhone (Connected over Wi-Fi) and a locked iPad Air, with Cancel and Install buttons.">
+    </article>
+    <article class="pc pc--devices" id="iphone">
+      <div class="pc__in">
+        <div class="pc__txt">
+          <h3>On your iPhone and&nbsp;iPad</h3>
+          <p>Tick a device once, and every extension you convert goes there too. This&nbsp;part needs Xcode, which is free.</p>
+        </div>
+        <div class="pc__art">
+          <div class="ipad"><img src="./assets/viaduct-ipad-dark-reader.webp" width="860" height="1310" loading="lazy" decoding="async" alt="Dark Reader's popup open in Safari on an iPad, over a Wikipedia article it has turned dark."></div>
+          <div class="iphone"><img src="./assets/viaduct-iphone-dark-reader.webp" width="560" height="1218" loading="lazy" decoding="async" alt="The same popup in Safari on an iPhone."></div>
+        </div>
       </div>
-      <div class="cell cell--shot" data-sc-in>
-        <h3>Weekly updates</h3>
-        <p>Flip one switch, and Viaduct checks the Chrome Web Store every week and rebuilds an extension when a new version ships.</p>
-        <img src="./assets/viaduct-weekly-updates-dark.webp" width="972" height="324" alt="Viaduct's Chrome Web Store setting, with a switch for Update Chrome Web Store extensions weekly." loading="lazy" decoding="async">
+    </article>
+    <article class="pc pc--weekly">
+      <div class="pc__in">
+        <ol class="week" aria-hidden="true"><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li><li><img src="./assets/icons/dark-reader.webp" width="44" height="44" alt="" loading="lazy"></li></ol>
+        <div class="pc__txt">
+          <h3>Kept up to date</h3>
+          <p>Flip one switch, and Viaduct checks the Chrome Web Store every week and rebuilds what changed.</p>
+        </div>
       </div>
-      <div class="cell cell--shot" data-sc-in>
-        <h3>They move to a new Mac</h3>
-        <p>Export your converted extensions, import the file on the new Mac, and Viaduct converts them again there.</p>
-        <img src="./assets/viaduct-move-mac-dark.webp" width="972" height="227" alt="Viaduct's Move to another Mac setting, with Export and Import buttons." loading="lazy" decoding="async">
+    </article>
+    <article class="pc pc--mac">
+      <div class="pc__in">
+        <div class="mac"><div class="mac__lid"><img src="./assets/viaduct-mac-dark-reader.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Dark Reader open in Safari on a MacBook."></div><div class="mac__base"></div></div>
+        <div class="pc__txt">
+          <h3>And on your next&nbsp;Mac</h3>
+          <p>Export them here and import the file there. Viaduct converts them again.</p>
+        </div>
       </div>
-    </div>
-    <div class="facts" data-sc-in data-sc-stagger="70">
-      <div>
-        <h3>It tells you first</h3>
-        <p>If an extension can't work in Safari, Viaduct says so before converting it. If its maker has a Safari version, it points you there.</p>
-      </div>
-      <div>
-        <h3>Works with Shortcuts</h3>
-        <p>Two actions: Convert Chrome Extension and List Converted Extensions.</p>
-      </div>
-      <div>
-        <h3>Keeps itself up to date</h3>
-        <p>Viaduct and its conversion engine update themselves, so new fixes arrive on their own.</p>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -421,6 +425,16 @@
         <p>Yes. Viaduct is a universal app, so the same download runs natively on Intel and Apple Silicon. There's one build, not two, and Rosetta never comes into it.</p></div></div>
       </details>
       <details>
+        <summary>Does Viaduct update itself?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes. Viaduct and its conversion engine both update themselves, so new fixes arrive on their own.</p></div></div>
+      </details>
+      <details>
+        <summary>Does it work with Shortcuts?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Yes, with two actions. Convert Chrome Extension takes a .zip, a .crx or a folder and installs it in Safari. List Converted Extensions returns the ones you have.</p></div></div>
+      </details>
+      <details>
         <summary>Can I install it with Homebrew?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
         <p>Yes. Run <code>brew install --cask magicelk235/magicelklabs/viaduct</code> in Terminal.</p></div></div>
@@ -472,7 +486,7 @@
 
 <script src="./assets/scrollcraft.js?v=2"></script>
 <script src="./assets/nav.js?v=8"></script>
-<script src="./assets/viaduct.js?v=18"></script>
+<script src="./assets/viaduct.js?v=19"></script>
 <script src="/assets/attribution.js"></script>
 <script src="/assets/handoff.js"></script>
 </body>

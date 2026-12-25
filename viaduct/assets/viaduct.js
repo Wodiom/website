@@ -1,8 +1,8 @@
 /* Viaduct page behaviour on top of the scrollcraft engine. The engine owns
    scroll and publishes each act's progress as --sc-p; the demo's choreography
    is CSS reading that value. This file owns the letter split and word widths
-   for the rolling button, the demo's recording and the extensions at work.
-   The nav is nav.js. */
+   for the rolling button, the demo's recording, the extensions at work and the
+   outlines of the four pieces under them. The nav is nav.js. */
 (function () {
   'use strict';
 
@@ -153,5 +153,116 @@
       pause();
       if (!away) start();
     }, { threshold: 0.45 }).observe(win);
+  })();
+
+  /* ---- The four pieces -------------------------------------------------------------
+     Each piece's outline is drawn to fit its box: a knob on one piece, and in
+     its neighbour a socket the width of the gap larger, so the seam between
+     them is even all the way round. The same outline clips the piece's
+     content. Redrawn whenever a box changes size. */
+  (function () {
+    var jig = document.querySelector('.jig');
+    var NS = 'http://www.w3.org/2000/svg';
+    var pcs = Array.prototype.slice.call(jig.querySelectorAll('.pc'));
+    // The knob on the hero's piece: a circle of 78, its centre 54.6 out from
+    // the edge, joined to the edge by fillets of 17.2, 87.5 either side.
+    var R = 78, C = 54.6, F = 17.2, HALF = 87.5, TALL = C + R;
+    var DX = HALF / (R + F), DY = (C - F) / (R + F);   // from its centre to a fillet's
+
+    // One side, walked clockwise: from (x, y) for `len` along (dx, dy), with a
+    // knob centred `at` along it. `out` is 1 for a knob, -1 for a socket.
+    function side(x, y, dx, dy, len, knob, k, gap) {
+      function pt(along, off) { return (x + dx * along + dy * off).toFixed(2) + ',' + (y + dy * along - dx * off).toFixed(2); }
+      var d = '';
+      if (knob) {
+        var out = knob.out, g = out > 0 ? 0 : gap;
+        var r = R * k + g, f = F * k - g, w = HALF * k, a = r * DX, h = (C * k - r * DY - g) * out;
+        var fs = out > 0 ? 0 : 1;
+        d = 'L' + pt(knob.at - w, 0) + 'A' + f + ',' + f + ' 0 0 ' + fs + ' ' + pt(knob.at - a, h) +
+          'A' + r + ',' + r + ' 0 1 ' + (1 - fs) + ' ' + pt(knob.at + a, h) +
+          'A' + f + ',' + f + ' 0 0 ' + fs + ' ' + pt(knob.at + w, 0);
+      }
+      return d + 'L' + pt(len, 0);
+    }
+    function outline(w, h, round, knobs, k, gap) {
+      var r = round.map(function (on) { return on ? 26 : 4; });
+      function part(x, y, dx, dy, len, r0, r1, knob) {
+        var kn = knob && { at: knob.at - r0, out: knob.out };
+        return side(x + dx * r0, y + dy * r0, dx, dy, len - r0 - r1, kn, k, gap);
+      }
+      function turn(rad, x, y) { return 'A' + rad + ',' + rad + ' 0 0 1 ' + x + ',' + y; }
+      function flip(knob, len) { return knob && { at: len - knob.at, out: knob.out }; }
+      return 'M' + r[0] + ',0' + part(0, 0, 1, 0, w, r[0], r[1], knobs.top) + turn(r[1], w, r[1]) +
+        part(w, 0, 0, 1, h, r[1], r[2], knobs.right) + turn(r[2], w - r[2], h) +
+        part(w, h, -1, 0, w, r[2], r[3], flip(knobs.bottom, w)) + turn(r[3], 0, h - r[3]) +
+        part(0, h, 0, -1, h, r[3], r[0], flip(knobs.left, h)) + turn(r[0], r[0], 0) + 'Z';
+    }
+
+    var FACES = [['#47786F', '#386861', '#2A514C'], ['#1F2B29', '#19221F', '#141C1B'], ['#1D2826', '#17201E', '#121918'], ['#2F5C56', '#264E48', '#1D3F3A']];
+    pcs.forEach(function (pc, i) {
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'pc__cut');
+      svg.setAttribute('aria-hidden', 'true');
+      var stops = FACES[i];
+      svg.innerHTML = '<defs><linearGradient id="pc-face-' + i + '" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="' + stops[0] + '"/><stop offset=".3" stop-color="' + stops[1] + '"/><stop offset="1" stop-color="' + stops[2] + '"/></linearGradient>' +
+        '<linearGradient id="pc-edge-' + i + '" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>' +
+        '<path fill="url(#pc-face-' + i + ')" stroke="url(#pc-edge-' + i + ')" stroke-width="1.4"/>';
+      pc.insertBefore(svg, pc.firstChild);
+    });
+    Array.prototype.forEach.call(jig.querySelectorAll('.week li'), function (li, i) { li.style.setProperty('--i', i); });
+
+    var one = matchMedia('(max-width: 719px)');
+    function cut() {
+      var stack = one.matches, W = jig.clientWidth;
+      var gap = parseFloat(getComputedStyle(jig).columnGap);
+      var s = Math.min(1, W / 1280);
+      var k = stack ? .5 : Math.max(.46, .82 * s);
+      jig.style.setProperty('--kh', Math.ceil(TALL * k) + 'px');
+      var box = pcs.map(function (pc) { return { w: pc.offsetWidth, h: pc.offsetHeight }; });
+      var knobs, round;
+      if (stack) {
+        var at = box[0].w - 24 - R * k;
+        knobs = box.map(function (b, i) { return { top: i > 0 && { at: at, out: -1 }, bottom: i < 3 && { at: at, out: 1 } }; });
+        round = [[1, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 1]];
+      } else {
+        var y1 = box[0].h - 185 * s, y2 = box[2].h - 172 * s, xl = box[0].w * .54, xr = box[1].w * .815;
+        knobs = [
+          { right: { at: y1, out: 1 }, bottom: { at: xl, out: -1 } },
+          { left: { at: y1, out: -1 }, bottom: { at: xr, out: 1 } },
+          { top: { at: xl, out: 1 }, right: { at: y2, out: -1 } },
+          { top: { at: xr, out: -1 }, left: { at: y2, out: 1 } }
+        ];
+        round = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]];
+      }
+      pcs.forEach(function (pc, i) {
+        var b = box[i], d = outline(b.w, b.h, round[i], knobs[i], k, gap), svg = pc.firstChild;
+        svg.setAttribute('width', b.w);
+        svg.setAttribute('height', b.h);
+        svg.lastChild.setAttribute('d', d);
+        pc.querySelector('.pc__in').style.clipPath = 'path("' + d + '")';
+      });
+      jig.classList.add('is-cut');
+    }
+    cut();
+    if (window.ResizeObserver) {
+      // A cut moves the text's padding, which can change a box again, so it
+      // waits for the next frame instead of looping inside this one.
+      var ro = new ResizeObserver(function () { requestAnimationFrame(cut); });
+      pcs.forEach(function (pc) { ro.observe(pc); });
+    }
+
+    if (reduce || !window.IntersectionObserver) return;
+    jig.classList.add('is-moving');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        // The ones before it come too: a link to #iphone lands past the first.
+        for (var i = pcs.indexOf(e.target); i >= 0; i--) {
+          io.unobserve(pcs[i]);
+          pcs[i].classList.add('is-in');
+        }
+      });
+    }, { threshold: .35 });
+    pcs.forEach(function (pc) { io.observe(pc); });
   })();
 })();

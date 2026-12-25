@@ -440,24 +440,76 @@ html:not(.no-js) .work:not(.is-live) .shot__cam { transform: var(--cam0); }
 @keyframes work-in { from { opacity: 0; } }
 @keyframes work-fit { from { opacity: 0; transform: translateX(calc(var(--w) * .05)); } 45% { opacity: 1; } }
 @keyframes work-cam { from { transform: var(--cam0); } }
-/* A bento of four frames, two by two. Each cell's picture sits on its foot.
-   The three facts under it have no frame. */
-.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 72px); }
-.cell { display: flex; flex-direction: column; padding: 32px; border-radius: 24px; background: var(--surface); overflow: hidden; }
-.cell h3, .facts h3 { font: 700 23px/1.22 var(--sc-font-display); letter-spacing: -.016em; margin-bottom: 10px; }
-.cell p, .facts p { margin: 0; font-size: 16.5px; line-height: 1.6; max-width: 48ch; }
-.cell p a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(141, 181, 177, .6); }
-@media (hover: hover) { .cell p a:hover { text-decoration-color: var(--teal); } }
-.browsers {
-  display: flex; flex-wrap: wrap; gap: .06em .42em; list-style: none; margin: auto 0 0; padding: 40px 0 0;
-  font: 800 clamp(2.1rem, 4.5vw, 3.4rem)/1.08 var(--sc-font-display); letter-spacing: -.034em; color: var(--ink);
-}
-.cell--phone img { display: block; width: min(100%, 420px); height: auto; margin: auto auto 0; border-radius: 4.1% / 5.8%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 26px 50px -18px rgba(0, 0, 0, .75); }
-.cell--phone p { margin-bottom: 32px; }
-.cell--shot img { display: block; width: 100%; height: auto; margin-top: auto; border-radius: 1.8% / 5.5%; }
-.cell--shot p { margin-bottom: 28px; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: 52px; padding-inline: 32px; }
-.facts h3 { font-size: 19px; margin-bottom: 8px; }
+/* Four pieces of the jigsaw, two by two, or one under the other on a phone.
+   Everything here is sized in --s, one unit of the 1280-wide layout, and type
+   stops shrinking where it would get hard to read. viaduct.js draws each
+   piece's outline to fit its box (.pc__cut), clips the content to it, so a
+   picture runs on into the piece's own knob, and sets --kh, how far a knob
+   reaches into its neighbour. Without it the pieces are plain rounded panels. */
+.jig { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: min(1280px, 100% - 48px); margin: clamp(40px, 5vw, 72px) auto 0; }
+.pc { --s: min(1px, 100cqw / 1280); --pad: max(26px, 52 * var(--s)); position: relative; min-height: calc(530 * var(--s)); }
+.pc--weekly, .pc--mac { min-height: calc(490 * var(--s)); }
+.pc__in { position: relative; display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: calc(48 * var(--s)) var(--pad); border-radius: 26px; background: linear-gradient(170deg, #1E2A28, #141C1B); overflow: hidden; }
+.pc--import .pc__in { background: linear-gradient(150deg, #4A7E76, #356660 34%, #2A514C); }
+.pc--mac .pc__in { background: linear-gradient(150deg, #2F5C56, #1D3F3A); }
+.jig.is-cut .pc__in { border-radius: 0; background: none; overflow: visible; }
+.pc__cut { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.pc h3 { font: 800 clamp(25px, 38 * 100cqw / 1280, 38px)/1.05 var(--sc-font-display); letter-spacing: -.03em; color: var(--cream); text-wrap: balance; }
+.pc p { margin: 12px 0 0; max-width: 44ch; font-size: clamp(16px, 17.5 * 100cqw / 1280, 17.5px); line-height: 1.55; color: #D5E5E1; }
+.pc p a { color: var(--cream); text-underline-offset: 3px; text-decoration-color: rgba(244, 241, 232, .5); }
+@media (hover: hover) { .pc p a:hover { text-decoration-color: currentColor; } }
+
+/* What Safari brings over by itself, then the line it leaves out. */
+.pc .pc__list { display: grid; gap: calc(11 * var(--s) + 1px); font-size: clamp(22px, 41 * 100cqw / 1280, 41px); text-wrap: initial; }
+.pc__list > span { display: flex; align-items: center; gap: .36em; color: var(--cream); }
+.pc__list > .is-safari { color: #B9CDC8; }
+.tick { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 1.02em; height: 1.02em; border-radius: 26%; background: #B9CDC8; }
+.tick svg { width: 62%; height: 62%; fill: none; stroke: #2C554F; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+img.tick { width: 1.24em; height: 1.24em; margin: -.11em; background: none; }
+.pc--import p { margin-top: calc(34 * var(--s)); color: #E4EFEB; }
+.pc--import .pc__in { padding-bottom: calc(var(--kh, 0px) + 24px); }
+
+/* An iPad and an iPhone, drawn round real captures of Safari on each. */
+.pc__art { position: relative; flex: 1; min-height: calc(330 * var(--s)); margin: 0 calc(-1 * var(--pad)); }
+.ipad, .iphone { position: absolute; box-sizing: border-box; background: #050707; box-shadow: 0 0 0 1.5px #56615F, 0 0 0 4px #161C1B, 0 24px 50px rgba(2, 10, 9, .6); }
+.ipad img, .iphone img, .mac img { display: block; width: 100%; height: auto; }
+.ipad { left: calc(238 * var(--s)); top: calc(26 * var(--s)); width: calc(352 * var(--s)); padding: calc(13 * var(--s)); border-radius: calc(26 * var(--s)); }
+.ipad img { border-radius: calc(13 * var(--s)); }
+.iphone { left: calc(134 * var(--s)); top: calc(64 * var(--s)); width: calc(184 * var(--s)); padding: calc(5 * var(--s)); border-radius: calc(31 * var(--s)); }
+.iphone img { border-radius: calc(26.5 * var(--s)); }
+.iphone::after { content: ""; position: absolute; left: 50%; top: calc(11 * var(--s)); width: 29%; aspect-ratio: 3.4; border-radius: 99px; background: #000; transform: translateX(-50%); }
+
+/* Seven days, the last of them with the new version in. */
+.week { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(9 * var(--s)); margin: auto 0; padding: 0; }
+.week li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 24%; background: linear-gradient(180deg, #2A3735, #151E1D); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(255, 255, 255, .06); opacity: .4; }
+.week li:last-child { opacity: 1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(255, 255, 255, .1), 0 12px 24px rgba(2, 10, 9, .5); }
+.week img { width: 66%; height: 66%; object-fit: contain; }
+:is(.pc--weekly, .pc--mac) .pc__txt { padding-top: 24px; }
+.pc--weekly .pc__txt { padding-right: calc(var(--kh, 0px) - 12px); }
+
+.mac { width: calc(366 * var(--s)); margin: auto 0 auto calc(8 * var(--s)); }
+.mac__lid { margin: 0 6.5%; padding: 1.7% 1.7% 2%; border-radius: calc(13 * var(--s)) calc(13 * var(--s)) 0 0; background: #060808; box-shadow: 0 0 0 1.5px #56615F, 0 24px 50px rgba(2, 10, 9, .5); }
+.mac__lid img { border-radius: calc(7 * var(--s)); }
+.mac__base { position: relative; height: calc(10 * var(--s)); border-radius: 0 0 40px 40px / 0 0 10px 10px; background: linear-gradient(180deg, #AAB5B2, #5D6765 45%, #353D3C); }
+.mac__base::after { content: ""; position: absolute; left: 43%; right: 43%; top: 0; height: 42%; border-radius: 0 0 8px 8px; background: #4B5553; }
+
+/* The pieces lie a little apart and come together as each scrolls in; then
+   the ticks land one by one, and the week runs to the day of the update. */
+.jig.is-moving .pc { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.jig.is-moving .pc:not(.is-in) { transform: translate(var(--ax), var(--ay)); }
+.pc--import { --ax: -18px; --ay: 10px; } .pc--devices { --ax: 18px; --ay: 10px; }
+.pc--weekly { --ax: -18px; --ay: 26px; } .pc--mac { --ax: 18px; --ay: 26px; }
+.jig.is-moving .pc:not(.is-in) :is(.tick, .week li:last-child) { opacity: 0; }
+.jig.is-moving .is-in .tick { animation: tick-in .42s cubic-bezier(.22, 1, .36, 1) both; }
+.jig.is-moving .is-in span:nth-child(2) > .tick { animation-delay: .5s; }
+.jig.is-moving .is-in span:nth-child(3) > .tick { animation-delay: .68s; }
+.jig.is-moving .is-in span:nth-child(4) > .tick { animation-delay: .86s; }
+.jig.is-moving .is-in span:nth-child(5) > .tick { animation-delay: 1.2s; }
+.jig.is-moving .is-in .week li { animation: day-by .5s ease-out both; animation-delay: calc(.45s + .13s * var(--i, 0)); }
+.jig.is-moving .is-in .week li:last-child { animation: day-new .6s cubic-bezier(.22, 1, .36, 1) 1.25s both; }
+@keyframes tick-in { from { opacity: 0; transform: scale(1.5); } }
+@keyframes day-by { from, to { opacity: .4; } 35% { opacity: .9; } }
+@keyframes day-new { from { opacity: .4; transform: scale(.94); } }
 
 /* -------------------------------------------------------------- pricing --
    The free plan and Viaduct Pro side by side. */
@@ -521,8 +573,7 @@ html:not(.no-js) .work:not(.is-live) .shot__cam { transform: var(--cam0); }
 
 /* ------------------------------------------------------------ responsive -- */
 @media (max-width: 960px) {
-  .compat__grid, .bento { grid-template-columns: minmax(0, 1fr); }
-  .facts { grid-template-columns: 1fr; }
+  .compat__grid { grid-template-columns: minmax(0, 1fr); }
   .compat__sticky { position: static; }
   .proof__in { grid-template: "head" auto "say" auto "win" auto "list" auto "more" auto / minmax(0, 1fr); row-gap: 30px; padding-inline: 32px; padding-bottom: 32px; }
   .proof__side { display: contents; }
@@ -559,9 +610,27 @@ html:not(.no-js) .work:not(.is-live) .shot__cam { transform: var(--cam0); }
   .fix { grid-template-columns: 1fr; gap: 6px; }
   .fix dd { font-size: 17.5px; }
   .plans { grid-template-columns: 1fr; }
-  .cell { padding: 24px 22px; }
-  .facts { padding-inline: 22px; }
   .foot { justify-content: center; text-align: center; }
+}
+/* One piece under the other, each handing its knob down to the next. The
+   words come first here, and run round the knob that reaches in from above. */
+@media (max-width: 719px) {
+  .jig { grid-template-columns: minmax(0, 1fr); gap: 5px; width: calc(100% - 12px); }
+  .pc { --s: min(1.25px, 100cqw / 440); --pad: 24px; --ax: 0px; --ay: 20px; min-height: 0; }
+  .pc--weekly, .pc--mac { min-height: 0; }
+  .pc__in { padding-block: 30px; }
+  .pc--import .pc__in { padding-bottom: 34px; }
+  .pc h3 { font-size: 29px; }
+  .pc .pc__list { font-size: clamp(21px, 6.9cqw, 34px); }
+  .pc p { font-size: 17px; }
+  .pc__txt { order: -1; }
+  .pc__txt::before { content: ""; float: right; width: calc(var(--kh, 0px) + 28px); height: calc(var(--kh, 0px) - 10px); }
+  :is(.pc--weekly, .pc--mac) .pc__txt { padding: 0; }
+  .pc__art { min-height: calc(310 * var(--s)); width: calc(440 * var(--s)); margin-inline: calc(50% - 220 * var(--s)); }
+  .ipad { left: calc(140 * var(--s)); width: calc(286 * var(--s)); }
+  .iphone { left: calc(34 * var(--s)); width: calc(172 * var(--s)); }
+  .week { margin: 30px 0 14px; gap: 7px; }
+  .mac { width: min(100%, 480px); margin: 34px auto 10px; }
 }
 /* A phone held sideways has well under 500px of height, so the headline sits
    beside the window instead of above it. */

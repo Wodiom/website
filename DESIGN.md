@@ -636,12 +636,23 @@ Viaduct follows one real extension, Dark Reader, through the page:
   was that nobody cares about the install and nobody watches twenty clips.
   Only an extension seen working in Safari may join, and one that disappoints
   comes off. The piece's top edge is one
-  flat colour, so the knob meets it wherever it sits. Then a bento of four
-  borderless `--surface` cells, two by two, at 24px corners: the browsers it
-  reads in display type, the iPhone sheet (`#iphone`), and two cards cut from
-  Viaduct's own Settings. The weekly updates switch is off in that capture, so
-  its copy says to flip it. The three features with nothing to show sit under
-  it as plain text columns. A search over all the guides ("Find your
+  flat colour, so the knob meets it wherever it sits. Then four pieces of
+  the same jigsaw (`.jig`, 1280px at most), two by two: importing, iPhone and
+  iPad (`#iphone`), weekly updates, a new Mac. `viaduct.js` draws each piece's
+  outline to fit its box, with the knob of the hero's piece and a socket one
+  gap larger, so the seam is even all round. The outline clips the content
+  too: the iPad runs on into its piece's own knob, like the print on a real
+  puzzle, so keep a picture behind any knob it passes. Sizes are in `--s`, one
+  unit of the 1280 layout, and `--kh` is how far a knob reaches in, which is
+  what text keeps clear of. Under 720px the pieces stack, words first, each
+  handing its knob down to the next. They lie a little apart and come together
+  once as they scroll in; then the ticks land and the week runs to the day of
+  the update. Reduced motion has them together from the start, and without the
+  script they are plain rounded panels. Pictures cut from the app's own
+  Settings stood here before (the switch, Export and Import, the device sheet);
+  the owner found them out of place. Show where an extension ends up, never the
+  control that sends it there. Shortcuts and self-updating are rows in the
+  questions. A search over all the guides ("Find your
   extension") stood here for a day in December 2026; the owner didn't like it.
 - **Claude in Chrome no longer works in Safari** and is on no Viaduct page but
   its own guide, which says so (`gone` in build.js: no steps, no recording).
@@ -860,15 +871,20 @@ scripts that make its images.
   for every place it is drawn at 40 to 64px (home page, footer, guides). From
   the PNG below: `cwebp -q 90 -alpha_q 100 -resize 160 160`. The PNGs stay
   the favicons, touch icons and manifest icons.
-- `viaduct/assets/viaduct-weekly-updates-dark.webp`,
-  `viaduct-move-mac-dark.webp` and `viaduct-device-sheet.webp` — two cards cut
-  from the media kit's `screenshots/viaduct-settings-devices.png` (972px wide)
-  and the "Install on iPhone or iPad" sheet cut from
-  `viaduct-device-install.png` (840×593, corners cut to alpha). The kit's
-  captures predate the app's slate teal, so their old accent `#21AF9F` was
-  moved to `#5E8F8B` (hue kept, saturation ×.42, brightness ×.82, saturated
-  teal pixels only). `viaduct-device-install-dark.webp` got the same. Replace
-  them when the kit has new captures.
+- `viaduct/assets/viaduct-{iphone,ipad}-dark-reader.webp` (560 and 860 wide):
+  Dark Reader converted by Viaduct, its popup open in Safari on Wikipedia's
+  "Jigsaw puzzle", captured in the iOS Simulator (iPhone 17 Pro, iPad mini).
+  Convert with `viaduct <store link> --platforms ios --no-build --ci`, build
+  the project for `iphonesimulator`, `simctl install` it, then allow it in
+  Settings › Apps › Safari › Extensions, All Websites included. The frames
+  round them are CSS. Wikipedia's text and photo are credited in
+  `viaduct/license.html`.
+- `viaduct/assets/viaduct-mac-dark-reader.webp` (1000×625): the left of
+  `viaduct-safari-window.webp`, `crop=1960:1225:0:0`.
+- `viaduct/assets/viaduct-device-install-dark.webp`: the kit's capture predates
+  the app's slate teal, so its old accent `#21AF9F` was moved to `#5E8F8B` (hue
+  kept, saturation ×.42, brightness ×.82, saturated teal pixels only). Replace
+  it when the kit has a new capture.
 - `viaduct/assets/viaduct-icon-dark-512.webp` — the app icon for the hero and
   the notch of the general guides.
 - `viaduct/assets/viaduct-safari-window.webp` (2200 wide) and `-m` (1100): the
