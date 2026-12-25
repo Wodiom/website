@@ -1,4 +1,4 @@
-/* The studio pages: /, /about/ and 404.
+/* The studio pages: /, /about/, /news/ and 404.
 
    Charcoal paper with no frames or rules. Each page opens on a panel in the
    mark's own woods, walnut at the top and maple where the light lands at
@@ -98,6 +98,17 @@ img,svg{display:block}
 .back{display:inline-flex;align-items:center;gap:10px;margin-top:32px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--walnut);font-size:16px;font-weight:500;transition:transform .2s var(--ease)}
 .back svg{width:14px;height:14px}
 
+/* ── News: the sign-up form, an email pill and its button ───────────── */
+.join{display:flex;gap:10px;margin-top:32px;width:min(460px,100%)}
+.join[hidden]{display:none}
+.join input{flex:1;min-width:0;min-height:48px;padding:0 22px;border:1px solid rgba(241,232,218,.24);border-radius:999px;background:rgba(20,12,8,.45);color:var(--cream);font:inherit;font-size:16px;transition:border-color .2s ease}
+.join input::placeholder{color:var(--sand);opacity:.75}
+.join input:focus{outline:none;border-color:var(--cream)}
+.join button{flex:none;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--cream);color:var(--walnut);font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:transform .2s var(--ease),background-color .2s ease,color .2s ease}
+.join button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.join button:disabled{background:rgba(241,232,218,.14);color:var(--mute);cursor:default}
+.join .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
 /* ── Apps ───────────────────────────────────────────────────────────── */
 .apps{padding-top:120px}
 
@@ -145,7 +156,7 @@ body .mel-footer .mel-brand{font:600 19px Switzer,"Helvetica Neue",Arial,sans-se
   .cover:hover .art img{scale:1.05}
   .foot a:hover{color:var(--ink)}
   .notes .body a:hover{text-decoration-color:var(--ink)}
-  .back:hover{transform:translateY(-2px)}
+  .back:hover,.join button:not(:disabled):hover{transform:translateY(-2px)}
 }
 
 /* ── Motion ─────────────────────────────────────────────────────────── */
@@ -205,6 +216,7 @@ body .mel-footer .mel-brand{font:600 19px Switzer,"Helvetica Neue",Arial,sans-se
   .hero p{font-size:16px}
   .apps{padding-top:88px}
   .hero--page{min-height:0;padding:48px 18px 88px}
+  .join{flex-direction:column}
   .notes{padding-top:88px;gap:56px}
   .notes .body{font-size:16px}
   .hold{padding-top:100px}

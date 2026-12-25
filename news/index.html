@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- CSP arrives as a meta tag because Pages serves static files and gives us no
+     header control. frame-ancestors is ignored in meta form, so framing is not
+     covered here; everything else is. Charset stays above it so the declaration
+     lands inside the 1024-byte sniffing window. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; media-src 'self'; connect-src 'self' https://gateway.umami.is https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; form-action 'self' https://news.wodiom.com; base-uri 'self'; object-src 'none'; frame-src https://www.googletagmanager.com https://td.doubleclick.net; upgrade-insecure-requests">
+<meta name="description" content="New apps and big updates from Wodiom, by email.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://wodiom.com/news/">
+<title>Wodiom news</title>
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta name="theme-color" content="#2A2622">
+<meta property="og:title" content="Wodiom news">
+<meta property="og:description" content="New apps and big updates from Wodiom, by email.">
+<meta property="og:url" content="https://wodiom.com/news/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wodiom">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wodiom.com/assets/og-home.jpg?v=7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Wodiom mark, three frames passing through one another, over the words Software that takes the friction out of your work, on dark wood lit from below">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wodiom news">
+<meta name="twitter:description" content="New apps and big updates from Wodiom, by email.">
+<meta name="twitter:image" content="https://wodiom.com/assets/og-home.jpg?v=7">
+<link rel="preload" href="/assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio.css?v=8">
+<script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+<!-- The name is "Wodiom" set in Satoshi Bold (Fontshare, ITF Free Font
+     License, which allows wordmarks), outlined to paths: no font to load. -->
+<header class="wrap nav">
+    <a class="brand" href="/" aria-label="Wodiom">
+      <svg viewBox="0 0 3711 757" aria-hidden="true" focusable="false" fill="currentColor"><path d="M218 744 0 13H133L249 399Q271 477 282 544Q295 473 318 399L433 13H574L687 399Q707 469 722 544Q740 459 757 400L875 13H1005L783 744H659L503 212L344 744ZM1032.5 683.5Q958 611 958 496Q958 381 1032.5 308.5Q1107 236 1222 236Q1337 236 1411.5 308.5Q1486 381 1486 496Q1486 611 1411.5 683.5Q1337 756 1222 756Q1107 756 1032.5 683.5ZM1119.5 387Q1080 429 1080 496Q1080 563 1119.5 605Q1159 647 1222 647Q1285 647 1324.5 605Q1364 563 1364 496Q1364 429 1324.5 387Q1285 345 1222 345Q1159 345 1119.5 387ZM1761 757Q1655 757 1592 686Q1529 615 1529 499Q1529 382 1593.5 308.5Q1658 235 1768 235Q1820 235 1863 255.5Q1906 276 1929 313V0H2050V744H1938L1930 667Q1908 709 1863 733Q1818 757 1761 757ZM1688 603.5Q1725 645 1788 645Q1851 645 1889.5 603.5Q1928 562 1928 495Q1928 428 1889.5 386Q1851 344 1788 344Q1725 344 1688 386Q1651 428 1651 495Q1651 562 1688 603.5ZM2213 151Q2182 151 2160 129.5Q2138 108 2138 77Q2138 46 2159.5 25Q2181 4 2213 4Q2243 4 2264.5 25Q2286 46 2286 77Q2286 108 2264.5 129.5Q2243 151 2213 151ZM2152 744V250H2274V744ZM2420.5 683.5Q2346 611 2346 496Q2346 381 2420.5 308.5Q2495 236 2610 236Q2725 236 2799.5 308.5Q2874 381 2874 496Q2874 611 2799.5 683.5Q2725 756 2610 756Q2495 756 2420.5 683.5ZM2507.5 387Q2468 429 2468 496Q2468 563 2507.5 605Q2547 647 2610 647Q2673 647 2712.5 605Q2752 563 2752 496Q2752 429 2712.5 387Q2673 345 2610 345Q2547 345 2507.5 387ZM3068 744H2946V250H3058L3068 308Q3113 235 3214 235Q3324 235 3367 329Q3386 286 3428 260.5Q3470 235 3525 235Q3614 235 3662.5 284.5Q3711 334 3711 421V744H3590V453Q3590 401 3564 373Q3538 345 3494 345Q3448 345 3419 375.5Q3390 406 3390 464V744H3268V452Q3268 401 3242.5 373.5Q3217 346 3173 346Q3127 346 3097.5 376.5Q3068 407 3068 464Z"/></svg>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+</header>
+
+<main>
+  <section class="hero hero--page">
+    <svg class="mark" viewBox="0 0 601.04 604.02" aria-hidden="true" focusable="false"><path d="M474.40,235.39A4.50,4.50 0 0 0 467.65,239.29L467.65,305.91A4.50,4.50 0 0 1 465.40,309.80L380.71,358.70A4.50,4.50 0 0 1 376.21,358.70L302.77,316.30A4.50,4.50 0 0 0 298.27,316.30L236.08,352.21A4.50,4.50 0 0 0 233.83,356.10L233.83,427.92A4.50,4.50 0 0 0 236.08,431.81L376.21,512.72A4.50,4.50 0 0 0 380.71,512.72L598.79,386.81A4.50,4.50 0 0 0 601.04,382.92L601.04,311.10A4.50,4.50 0 0 0 598.79,307.21ZM131.13,206.81A4.50,4.50 0 0 0 133.38,202.92L133.38,149.29A4.50,4.50 0 0 0 126.63,145.39L2.25,217.21A4.50,4.50 0 0 0 0.00,221.10L0.00,292.92A4.50,4.50 0 0 0 2.25,296.81L48.69,323.63A4.50,4.50 0 0 0 55.44,319.73L55.44,253.11A4.50,4.50 0 0 1 57.69,249.22ZM465.40,114.22A4.50,4.50 0 0 1 467.65,118.11L467.65,202.92A4.50,4.50 0 0 0 469.90,206.81L516.35,233.63A4.50,4.50 0 0 0 523.10,229.73L523.10,86.10A4.50,4.50 0 0 0 520.85,82.21L458.65,46.30A4.50,4.50 0 0 0 454.15,46.30L407.71,73.11A4.50,4.50 0 0 0 407.71,80.91ZM77.94,517.92A4.50,4.50 0 0 0 80.19,521.81L142.38,557.72A4.50,4.50 0 0 0 146.88,557.72L271.27,485.91A4.50,4.50 0 0 0 271.27,478.11L213.58,444.80A4.50,4.50 0 0 1 211.33,440.91L211.33,343.11A4.50,4.50 0 0 1 213.58,339.22L287.02,296.81A4.50,4.50 0 0 0 289.27,292.92L289.27,221.10A4.50,4.50 0 0 0 287.02,217.21L224.83,181.30A4.50,4.50 0 0 0 220.33,181.30L80.19,262.21A4.50,4.50 0 0 0 77.94,266.10ZM376.21,602.72A4.50,4.50 0 0 0 380.71,602.72L442.90,566.81A4.50,4.50 0 0 0 445.15,562.92L445.15,509.29A4.50,4.50 0 0 0 438.40,505.39L380.71,538.70A4.50,4.50 0 0 1 376.21,538.70L302.77,496.30A4.50,4.50 0 0 0 298.27,496.30L251.83,523.11A4.50,4.50 0 0 0 251.83,530.91ZM224.83,1.30A4.50,4.50 0 0 0 220.33,1.30L158.13,37.21A4.50,4.50 0 0 0 155.88,41.10L155.88,184.73A4.50,4.50 0 0 0 162.63,188.63L220.33,155.32A4.50,4.50 0 0 1 224.83,155.32L309.52,204.22A4.50,4.50 0 0 1 311.77,208.11L311.77,292.92A4.50,4.50 0 0 0 314.02,296.81L376.21,332.72A4.50,4.50 0 0 0 380.71,332.72L442.90,296.81A4.50,4.50 0 0 0 445.15,292.92L445.15,131.10A4.50,4.50 0 0 0 442.90,127.21Z"/></svg>
+    <h1>Wodiom news</h1>
+    <p id="news-say">New apps and big updates from Wodiom, by email.</p>
+    <form class="join" id="news-form" method="post" action="https://news.wodiom.com/subscribe">
+      <input id="news-email" type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email address" aria-label="Email address">
+      <input type="hidden" name="t" disabled>
+      <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+</main>
+<script>
+// The sign-up Worker (news.wodiom.com) answers with ?s=<state>, and the
+// confirmation mail links here with ?t=<token>. Without JavaScript the page
+// is the plain sign-up form.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var say = document.getElementById("news-say");
+  var form = document.getElementById("news-form");
+  var email = document.getElementById("news-email");
+  var button = form.querySelector("button");
+  var token = form.elements.t;
+  var STATES = {
+    sent: ["Check your inbox. We sent you a link to confirm your address.", false],
+    confirmed: ["You're subscribed. You'll hear from us when something new ships.", false],
+    expired: ["That link has expired. Enter your address and we'll send a new one.", true],
+    invalid: ["That address doesn't look right. Check it and try again.", true],
+    busy: ["Too many sign-ups at once. Try again in a minute.", true],
+    error: ["Something went wrong on our side. Try again in a minute.", true]
+  };
+  if (q.get("t")) {
+    say.textContent = "Press Confirm to start getting Wodiom news.";
+    form.action = "https://news.wodiom.com/confirm";
+    email.remove();
+    token.disabled = false;
+    token.value = q.get("t");
+    button.textContent = "Confirm";
+  } else if (STATES[q.get("s")]) {
+    say.textContent = STATES[q.get("s")][0];
+    form.hidden = !STATES[q.get("s")][1];
+    history.replaceState(null, "", location.pathname);
+  }
+  if (!email.isConnected) return;
+  function sync() { button.disabled = !email.validity.valid; }
+  email.addEventListener("input", sync);
+  sync();
+})();
+</script>
+
+<noscript>
+  <footer class="wrap foot">
+    <nav aria-label="Apps and contact">
+      <a href="/spyglass/">Spyglass</a>
+      <a href="/viaduct/">Viaduct</a>
+      <a href="/lavaduct/">Lavaduct</a>
+      <a href="/lector/">Lector</a>
+      <a href="/lampblack/">Lampblack</a>
+      <a href="/viaduct-cli/">Viaduct CLI</a>
+      <a href="/lavaduct-cli/">Lavaduct CLI</a>
+      <a href="/about/">About</a>
+      <a href="mailto:support@wodiom.com">support@wodiom.com</a>
+      <a href="https://x.com/Wodiom">X</a>
+      <a href="https://github.com/Wodiom">GitHub</a>
+      <a href="https://www.youtube.com/@wodiomhq">YouTube</a>
+      <a href="https://www.reddit.com/user/Wodiom/">Reddit</a>
+      <a href="https://www.instagram.com/wodiomhq/">Instagram</a>
+      <a href="https://www.linkedin.com/company/wodiom/">LinkedIn</a>
+    </nav>
+  </footer>
+</noscript>
+<script src="/assets/footer.js" data-studio="1" data-title="Follow" data-links="X|https://x.com/Wodiom, GitHub|https://github.com/Wodiom, YouTube|https://www.youtube.com/@wodiomhq, Reddit|https://www.reddit.com/user/Wodiom/, Instagram|https://www.instagram.com/wodiomhq/, LinkedIn|https://www.linkedin.com/company/wodiom/"></script>
+<script src="/assets/attribution.js"></script>
+</body>
+</html>

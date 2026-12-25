@@ -134,6 +134,7 @@
     studio.push({ label: "About", href: "/about/" });
     studio.push({ label: "GitHub", href: github });
   }
+  studio.push({ label: "News", href: "/news/" });
   studio.push({ label: contact.replace(/^mailto:/i, ""), href: contact });
 
   var accent = "var(--accent,var(--brass,var(--teal,currentColor)))";

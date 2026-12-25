@@ -1555,6 +1555,7 @@ const LEGAL = ['privacy', 'terms', 'license', 'security'];
 const urls = [
   `${SITE}/`,
   `${SITE}/about/`,
+  `${SITE}/news/`,
   `${SITE}/spyglass/`,
   ...LEGAL.map((p) => `${SITE}/spyglass/${p}.html`),
   `${SITE}/viaduct/`,
