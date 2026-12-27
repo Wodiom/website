@@ -103,13 +103,14 @@ home page's one accent: the pillar numbers and the platform lines. The covers ca
 touches the theme. Tokens: `assets/studio.css`.
 
 **Committed color, not timid accents.** Viaduct's brand surfaces are drenched
-in the icon's teal: the jigsaw piece (lit `#6BA59D` in its knob, `#42756D`
-where the words start, `#2A504B` at its foot; any lighter under the words and
+in the icon's teal: the jigsaw piece (lit `#6BA59D` in its corner, `#41736B`
+where the words start, `#2A504B` at its far end; any lighter under the words and
 the small line falls under 4.5:1), the band that floods the demonstration the moment the
 button turns (`--band-top` `#41756E` to `--band-bot` `#274D48`), and the Pro
 card. The rest of the page stays on the green-black canvas. On teal, the
 headline and the button that sells are cream `#F4F1E8`, Download is
-near-black green (`.btn-dark`), and body text is `#E4EFEB`.
+`.btn-ghost` on the hero's graphite piece (near-black green, `.btn-dark`, on
+the guides' teal), and body text is `#E4EFEB`.
 
 One accent per page. Dark is the only mode the site has: tokens are declared
 once in `:root` with `color-scheme:dark`, there is no light palette to override
@@ -581,18 +582,21 @@ engine doesn't read, and hands them to the engine (as `data-sc-src` and
 scroll, tap or key press. With Save-Data on, only the reader's first move
 starts it; under reduced motion it never loads.
 
-Viaduct follows one real extension, Dark Reader, through the page:
+Viaduct's demonstration follows one real extension, Dark Reader, through the page:
 
-- **Hero:** the poster, live. The jigsaw piece (inline SVG) carries "Chrome
-  extensions now fit in Safari.", one sentence and the buttons; a real Safari
-  window with Dark Reader's popup open lies behind it; the app's icon sits in
-  the notch between them. On load the piece and the window come together while
-  the icon waits beside the notch, solid; then it is pushed in, and the piece
-  gives a few units as it lands. Never fade the icon in: the page is about a
-  fit. Transforms only, from a small offset, so the headline is painted on the
-  first frame. Three layouts: beside each other, one over the
-  other on an upright tablet, and the poster's tall version on phones
-  (`.hero__piece--tall`).
+- **Hero:** the poster, live, with the headline as the puzzle. Two jigsaw
+  pieces (inline SVG) fill the panel: the teal one says "Chrome extensions",
+  the graphite one "now fit in Safari.", one sentence and the buttons. The app's
+  icon sits across the seam between them, because that is what Viaduct is. On
+  load the pieces close on each other while the icon waits over the seam a
+  little larger; then it is pressed in and the pieces give a few units. Never
+  fade the icon in: the page is about a fit. Transforms only, so the headline
+  is painted on the first frame, and no shadow filter on the pieces, which
+  WebKit cuts off at the panel's edge while they move. Phones have their own
+  drawing (`.hero__piece--tall`) with each half of the headline on two lines.
+  No extension, web page or screenshot goes in the hero: Dark Reader's popup
+  stood here until December 2026, a Google Translate bubble was tried after it,
+  and the owner wanted neither.
 - **The demonstration (`#how`, pinned, span 4.3, the page's peak):** one
   Safari window from start to finish, under a headline that changes four
   times. The Dark Reader listing arrives the way Safari gets it, with Google's
@@ -885,18 +889,15 @@ scripts that make its images.
   Settings › Apps › Safari › Extensions, All Websites included. The frames
   round them are CSS. Wikipedia's text and photo are credited in
   `viaduct/license.html`.
-- `viaduct/assets/viaduct-mac-dark-reader.webp` (1000×625): the left of
-  `viaduct-safari-window.webp`, `crop=1960:1225:0:0`.
+- `viaduct/assets/viaduct-mac-dark-reader.webp` (1000×625): the left of the
+  kit's `viaduct-safari-extension-running.png`, its page dimmed 60% toward
+  `#0F1413` except the toolbar and Dark Reader's popup.
 - `viaduct/assets/viaduct-device-install-dark.webp`: the kit's capture predates
   the app's slate teal, so its old accent `#21AF9F` was moved to `#5E8F8B` (hue
   kept, saturation ×.42, brightness ×.82, saturated teal pixels only). Replace
   it when the kit has a new capture.
 - `viaduct/assets/viaduct-icon-dark-512.webp` — the app icon for the hero and
   the notch of the general guides.
-- `viaduct/assets/viaduct-safari-window.webp` (2200 wide) and `-m` (1100): the
-  hero's Safari, from the kit's `viaduct-safari-extension-running.png`, the
-  page dimmed 60% toward `#0F1413` except the toolbar and Dark Reader's popup;
-  the phone cut is `crop=1540:1500:240:0`.
 - `spyglass/assets/spyglass-appicon-dark-320.png` — Spyglass icon.
 - `viaduct/assets/viaduct-icon-dark.png` — Viaduct icon (256px, web).
 - `lector/assets/lector-appicon-dark-320.png` — Lector icon (favicon, touch

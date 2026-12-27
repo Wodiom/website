@@ -76,7 +76,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .section { padding-block: clamp(80px, 9vw, 120px); }
 
 /* -------------------------------------------------------------- buttons -- */
-.btn-teal, .btn-ghost, .btn-cream, .btn-dark {
+.btn-teal, .btn-ghost, .btn-cream {
   display: inline-flex; align-items: center; justify-content: center;
   font: 600 15px/1.2 var(--sc-font-text); text-decoration: none; white-space: nowrap;
   border: 0; cursor: pointer; border-radius: 999px;
@@ -87,15 +87,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .btn-block { width: 100%; font-size: 16px; padding: 14px; margin-top: auto; }
 .btn-teal { background: var(--teal-fill); color: var(--on-teal); }
 .btn-cream { background: var(--cream); color: var(--on-cream); }
-.btn-dark { background: #0F2623; color: var(--cream); }
 .btn-ghost { background: rgba(255, 255, 255, .05); color: var(--ink); border: 1px solid rgba(255, 255, 255, .12); box-shadow: var(--lip); }
 @media (hover: hover) {
   .btn-teal:hover { background: var(--teal-press); transform: translateY(-1px); }
   .btn-cream:hover { background: var(--cream-press); transform: translateY(-1px); }
-  .btn-dark:hover { background: #0A1B19; transform: translateY(-1px); }
   .btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .2); transform: translateY(-1px); }
 }
-.btn-teal:active, .btn-ghost:active, .btn-cream:active, .btn-dark:active { transform: translateY(0) scale(.98); }
+.btn-teal:active, .btn-ghost:active, .btn-cream:active { transform: translateY(0) scale(.98); }
 
 /* Above-the-fold entrances run at load. */
 .rise { animation: rise .9s var(--ease) both; animation-delay: var(--rise-delay, 0s); }
@@ -103,95 +101,95 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .no-js .rise { animation: none; }
 
 /* ------------------------------------------------------------------ hero --
-   The poster, live: a panel like the studio page's, holding the jigsaw piece,
-   Safari behind it and the app's icon in the notch between them.
+   The poster, live: two jigsaw pieces fill the panel, one line of the headline
+   on each, with the app's icon across the seam between them.
    --u is one unit of the poster's 1440 by 900 layout, and everything in the
    panel is placed in it, type included, so the poster keeps its composition
    at any size. It follows the window's width, but never lets the copy run
-   past the foot of a short window. */
+   past the foot of a short window. The pieces run far past the poster, so a
+   wider window (--o) or a taller one (--v) only moves it to the middle. No shadow filter on them:
+   WebKit cuts a filtered piece off at the panel's edge while it moves. */
 .hero {
   --u: min(100vw / 1440, 100svh / 760);
+  --hh: min(100svh - 20px, 905 * var(--u));
+  --o: calc((100vw - 20px - 1440 * var(--u)) / 2);
+  --v: calc((var(--hh) - 740 * var(--u)) * .5);
   position: relative; margin: 10px; border-radius: 22px; overflow: clip;
-  height: min(100svh - 20px, 905 * var(--u));
-  background:
-    radial-gradient(62% 58% at 74% 26%, #235049 0%, rgba(35, 80, 73, 0) 100%),
-    linear-gradient(180deg, #14322E 0%, #0D1F1D 58%, #091412 100%);
+  height: var(--hh); background: #081210;
 }
-.hero > * { position: absolute; }
-.hero__piece { left: 0; top: 0; width: calc(1440 * var(--u)); max-width: none; height: calc(1240 * var(--u)); overflow: visible; filter: drop-shadow(calc(14 * var(--u)) calc(18 * var(--u)) calc(30 * var(--u)) rgba(3, 14, 12, .55)); }
-.hero__window { display: block; left: calc(852 * var(--u)); top: calc(168 * var(--u)); width: calc(1330 * var(--u)); border-radius: calc(13 * var(--u)); overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(2, 10, 9, .55); }
-.hero__window img { display: block; width: 100%; height: auto; }
+.hero > *, .hero h1 span { position: absolute; }
+.hero__piece { left: var(--o); top: var(--v); width: calc(1440 * var(--u)); max-width: none; height: calc(900 * var(--u)); overflow: visible; }
 .hero__piece--tall, .br-tall { display: none; }
-.hero__icon { left: calc(800 * var(--u)); top: calc(478 * var(--u)); width: calc(176 * var(--u)); height: auto; filter: drop-shadow(0 calc(8 * var(--u)) calc(16 * var(--u)) rgba(2, 10, 9, .5)); }
-.hero__copy { left: calc(96 * var(--u)); top: calc(332 * var(--u)); width: calc(690 * var(--u)); }
-.hero h1 { font-size: calc(83 * var(--u)); line-height: .98; letter-spacing: -.032em; color: var(--cream); white-space: nowrap; }
-.hero__lede { margin: calc(24 * var(--u)) 0 0; max-width: calc(520 * var(--u)); font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: #E4EFEB; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(32 * var(--u)); }
+.hero__icon { left: calc(1176 * var(--u) + var(--o)); top: calc(247.5 * var(--u) + var(--v)); width: calc(180 * var(--u)); height: auto; filter: drop-shadow(0 calc(8 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, .5)); }
+.hero h1 { left: var(--o); top: var(--v); margin: 0; font-size: calc(130 * var(--u)); line-height: .98; letter-spacing: -.036em; color: var(--cream); white-space: nowrap; }
+.hero__one { left: calc(86 * var(--u)); top: calc(160 * var(--u)); }
+.hero__two { left: calc(293 * var(--u)); top: calc(379 * var(--u)); }
+.hero__copy { left: calc(301 * var(--u) + var(--o)); top: calc(540 * var(--u) + var(--v)); width: calc(560 * var(--u)); min-width: 460px; }
+.hero__lede { margin: 0; font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: #E4EFEB; text-wrap: pretty; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(30 * var(--u)); }
 /* The news over the headline: one line of small type, nothing around it. */
 .hero__note {
-  display: inline-block; margin-bottom: calc(16 * var(--u));
+  left: calc(92 * var(--u) + var(--o)); top: calc(118 * var(--u) + var(--v));
   font: 500 max(13px, calc(14 * var(--u)))/1.4 var(--sc-font-mono); letter-spacing: .06em; text-transform: uppercase;
   color: #F0F6F3; text-decoration: none; text-underline-offset: 4px;
 }
 .hero__note:hover { text-decoration: underline; }
 
-/* The fit: the piece comes in from the left and Safari from the right. The
-   icon waits beside the notch, then is pushed in, and the piece gives a
+/* The fit: the two pieces close on each other, words and all. The icon waits
+   over the seam, nearer to you, then is pressed in, and the pieces give a
    little as it lands. Only transforms, from a displaced start, so everything
    is painted on the first frame. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__piece, .hero__copy { animation: fit-piece .95s var(--ease) both, fit-give .5s var(--ease) .74s; }
-  .hero__window { animation: fit-window .95s var(--ease) both; }
-  .hero__icon { animation: fit-icon .82s linear both; }
-  @keyframes fit-piece { from { transform: translateX(calc(-64 * var(--u))); } }
-  @keyframes fit-window { from { transform: translateX(calc(72 * var(--u))); } }
+  .hero { --far: calc(46 * var(--u)); --give: calc(5 * var(--u)); }
+  .hero :is(.hero__piece--up, .hero__note, .hero__one) { animation: fit-down .95s var(--ease) both, give-up .5s var(--ease) .76s; }
+  .hero :is(.hero__piece--low, .hero__two, .hero__copy) { animation: fit-up .95s var(--ease) both, give-down .5s var(--ease) .76s; }
+  .hero__icon { animation: fit-icon .86s linear both; }
+  @keyframes fit-down { from { transform: translateY(calc(-1 * var(--far))); } }
+  @keyframes fit-up { from { transform: translateY(var(--far)); } }
   @keyframes fit-icon {
-    0%, 58% { transform: translateX(calc(112 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
-    91% { transform: translateX(calc(-5 * var(--u))); animation-timing-function: ease-out; }
+    0%, 60% { transform: scale(1.3); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+    91% { transform: scale(.965); animation-timing-function: ease-out; }
     100% { transform: none; }
   }
-  @keyframes fit-give { 22% { translate: calc(-6 * var(--u)) 0; } }
+  @keyframes give-up { 22% { translate: 0 calc(-1 * var(--give)); } }
+  @keyframes give-down { 22% { translate: 0 var(--give); } }
 }
-/* Tablets held upright: the same piece at nearly full width, with Safari
-   lying across its foot instead of behind its edge. */
+/* Tablets held upright: the words under the headline stay a readable size
+   while the art shrinks, so the panel is a little taller than the poster. */
 @media (max-width: 1100px) and (orientation: portrait) {
-  .hero { --u: calc(100vw / 1010); height: min(100svh - 20px, 1230 * var(--u)); }
-  .hero__window { left: calc(118 * var(--u)); top: calc(782 * var(--u)); width: calc(1240 * var(--u)); z-index: 1; }
+  .hero { --hh: calc(740 * var(--u) + 146px); --v: 56px; }
+  .hero__copy { top: calc(536 * var(--u) + var(--v)); }
+  .hero__actions { margin-top: 22px; }
 }
 /* Phones on their side: the panel runs a little past the screen, so the words
-   stay a readable size and the buttons keep their place on the piece. */
+   stay a readable size. */
 @media (max-height: 500px) and (min-width: 601px) {
-  .hero { --u: max(.5px, 100svh / 760); height: calc(870 * var(--u)); }
-  .hero__copy { top: calc(300 * var(--u)); }
-  .hero__lede { max-width: calc(610 * var(--u)); font-size: 16px; }
+  .hero { --u: calc(min(100vw, 900px) / 1440); --hh: calc(740 * var(--u) + 74px); --v: 34px; }
+  .hero__lede { font-size: 16px; }
+  .hero__actions { margin-top: 16px; }
 }
 /* Phones: the poster's tall layout, in units of a 390px screen. */
 @media (max-width: 600px) {
-  .hero { --u: calc(100vw / 390); margin: 6px; border-radius: 18px; height: calc(834 * var(--u)); }
+  .hero { --u: calc(100vw / 390); --hh: calc(658 * var(--u)); --o: 0px; --v: 0px; margin: 6px; border-radius: 18px; }
   .hero__piece { display: none; }
-  .hero__piece--tall { display: block; width: calc(378 * var(--u)); height: calc(1000 * var(--u)); }
-  .hero__icon { left: calc(290 * var(--u)); top: calc(280 * var(--u)); width: calc(84 * var(--u)); }
-  .hero__copy { left: calc(22 * var(--u)); top: calc(172 * var(--u)); width: calc(306 * var(--u)); }
-  .hero h1 { font-size: calc(51 * var(--u)); line-height: .96; }
+  .hero__piece--tall { display: block; width: calc(390 * var(--u)); height: calc(660 * var(--u)); }
+  .hero__icon { left: calc(289 * var(--u)); top: calc(250 * var(--u)); width: calc(76 * var(--u)); }
+  .hero h1 { font-size: calc(65 * var(--u)); line-height: .97; }
   .br-tall { display: inline; }
-  .hero__note { margin-bottom: 12px; }
-  .hero__lede { margin-top: calc(18 * var(--u)); max-width: none; font-size: 16.5px; }
-  .hero__actions { margin: calc(22 * var(--u)) calc(-14 * var(--u)) 0 0; gap: 10px; }
+  .hero__note { left: calc(22 * var(--u)); top: calc(92 * var(--u)); }
+  .hero__one { left: calc(19 * var(--u)); top: calc(118 * var(--u)); }
+  .hero__two { left: calc(19 * var(--u)); top: calc(350 * var(--u)); }
+  .hero__copy { left: calc(22 * var(--u)); top: calc(492 * var(--u)); width: calc(334 * var(--u)); min-width: 0; }
+  .hero__lede { font-size: 16.5px; }
+  .hero__actions { gap: 10px; margin-top: calc(20 * var(--u)); }
   .hero__actions .btn-lg { padding-inline: 22px; }
-  .hero__window { left: calc(22 * var(--u)); top: calc(612 * var(--u)); width: calc(420 * var(--u)); border-radius: calc(11 * var(--u)); z-index: 1; }
-  @keyframes fit-icon {
-    0%, 58% { transform: translateX(calc(34 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
-    91% { transform: translateX(calc(-3 * var(--u))); animation-timing-function: ease-out; }
-    100% { transform: none; }
-  }
 }
-/* The smallest phones: the text stops shrinking with the art, so Safari makes room. */
+/* The smallest phones: the text stops shrinking with the art. */
 @media (max-width: 350px) {
-  .hero { height: calc(880 * var(--u)); }
-  .hero__copy { width: calc(326 * var(--u)); }
+  .hero { --hh: calc(708 * var(--u)); }
+  .hero__copy { width: calc(352 * var(--u)); }
   .hero__lede { font-size: 15.5px; }
   .hero__actions .btn-lg { padding-inline: 20px; }
-  .hero__window { top: calc(662 * var(--u)); }
 }
 /* The bar sits inside the panel until the page moves. */
 .nav { transform: translateY(10px); transition: transform .5s var(--ease); }
