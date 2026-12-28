@@ -124,20 +124,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .hero h1 { left: var(--o); top: var(--v); margin: 0; font-size: calc(130 * var(--u)); line-height: .98; letter-spacing: -.036em; color: var(--cream); white-space: nowrap; }
 .hero__one { left: calc(86 * var(--u)); top: calc(160 * var(--u)); }
 .hero__two { left: calc(293 * var(--u)); top: calc(379 * var(--u)); }
-.hero__copy { left: calc(301 * var(--u) + var(--o)); top: calc(540 * var(--u) + var(--v)); width: calc(1063 * var(--u)); min-width: 460px; }
+.hero__copy { left: calc(301 * var(--u) + var(--o)); top: calc(540 * var(--u) + var(--v)); width: calc(864 * var(--u)); min-width: 460px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .hero__lede { max-width: max(460px, calc(560 * var(--u))); margin: 0; font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: #E4EFEB; text-wrap: pretty; }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: calc(30 * var(--u)); }
-/* A third piece of the jigsaw, at the end of the buttons' row: where Viaduct was
-   written about. The mark in its knob is the one on the quotes it leads to. */
-.hero__badge { position: relative; box-sizing: border-box; width: 228px; height: 64px; margin-left: auto; padding: 0 14px 0 54px; display: flex; align-items: center; color: var(--cream); text-decoration: none; transition: transform .25s var(--ease); }
-.hero__badge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hero__badge path:first-child { fill: url(#piece-badge); stroke: rgba(255, 255, 255, .34); }
-.hero__badge path:last-child { fill: var(--cream); }
-.hero__badge span { position: relative; font-size: 14px; line-height: 1.35; }
-.hero__badge b { display: block; font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: calc(30 * var(--u)); }
+/* Where Viaduct was written about, in the laurels of a press award. It is as tall
+   as the words beside it and ends where the headline ends. Sized in em. */
+.hero__badge { grid-area: 1 / 2 / 3; justify-self: end; display: flex; align-items: center; font-size: max(14px, calc(16 * var(--u))); line-height: 1.35; font-weight: 500; text-align: center; white-space: nowrap; color: #D5E5E1; text-decoration: none; }
+.hero__badge svg { flex: none; width: 4.45em; height: 7.8em; fill: #A9CFC8; transition: fill .25s; }
+.hero__badge svg:last-child { transform: scaleX(-1); }
+.hero__badge > span { margin-inline: -.2em; }
+.hero__badge b { display: block; font: 800 2.55em/1.05 "Cabinet Grotesk", sans-serif; letter-spacing: -.025em; color: var(--cream); }
 .hero__badge:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 12px; }
-@media (hover: hover) { .hero__badge:hover { transform: translateY(-1px); } .hero__badge:hover path:first-child { stroke: rgba(255, 255, 255, .6); } }
-.hero__badge:active { transform: scale(.98); }
+@media (hover: hover) { .hero__badge:hover svg { fill: var(--cream); } }
 /* The news over the headline: one line of small type, nothing around it. */
 .hero__note {
   left: calc(92 * var(--u) + var(--o)); top: calc(118 * var(--u) + var(--v));
@@ -179,14 +177,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero__lede { font-size: 16px; }
   .hero__actions { margin-top: 16px; }
 }
-/* Too narrow for the badge beside the buttons: it goes under them. */
-@media (min-width: 601px) and (max-width: 740px) {
-  .hero { height: calc(var(--hh) + 84px); }
-  .hero__badge { margin: 8px 0 0; }
+/* No room for the badge beside the words: it goes under the buttons, and the
+   panel grows for it. */
+@media (max-width: 1160px), (max-height: 620px) {
+  .hero { height: calc(var(--hh) + var(--award, 104px)); }
+  .hero__copy { grid-template-columns: minmax(0, 1fr); }
+  .hero__badge { grid-area: 3 / 1; justify-self: start; margin: 24px 0 0 -4px; font-size: 14px; }
 }
+@media (max-width: 760px), (max-height: 620px) { .hero { --award: 140px; } }
 /* Phones: the poster's tall layout, in units of a 390px screen. */
 @media (max-width: 600px) {
-  .hero { --u: calc(100vw / 390); --hh: calc(658 * var(--u) + 84px); --o: 0px; --v: 0px; margin: 6px; border-radius: 18px; }
+  .hero { --u: calc(100vw / 390); --hh: calc(658 * var(--u)); --award: 90px; --o: 0px; --v: 0px; margin: 6px; border-radius: 18px; }
   .hero__piece { display: none; }
   .hero__piece--tall { display: block; width: calc(390 * var(--u)); height: calc(660 * var(--u)); }
   .hero__icon { left: calc(289 * var(--u)); top: calc(250 * var(--u)); width: calc(76 * var(--u)); }
@@ -196,14 +197,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero__one { left: calc(19 * var(--u)); top: calc(118 * var(--u)); }
   .hero__two { left: calc(19 * var(--u)); top: calc(350 * var(--u)); }
   .hero__copy { left: calc(22 * var(--u)); top: calc(492 * var(--u)); width: calc(334 * var(--u)); min-width: 0; }
-  .hero__badge { margin: 8px 0 0; }
   .hero__lede { font-size: 16.5px; }
   .hero__actions { gap: 10px; margin-top: calc(20 * var(--u)); }
   .hero__actions .btn-lg { padding-inline: 22px; }
+  /* Two lines, so it stands clear of Safari's toolbar on the first screen. */
+  .hero__badge { margin: 14px 0 0 -2px; line-height: 1.2; }
+  .hero__badge svg { width: 36px; height: 63px; }
+  .hero__badge > span { margin-inline: 2px; }
+  .hero__badge b { font-size: 30px; }
+  .hero__series { display: none; }
 }
 /* The smallest phones: the text stops shrinking with the art. */
 @media (max-width: 350px) {
-  .hero { --hh: calc(708 * var(--u) + 84px); }
+  .hero { --hh: calc(708 * var(--u)); }
   .hero__copy { width: calc(352 * var(--u)); }
   .hero__lede { font-size: 15.5px; }
   .hero__actions .btn-lg { padding-inline: 20px; }

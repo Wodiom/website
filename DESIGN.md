@@ -597,11 +597,15 @@ Viaduct's demonstration follows one real extension, Dark Reader, through the pag
   No extension, web page or screenshot goes in the hero: Dark Reader's popup
   stood here until December 2026, a Google Translate bubble was tried after it,
   and the owner wanted neither.
-  At the end of the buttons' row, under the icon, is the 9to5Mac badge
-  (`.hero__badge`): a small teal piece with the quotes' opening mark in its
-  knob, which leads to the quote (`#press`), not off the page. The owner asked
-  for a badge instead of a line of text. No outlet's logo goes on it. Under
-  741px it stands below the buttons.
+  Beside the sentence and the buttons is the 9to5Mac badge (`.hero__badge`):
+  the outlet's name, the biggest word in it, between two laurel branches. It is
+  as tall as the words next to it and its right edge is the headline's, so it
+  belongs to the text block; alone in the corner under the icon it floated, and
+  the owner sent that back, as he did a small teal jigsaw tag before it. Under
+  1161px wide or 621px tall it goes below the buttons, on their left edge, and
+  the panel grows by `--award`. It leads to the quote (`#press`), not off the
+  page. No outlet's logo goes on it.
+  Phones drop its last line, so it clears Safari's toolbar on the first screen.
 - **The demonstration (`#how`, pinned, span 4.3, the page's peak):** one
   Safari window from start to finish, under a headline that changes four
   times. The Dark Reader listing arrives the way Safari gets it, with Google's
