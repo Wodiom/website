@@ -597,6 +597,11 @@ Viaduct's demonstration follows one real extension, Dark Reader, through the pag
   No extension, web page or screenshot goes in the hero: Dark Reader's popup
   stood here until December 2026, a Google Translate bubble was tried after it,
   and the owner wanted neither.
+  At the end of the buttons' row, under the icon, is the 9to5Mac badge
+  (`.hero__badge`): a small teal piece with the quotes' opening mark in its
+  knob, which leads to the quote (`#press`), not off the page. The owner asked
+  for a badge instead of a line of text. No outlet's logo goes on it. Under
+  741px it stands below the buttons.
 - **The demonstration (`#how`, pinned, span 4.3, the page's peak):** one
   Safari window from start to finish, under a headline that changes four
   times. The Dark Reader listing arrives the way Safari gets it, with Google's
@@ -663,13 +668,15 @@ Viaduct's demonstration follows one real extension, Dark Reader, through the pag
   its own guide, which says so (`gone` in build.js: no steps, no recording).
   From 1.0.102 its panel is a claude.ai page that can't sign in inside a
   Safari extension. Lavaduct's Claude pages are about Firefox and stay.
-- **Press:** one sentence from MacGeneration's hands-on, translated, at
-  headline size, with its source, right above the price. It is set in
-  Gambetta italic (Fontshare, `assets/fonts/gambetta-400-italic.woff2`,
-  declared in `viaduct.css`) with a large teal opening mark hung in the
-  margin, or above the words on phones. In the headline face it read as one
-  more headline of ours. This is the only serif and the only italic on the
-  site, and it is for quoting someone else.
+- **Press:** two people who tried it, side by side right above the price, and
+  stacked on phones: 9to5Mac's Indie App Spotlight first, then MacGeneration's
+  hands-on, translated. Each is one sentence with its source, in Gambetta
+  italic (Fontshare, `assets/fonts/gambetta-400-italic.woff2`, declared in
+  `viaduct.css`) with a large teal opening mark hung in the margin, or above
+  the words on phones. In the headline face it read as one more headline of
+  ours. This is the only serif and the only italic on the site, and it is for
+  quoting someone else. Quote what was written: 9to5Mac's "any Chrome
+  extension" stays out, because Viaduct refuses some.
 
 Xcode is told one way everywhere: you don't need it, and it's free and
 recommended. The hero, the guides' first step and the questions all start from
