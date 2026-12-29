@@ -399,8 +399,14 @@
       <details id="faq-xcode">
         <summary>What do I need to run Viaduct?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="qa-a"><div class="qa-in">
-        <p>A Mac on macOS 13 or later, and nothing else. Without Xcode, Viaduct adds your extensions back each time Safari opens and can enter your Mac password when Safari asks, but extensions that save files or talk to an app on your Mac lose those parts.</p>
+        <p>A Mac on macOS 13 or later. Without Xcode, Viaduct adds your extensions back each time Safari opens and can enter your Mac password when Safari asks, but it needs two extra permissions, and extensions that save files or talk to an app on your Mac lose those parts.</p>
         <p>Adding Xcode is free and recommended. With it, your extensions stay installed, Safari never asks for your password, and they can go to an iPhone or iPad (that needs Xcode 15 or later). Viaduct's setup walks you through signing in to it once with your Apple ID, and a free one works.</p></div></div>
+      </details>
+      <details id="faq-permissions">
+        <summary>What permissions does Viaduct need?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="qa-a"><div class="qa-in">
+        <p>Without Xcode, two: Accessibility, to add your extensions in Safari's Settings and enter your Mac password there if you saved it, and Full Disk Access, to read Safari's list of extensions. Both let an app do far more than that. The <a href="/viaduct/privacy.html">privacy policy</a> says how Viaduct uses each one, and the <a href="https://github.com/Wodiom/Viaduct-app">source code</a> is public.</p>
+        <p>With Xcode, it needs neither. Either way, macOS may ask you to let Viaduct read your other browsers' data, which it uses to bring over extensions and their settings.</p></div></div>
       </details>
       <details>
         <summary>Does anything leave my Mac?<span class="qa-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
