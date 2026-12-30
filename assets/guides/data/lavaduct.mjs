@@ -339,6 +339,19 @@ export default {
     ['CLI', '/lavaduct-cli/'],
   ],
 
+  videos: [
+    {
+      slug: 'install-chrome-extension-in-firefox',
+      title: 'Video: Install a Chrome Extension in Firefox',
+      h1: 'Installing a Chrome extension in Firefox',
+      description: 'Watch Google Translate go from a Chrome Web Store link into Firefox: paste the link into Lavaduct, press Convert & Install, and it reads Installed in Firefox.',
+      html: `<p>A Chrome Web Store link for Google Translate is pasted into Lavaduct's window. Convert &amp; Install downloads the extension, converts it and adds it to Firefox, and the card then reads Installed in Firefox.</p>
+<p><a href="/lavaduct/guides/install-chrome-extensions-in-firefox/">The written guide</a> has the steps, and there's a page on <a href="/lavaduct/guides/google-translate-extension-firefox/">what Google Translate can do in Firefox</a>.</p>`,
+      file: A + 'lavaduct-convert.mp4', thumb: A + 'lavaduct-convert-thumb.jpg', w: 1080, h: 1360, seconds: 13,
+      uploaded: '2026-11-30T12:40:13+02:00',
+    },
+  ],
+
   hub: {
     title: 'Lavaduct guides: Chrome extensions in Firefox',
     description: 'How Firefox handles Chrome extensions, temporary add-ons and CRX files, guides for Chrome-only extensions, and how Lavaduct compares with other converters.',
@@ -357,7 +370,7 @@ export default {
       crumb: 'Install Chrome extensions in Firefox',
       updated: '2026-12-03',
       answer: `<p>Firefox can't install anything from the Chrome Web Store directly. Start on addons.mozilla.org: many extensions publish their own Firefox version, and that is the best option when it exists. When there isn't one, you can load the Chrome package as a temporary add-on in <code>about:debugging</code>, which lasts until Firefox restarts, or convert it with Lavaduct, which keeps it installed in release Firefox.</p>`,
-      media: { src: A + 'lavaduct-convert-poster.webp', video: A + 'lavaduct-convert.mp4', w: 1080, h: 1360, alt: 'Screen recording of Lavaduct: a Chrome Web Store link for Google Translate is pasted into the window, Convert and Install is pressed, and the card reads Installed in Firefox.', caption: 'Lavaduct converting Google Translate from a pasted store link.' },
+      media: { src: A + 'lavaduct-convert-poster.webp', video: A + 'lavaduct-convert.mp4', w: 1080, h: 1360, alt: 'Screen recording of Lavaduct: a Chrome Web Store link for Google Translate is pasted into the window, Convert and Install is pressed, and the card reads Installed in Firefox.', caption: 'Lavaduct converting Google Translate from a pasted store link. <a href="/lavaduct/videos/install-chrome-extension-in-firefox/">Watch the video</a>' },
       sections: [
         {
           h: 'Why Chrome extensions don\'t just work in Firefox',

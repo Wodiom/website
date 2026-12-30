@@ -1,0 +1,34 @@
+{
+ "https://wodiom.com/lavaduct/videos/install-chrome-extension-in-firefox/": {
+  "title": "Installing a Chrome extension in Firefox",
+  "description": "Watch Google Translate go from a Chrome Web Store link into Firefox: paste the link into Lavaduct, press Convert & Install, and it reads Installed in Firefox.",
+  "thumb": "https://wodiom.com/lavaduct/assets/lavaduct-convert-thumb.jpg",
+  "file": "https://wodiom.com/lavaduct/assets/lavaduct-convert.mp4",
+  "seconds": 13,
+  "uploaded": "2026-11-30T12:40:13+02:00"
+ },
+ "https://wodiom.com/lector/videos/lector-demo/": {
+  "title": "Lector copying and translating text on a Mac",
+  "description": "Watch Lector on a Mac: a Japanese game translated in place, words copied out of a scanned cookbook page, and a French news article turned into English.",
+  "thumb": "https://wodiom.com/lector/assets/lector-overview-thumb.jpg",
+  "file": "https://wodiom.com/lector/assets/lector-overview.mp4",
+  "seconds": 47,
+  "uploaded": "2026-12-30T12:00:00+02:00"
+ },
+ "https://wodiom.com/viaduct/videos/install-chrome-extension-in-safari/": {
+  "title": "Installing a Chrome extension in Safari",
+  "description": "Watch Dark Reader go from the Chrome Web Store into Safari on a Mac: click Add to Safari, let Viaduct convert and sign it, then open it from the toolbar.",
+  "thumb": "https://wodiom.com/viaduct/assets/viaduct-install-thumb.jpg",
+  "file": "https://wodiom.com/viaduct/assets/viaduct-install.mp4",
+  "seconds": 28,
+  "uploaded": "2026-10-13T15:31:00+03:00"
+ },
+ "https://wodiom.com/viaduct/videos/install-crx-in-safari/": {
+  "title": "Installing a .crx file in Safari",
+  "description": "Watch a .crx file become a Safari extension on a Mac: drop it on Viaduct's window, click Convert & Install, and it's installed in Safari.",
+  "thumb": "https://wodiom.com/viaduct/assets/viaduct-drop-thumb.jpg",
+  "file": "https://wodiom.com/viaduct/assets/viaduct-drop.mp4",
+  "seconds": 16,
+  "uploaded": "2026-11-09T15:51:33+02:00"
+ }
+}

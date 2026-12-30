@@ -20,6 +20,7 @@ The site is static: hand-written HTML, no framework and no bundler. GitHub Pages
 - `lampblack/` holds the Lampblack product page and its legal pages.
 - `assets/` holds the shared scripts (`footer.js`, `attribution.js`, which tags buy links with where the visitor came from, `analytics.js`, which loads Umami and counts Buy and Download clicks, and `handoff.js`, which turns Download into Send to Mac on phones), `studio.css` for the studio pages (`/`, `/about/` and 404), the self-hosted webfonts (`fonts.css` and `fonts/`: Inter, JetBrains Mono, Cabinet Grotesk, and Switzer for the studio pages), the favicons, the web manifest, and `guides/`, the generator for the other products' guides.
 - Lector, Spyglass, Lampblack, Lavaduct, Viaduct CLI and Lavaduct CLI each have guides at `/<app>/guides/<slug>/`, comparisons at `/<app>/vs/<competitor>/`, and a hub listing both at `/<app>/guides/`.
+- Viaduct, Lector and Lavaduct have video pages at `/<app>/videos/<slug>/`, one video each, so Google can index the video. They come from the `videos` list in `assets/guides/data/<app>.mjs`.
 - `DESIGN.md` covers the brand and visual rules. Read it before editing any page.
 - `PRODUCT.md` explains what the site is for and how it converts.
 

@@ -383,6 +383,16 @@ link in the `<noscript>` footer row of all three studio pages. Keep leads
 in pairs and the rest in threes, or a row is left part empty. The footer's
 Apps column comes from `APPS` in footer.js.
 
+- The video pages (`/<app>/videos/<slug>/`) come from the `videos` list in
+  `assets/guides/data/<app>.mjs`, on the guides' page with
+  `assets/guides/watch.css`. Google indexes a video only on a page whose main
+  content is that one video, so each is one plain `<video controls>` with a
+  real `src` at the top, then the h1 and two short paragraphs. Don't add a
+  second video, an FAQ, a product card or More from Wodiom, and don't put the
+  scroll engine on it. Each video gets one page; two cuts of the same
+  recording share it. Name, thumbnail and file are the same in the player,
+  the VideoObject and the sitemap.
+
 ### More from Wodiom
 
 Each product page ends with the other apps as covers, between the FAQ
@@ -887,6 +897,14 @@ scripts that make its images.
 
 ## Assets
 
+- `lector/assets/lector-overview.mp4` (1600×1000, 30fps, crf 23, 47s): the
+  video page's demo, the media kit's `lector-translate-game`,
+  `lector-grab-scan` and `lector-translate-news` whole and in that order,
+  scaled to 1000 high and padded with the page's canvas.
+- `*-thumb.jpg` beside `lector-overview`, `viaduct-install`, `viaduct-drop` and
+  `lavaduct-convert`: a frame from each at 11, 24, 15 and 12.5s
+  (`ffmpeg -ss <s> -i <clip> -frames:v 1 -q:v 3`), the video page's poster and
+  the thumbnail Google shows.
 - `<app>/assets/<app>-appicon-dark-160.webp` and
   `viaduct/assets/viaduct-icon-dark-160.webp` — each icon at 160px, 3 to 4 KB,
   for every place it is drawn at 40 to 64px (home page, footer, guides). From

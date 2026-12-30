@@ -1,0 +1,9 @@
+/* The video pages (/<app>/videos/), on top of guides.css: the video is the
+   page, so it comes first and takes the width. */
+.watch { max-width: 1064px; padding-top: 96px; }
+.watch-video { margin: 18px 0 0; }
+/* As wide as the page unless that would push its foot below the window. */
+.watch-video video { width: min(100%, max(300px, 100vh - 250px) * var(--ar)); aspect-ratio: var(--ar); margin-inline: auto; background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; }
+.watch h1 { font-size: clamp(28px, 4vw, 42px); margin: 28px 0 12px; }
+.watch-text { max-width: 68ch; }
+.watch-text p { margin: 0 0 12px; }

@@ -526,6 +526,19 @@ export default {
     ['Source', 'https://github.com/Wodiom/Lector'],
   ],
 
+  videos: [
+    {
+      slug: 'lector-demo',
+      title: 'Video: Lector Copies and Translates Text on a Mac Screen',
+      h1: 'Lector copying and translating text on a Mac',
+      description: 'Watch Lector on a Mac: a Japanese game translated in place, words copied out of a scanned cookbook page, and a French news article turned into English.',
+      html: `<p>First, a box drawn over a Japanese game puts its menus and dialogue into English where they stand. Then Lector picks the words out of a scanned cookbook page, and dragging across a sentence copies it. Last, a French news article is translated over the original.</p>
+<p><kbd>⌘⇧1</kbd> translates and <kbd>⌘⇧2</kbd> copies. The guides go through <a href="/lector/guides/translate-games-mac/">translating a game</a> and <a href="/lector/guides/copy-text-from-image-mac/">copying text from an image</a>.</p>`,
+      file: '/lector/assets/lector-overview.mp4', thumb: '/lector/assets/lector-overview-thumb.jpg', w: 1600, h: 1000, seconds: 47,
+      uploaded: '2026-12-30T12:00:00+02:00',
+    },
+  ],
+
   hub: {
     title: 'Lector guides: reading and translating your screen',
     description: 'How to copy and translate text on a Mac from images, paused videos and games, language by language, and how Lector compares with TextSniper.',
@@ -544,7 +557,7 @@ export default {
       crumb: 'Copy text from an image',
       updated: UPDATED,
       answer: `<p>If the image is open in Preview, Photos or Safari, macOS already does it: hold the pointer over the text, drag to select it, then press <kbd>⌘C</kbd>. That's Live Text. For text it can't reach, such as a button, a game menu or a window that won't let you select anything, take a screenshot and open it in Preview, or use a screen OCR app like Lector, which copies from any part of the screen with one shortcut.</p>`,
-      media: { src: '/lector/assets/lector-grab-poster.webp', video: '/lector/assets/lector-grab.mp4', w: 1555, h: 1080, alt: 'A scanned cookbook page on a Mac. Lector lights up its words and copies the ones dragged across.', caption: 'Lector on a scanned cookbook page: press ⌘⇧2, drag over the text, pick the words you want.' },
+      media: { src: '/lector/assets/lector-grab-poster.webp', video: '/lector/assets/lector-grab.mp4', w: 1555, h: 1080, alt: 'A scanned cookbook page on a Mac. Lector lights up its words and copies the ones dragged across.', caption: 'Lector on a scanned cookbook page: press ⌘⇧2, drag over the text, pick the words you want. <a href="/lector/videos/lector-demo/">Watch the full demo</a>' },
       sections: [
         {
           h: 'Copy text from an image with Live Text',
@@ -669,7 +682,7 @@ export default {
       crumb: 'Translate text on screen',
       updated: UPDATED,
       answer: `<p>If you can select the text, select it, Control-click and choose Translate: macOS shows the translation in a small popover. If the text is in an image open in Preview, Photos or Safari, select it with Live Text first and do the same. For text you can't select at all, such as a settings window in German or a screenshot someone sent you, Lector's <kbd>⌘⇧1</kbd> paints the translation over the original, in place.</p>`,
-      media: { src: '/lector/assets/lector-translate-poster.webp', video: '/lector/assets/lector-translate.mp4', w: 1555, h: 1080, alt: 'A French newspaper article on a Mac. Lector paints the English translation over it, keeping the headline above the body text.', caption: 'A French article translated in place with ⌘⇧1.' },
+      media: { src: '/lector/assets/lector-translate-poster.webp', video: '/lector/assets/lector-translate.mp4', w: 1555, h: 1080, alt: 'A French newspaper article on a Mac. Lector paints the English translation over it, keeping the headline above the body text.', caption: 'A French article translated in place with ⌘⇧1. <a href="/lector/videos/lector-demo/">Watch the full demo</a>' },
       sections: [
         {
           h: "Selectable text: Apple's Translate",
@@ -721,7 +734,7 @@ export default {
       crumb: 'Translate games',
       updated: UPDATED,
       answer: `<p>Textractor, the usual tool for pulling text out of visual novels, is Windows only, so on a Mac you translate a game by reading the screen. The free way is to point Google Lens on your phone at the monitor, or to screenshot the dialogue and use Live Text in Preview. Lector does it on the Mac itself: press <kbd>⌘⇧1</kbd> over the dialogue box or menu, and the translation is drawn over the original text.</p>`,
-      media: { src: '/lector/assets/lector-demo-poster.webp', video: '/lector/assets/lector-demo.mp4', w: 1728, h: 1080, alt: 'A Japanese RPG menu and dialogue box on a Mac, translated into English in place by Lector.', caption: 'A Japanese RPG menu, translated in place with ⌘⇧1.' },
+      media: { src: '/lector/assets/lector-demo-poster.webp', video: '/lector/assets/lector-demo.mp4', w: 1728, h: 1080, alt: 'A Japanese RPG menu and dialogue box on a Mac, translated into English in place by Lector.', caption: 'A Japanese RPG menu, translated in place with ⌘⇧1. <a href="/lector/videos/lector-demo/">Watch the full demo</a>' },
       sections: [
         {
           h: 'Check the free options first',

@@ -641,10 +641,12 @@ const VS_CSS = '.ways.vs thead th { width:37%; } .ways.vs thead th:first-child {
 // `at`: the second in each recording where a step begins, read off its frames.
 // `phone`: the size of the -phone cut, cropped in on the action so it reads at
 // phone width; phones play it rather than scrub it.
+// `watch`: its page under /viaduct/videos/ (assets/guides/data/viaduct.mjs),
+// linked under the recording.
 const VIDEOS = {
-  store: { file: 'viaduct-install', w: 1440, h: 810, phone: [960, 720], at: { open: 0, click: 6.2, on: 13.0 },
+  store: { file: 'viaduct-install', watch: 'install-chrome-extension-in-safari', w: 1440, h: 810, phone: [960, 720], at: { open: 0, click: 6.2, on: 13.0 },
     label: "Screen recording in Safari: Add to Safari is clicked on the Dark Reader listing in the Chrome Web Store, Viaduct builds and signs it, the button becomes Remove from Safari, and Dark Reader's popup opens from the toolbar." },
-  drop: { file: 'viaduct-drop', w: 1260, h: 940, phone: [640, 720], at: { drop: 2.5, convert: 5.2, on: 10.2 },
+  drop: { file: 'viaduct-drop', watch: 'install-crx-in-safari', w: 1260, h: 940, phone: [640, 720], at: { drop: 2.5, convert: 5.2, on: 10.2 },
     label: "Screen recording of Viaduct: Dark Reader's .crx is dropped on the window, Convert & Install is clicked, and Viaduct builds, signs and installs it." },
   batch: { file: 'viaduct-batch', w: 1388, h: 1016, phone: [686, 720], at: { convert: 0, on: 6.8 },
     label: 'Screen recording of Viaduct converting TWP - Translate Web Pages: it builds and signs the extension, then shows Installed in Safari.' },
@@ -684,6 +686,7 @@ const stepsList = (steps) => `<ol class="steps">${steps.map(([html, t], i) => `
 // `kind` is a VIDEOS key or a recording of the same shape.
 const demoAct = (heading, kind, steps, note) => {
   const v = typeof kind === 'string' ? VIDEOS[kind] : kind;
+  const caption = [note, v.watch && `<a href="/viaduct/videos/${v.watch}/">Watch the video</a>`].filter(Boolean).join(' ');
   return `
 <section class="demo" data-demo data-sc-act="scrub" data-sc-span="2.4"${v.travel ? ' data-sc-clip-map="travel"' : ''} data-phone-ar="${v.phone[0]} / ${v.phone[1]}" aria-labelledby="demo-h" style="--ar:${v.w} / ${v.h}">
   <div class="demo__stage" data-sc-stage>
@@ -692,7 +695,7 @@ const demoAct = (heading, kind, steps, note) => {
     <figure class="frame demo__frame"><div class="demo__slot">
       <img class="sc-stage__poster" src="/viaduct/assets/${v.file}-poster.webp" width="${v.w}" height="${v.h}" alt="" />
       <video data-sc-scrub data-sc-src="/viaduct/assets/${v.file}.mp4" data-sc-src-mobile="/viaduct/assets/${v.file}-phone.mp4" data-phone-poster="/viaduct/assets/${v.file}-phone-poster.webp" width="${v.w}" height="${v.h}" muted playsinline aria-label="${esc(v.label)}"></video>
-    </div>${note ? `<figcaption>${note}</figcaption>` : ''}</figure>
+    </div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>
   </div>
 </section>`;
 };
@@ -1590,9 +1593,16 @@ function cliDocs(dir) {
   return [`${SITE}/${dir}/docs/`, ...pages.map((page) => `${SITE}/${dir}/docs/${page}/`)];
 }
 
+// The video pages carry Google's video tags, with the same title, thumbnail
+// and file as their JSON-LD.
+const VIDEO_PAGES = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'guides', 'videos.json'), 'utf8'));
+const videoTags = (u) => {
+  const v = VIDEO_PAGES[u];
+  return v ? `<video:video><video:thumbnail_loc>${v.thumb}</video:thumbnail_loc><video:title>${esc(v.title)}</video:title><video:description>${esc(v.description)}</video:description><video:content_loc>${v.file}</video:content_loc><video:duration>${v.seconds}</video:duration><video:publication_date>${v.uploaded}</video:publication_date></video:video>` : '';
+};
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod(u)}</lastmod>${videoTags(u)}</url>`).join('\n')}
 </urlset>\n`;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://wodiom.com/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://wodiom.com/about/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://wodiom.com/news/</loc><lastmod>2026-12-25</lastmod></url>
@@ -144,6 +144,7 @@
   <url><loc>https://wodiom.com/lavaduct-cli/guides/sign-firefox-extension/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct-cli/vs/chrome2moz/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct-cli/guides/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://wodiom.com/lavaduct/videos/install-chrome-extension-in-firefox/</loc><lastmod>2026-12-30</lastmod><video:video><video:thumbnail_loc>https://wodiom.com/lavaduct/assets/lavaduct-convert-thumb.jpg</video:thumbnail_loc><video:title>Installing a Chrome extension in Firefox</video:title><video:description>Watch Google Translate go from a Chrome Web Store link into Firefox: paste the link into Lavaduct, press Convert &amp; Install, and it reads Installed in Firefox.</video:description><video:content_loc>https://wodiom.com/lavaduct/assets/lavaduct-convert.mp4</video:content_loc><video:duration>13</video:duration><video:publication_date>2026-11-30T12:40:13+02:00</video:publication_date></video:video></url>
   <url><loc>https://wodiom.com/lavaduct/guides/install-chrome-extensions-in-firefox/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct/guides/import-chrome-extensions-to-firefox/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/</loc><lastmod>2026-12-22</lastmod></url>
@@ -159,6 +160,7 @@
   <url><loc>https://wodiom.com/lavaduct/vs/chrome-store-foxified/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct/vs/crx-installer/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lavaduct/guides/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://wodiom.com/lector/videos/lector-demo/</loc><lastmod>2026-12-30</lastmod><video:video><video:thumbnail_loc>https://wodiom.com/lector/assets/lector-overview-thumb.jpg</video:thumbnail_loc><video:title>Lector copying and translating text on a Mac</video:title><video:description>Watch Lector on a Mac: a Japanese game translated in place, words copied out of a scanned cookbook page, and a French news article turned into English.</video:description><video:content_loc>https://wodiom.com/lector/assets/lector-overview.mp4</video:content_loc><video:duration>47</video:duration><video:publication_date>2026-12-30T12:00:00+02:00</video:publication_date></video:video></url>
   <url><loc>https://wodiom.com/lector/guides/copy-text-from-image-mac/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lector/guides/copy-text-from-video-mac/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/lector/guides/translate-text-on-screen-mac/</loc><lastmod>2026-12-22</lastmod></url>
@@ -208,4 +210,6 @@
   <url><loc>https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://wodiom.com/viaduct-cli/guides/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://wodiom.com/viaduct/videos/install-chrome-extension-in-safari/</loc><lastmod>2026-12-30</lastmod><video:video><video:thumbnail_loc>https://wodiom.com/viaduct/assets/viaduct-install-thumb.jpg</video:thumbnail_loc><video:title>Installing a Chrome extension in Safari</video:title><video:description>Watch Dark Reader go from the Chrome Web Store into Safari on a Mac: click Add to Safari, let Viaduct convert and sign it, then open it from the toolbar.</video:description><video:content_loc>https://wodiom.com/viaduct/assets/viaduct-install.mp4</video:content_loc><video:duration>28</video:duration><video:publication_date>2026-10-13T15:31:00+03:00</video:publication_date></video:video></url>
+  <url><loc>https://wodiom.com/viaduct/videos/install-crx-in-safari/</loc><lastmod>2026-12-30</lastmod><video:video><video:thumbnail_loc>https://wodiom.com/viaduct/assets/viaduct-drop-thumb.jpg</video:thumbnail_loc><video:title>Installing a .crx file in Safari</video:title><video:description>Watch a .crx file become a Safari extension on a Mac: drop it on Viaduct's window, click Convert &amp; Install, and it's installed in Safari.</video:description><video:content_loc>https://wodiom.com/viaduct/assets/viaduct-drop.mp4</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-11-09T15:51:33+02:00</video:publication_date></video:video></url>
 </urlset>

@@ -136,6 +136,7 @@
 - https://wodiom.com/lavaduct-cli/guides/sign-firefox-extension/
 - https://wodiom.com/lavaduct-cli/vs/chrome2moz/
 - https://wodiom.com/lavaduct-cli/guides/
+- https://wodiom.com/lavaduct/videos/install-chrome-extension-in-firefox/
 - https://wodiom.com/lavaduct/guides/install-chrome-extensions-in-firefox/
 - https://wodiom.com/lavaduct/guides/import-chrome-extensions-to-firefox/
 - https://wodiom.com/lavaduct/guides/keep-temporary-add-on-after-firefox-restart/
@@ -151,6 +152,7 @@
 - https://wodiom.com/lavaduct/vs/chrome-store-foxified/
 - https://wodiom.com/lavaduct/vs/crx-installer/
 - https://wodiom.com/lavaduct/guides/
+- https://wodiom.com/lector/videos/lector-demo/
 - https://wodiom.com/lector/guides/copy-text-from-image-mac/
 - https://wodiom.com/lector/guides/copy-text-from-video-mac/
 - https://wodiom.com/lector/guides/translate-text-on-screen-mac/
@@ -200,5 +202,7 @@
 - https://wodiom.com/viaduct-cli/guides/publish-safari-extension-app-store/
 - https://wodiom.com/viaduct-cli/vs/safari-web-extension-converter/
 - https://wodiom.com/viaduct-cli/guides/
+- https://wodiom.com/viaduct/videos/install-chrome-extension-in-safari/
+- https://wodiom.com/viaduct/videos/install-crx-in-safari/
 - [About Wodiom](https://wodiom.com/about/)
 - [Sitemap](https://wodiom.com/sitemap.xml)
